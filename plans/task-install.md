@@ -154,8 +154,8 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Приёмка
 - PR 2: CI публикует архив task
   - [x] Задача 6: Публикация архива в Gradle
-  - [ ] Задача 7: Workflow публикации
-  - [ ] Приёмка
+  - [x] Задача 7: Workflow публикации
+  - [x] Приёмка
 - PR 3: архив task распаковывается в папку установки
   - [ ] Задача 8: Установка из архива
   - [ ] Приёмка
@@ -668,9 +668,9 @@ PR 8 — сборка и документация без bash-запускате
 ### Задача 7: Workflow публикации
 - Создать: `.github/workflows/publish-task.yml`
 
-- [ ] 1. Тест: не применим — workflow проверяется первым запуском после слияния; синтаксис — разбором YAML (шаг 4).
-- [ ] 2. Запустить `ruby -ryaml -e 'YAML.load_file(".github/workflows/publish-task.yml")'` — падает: `No such file or directory`.
-- [ ] 3. Код — `.github/workflows/publish-task.yml`:
+- [x] 1. Тест: не применим — workflow проверяется первым запуском после слияния; синтаксис — разбором YAML (шаг 4).
+- [x] 2. Запустить `ruby -ryaml -e 'YAML.load_file(".github/workflows/publish-task.yml")'` — падает: `No such file or directory`.
+- [x] 3. Код — `.github/workflows/publish-task.yml`:
   ```yaml
   # Публикация архива task в GitHub Packages при слиянии в dev. Версия — 1.0.<номер запуска>: растёт с каждым
   # выпуском, task update сравнивает её с установленной. Тесты здесь не запускаются: проверки идут до PR.
@@ -709,14 +709,14 @@ PR 8 — сборка и документация без bash-запускате
             ./gradlew :scripts:publishTaskPublicationToGitHubPackagesRepository
             -Ptask.version="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
   ```
-- [ ] 4. Запустить `ruby -ryaml -e 'YAML.load_file(".github/workflows/publish-task.yml")'` — без вывода, код 0; `./gradlew :scripts:test` — `BUILD SUCCESSFUL` (`.github` — вход спек репозитория).
-- [ ] 5. Проверки языка: не применимы — YAML без своего стандарта в банке.
-- [ ] 6. Коммит — `.github/workflows/publish-task.yml`.
+- [x] 4. Запустить `ruby -ryaml -e 'YAML.load_file(".github/workflows/publish-task.yml")'` — без вывода, код 0; `./gradlew :scripts:test` — `BUILD SUCCESSFUL` (`.github` — вход спек репозитория).
+- [x] 5. Проверки языка: не применимы — YAML без своего стандарта в банке.
+- [x] 6. Коммит — `.github/workflows/publish-task.yml`.
 
 ### Приёмка
-- [ ] Публикация в локальный Maven даёт `task-<версия>.zip` с `bin/task`, `VERSION`, `templates/`
-- [ ] Workflow разбирается как YAML; пути запуска — `scripts/`, `templates/`, `gradle/`, `settings.gradle.kts`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Публикация в локальный Maven даёт `task-<версия>.zip` с `bin/task`, `VERSION`, `templates/`
+- [x] Workflow разбирается как YAML; пути запуска — `scripts/`, `templates/`, `gradle/`, `settings.gradle.kts`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 3: архив task распаковывается в папку установки
 **Объём:** `TaskInstallation.kt`, `TaskInstallationSpec.kt`, `TaskInstallationSpecData.kt`, `scripts/src/test/resources/install/task-1.0.2.zip`, `task-broken.zip`; ≈ 5 файлов
