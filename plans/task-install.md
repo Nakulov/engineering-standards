@@ -157,8 +157,8 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 7: Workflow публикации
   - [x] Приёмка
 - PR 3: архив task распаковывается в папку установки
-  - [ ] Задача 8: Установка из архива
-  - [ ] Приёмка
+  - [x] Задача 8: Установка из архива
+  - [x] Приёмка
 - PR 4: task получает доступ к GitHub Packages
   - [ ] Задача 9: Скачивание по адресу с токеном
   - [ ] Задача 10: Токен GitHub
@@ -726,7 +726,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/TaskInstallationSpec.kt`, `TaskInstallationSpecData.kt`
 - Создать: `scripts/src/test/resources/install/task-1.0.2.zip`
 
-- [ ] 1. Падающий тест. Образец архива: во временной папке сессии файлы `archive/task-1.0.2/VERSION` (`1.0.2` и перевод строки), `archive/task-1.0.2/bin/task` (`#!/bin/sh`, `echo 1.0.2`), `archive/task-1.0.2/lib/task.txt` (`lib` и перевод строки) — Write; затем `jar --create --no-manifest --file scripts/src/test/resources/install/task-1.0.2.zip -C <временная папка сессии>/archive task-1.0.2`; `unzip -l scripts/src/test/resources/install/task-1.0.2.zip` — `task-1.0.2/`, `task-1.0.2/VERSION`, `task-1.0.2/bin/task`, `task-1.0.2/lib/task.txt`. Оборванный образец — `dd if=scripts/src/test/resources/install/task-1.0.2.zip of=scripts/src/test/resources/install/task-broken.zip bs=1 count=150`; `unzip -t scripts/src/test/resources/install/task-broken.zip` — ошибка (`End-of-central-directory signature not found`).
+- [x] 1. Падающий тест. Образец архива: во временной папке сессии файлы `archive/task-1.0.2/VERSION` (`1.0.2` и перевод строки), `archive/task-1.0.2/bin/task` (`#!/bin/sh`, `echo 1.0.2`), `archive/task-1.0.2/lib/task.txt` (`lib` и перевод строки) — Write; затем `jar --create --no-manifest --file scripts/src/test/resources/install/task-1.0.2.zip -C <временная папка сессии>/archive task-1.0.2`; `unzip -l scripts/src/test/resources/install/task-1.0.2.zip` — `task-1.0.2/`, `task-1.0.2/VERSION`, `task-1.0.2/bin/task`, `task-1.0.2/lib/task.txt`. Оборванный образец — `dd if=scripts/src/test/resources/install/task-1.0.2.zip of=scripts/src/test/resources/install/task-broken.zip bs=1 count=150`; `unzip -t scripts/src/test/resources/install/task-broken.zip` — ошибка (`End-of-central-directory signature not found`).
   `TaskInstallationSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
@@ -753,7 +753,7 @@ PR 8 — сборка и документация без bash-запускате
   fun makeInstallFileSystem(): FileSystem {
       val configuration = Configuration.unix()
           .toBuilder()
-          .setAttributeViews("basic", "posix")
+          .setAttributeViews(/* first = */ "basic", "posix")
           .build()
       return Jimfs.newFileSystem(configuration)
   }
@@ -882,8 +882,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*TaskInstallationSpec*'` — падает: `Unresolved reference 'TaskInstallation'`.
-- [ ] 3. Код — `TaskInstallation.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*TaskInstallationSpec*'` — падает: `Unresolved reference 'TaskInstallation'`.
+- [x] 3. Код — `TaskInstallation.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -941,7 +941,7 @@ PR 8 — сборка и документация без bash-запускате
               .toString()
           // Свой суффикс на запуск: две сессии, стартовавшие разом, не распаковывают в одну папку.
           val run = UUID.randomUUID()
-          val unpacked = directory.resolveSibling("$name.new-$run")
+          val unpacked = directory.resolveSibling(/* other = */ "$name.new-$run")
           try {
               unpack(archive, unpacked)
           } catch (error: IOException) {
@@ -953,7 +953,7 @@ PR 8 — сборка и документация без bash-запускате
               unpacked.deleteRecursively()
               throw TaskError.Failure(message = BROKEN_ARCHIVE)
           }
-          replace(unpacked, previous = directory.resolveSibling("$name.old-$run"))
+          replace(unpacked, previous = directory.resolveSibling(/* other = */ "$name.old-$run"))
       }
 
       @OptIn(ExperimentalPathApi::class)
@@ -1005,14 +1005,14 @@ PR 8 — сборка и документация без bash-запускате
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*TaskInstallationSpec*'` — `BUILD SUCCESSFUL`, 10 тестов. «оборван» не упал (обрез пришёлся на границу записей) — другой `count` у `dd` (120, 200), пока `unzip -t` и тест не дают ошибку.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97; непокрыт только возврат прежней установки — комментарий-причина в коде).
-- [ ] 6. Коммит — `TaskInstallation.kt`, `TaskInstallationSpec.kt`, `TaskInstallationSpecData.kt`, `install/task-1.0.2.zip`, `install/task-broken.zip`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskInstallationSpec*'` — `BUILD SUCCESSFUL`, 10 тестов. «оборван» не упал (обрез пришёлся на границу записей) — другой `count` у `dd` (120, 200), пока `unzip -t` и тест не дают ошибку.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97; непокрыт только возврат прежней установки — комментарий-причина в коде).
+- [x] 6. Коммит — `TaskInstallation.kt`, `TaskInstallationSpec.kt`, `TaskInstallationSpecData.kt`, `install/task-1.0.2.zip`, `install/task-broken.zip`.
 
 ### Приёмка
-- [ ] Установка из архива: файлы без папки версии, `bin/*` с правами на запуск, старая установка заменена целиком
-- [ ] Крайние случаи: нет установки — версии нет; распаковка поверх прошлой — её файлов нет; пустой и оборванный архив — сбой, прежняя установка на месте
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Установка из архива: файлы без папки версии, `bin/*` с правами на запуск, старая установка заменена целиком
+- [x] Крайние случаи: нет установки — версии нет; распаковка поверх прошлой — её файлов нет; пустой и оборванный архив — сбой, прежняя установка на месте
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 4: task получает доступ к GitHub Packages
 **Объём:** `Download.kt`, `UrlDownload.kt`, `UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`, `scripts/src/test/resources/download/sample.txt`, `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`; ≈ 8 файлов
