@@ -147,7 +147,7 @@ PR 8 — сборка и документация без bash-запускате
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task ставится командой installDist и берёт шаблоны из папки установки
   - [x] Задача 1: Сборка — программа с шаблонами и установка
-  - [ ] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
+  - [x] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
   - [ ] Задача 3: Репозиторий стандарта по манифесту плагина
   - [ ] Задача 4: `task` берёт шаблоны от корня
   - [ ] Задача 5: `setup` берёт шаблоны от корня
@@ -270,7 +270,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/PluginRoot.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/PluginRootSpec.kt`
 
-- [ ] 1. Падающий тест — `PluginRootSpec.kt`:
+- [x] 1. Падающий тест — `PluginRootSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -294,8 +294,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `Unresolved reference 'findPluginRoot'`.
-- [ ] 3. Код — `PluginRoot.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `Unresolved reference 'findPluginRoot'`.
+- [x] 3. Код — `PluginRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -313,9 +313,9 @@ PR 8 — сборка и документация без bash-запускате
           .parent
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`.
 
 ### Задача 3: Репозиторий стандарта по манифесту плагина
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/StandardRepository.kt`
