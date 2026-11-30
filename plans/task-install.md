@@ -150,7 +150,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
   - [x] Задача 3: Репозиторий стандарта по манифесту плагина
   - [x] Задача 4: `task` берёт шаблоны от корня
-  - [ ] Задача 5: `setup` берёт шаблоны от корня
+  - [x] Задача 5: `setup` берёт шаблоны от корня
   - [ ] Приёмка
 - PR 2: CI публикует архив task
   - [ ] Задача 6: Публикация архива в Gradle
@@ -531,9 +531,9 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `findPluginRoot`; корень `PluginSettings` — `findStandardRepository` или корень шаблонов; `main` → `main` + `makeSteps`; бейзлайн (`MaxLineLength` KDoc, `NamedLiteralArgument` ×7)
 - Изменить: `scripts/detekt-baseline-main.xml` — удалить 8 строк `SetupMain.kt`
 
-- [ ] 1. Тест: не применим — точка входа исключена из Kover; логика — в `findPluginRoot` и `findStandardRepository` (задачи 2, 3). Проверка — `setup --check` (шаг 4).
-- [ ] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>MaxLineLength:SetupMain.kt:*</ID>` и `<ID>NamedLiteralArgument:SetupMain.kt:…</ID>` для `"PATH"`, `"TASK_DEBUG"`, `"TASK_PLUGIN_ROOT"`, `"engineering-standards"`, `"java.io.tmpdir"`, `"user.dir"`, `"user.home"`; запустить `./gradlew :scripts:detektMain` — падает: `MaxLineLength` и `NamedLiteralArgument` в `SetupMain.kt`.
-- [ ] 3. Код — `SetupMain.kt` целиком:
+- [x] 1. Тест: не применим — точка входа исключена из Kover; логика — в `findPluginRoot` и `findStandardRepository` (задачи 2, 3). Проверка — `setup --check` (шаг 4).
+- [x] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>MaxLineLength:SetupMain.kt:*</ID>` и `<ID>NamedLiteralArgument:SetupMain.kt:…</ID>` для `"PATH"`, `"TASK_DEBUG"`, `"TASK_PLUGIN_ROOT"`, `"engineering-standards"`, `"java.io.tmpdir"`, `"user.dir"`, `"user.home"`; запустить `./gradlew :scripts:detektMain` — падает: `MaxLineLength` и `NamedLiteralArgument` в `SetupMain.kt`.
+- [x] 3. Код — `SetupMain.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -614,9 +614,9 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   `Environment(gitHub)`, `RepositorySettings(gitHub)` — один параметр, имя не объясняет (KT-FUN-9); `GitHub(shell, pause = …)` — лямбда с именем: по ней не видно, что это пауза.
-- [ ] 4. Запустить `scripts/setup --check` в корне этого репозитория — строка `.claude/settings.json: репозиторий стандарта — маркетплейс и enabledPlugins не пишутся: подключение через claude --plugin-dir .` (старый запускатель, `TASK_PLUGIN_ROOT` задан).
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `SetupMain.kt`, `scripts/detekt-baseline-main.xml`.
+- [x] 4. Запустить `scripts/setup --check` в корне этого репозитория — строка `.claude/settings.json: репозиторий стандарта — маркетплейс и enabledPlugins не пишутся: подключение через claude --plugin-dir .` (старый запускатель, `TASK_PLUGIN_ROOT` задан).
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `SetupMain.kt`, `scripts/detekt-baseline-main.xml`.
 
 ### Приёмка
 - [ ] `./gradlew :scripts:installDist` ставит `task` в `~/.local/share/engineering-standards/task` с `templates/` и `VERSION`; установленный `task --help` работает
