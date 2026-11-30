@@ -149,7 +149,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 1: Сборка — программа с шаблонами и установка
   - [x] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
   - [x] Задача 3: Репозиторий стандарта по манифесту плагина
-  - [ ] Задача 4: `task` берёт шаблоны от корня
+  - [x] Задача 4: `task` берёт шаблоны от корня
   - [ ] Задача 5: `setup` берёт шаблоны от корня
   - [ ] Приёмка
 - PR 2: CI публикует архив task
@@ -417,9 +417,9 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — `findPluginRoot`; `main` → `main` + `makeCommands` + `makePublisher` (бейзлайн `LongMethod`); имена литералов Java (бейзлайн `NamedLiteralArgument` ×4)
 - Изменить: `scripts/detekt-baseline-main.xml` — удалить 5 строк `Main.kt`
 
-- [ ] 1. Тест: не применим — точка входа исключена из Kover (`exitProcess`, KT-TEST-7); логика — в `findPluginRoot` (задача 2). Проверка — запуск установленного `task` (шаг 4).
-- [ ] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>LongMethod:Main.kt:fun main</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>`; запустить `./gradlew :scripts:detektMain` — падает: `LongMethod` и `NamedLiteralArgument` в `Main.kt`.
-- [ ] 3. Код — `Main.kt` целиком:
+- [x] 1. Тест: не применим — точка входа исключена из Kover (`exitProcess`, KT-TEST-7); логика — в `findPluginRoot` (задача 2). Проверка — запуск установленного `task` (шаг 4).
+- [x] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>LongMethod:Main.kt:fun main</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>`; запустить `./gradlew :scripts:detektMain` — падает: `LongMethod` и `NamedLiteralArgument` в `Main.kt`.
+- [x] 3. Код — `Main.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -523,9 +523,9 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   Позиционные аргументы — в порядке объявлений (сверено при плане: `Board.kt:10-13`, `GitHub.kt:11-14`, `DoneCommand.kt:18-22`, `NewCommand.kt:17-21`, `GroomedCommand.kt:13-16`, `StageCommand.kt:14-17`, `CommitCommand.kt:14-17`, `CheckRunner.kt:9-11`, `PlanArchive.kt:11-13`, `WorktreeFiles.kt:13-15`).
-- [ ] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task --help` — `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же первая строка.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `Main.kt`, `scripts/detekt-baseline-main.xml`.
+- [x] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task --help` — `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же первая строка.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `Main.kt`, `scripts/detekt-baseline-main.xml`.
 
 ### Задача 5: `setup` берёт шаблоны от корня
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `findPluginRoot`; корень `PluginSettings` — `findStandardRepository` или корень шаблонов; `main` → `main` + `makeSteps`; бейзлайн (`MaxLineLength` KDoc, `NamedLiteralArgument` ×7)

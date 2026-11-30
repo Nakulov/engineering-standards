@@ -90,7 +90,6 @@
     <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$private fun missing: List&lt;String&gt;</ID>
     <ID>ImplicitDefaultLocale:JsonValue.kt:"\\u%04x".format(char.code)</ID>
     <ID>LargeClass:Git.kt:Git</ID>
-    <ID>LongMethod:Main.kt:fun main</ID>
     <ID>LongMethod:PlanCommand.kt:PlanCommand$override fun run</ID>
     <ID>LongMethod:StartCommand.kt:StartCommand$private fun openCopy: String</ID>
     <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
@@ -125,10 +124,6 @@
     <ID>NamedLiteralArgument:JsonValue.kt:"\\r"</ID>
     <ID>NamedLiteralArgument:JsonValue.kt:"\\t"</ID>
     <ID>NamedLiteralArgument:JsonValue.kt:'"'</ID>
-    <ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>
     <ID>NamedLiteralArgument:PlanCommand.kt:PlanCommand$"plans/$slug.md"</ID>
     <ID>NamedLiteralArgument:PlanCommand.kt:PlanCommand$"plans/${plan.name}"</ID>
