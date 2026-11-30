@@ -148,7 +148,7 @@ PR 8 — сборка и документация без bash-запускате
 - PR 1: task ставится командой installDist и берёт шаблоны из папки установки
   - [x] Задача 1: Сборка — программа с шаблонами и установка
   - [x] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
-  - [ ] Задача 3: Репозиторий стандарта по манифесту плагина
+  - [x] Задача 3: Репозиторий стандарта по манифесту плагина
   - [ ] Задача 4: `task` берёт шаблоны от корня
   - [ ] Задача 5: `setup` берёт шаблоны от корня
   - [ ] Приёмка
@@ -321,7 +321,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/StandardRepository.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`
 
-- [ ] 1. Падающий тест — `StandardRepositorySpecData.kt`:
+- [x] 1. Падающий тест — `StandardRepositorySpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -385,8 +385,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — падает: `Unresolved reference 'findStandardRepository'`.
-- [ ] 3. Код — `StandardRepository.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — падает: `Unresolved reference 'findStandardRepository'`.
+- [x] 3. Код — `StandardRepository.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -409,9 +409,9 @@ PR 8 — сборка и документация без bash-запускате
           ?.parent
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `StandardRepository.kt`, `StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `StandardRepository.kt`, `StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`.
 
 ### Задача 4: `task` берёт шаблоны от корня
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — `findPluginRoot`; `main` → `main` + `makeCommands` + `makePublisher` (бейзлайн `LongMethod`); имена литералов Java (бейзлайн `NamedLiteralArgument` ×4)
