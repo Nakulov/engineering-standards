@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     application
     id("standards.kotlin")
+    `maven-publish`
 }
 
 // Номер версии установки: CI передаёт номер выпуска (-Ptask.version=1.0.<номер запуска>); локальная сборка — 1.0.0,
@@ -55,6 +56,28 @@ val home = providers.systemProperty(/* propertyName = */ "user.home")
     .get()
 tasks.installDist {
     destinationDir = file(/* path = */ "$home/.local/share/engineering-standards/task")
+}
+
+// Архив установки — в GitHub Packages: task update скачивает его по номеру версии. Публикует CI
+// (.github/workflows/publish-task.yml).
+publishing {
+    publications {
+        create<MavenPublication>(/* name = */ "task") {
+            groupId = "io.github.nakulov.standards"
+            artifactId = "task"
+            artifact(tasks.distZip)
+        }
+    }
+    repositories {
+        maven {
+            name = "gitHubPackages"
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/engineering-standards")
+            credentials {
+                username = providers.gradleProperty(/* propertyName = */ "gpr.user").get()
+                password = providers.gradleProperty(/* propertyName = */ "gpr.key").get()
+            }
+        }
+    }
 }
 
 dependencies {
