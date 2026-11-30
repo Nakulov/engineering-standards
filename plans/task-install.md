@@ -151,7 +151,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 3: Репозиторий стандарта по манифесту плагина
   - [x] Задача 4: `task` берёт шаблоны от корня
   - [x] Задача 5: `setup` берёт шаблоны от корня
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: CI публикует архив task
   - [ ] Задача 6: Публикация архива в Gradle
   - [ ] Задача 7: Workflow публикации
@@ -619,11 +619,11 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 6. Коммит — `SetupMain.kt`, `scripts/detekt-baseline-main.xml`.
 
 ### Приёмка
-- [ ] `./gradlew :scripts:installDist` ставит `task` в `~/.local/share/engineering-standards/task` с `templates/` и `VERSION`; установленный `task --help` работает
-- [ ] Старый `scripts/task --help` и `scripts/setup --check` работают
-- [ ] Крайние случаи: `TASK_PLUGIN_ROOT` задан — шаблоны от него; подпапка репозитория стандарта — стандарт узнан
-- [ ] В `scripts/detekt-baseline-main.xml` нет строк `Main.kt` и `SetupMain.kt`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] `./gradlew :scripts:installDist` ставит `task` в `~/.local/share/engineering-standards/task` с `templates/` и `VERSION`; установленный `task --help` работает
+- [x] Старый `scripts/task --help` и `scripts/setup --check` работают
+- [x] Крайние случаи: `TASK_PLUGIN_ROOT` задан — шаблоны от него; подпапка репозитория стандарта — стандарт узнан
+- [x] В `scripts/detekt-baseline-main.xml` нет строк `Main.kt` и `SetupMain.kt`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 2: CI публикует архив task
 **Объём:** `scripts/build.gradle.kts`, `.github/workflows/publish-task.yml`; ≈ 2 файла
