@@ -146,12 +146,12 @@ PR 8 — сборка и документация без bash-запускате
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task ставится командой installDist и берёт шаблоны из папки установки
-  - [ ] Задача 1: Сборка — программа с шаблонами и установка
-  - [ ] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
-  - [ ] Задача 3: Репозиторий стандарта по манифесту плагина
-  - [ ] Задача 4: `task` берёт шаблоны от корня
-  - [ ] Задача 5: `setup` берёт шаблоны от корня
-  - [ ] Приёмка
+  - [x] Задача 1: Сборка — программа с шаблонами и установка
+  - [x] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
+  - [x] Задача 3: Репозиторий стандарта по манифесту плагина
+  - [x] Задача 4: `task` берёт шаблоны от корня
+  - [x] Задача 5: `setup` берёт шаблоны от корня
+  - [x] Приёмка
 - PR 2: CI публикует архив task
   - [ ] Задача 6: Публикация архива в Gradle
   - [ ] Задача 7: Workflow публикации
@@ -193,9 +193,9 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/build.gradle.kts` — `application`, версия, шаблоны и `VERSION`, папка установки, Jimfs
 - Изменить: `gradle/libs.versions.toml` — Jimfs
 
-- [ ] 1. Тест: не применим — конфигурация сборки; проверка — установка и запуск (шаг 4).
-- [ ] 2. Запустить `./gradlew :scripts:installDist` — падает: `Task 'installDist' not found in project ':scripts'`.
-- [ ] 3. Код. `gradle/libs.versions.toml` — в `[versions]` после `detekt`:
+- [x] 1. Тест: не применим — конфигурация сборки; проверка — установка и запуск (шаг 4).
+- [x] 2. Запустить `./gradlew :scripts:installDist` — падает: `Task 'installDist' not found in project ':scripts'`.
+- [x] 3. Код. `gradle/libs.versions.toml` — в `[versions]` после `detekt`:
   ```toml
   jimfs = "1.3.2"
   ```
@@ -262,15 +262,15 @@ PR 8 — сборка и документация без bash-запускате
       testImplementation(libs.mockk)
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `ls ~/.local/share/engineering-standards/task` — `VERSION bin lib templates`; `cat ~/.local/share/engineering-standards/task/VERSION` — `1.0.0`; `~/.local/share/engineering-standards/task/bin/task --help` — первая строка `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же строка (старый запускатель жив).
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `scripts/build.gradle.kts`, `gradle/libs.versions.toml`.
+- [x] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `ls ~/.local/share/engineering-standards/task` — `VERSION bin lib templates`; `cat ~/.local/share/engineering-standards/task/VERSION` — `1.0.0`; `~/.local/share/engineering-standards/task/bin/task --help` — первая строка `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же строка (старый запускатель жив).
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `scripts/build.gradle.kts`, `gradle/libs.versions.toml`.
 
 ### Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/PluginRoot.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/PluginRootSpec.kt`
 
-- [ ] 1. Падающий тест — `PluginRootSpec.kt`:
+- [x] 1. Падающий тест — `PluginRootSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -294,8 +294,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `Unresolved reference 'findPluginRoot'`.
-- [ ] 3. Код — `PluginRoot.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `Unresolved reference 'findPluginRoot'`.
+- [x] 3. Код — `PluginRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -313,15 +313,15 @@ PR 8 — сборка и документация без bash-запускате
           .parent
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`.
 
 ### Задача 3: Репозиторий стандарта по манифесту плагина
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/StandardRepository.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`
 
-- [ ] 1. Падающий тест — `StandardRepositorySpecData.kt`:
+- [x] 1. Падающий тест — `StandardRepositorySpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -385,8 +385,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — падает: `Unresolved reference 'findStandardRepository'`.
-- [ ] 3. Код — `StandardRepository.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — падает: `Unresolved reference 'findStandardRepository'`.
+- [x] 3. Код — `StandardRepository.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -409,17 +409,17 @@ PR 8 — сборка и документация без bash-запускате
           ?.parent
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `StandardRepository.kt`, `StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*StandardRepositorySpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `StandardRepository.kt`, `StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`.
 
 ### Задача 4: `task` берёт шаблоны от корня
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — `findPluginRoot`; `main` → `main` + `makeCommands` + `makePublisher` (бейзлайн `LongMethod`); имена литералов Java (бейзлайн `NamedLiteralArgument` ×4)
 - Изменить: `scripts/detekt-baseline-main.xml` — удалить 5 строк `Main.kt`
 
-- [ ] 1. Тест: не применим — точка входа исключена из Kover (`exitProcess`, KT-TEST-7); логика — в `findPluginRoot` (задача 2). Проверка — запуск установленного `task` (шаг 4).
-- [ ] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>LongMethod:Main.kt:fun main</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>`; запустить `./gradlew :scripts:detektMain` — падает: `LongMethod` и `NamedLiteralArgument` в `Main.kt`.
-- [ ] 3. Код — `Main.kt` целиком:
+- [x] 1. Тест: не применим — точка входа исключена из Kover (`exitProcess`, KT-TEST-7); логика — в `findPluginRoot` (задача 2). Проверка — запуск установленного `task` (шаг 4).
+- [x] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>LongMethod:Main.kt:fun main</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>`, `<ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>`; запустить `./gradlew :scripts:detektMain` — падает: `LongMethod` и `NamedLiteralArgument` в `Main.kt`.
+- [x] 3. Код — `Main.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -523,17 +523,17 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   Позиционные аргументы — в порядке объявлений (сверено при плане: `Board.kt:10-13`, `GitHub.kt:11-14`, `DoneCommand.kt:18-22`, `NewCommand.kt:17-21`, `GroomedCommand.kt:13-16`, `StageCommand.kt:14-17`, `CommitCommand.kt:14-17`, `CheckRunner.kt:9-11`, `PlanArchive.kt:11-13`, `WorktreeFiles.kt:13-15`).
-- [ ] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task --help` — `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же первая строка.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `Main.kt`, `scripts/detekt-baseline-main.xml`.
+- [x] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task --help` — `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же первая строка.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `Main.kt`, `scripts/detekt-baseline-main.xml`.
 
 ### Задача 5: `setup` берёт шаблоны от корня
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `findPluginRoot`; корень `PluginSettings` — `findStandardRepository` или корень шаблонов; `main` → `main` + `makeSteps`; бейзлайн (`MaxLineLength` KDoc, `NamedLiteralArgument` ×7)
 - Изменить: `scripts/detekt-baseline-main.xml` — удалить 8 строк `SetupMain.kt`
 
-- [ ] 1. Тест: не применим — точка входа исключена из Kover; логика — в `findPluginRoot` и `findStandardRepository` (задачи 2, 3). Проверка — `setup --check` (шаг 4).
-- [ ] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>MaxLineLength:SetupMain.kt:*</ID>` и `<ID>NamedLiteralArgument:SetupMain.kt:…</ID>` для `"PATH"`, `"TASK_DEBUG"`, `"TASK_PLUGIN_ROOT"`, `"engineering-standards"`, `"java.io.tmpdir"`, `"user.dir"`, `"user.home"`; запустить `./gradlew :scripts:detektMain` — падает: `MaxLineLength` и `NamedLiteralArgument` в `SetupMain.kt`.
-- [ ] 3. Код — `SetupMain.kt` целиком:
+- [x] 1. Тест: не применим — точка входа исключена из Kover; логика — в `findPluginRoot` и `findStandardRepository` (задачи 2, 3). Проверка — `setup --check` (шаг 4).
+- [x] 2. Удалить из `scripts/detekt-baseline-main.xml` строки `<ID>MaxLineLength:SetupMain.kt:*</ID>` и `<ID>NamedLiteralArgument:SetupMain.kt:…</ID>` для `"PATH"`, `"TASK_DEBUG"`, `"TASK_PLUGIN_ROOT"`, `"engineering-standards"`, `"java.io.tmpdir"`, `"user.dir"`, `"user.home"`; запустить `./gradlew :scripts:detektMain` — падает: `MaxLineLength` и `NamedLiteralArgument` в `SetupMain.kt`.
+- [x] 3. Код — `SetupMain.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -614,16 +614,16 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   `Environment(gitHub)`, `RepositorySettings(gitHub)` — один параметр, имя не объясняет (KT-FUN-9); `GitHub(shell, pause = …)` — лямбда с именем: по ней не видно, что это пауза.
-- [ ] 4. Запустить `scripts/setup --check` в корне этого репозитория — строка `.claude/settings.json: репозиторий стандарта — маркетплейс и enabledPlugins не пишутся: подключение через claude --plugin-dir .` (старый запускатель, `TASK_PLUGIN_ROOT` задан).
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `SetupMain.kt`, `scripts/detekt-baseline-main.xml`.
+- [x] 4. Запустить `scripts/setup --check` в корне этого репозитория — строка `.claude/settings.json: репозиторий стандарта — маркетплейс и enabledPlugins не пишутся: подключение через claude --plugin-dir .` (старый запускатель, `TASK_PLUGIN_ROOT` задан).
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `SetupMain.kt`, `scripts/detekt-baseline-main.xml`.
 
 ### Приёмка
-- [ ] `./gradlew :scripts:installDist` ставит `task` в `~/.local/share/engineering-standards/task` с `templates/` и `VERSION`; установленный `task --help` работает
-- [ ] Старый `scripts/task --help` и `scripts/setup --check` работают
-- [ ] Крайние случаи: `TASK_PLUGIN_ROOT` задан — шаблоны от него; подпапка репозитория стандарта — стандарт узнан
-- [ ] В `scripts/detekt-baseline-main.xml` нет строк `Main.kt` и `SetupMain.kt`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] `./gradlew :scripts:installDist` ставит `task` в `~/.local/share/engineering-standards/task` с `templates/` и `VERSION`; установленный `task --help` работает
+- [x] Старый `scripts/task --help` и `scripts/setup --check` работают
+- [x] Крайние случаи: `TASK_PLUGIN_ROOT` задан — шаблоны от него; подпапка репозитория стандарта — стандарт узнан
+- [x] В `scripts/detekt-baseline-main.xml` нет строк `Main.kt` и `SetupMain.kt`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 2: CI публикует архив task
 **Объём:** `scripts/build.gradle.kts`, `.github/workflows/publish-task.yml`; ≈ 2 файла

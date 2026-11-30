@@ -19,57 +19,82 @@ import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.shell.ProcessShell
+import io.github.nakulov.standards.task.shell.Shell
 import java.io.File
 import kotlin.system.exitProcess
 
 /**
- * Точка входа `task`: её запускает `scripts/task` из jar в кеше и передаёт корень плагина в `TASK_PLUGIN_ROOT`.
- * Команды работают в текущей папке или в папке из `-C <папка>` ([WorkingDirectory]).
+ * Точка входа `task`. Шаблоны плагина — от корня из `TASK_PLUGIN_ROOT`, если он задан, иначе от папки установки
+ * ([findPluginRoot]). Команды работают в текущей папке или в папке из `-C <папка>` ([WorkingDirectory]).
  */
 fun main(args: Array<String>) {
     val invocation = try {
-        WorkingDirectory(current = File(System.getProperty("user.dir"))).split(args = args.toList())
+        WorkingDirectory(current = File(System.getProperty(/* key = */ "user.dir"))).split(args.toList())
     } catch (error: TaskError) {
-        SystemConsole.error(text = error.message.orEmpty())
+        val message = error.message
+            .orEmpty()
+        SystemConsole.error(message)
         exitProcess(error.exitCode)
     }
-    val directory = invocation.directory
-    val shell = ProcessShell(directory = directory)
+    val location = Task::class.java
+        .protectionDomain
+        .codeSource
+        .location
+    val jar = File(location.toURI()).path
+    val pluginRoot = File(findPluginRoot(System.getenv(/* name = */ "TASK_PLUGIN_ROOT"), jar))
+    val task = Task(
+        commands = makeCommands(invocation.directory, pluginRoot),
+        console = SystemConsole,
+        debug = System.getenv(/* name = */ "TASK_DEBUG") == "1",
+    )
+    exitProcess(task.run(invocation.args))
+}
+
+private fun makeCommands(directory: File, pluginRoot: File): Map<String, Command> {
+    val shell = ProcessShell(directory)
     val pause = { millis: Long -> Thread.sleep(millis) }
-    val gitHub = GitHub(shell = shell, pause = pause)
-    val pluginRoot = File(System.getenv("TASK_PLUGIN_ROOT") ?: ".")
-    val git = Git(shell = shell)
-    val issues = Issues(gitHub = gitHub)
-    val board = Board(gitHub = gitHub, pause = pause)
-    val pullRequests = PullRequests(gitHub = gitHub)
-    val checks = CheckRunner(shell = shell)
-    val publisher = Publisher(
+    val gitHub = GitHub(shell, pause)
+    val git = Git(shell)
+    val issues = Issues(gitHub)
+    val board = Board(gitHub, pause)
+    val pullRequests = PullRequests(gitHub)
+    val publisher = makePublisher(
+        shell = shell,
         git = git,
         issues = issues,
         pullRequests = pullRequests,
-        checks = checks,
-        archive = PlanArchive(git = git),
     )
-    val task = Task(
-        commands = mapOf(
-            "start" to StartCommand(git = git, issues = issues, board = board, files = WorktreeFiles(git = git)),
-            "pr" to PrCommand(
-                git = git,
-                issues = issues,
-                board = board,
-                pullRequests = pullRequests,
-                publisher = publisher,
-            ),
-            "done" to DoneCommand(git = git, issues = issues, board = board),
-            "final" to FinalCommand(git = git, issues = issues, board = board, publisher = publisher),
-            "stage" to StageCommand(gitHub = gitHub, template = File(pluginRoot, "templates/github/stage.md")),
-            "new" to NewCommand(git = git, issues = issues, board = board),
-            "commit" to CommitCommand(git = git, directory = directory),
-            "groomed" to GroomedCommand(issues = issues, board = board),
-            "plan" to PlanCommand(git = git, issues = issues, board = board, directory = directory),
+    val stageTemplate = File(pluginRoot, /* child = */ "templates/github/stage.md")
+    return mapOf(
+        "start" to StartCommand(git = git, issues = issues, board = board, files = WorktreeFiles(git)),
+        "pr" to PrCommand(
+            git = git,
+            issues = issues,
+            board = board,
+            pullRequests = pullRequests,
+            publisher = publisher,
         ),
-        console = SystemConsole,
-        debug = System.getenv("TASK_DEBUG") == "1",
+        "done" to DoneCommand(git, issues, board),
+        "final" to FinalCommand(git = git, issues = issues, board = board, publisher = publisher),
+        "stage" to StageCommand(gitHub, stageTemplate),
+        "new" to NewCommand(git, issues, board),
+        "commit" to CommitCommand(git, directory),
+        "groomed" to GroomedCommand(issues, board),
+        "plan" to PlanCommand(git = git, issues = issues, board = board, directory = directory),
     )
-    exitProcess(task.run(args = invocation.args))
+}
+
+private fun makePublisher(
+    shell: Shell,
+    git: Git,
+    issues: Issues,
+    pullRequests: PullRequests,
+): Publisher {
+    return Publisher(
+        git = git,
+        issues = issues,
+        pullRequests = pullRequests,
+        checks = CheckRunner(shell),
+        archive = PlanArchive(git),
+    )
 }

@@ -90,7 +90,6 @@
     <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$private fun missing: List&lt;String&gt;</ID>
     <ID>ImplicitDefaultLocale:JsonValue.kt:"\\u%04x".format(char.code)</ID>
     <ID>LargeClass:Git.kt:Git</ID>
-    <ID>LongMethod:Main.kt:fun main</ID>
     <ID>LongMethod:PlanCommand.kt:PlanCommand$override fun run</ID>
     <ID>LongMethod:StartCommand.kt:StartCommand$private fun openCopy: String</ID>
     <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
@@ -100,7 +99,6 @@
     <ID>MaxLineLength:Git.kt:Git$/** Копию [path] — на существующую ветку [name]: копия long-ветки отсоединена после `task done` ветки блока (#52). */</ID>
     <ID>MaxLineLength:JsonParser.kt:JsonParser.Companion$val LITERALS = mapOf("true" to JsonBoolean(value = true), "false" to JsonBoolean(value = false), "null" to JsonNull)</ID>
     <ID>MaxLineLength:PluginSettings.kt:PluginSettings$val parsed = if (text.isBlank()) JsonObject(fields = emptyMap()) else JsonParser(text = text, file = SETTINGS).parse()</ID>
-    <ID>MaxLineLength:SetupMain.kt:*</ID>
     <ID>MaxLineLength:StartCommand.kt:StartCommand$*</ID>
     <ID>MaxLineLength:TaskWrapper.kt:TaskWrapper$!mode.apply -&gt; finding(status = Finding.Status.DEVIATION, text = "обёртка отличается от стандарта — обновит setup")</ID>
     <ID>MaxLineLength:TaskWrapper.kt:TaskWrapper$finding(status = Finding.Status.FIXED, text = "обёртка $action — запись вне репозитория, одна на машину")</ID>
@@ -125,10 +123,6 @@
     <ID>NamedLiteralArgument:JsonValue.kt:"\\r"</ID>
     <ID>NamedLiteralArgument:JsonValue.kt:"\\t"</ID>
     <ID>NamedLiteralArgument:JsonValue.kt:'"'</ID>
-    <ID>NamedLiteralArgument:Main.kt:"TASK_DEBUG"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"TASK_PLUGIN_ROOT"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"templates/github/stage.md"</ID>
-    <ID>NamedLiteralArgument:Main.kt:"user.dir"</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>
     <ID>NamedLiteralArgument:PlanCommand.kt:PlanCommand$"plans/$slug.md"</ID>
     <ID>NamedLiteralArgument:PlanCommand.kt:PlanCommand$"plans/${plan.name}"</ID>
@@ -138,13 +132,6 @@
     <ID>NamedLiteralArgument:Rulesets.kt:Rulesets.Ruleset$"$RULE$type"</ID>
     <ID>NamedLiteralArgument:Setup.kt:Setup.Companion$"--check"</ID>
     <ID>NamedLiteralArgument:Setup.kt:Setup.Companion$"--confirm"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"PATH"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"TASK_DEBUG"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"TASK_PLUGIN_ROOT"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"engineering-standards"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"java.io.tmpdir"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"user.dir"</ID>
-    <ID>NamedLiteralArgument:SetupMain.kt:"user.home"</ID>
     <ID>NamedLiteralArgument:TaskWrapper.kt:TaskWrapper$"scripts/task"</ID>
     <ID>NamedLiteralArgument:TaskWrapper.kt:TaskWrapper$true</ID>
     <ID>OneClassPerFile:JsonValue.kt:JsonArray : JsonValue</ID>
