@@ -146,7 +146,7 @@ PR 8 — сборка и документация без bash-запускате
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task ставится командой installDist и берёт шаблоны из папки установки
-  - [ ] Задача 1: Сборка — программа с шаблонами и установка
+  - [x] Задача 1: Сборка — программа с шаблонами и установка
   - [ ] Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
   - [ ] Задача 3: Репозиторий стандарта по манифесту плагина
   - [ ] Задача 4: `task` берёт шаблоны от корня
@@ -193,9 +193,9 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/build.gradle.kts` — `application`, версия, шаблоны и `VERSION`, папка установки, Jimfs
 - Изменить: `gradle/libs.versions.toml` — Jimfs
 
-- [ ] 1. Тест: не применим — конфигурация сборки; проверка — установка и запуск (шаг 4).
-- [ ] 2. Запустить `./gradlew :scripts:installDist` — падает: `Task 'installDist' not found in project ':scripts'`.
-- [ ] 3. Код. `gradle/libs.versions.toml` — в `[versions]` после `detekt`:
+- [x] 1. Тест: не применим — конфигурация сборки; проверка — установка и запуск (шаг 4).
+- [x] 2. Запустить `./gradlew :scripts:installDist` — падает: `Task 'installDist' not found in project ':scripts'`.
+- [x] 3. Код. `gradle/libs.versions.toml` — в `[versions]` после `detekt`:
   ```toml
   jimfs = "1.3.2"
   ```
@@ -262,9 +262,9 @@ PR 8 — сборка и документация без bash-запускате
       testImplementation(libs.mockk)
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `ls ~/.local/share/engineering-standards/task` — `VERSION bin lib templates`; `cat ~/.local/share/engineering-standards/task/VERSION` — `1.0.0`; `~/.local/share/engineering-standards/task/bin/task --help` — первая строка `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же строка (старый запускатель жив).
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `scripts/build.gradle.kts`, `gradle/libs.versions.toml`.
+- [x] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `ls ~/.local/share/engineering-standards/task` — `VERSION bin lib templates`; `cat ~/.local/share/engineering-standards/task/VERSION` — `1.0.0`; `~/.local/share/engineering-standards/task/bin/task --help` — первая строка `task — механика процесса: ветки, PR, доска. Команды:`; `scripts/task --help` — та же строка (старый запускатель жив).
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `scripts/build.gradle.kts`, `gradle/libs.versions.toml`.
 
 ### Задача 2: Корень шаблонов — `TASK_PLUGIN_ROOT` или папка установки
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/PluginRoot.kt`

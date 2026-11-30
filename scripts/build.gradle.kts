@@ -3,8 +3,14 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    application
     id("standards.kotlin")
 }
+
+// Номер версии установки: CI передаёт номер выпуска (-Ptask.version=1.0.<номер запуска>); локальная сборка — 1.0.0,
+// младше любого выпуска: task update ставит поверх неё опубликованную версию.
+version = providers.gradleProperty(/* propertyName = */ "task.version")
+    .getOrElse(/* defaultValue = */ "1.0.0")
 
 // Логику компилирует и `kotlinc` человека при первом запуске `scripts/task`: минимальная версия языка и API задаётся
 // здесь, чтобы код новее неё не прошёл сборку (#13, решение 1); то же число — в `scripts/task`. Тесты запускаются только Gradle, им ограничение не нужно.
@@ -15,7 +21,44 @@ tasks.named<KotlinCompile>("compileKotlin") {
     }
 }
 
+application {
+    applicationName = "task"
+    mainClass = "io.github.nakulov.standards.task.cli.MainKt"
+}
+
+// Номер версии — файлом VERSION в корне установки: по нему task update сравнивает установленную версию с последней.
+val versionFile = tasks.register(/* name = */ "taskVersionFile") {
+    val file = layout.buildDirectory.file(/* path = */ "task-version/VERSION")
+    val value = version.toString()
+    inputs.property(/* name = */ "version", value)
+    outputs.file(file)
+    doLast {
+        file.get().asFile.writeText(text = "$value\n")
+    }
+}
+
+// Шаблоны плагина — внутри установки, той же версии, что и код: task stage и setup читают их от корня установки.
+distributions {
+    main {
+        distributionBaseName = "task"
+        contents {
+            from(rootProject.file(/* path = */ "templates")) {
+                into(/* destPath = */ "templates")
+            }
+            from(versionFile)
+        }
+    }
+}
+
+// Установка — одна на пользователя; ссылку ~/.local/bin/task на её bin/task ставит task setup.
+val home = providers.systemProperty(/* propertyName = */ "user.home")
+    .get()
+tasks.installDist {
+    destinationDir = file(/* path = */ "$home/.local/share/engineering-standards/task")
+}
+
 dependencies {
+    testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
     testImplementation(libs.mockk)
 }
