@@ -106,7 +106,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустые модули слоёв собираются
-  - [ ] Задача 1: Каталог и корневая сборка знают KSP и Dagger
+  - [x] Задача 1: Каталог и корневая сборка знают KSP и Dagger
   - [ ] Задача 2: Модули `:core` и `:adapters` собираются
   - [ ] Задача 3: Модуль `:app` собирается с KSP
   - [ ] Приёмка
@@ -137,7 +137,7 @@
 
 Тест: не применим — конфигурация сборки без логики; проверка — сборка `:scripts` на новой корневой сборке.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.9"`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.9"`:
   ```toml
   dagger = "2.60.1"
   ksp = "2.3.14"
@@ -151,7 +151,7 @@
   ```toml
   ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
   ```
-- [ ] 2. Создать `build.gradle.kts`:
+- [x] 2. Создать `build.gradle.kts`:
   ```kotlin
   // Плагины модулей — один раз на сборку: без apply false каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком
   // классов, и модули видят разные копии плагина.
@@ -160,19 +160,19 @@
       alias(libs.plugins.ksp) apply false
   }
   ```
-- [ ] 3. Создать `gradle.properties`:
+- [x] 3. Создать `gradle.properties`:
   ```properties
   # Память демонов: с памятью по умолчанию compileKotlin модуля с KSP падает с Metaspace (проба Dagger KSP на Kotlin 2.4.21).
   org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
   kotlin.daemon.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
   ```
-- [ ] 4. `.github/workflows/publish-task.yml` — в `paths` после `- settings.gradle.kts`:
+- [x] 4. `.github/workflows/publish-task.yml` — в `paths` после `- settings.gradle.kts`:
   ```yaml
         - build.gradle.kts
         - gradle.properties
   ```
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; в выводе нет «Kotlin Gradle plugin was loaded multiple times»
-- [ ] 6. Коммит — каталог, корневая сборка, память, пути CI
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; в выводе нет «Kotlin Gradle plugin was loaded multiple times»
+- [x] 6. Коммит — каталог, корневая сборка, память, пути CI
 
 ### Задача 2: Модули `:core` и `:adapters` собираются
 - Изменить: `settings.gradle.kts:30` — `:core`, `:adapters` в `scripts/core`, `scripts/adapters`
