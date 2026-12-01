@@ -161,7 +161,7 @@
   - [x] Приёмка
 - PR 7: обмен, коммиты и копии git
   - [x] Задача 14: `GitRemote`
-  - [ ] Задача 15: `GitCommits`
+  - [x] Задача 15: `GitCommits`
   - [ ] Задача 16: `GitWorktrees`
   - [ ] Приёмка
 - PR 8: фасад `Git` поверх частей
@@ -2578,7 +2578,7 @@
 - Создать: `<adapters>/task/git/GitCommits.kt` — изменения и коммиты
 - Создать: `<adapters-test>/task/git/GitCommitsSpec.kt`, `GitCommitsSpecData.kt` — файловая система репозитория в Jimfs
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitCommitsSpecData.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitCommitsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2738,8 +2738,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitCommitsSpec*'` — падает: `Unresolved reference 'GitCommits'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitCommits.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitCommitsSpec*'` — падает: `Unresolved reference 'GitCommits'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitCommits.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2841,9 +2841,9 @@
   }
   ```
   Ожидаемое в спеке: `" M a.txt"` → `a.txt` (с `--no-renames` git переименований не даёт, но разбор `R`/`C` сохранён как в `Git.kt:157`).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitCommitsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitCommitsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: `GitWorktrees`
 - Создать: `<adapters>/task/git/GitWorktrees.kt` — копии репозитория
