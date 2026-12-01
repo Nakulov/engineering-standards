@@ -147,7 +147,7 @@
   - [x] Задача 6а: спека `ThreadPause`
   - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
-  - [ ] Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
+  - [x] Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
   - [ ] Задача 8: `PullRequests` в `:adapters`
   - [ ] Приёмка
 - PR 5: доска в `:adapters`
@@ -995,7 +995,7 @@
 - Перенести: `<main>/task/github/Issues.kt`, `IssueInfo.kt`, `PullRequest.kt` → `<adapters>/task/github/` — `Issues.pullRequest()` возвращает `PullRequest`, без него `:adapters` не соберётся (`:adapters` от `:scripts` не зависит)
 - Перенести: `<test>/task/github/IssuesSpec.kt`, `IssuesSpecData.kt` → `<adapters-test>/task/github/`
 
-- [ ] 1. Падающий тест: `git mv` обеих спек в `<adapters-test>/task/github/`; `IssuesSpecData.kt` целиком (функции-константы — константы, числа — константы, `PULL_REQUEST_BAD_GATEWAY_MESSAGE` удалена — в пакете есть `BAD_GATEWAY_MESSAGE` из `GitHubSpecData`):
+- [x] 1. Падающий тест: `git mv` обеих спек в `<adapters-test>/task/github/`; `IssuesSpecData.kt` целиком (функции-константы — константы, числа — константы, `PULL_REQUEST_BAD_GATEWAY_MESSAGE` удалена — в пакете есть `BAD_GATEWAY_MESSAGE` из `GitHubSpecData`):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1170,8 +1170,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `Unresolved reference 'Issues'`, `'IssueInfo'`, `'PullRequest'` (код ещё в `:scripts`, а `:adapters` от него не зависит)
-- [ ] 3. Минимальный код: `git mv` `Issues.kt`, `IssueInfo.kt`, `PullRequest.kt` в `<adapters>/task/github/`; `IssueInfo.kt` и `PullRequest.kt` без изменений; `Issues.kt` целиком (константы — на верхний уровень файла, KT-CLASS-1; `editBody` одной строкой; цепочки по KT-FMT-2):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `Unresolved reference 'Issues'`, `'IssueInfo'`, `'PullRequest'` (код ещё в `:scripts`, а `:adapters` от него не зависит)
+- [x] 3. Минимальный код: `git mv` `Issues.kt`, `IssueInfo.kt`, `PullRequest.kt` в `<adapters>/task/github/`; `IssueInfo.kt` и `PullRequest.kt` без изменений; `Issues.kt` целиком (константы — на верхний уровень файла, KT-CLASS-1; `editBody` одной строкой; цепочки по KT-FMT-2):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1267,9 +1267,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 8: `PullRequests` в `:adapters`
 - Перенести: `<main>/task/github/PullRequests.kt` → `<adapters>/task/github/` — `PullRequest.kt` уже перенесён задачей 7
