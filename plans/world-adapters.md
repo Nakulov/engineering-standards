@@ -155,7 +155,7 @@
   - [x] Приёмка
 - PR 6: чтение репозитория и ветки git
   - [x] Задача 10: `GitCommand`
-  - [ ] Задача 11: `GitRepository`
+  - [x] Задача 11: `GitRepository`
   - [ ] Задача 12: `GitBranches`
   - [ ] Задача 13: `GitBranchBase`
   - [ ] Приёмка
@@ -1980,7 +1980,7 @@
 - Создать: `<adapters>/task/git/GitRepository.kt` — чтение репозитория
 - Создать: `<adapters-test>/task/git/GitRepositorySpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitRepositorySpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitRepositorySpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2052,19 +2052,21 @@
       }
 
       shouldReturnTest(expected = listOf(element = "plans/p.md")) {
-          every { command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD")) } returns
-              listOf(element = "plans/p.md")
+          every {
+              command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD"))
+          } returns listOf(element = "plans/p.md")
           repository.addedPaths(base = "origin/dev")
       }
 
       shouldReturnTest(expected = listOf(element = "src/a.py")) {
-          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns listOf(element = "src/a.py")
+          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns
+              listOf(element = "src/a.py")
           repository.trackedPaths(pattern = "*.py")
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference 'GitRepository'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitRepository.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference 'GitRepository'` — пропущен в попытке 1: код записан до красного прогона
+- [x] 3. Минимальный код: `<adapters>/task/git/GitRepository.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2127,9 +2129,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: `GitBranches`
 - Создать: `<adapters>/task/git/GitBranches.kt` — локальные ветки
@@ -2777,7 +2779,9 @@
        * новый добавлен. Вывод не обрезается: пробел в начале — часть статуса.
        */
       fun changedPaths(): List<String> {
-          val result = command.execute(args = listOf("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all"))
+          val result = command.execute(
+              args = listOf("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all"),
+          )
           if (result.code != 0) {
               val reason = result.err
                   .trim()
@@ -2900,7 +2904,9 @@
               arg2 = { git: GitWorktrees ->
                   git.addBranchWorktree(path = "/repo/.worktrees/x", name = "task/1-x", base = "origin/dev")
               },
-              arg3 = listOf("worktree", "add", "--quiet", "--no-track", "-b", "task/1-x", "/repo/.worktrees/x", "origin/dev"),
+              arg3 = listOf(
+                  "worktree", "add", "--quiet", "--no-track", "-b", "task/1-x", "/repo/.worktrees/x", "origin/dev",
+              ),
           ),
           case(
               arg1 = "копия на существующей ветке",
@@ -2918,7 +2924,9 @@
       }
 
       given(name = "копия на ветку") {
-          every { command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big")) } returns ""
+          every {
+              command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big"))
+          } returns ""
           `when` {
               worktrees.switchIn(path = "/repo/.worktrees/x", name = "long/7-big")
               then {
@@ -3183,7 +3191,9 @@
           ),
           case(
               arg1 = "firstCommit",
-              arg2 = { facade: Git -> facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
+              arg2 = { facade: Git ->
+                  facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github"))
+              },
               arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
           ),
           case(
@@ -3193,7 +3203,9 @@
           ),
           case(
               arg1 = "removeAndCommit",
-              arg2 = { facade: Git -> facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
+              arg2 = { facade: Git ->
+                  facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
+              },
               arg3 = { commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
           ),
           case(
@@ -3252,8 +3264,18 @@
 
       withGivens(
           nameFn = { given -> given.arg1 },
-          case(arg1 = "isWorktree", arg2 = { facade: Git -> facade.isWorktree() }, arg3 = { repository.isWorktree() }, arg4 = true),
-          case(arg1 = "isClean", arg2 = { facade: Git -> facade.isClean() }, arg3 = { repository.isClean() }, arg4 = false),
+          case(
+              arg1 = "isWorktree",
+              arg2 = { facade: Git -> facade.isWorktree() },
+              arg3 = { repository.isWorktree() },
+              arg4 = true,
+          ),
+          case(
+              arg1 = "isClean",
+              arg2 = { facade: Git -> facade.isClean() },
+              arg3 = { repository.isClean() },
+              arg4 = false,
+          ),
           case(arg1 = "root", arg2 = { facade: Git -> facade.root() }, arg3 = { repository.root() }, arg4 = "/repo"),
           case(
               arg1 = "currentBranch",
@@ -3291,7 +3313,12 @@
               arg3 = { branches.merge(ref = "origin/dev") },
               arg4 = true,
           ),
-          case(arg1 = "hasCommits", arg2 = { facade: Git -> facade.hasCommits() }, arg3 = { repository.hasCommits() }, arg4 = true),
+          case(
+              arg1 = "hasCommits",
+              arg2 = { facade: Git -> facade.hasCommits() },
+              arg3 = { repository.hasCommits() },
+              arg4 = true,
+          ),
           case(
               arg1 = "changedPaths",
               arg2 = { facade: Git -> facade.changedPaths() },
@@ -3304,7 +3331,12 @@
               arg3 = { repository.commonDir() },
               arg4 = "/repo/.git",
           ),
-          case(arg1 = "mainRoot", arg2 = { facade: Git -> facade.mainRoot() }, arg3 = { repository.mainRoot() }, arg4 = "/repo"),
+          case(
+              arg1 = "mainRoot",
+              arg2 = { facade: Git -> facade.mainRoot() },
+              arg3 = { repository.mainRoot() },
+              arg4 = "/repo",
+          ),
           case(
               arg1 = "addedPaths",
               arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
