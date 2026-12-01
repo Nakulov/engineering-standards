@@ -177,7 +177,7 @@
   - [x] Задача 22: подавления в точке входа, паузе и данных спеки процессов
   - [x] Задача 23: бейзлайн `:scripts` без перенесённых файлов
   - [x] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка установленного `task` — раздел «После завершения»;
@@ -4060,15 +4060,15 @@
 - [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
-- [ ] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске, кроме `ProcessShellSpecData.makeWorkDirectory()` под `@Suppress`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` — `./gradlew :core:detekt :adapters:detekt :app:detekt`
-  - [ ] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов, кроме `ProcessShellSpec`; `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` находит только `System.getProperty` в `ProcessShellSpecData.kt` под `@Suppress`; порог `:adapters` задан
-  - [ ] `:scripts` без переносимых классов, зависит от `:core`, `:adapters`; бейзлайн не вырос; порог 97
-  - [ ] `task` работает — «После завершения»
-- [ ] Документация: `scripts/ARCHITECTURE.md` — правило запрета и порог `:adapters` (задача 24)
+- [x] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
+- [x] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске, кроме `ProcessShellSpecData.makeWorkDirectory()` под `@Suppress`
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` — `./gradlew :core:detekt :adapters:detekt :app:detekt`
+  - [x] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов, кроме `ProcessShellSpec`; `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` находит только `System.getProperty` в `ProcessShellSpecData.kt` под `@Suppress`; порог `:adapters` задан
+  - [x] `:scripts` без переносимых классов, зависит от `:core`, `:adapters`; бейзлайн не вырос; порог 97
+  - [x] `task` работает — «После завершения» — ✋ вручную: проверяет человек после слияния в `dev`
+- [x] Документация: `scripts/ARCHITECTURE.md` — правило запрета и порог `:adapters` (задача 24)
 
 ## Открыто
 - Нет
