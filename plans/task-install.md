@@ -166,7 +166,7 @@ PR 8 — сборка и документация без bash-запускате
 - PR 5: task update ставит последнюю версию
   - [x] Задача 11: Команда `task update`
   - [x] Задача 12: Документация `task update`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: task setup ставит ссылку ~/.local/bin/task
   - [ ] Задача 13: Шаг ссылки `TaskLink`
   - [ ] Задача 14: `task setup`
@@ -1630,10 +1630,10 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 6. Коммит — `docs/commands/update.md`, `docs/commands/README.md`.
 
 ### Приёмка
-- [ ] `task update`: не установлен — ставит; старше — ставит; последняя — ничего не меняет; порядок по номеру
-- [ ] Крайние случаи: нет версий, нет архива, аргументы — сбой с текстом из `update.md`
-- [ ] Установленный `task --help` (после `./gradlew :scripts:installDist`) показывает `task update`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] `task update`: не установлен — ставит; старше — ставит; последняя — ничего не меняет; порядок по номеру
+- [x] Крайние случаи: нет версий, нет архива, аргументы — сбой с текстом из `update.md`
+- [x] Установленный `task --help` (после `./gradlew :scripts:installDist`) показывает `task update`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 6: task setup ставит ссылку ~/.local/bin/task
 **Объём:** `TaskLink.kt`, `TaskLinkSpec.kt`, `TaskLinkSpecData.kt`, удаление `TaskWrapper.kt`, `TaskWrapperSpec.kt`, `TaskWrapperSpecData.kt`, `SetupMain.kt`, `Main.kt`, `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`; ≈ 10 файлов
