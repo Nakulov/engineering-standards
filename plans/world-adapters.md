@@ -144,7 +144,7 @@
 - PR 3: GitHub с интерфейсом паузы
   - [x] Задача 5: `Pause` и `ThreadPause`
   - [x] Задача 6: `GitHub` в `:adapters`
-  - [ ] Задача 6а: спека `ThreadPause`
+  - [x] Задача 6а: спека `ThreadPause`
   - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
   - [ ] Задача 7: `Issues`, `IssueInfo` в `:adapters`
@@ -936,7 +936,7 @@
 - Создать: `<adapters-test>/task/pause/ThreadPauseSpec.kt`, `ThreadPauseSpecData.kt`
 - Изменить: `<adapters>/task/pause/ThreadPause.kt` — KDoc без «проверяется запуском `task`, не спекой»
 
-- [ ] 1. Тест: `<adapters-test>/task/pause/ThreadPauseSpecData.kt` (константа и ожидаемое — в данных, KT-TEST-2, KT-TEST-5, KT-TEST-6):
+- [x] 1. Тест: `<adapters-test>/task/pause/ThreadPauseSpecData.kt` (константа и ожидаемое — в данных, KT-TEST-2, KT-TEST-5, KT-TEST-6):
   ```kotlin
   package io.github.nakulov.standards.task.pause
 
@@ -972,16 +972,16 @@
       }
   })
   ```
-- [ ] 2. Тест ловит поломку: временно сделать тело `ThreadPause.sleep` пустым — `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` падает; вернуть тело
-- [ ] 3. Код: логика не нужна — класс есть (задача 5); `<adapters>/task/pause/ThreadPause.kt` — KDoc, класс теперь проверяется спекой:
+- [x] 2. Тест ловит поломку: временно сделать тело `ThreadPause.sleep` пустым — `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` падает; вернуть тело
+- [x] 3. Код: логика не нужна — класс есть (задача 5); `<adapters>/task/pause/ThreadPause.kt` — KDoc, класс теперь проверяется спекой:
   ```kotlin
   /**
    * Пауза потоком — настоящее ожидание.
    */
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [x] `GitHub` в `:adapters`, пауза — `Pause`; спека не ждёт

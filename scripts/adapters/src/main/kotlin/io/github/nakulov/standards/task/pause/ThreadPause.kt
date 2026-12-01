@@ -1,7 +1,7 @@
 package io.github.nakulov.standards.task.pause
 
 /**
- * Пауза потоком — настоящее ожидание; проверяется запуском `task`, не спекой.
+ * Пауза потоком — настоящее ожидание.
  */
 class ThreadPause : Pause {
 
