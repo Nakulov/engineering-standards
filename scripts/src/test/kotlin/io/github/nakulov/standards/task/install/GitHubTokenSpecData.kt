@@ -44,11 +44,19 @@ fun makeGhTokenCommand(): List<String> {
 }
 
 fun makeGhTokenResult(): ShellResult {
-    return ShellResult(code = 0, out = "$GH_TOKEN\n", err = "")
+    return ShellResult(
+        code = 0,
+        out = "$GH_TOKEN\n",
+        err = "",
+    )
 }
 
 fun makeGhFailedResult(): ShellResult {
-    return ShellResult(code = 1, out = "", err = "You are not logged into any GitHub hosts.\n")
+    return ShellResult(
+        code = 1,
+        out = "",
+        err = "You are not logged into any GitHub hosts.\n",
+    )
 }
 
 private fun makeHomeWithProperties(fileSystem: FileSystem, text: String): Path {

@@ -178,6 +178,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 16: Сборка и бейзлайн без запускателей
   - [x] Задача 17: Документация установки и `task setup`
   - [x] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
+  - [x] Задача 19: Исправления по ревью
   - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2341,12 +2342,74 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
 - [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
 
+### Задача 19: Исправления по ревью
+Ревью плана: В1 — тест порядка версий не ловит строковое сравнение; СВ1 — вызовы с тремя и более аргументами одной строкой (KT-FMT-11); СМ4 — `TaskLink.run` совмещает ссылку и PATH (KT-NAME-8); СМ3 — `install` и `finding` в `TaskLink.kt` без глагола возврата (KT-NAME-9).
+- Изменить: `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `scripts/src/test/resources/update/maven-metadata-later.xml`
+- Изменить: `TaskLink.kt`, `Main.kt`, `TaskInstallation.kt`; Kotlin-файлы из `git diff --stat b0caf7a HEAD -- scripts/src` — только перенос аргументов
+
+- [x] 1. Тест — `maven-metadata-later.xml`: `<versions>` — `1.0.9`, `1.0.10`, `1.0.2` в этом порядке. `UpdateCommandSpecData.kt`: вместо `LATER_VERSION` — `const val EARLIER_VERSION = "1.0.9"` и `const val LATER_ARCHIVE_URL = "$PACKAGES_URL/1.0.10/task-1.0.10.zip"`; комментарий над `makeLaterMetadata` — «Номера 1.0.9, 1.0.10, 1.0.2: строкой больше 1.0.9, первая — 1.0.9, последняя — 1.0.2, номером больше — 1.0.10.»; `makeLaterInstallation` → `makeEarlierInstallation`, пишет `"$EARLIER_VERSION\n"`. `UpdateCommandSpec.kt` — случай «номера 1.0.9 и 1.0.10, установлена 1.0.10» заменить:
+  ```kotlin
+      given(name = "номера 1.0.9, 1.0.10 и 1.0.2, установлена 1.0.9") {
+          every { download.read(METADATA_URL, GRADLE_TOKEN) } returns makeLaterMetadata()
+          every { download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN) } returns makeArchive()
+          makeEarlierInstallation(fileSystem)
+          `when` {
+              command.run(emptyList(), console)
+              then {
+                  verifySequence {
+                      download.read(METADATA_URL, GRADLE_TOKEN)
+                      download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN)
+                      console.line(text = "task обновлён: 1.0.9 → 1.0.10")
+                  }
+              }
+          }
+      }
+  ```
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`. Проверка, что тест ловит регресс: временно в `UpdateCommand.findLatest` `.maxByOrNull { version -> toNumber(version) }` → `.maxByOrNull { version -> version }` — тест падает; вернуть как было, не коммитить.
+- [x] 3. Код — `TaskLink.kt`: `run` — две находки, ссылка и PATH; `install` → `installLink`, `finding` → `makeFinding` (все вызовы):
+  ```kotlin
+      override fun run(mode: Setup.Mode): List<Finding> {
+          return listOfNotNull(makeLinkFinding(mode), findPathNote())
+      }
+
+      private fun makeLinkFinding(mode: Setup.Mode): Finding {
+          // тело — прежние строки run от `val link` до `when` включительно; `val finding = when` → `return when`;
+          // ветка else:
+          //     else -> installLink(
+          //         link = link,
+          //         program = program,
+          //         wasWrapper = hasLink,
+          //     )
+      }
+
+      // Заметка, когда ~/.local/bin нет в PATH: ссылка стоит, а task из терминала не находится.
+      private fun findPathNote(): Finding? {
+          val bin = home.resolve(BIN)
+              .toString()
+          val hasBin = path.split(':')
+              .any { entry -> entry.trimEnd('/') == bin }
+          if (hasBin) {
+              return null
+          }
+          val note = "~/$BIN нет в PATH — добавьте в ~/.zshrc: export PATH=\"\$HOME/$BIN:\$PATH\""
+          return Finding(
+              status = Finding.Status.NOTE,
+              area = AREA,
+              text = note,
+          )
+      }
+  ```
+  `Main.kt` — столбцом: `runSetup(…)` в `main` (`val code = runSetup(directory = …, pluginRoot = …, args = invocation.args` / `.drop(n = 1))`, затем `exitProcess(code)`), `BoardSetup(…)`, `StartCommand(…)`, `DoneCommand(…)`, `FinalCommand(…)`, `NewCommand(…)`, `PlanCommand(…)`. `TaskInstallation.unpack` — `.forEach { entry ->` и `unpackEntry(zip = zip, entry = entry, target = target)` столбцом. Остальные вызовы с тремя и более аргументами одной строкой в Kotlin-файлах из `git diff --stat b0caf7a HEAD -- scripts/src` — столбцом (KT-FMT-11, и в тестах).
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`, `TaskLinkSpec` — 13 тестов, как в задаче 13.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `maven-metadata-later.xml`, `TaskLink.kt`, `Main.kt`, `TaskInstallation.kt` и файлы с перенесёнными аргументами.
+
 ### Приёмка
 - [x] Сборка без ограничения языка 2.2; бейзлайн без строк удалённых файлов
 - [x] Нет `TASK_PLUGIN_ROOT` и `SetupMain.kt`; `task setup` работает из установки
 - [x] README описывает установку, `task update`, `task setup`; в `docs/` нет `scripts/setup`
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам
-- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
 - [x] Документация: `README.md` «Подключение», `docs/commands/` — обновлены
 
 ## Открыто

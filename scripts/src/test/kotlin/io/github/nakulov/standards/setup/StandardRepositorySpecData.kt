@@ -16,8 +16,16 @@ const val OTHER_MANIFEST = "{\n  \"name\": \"other-plugin\"\n}\n"
 // Три репозитория в памяти: стандарт, другой плагин и проект без манифеста.
 fun makeRepositoriesFileSystem(): FileSystem {
     val fileSystem = Jimfs.newFileSystem(Configuration.unix())
-    makeManifest(fileSystem, root = STANDARD_ROOT, text = STANDARD_MANIFEST)
-    makeManifest(fileSystem, root = OTHER_PLUGIN_ROOT, text = OTHER_MANIFEST)
+    makeManifest(
+        fileSystem = fileSystem,
+        root = STANDARD_ROOT,
+        text = STANDARD_MANIFEST,
+    )
+    makeManifest(
+        fileSystem = fileSystem,
+        root = OTHER_PLUGIN_ROOT,
+        text = OTHER_MANIFEST,
+    )
     fileSystem.getPath(PLAIN_PROJECT)
         .createDirectories()
     return fileSystem

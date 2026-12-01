@@ -90,7 +90,13 @@ class TaskInstallation(
     private fun unpack(archive: ByteArray, target: Path) {
         ZipInputStream(ByteArrayInputStream(archive)).use { zip ->
             generateSequence { zip.nextEntry }
-                .forEach { entry -> unpackEntry(zip, entry, target) }
+                .forEach { entry ->
+                    unpackEntry(
+                        zip = zip,
+                        entry = entry,
+                        target = target,
+                    )
+                }
         }
     }
 

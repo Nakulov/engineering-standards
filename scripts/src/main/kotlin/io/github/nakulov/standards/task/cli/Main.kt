@@ -68,7 +68,13 @@ fun main(args: Array<String>) {
     val command = invocation.args
         .firstOrNull()
     if (command == SETUP) {
-        exitProcess(runSetup(invocation.directory, pluginRoot, invocation.args.drop(n = 1)))
+        val code = runSetup(
+            directory = invocation.directory,
+            pluginRoot = pluginRoot,
+            args = invocation.args
+                .drop(n = 1),
+        )
+        exitProcess(code)
     }
     val task = Task(
         commands = makeCommands(invocation.directory, pluginRoot),
@@ -124,7 +130,11 @@ private fun makeSteps(
         RepositorySettings(gitHub),
         Rulesets(gitHub = gitHub, scratch = scratch),
         Labels(gitHub = gitHub, standard = labels),
-        BoardSetup(gitHub = gitHub, template = board, scratch = scratch),
+        BoardSetup(
+            gitHub = gitHub,
+            template = board,
+            scratch = scratch,
+        ),
         TaskLink(
             home = FileSystems.getDefault()
                 .getPath(System.getProperty(/* key = */ "user.home")),
@@ -149,8 +159,47 @@ private fun makeCommands(directory: File, pluginRoot: File): Map<String, Command
         pullRequests = pullRequests,
     )
     val stageTemplate = File(pluginRoot, /* child = */ "templates/github/stage.md")
+    val flow = makeFlowCommands(
+        git = git,
+        issues = issues,
+        board = board,
+        pullRequests = pullRequests,
+        publisher = publisher,
+    )
+    return flow + mapOf(
+        "stage" to StageCommand(gitHub, stageTemplate),
+        "new" to NewCommand(
+            git = git,
+            issues = issues,
+            board = board,
+        ),
+        "commit" to CommitCommand(git, directory),
+        "groomed" to GroomedCommand(issues, board),
+        "plan" to PlanCommand(
+            git = git,
+            issues = issues,
+            board = board,
+            directory = directory,
+        ),
+        "update" to makeUpdateCommand(shell),
+    )
+}
+
+// Команды цикла задачи: от start до final.
+private fun makeFlowCommands(
+    git: Git,
+    issues: Issues,
+    board: Board,
+    pullRequests: PullRequests,
+    publisher: Publisher,
+): Map<String, Command> {
     return mapOf(
-        "start" to StartCommand(git = git, issues = issues, board = board, files = WorktreeFiles(git)),
+        "start" to StartCommand(
+            git = git,
+            issues = issues,
+            board = board,
+            files = WorktreeFiles(git),
+        ),
         "pr" to PrCommand(
             git = git,
             issues = issues,
@@ -158,14 +207,17 @@ private fun makeCommands(directory: File, pluginRoot: File): Map<String, Command
             pullRequests = pullRequests,
             publisher = publisher,
         ),
-        "done" to DoneCommand(git, issues, board),
-        "final" to FinalCommand(git = git, issues = issues, board = board, publisher = publisher),
-        "stage" to StageCommand(gitHub, stageTemplate),
-        "new" to NewCommand(git, issues, board),
-        "commit" to CommitCommand(git, directory),
-        "groomed" to GroomedCommand(issues, board),
-        "plan" to PlanCommand(git = git, issues = issues, board = board, directory = directory),
-        "update" to makeUpdateCommand(shell),
+        "done" to DoneCommand(
+            git = git,
+            issues = issues,
+            board = board,
+        ),
+        "final" to FinalCommand(
+            git = git,
+            issues = issues,
+            board = board,
+            publisher = publisher,
+        ),
     )
 }
 

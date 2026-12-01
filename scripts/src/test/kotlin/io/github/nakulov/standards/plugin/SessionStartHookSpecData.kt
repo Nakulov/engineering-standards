@@ -42,18 +42,30 @@ fun makeRootLine(plugin: File): String {
 }
 
 fun makeUpdatedRun(plugin: File): HookRun {
-    return HookRun(code = 0, out = makeRootLine(plugin) + "Правило А\n\nПравило Б\n\n", err = "task update\n")
+    return HookRun(
+        code = 0,
+        out = makeRootLine(plugin) + "Правило А\n\nПравило Б\n\n",
+        err = "task update\n",
+    )
 }
 
 fun makeUpdateFailedRun(plugin: File): HookRun {
     val err = "task update\nengineering-standards: task не обновлён — подробности выше\n"
-    return HookRun(code = 0, out = makeRootLine(plugin) + "Правило А\n\nПравило Б\n\n", err = err)
+    return HookRun(
+        code = 0,
+        out = makeRootLine(plugin) + "Правило А\n\nПравило Б\n\n",
+        err = err,
+    )
 }
 
 fun makeNotInstalledRun(plugin: File): HookRun {
     val hint = "`task` не установлен — ./gradlew -p ${plugin.path} :scripts:installDist, затем " +
         "~/.local/share/engineering-standards/task/bin/task setup\n"
-    return HookRun(code = 0, out = hint + makeRootLine(plugin), err = "")
+    return HookRun(
+        code = 0,
+        out = hint + makeRootLine(plugin),
+        err = "",
+    )
 }
 
 // Запуск хука с домашней папкой [home]: установленный task хук ищет в ней.
@@ -70,5 +82,9 @@ fun makeHookRun(plugin: File, home: File): HookRun {
     val err = process.errorStream
         .bufferedReader()
         .readText()
-    return HookRun(code = process.waitFor(), out = out, err = err)
+    return HookRun(
+        code = process.waitFor(),
+        out = out,
+        err = err,
+    )
 }
