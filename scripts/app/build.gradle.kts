@@ -69,7 +69,7 @@ publishing {
     }
 }
 
-// Dagger — только здесь: классы :core и :adapters без аннотаций, сюда они подключаются через @Provides.
+// Dagger 2 — только здесь. Адаптеры подключаются своим @Inject (jakarta.inject) и @Binds, классы :core — через @Provides.
 dependencies {
     implementation(projects.core)
     implementation(projects.adapters)
