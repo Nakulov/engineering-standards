@@ -157,8 +157,8 @@
   - [x] Задача 10: `GitCommand`
   - [x] Задача 11: `GitRepository`
   - [x] Задача 12: `GitBranches`
-  - [ ] Задача 13: `GitBranchBase`
-  - [ ] Приёмка
+  - [x] Задача 13: `GitBranchBase`
+  - [x] Приёмка
 - PR 7: обмен, коммиты и копии git
   - [ ] Задача 14: `GitRemote`
   - [ ] Задача 15: `GitCommits`
@@ -2341,7 +2341,7 @@
 - Создать: `<adapters>/task/git/GitBranchBase.kt` — база ветки и родство коммитов
 - Создать: `<adapters-test>/task/git/GitBranchBaseSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitBranchBaseSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitBranchBaseSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2398,8 +2398,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitBranchBase.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitBranchBase.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2430,13 +2430,13 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Четыре части git в `:adapters`, каждая ≤ 10 функций и < 250 строк; `Git.kt` `:scripts` не менялся
-- [ ] Крайние случаи: ошибка `git` с многострочным stderr — первая строка; `-C` не попадает в сообщение; нет long-ветки — `null`; нет базы — `null`
+- [x] Четыре части git в `:adapters`, каждая ≤ 10 функций и < 250 строк; `Git.kt` `:scripts` не менялся
+- [x] Крайние случаи: ошибка `git` с многострочным stderr — первая строка; `-C` не попадает в сообщение; нет long-ветки — `null`; нет базы — `null`
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: обмен, коммиты и копии git
