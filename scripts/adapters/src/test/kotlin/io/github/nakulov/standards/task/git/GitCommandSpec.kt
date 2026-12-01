@@ -18,33 +18,32 @@ class GitCommandSpec : BehaviorSpec({
     val shell = mockk<Shell>()
     val command = GitCommand(shell)
 
-    shouldReturnTest(expected = "abc123") {
-        every { shell.run(command = listOf("git", "rev-parse", "HEAD")) } returns
-            ShellResult(code = 0, out = "abc123\n", err = "")
-        command.read(args = listOf("rev-parse", "HEAD"))
+    shouldReturnTest(expected = REVISION) {
+        every { shell.run(command = listOf("git", "rev-parse", "HEAD")) } returns makeRevisionResult()
+        command.read(args = makeRevParseArgs())
     }
 
-    shouldReturnTest(expected = "abc123") {
-        every { shell.run(command = listOf("git", "-C", "/repo/.worktrees/x", "rev-parse", "HEAD")) } returns
-            ShellResult(code = 0, out = "abc123\n", err = "")
-        command.readIn(path = "/repo/.worktrees/x", args = listOf("rev-parse", "HEAD"))
+    shouldReturnTest(expected = REVISION) {
+        every { shell.run(command = listOf("git", "-C", WORKTREE_PATH, "rev-parse", "HEAD")) } returns
+            makeRevisionResult()
+        command.readIn(path = WORKTREE_PATH, args = makeRevParseArgs())
     }
 
     shouldReturnTest(expected = listOf("a.txt", "b.txt")) {
         every { shell.run(command = listOf("git", "ls-files")) } returns
             ShellResult(code = 0, out = "a.txt\n\nb.txt\n", err = "")
-        command.readLines(args = listOf(element = "ls-files"))
+        command.readLines(args = makeListFilesArgs())
     }
 
-    shouldReturnTest(expected = listOf(element = "local.properties")) {
-        every { shell.run(command = listOf("git", "-C", "/copy", "ls-files")) } returns
+    shouldReturnTest(expected = listOf(element = LISTED_FILE)) {
+        every { shell.run(command = listOf("git", "-C", COPY_PATH, "ls-files")) } returns
             ShellResult(code = 0, out = "local.properties\n", err = "")
-        command.readLinesIn(path = "/copy", args = listOf(element = "ls-files"))
+        command.readLinesIn(path = COPY_PATH, args = makeListFilesArgs())
     }
 
-    shouldReturnTest(expected = ShellResult(code = 1, out = "", err = "")) {
-        every { shell.run(command = listOf("git", "merge", "dev")) } returns ShellResult(code = 1, out = "", err = "")
-        command.execute(args = listOf("merge", "dev"))
+    shouldReturnTest(expected = makeFailedMergeResult()) {
+        every { shell.run(command = listOf("git", "merge", DEV_BRANCH)) } returns makeFailedMergeResult()
+        command.execute(args = listOf("merge", DEV_BRANCH))
     }
 
     withGivens(
@@ -59,15 +58,15 @@ class GitCommandSpec : BehaviorSpec({
         }
     }
 
-    shouldThrowWithMessageTest<TaskError.Failure>(message = "git switch: fatal: invalid reference: dev") {
-        every { shell.run(command = listOf("git", "switch", "dev")) } returns
+    shouldThrowWithMessageTest<TaskError.Failure>(message = INVALID_REFERENCE_MESSAGE) {
+        every { shell.run(command = listOf("git", "switch", DEV_BRANCH)) } returns
             ShellResult(code = 128, out = "", err = "fatal: invalid reference: dev\nhint: …\n")
-        command.read(args = listOf("switch", "dev"))
+        command.read(args = listOf("switch", DEV_BRANCH))
     }
 
-    shouldThrowWithMessageTest<TaskError.Failure>(message = "git switch: fatal: invalid reference: dev") {
-        every { shell.run(command = listOf("git", "-C", "/copy", "switch", "dev")) } returns
+    shouldThrowWithMessageTest<TaskError.Failure>(message = INVALID_REFERENCE_MESSAGE) {
+        every { shell.run(command = listOf("git", "-C", COPY_PATH, "switch", DEV_BRANCH)) } returns
             ShellResult(code = 128, out = "", err = "fatal: invalid reference: dev\n")
-        command.readIn(path = "/copy", args = listOf("switch", "dev"))
+        command.readIn(path = COPY_PATH, args = listOf("switch", DEV_BRANCH))
     }
 })

@@ -29,7 +29,7 @@ class GitCommitsSpec : BehaviorSpec({
     given(name = "коммит путей: удалённый файл в индекс не добавляется") {
         every { command.read(args = any()) } returns ""
         `when` {
-            commits.commitPaths(paths = listOf("a.txt", "gone.txt"), messageFile = MESSAGE_FILE)
+            commits.commitPaths(paths = listOf(WORKING_FILE, DELETED_FILE), messageFile = MESSAGE_FILE)
             then {
                 verifySequence {
                     repository.root()
@@ -43,7 +43,7 @@ class GitCommitsSpec : BehaviorSpec({
     given(name = "коммит только удалённых путей: без add") {
         every { command.read(args = any()) } returns ""
         `when` {
-            commits.commitPaths(paths = listOf(element = "gone.txt"), messageFile = MESSAGE_FILE)
+            commits.commitPaths(paths = listOf(element = DELETED_FILE), messageFile = MESSAGE_FILE)
             then {
                 verifySequence {
                     repository.root()
@@ -56,12 +56,16 @@ class GitCommitsSpec : BehaviorSpec({
     given(name = "первый коммит пустого репозитория") {
         every { command.read(args = any()) } returns ""
         `when` {
-            commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(".github", ".gitignore"))
+            commits.firstCommit(
+                branch = "dev",
+                message = FIRST_COMMIT_MESSAGE,
+                paths = listOf(GITHUB_FOLDER, GITIGNORE_FILE),
+            )
             then {
                 verifySequence {
                     command.read(args = listOf("symbolic-ref", "HEAD", "refs/heads/dev"))
-                    command.read(args = listOf("add", "--", ".github", ".gitignore"))
-                    command.read(args = listOf("commit", "--quiet", "--message", "Стандарт"))
+                    command.read(args = listOf("add", "--", GITHUB_FOLDER, GITIGNORE_FILE))
+                    command.read(args = listOf("commit", "--quiet", "--message", FIRST_COMMIT_MESSAGE))
                 }
             }
         }
@@ -70,30 +74,33 @@ class GitCommitsSpec : BehaviorSpec({
     given(name = "удаление путей с коммитом") {
         every { command.read(args = any()) } returns ""
         `when` {
-            commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
+            commits.removeAndCommit(paths = listOf(element = PLAN_FILE), message = REMOVE_PLAN_MESSAGE)
             then {
                 verifySequence {
-                    command.read(args = listOf("rm", "--quiet", "--", "plans/p.md"))
-                    command.read(args = listOf("commit", "--quiet", "--message", "Убрать план: П"))
+                    command.read(args = listOf("rm", "--quiet", "--", PLAN_FILE))
+                    command.read(args = listOf("commit", "--quiet", "--message", REMOVE_PLAN_MESSAGE))
                 }
             }
         }
     }
 
     given(name = "коммит всего в копии") {
-        every { command.readIn(path = "/copy", args = any()) } returns ""
+        every { command.readIn(path = COMMIT_COPY, args = any()) } returns ""
         `when` {
-            commits.commitAll(path = "/copy", message = "Добавить план: Q")
+            commits.commitAll(path = COMMIT_COPY, message = ADD_PLAN_MESSAGE)
             then {
                 verifySequence {
-                    command.readIn(path = "/copy", args = listOf("add", "--all"))
-                    command.readIn(path = "/copy", args = listOf("commit", "--quiet", "--message", "Добавить план: Q"))
+                    command.readIn(path = COMMIT_COPY, args = listOf("add", "--all"))
+                    command.readIn(
+                        path = COMMIT_COPY,
+                        args = listOf("commit", "--quiet", "--message", ADD_PLAN_MESSAGE),
+                    )
                 }
             }
         }
     }
 
-    shouldReturnTest(expected = listOf("a.txt", "new.txt", "c.txt")) {
+    shouldReturnTest(expected = listOf(WORKING_FILE, "new.txt", "c.txt")) {
         every { command.execute(makeStatusArgs()) } returns makeStatusResult()
         commits.changedPaths()
     }
@@ -109,8 +116,8 @@ class GitCommitsSpec : BehaviorSpec({
         case(arg1 = "", arg2 = false),
     ) { status, expected ->
         shouldReturnTest(expected) {
-            every { command.readIn(path = "/copy", args = listOf("status", "--porcelain")) } returns status
-            commits.hasChanges(path = "/copy")
+            every { command.readIn(path = COMMIT_COPY, args = listOf("status", "--porcelain")) } returns status
+            commits.hasChanges(path = COMMIT_COPY)
         }
     }
 })

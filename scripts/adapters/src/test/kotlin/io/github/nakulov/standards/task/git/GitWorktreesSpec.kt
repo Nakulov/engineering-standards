@@ -18,7 +18,7 @@ class GitWorktreesSpec : BehaviorSpec({
 
     val command = mockk<GitCommand>()
     val repository = mockk<GitRepository> {
-        every { mainRoot() } returns "/repo"
+        every { mainRoot() } returns MAIN_ROOT
     }
     val worktrees = GitWorktrees(
         command,
@@ -30,18 +30,18 @@ class GitWorktreesSpec : BehaviorSpec({
         nameFn = { given -> given.arg1 },
         case(
             arg1 = "временная копия без ветки",
-            arg2 = { git: GitWorktrees -> git.addWorktree(path = "/tmp/plan", ref = "origin/task/1-x") },
-            arg3 = listOf("worktree", "add", "--quiet", "--detach", "/tmp/plan", "origin/task/1-x"),
+            arg2 = { git: GitWorktrees -> git.addWorktree(path = PLAN_COPY, ref = "origin/task/1-x") },
+            arg3 = listOf("worktree", "add", "--quiet", "--detach", PLAN_COPY, "origin/task/1-x"),
         ),
         case(
             arg1 = "удаление копии",
-            arg2 = { git: GitWorktrees -> git.removeWorktree(path = "/tmp/plan") },
-            arg3 = listOf("worktree", "remove", "--force", "/tmp/plan"),
+            arg2 = { git: GitWorktrees -> git.removeWorktree(path = PLAN_COPY) },
+            arg3 = listOf("worktree", "remove", "--force", PLAN_COPY),
         ),
         case(
             arg1 = "копия на новой ветке",
             arg2 = { git: GitWorktrees ->
-                git.addBranchWorktree(path = "/repo/.worktrees/x", name = "task/1-x", base = "origin/dev")
+                git.addBranchWorktree(path = TASK_COPY, name = TASK_BRANCH, base = "origin/dev")
             },
             arg3 = listOf(
                 "worktree",
@@ -49,15 +49,15 @@ class GitWorktreesSpec : BehaviorSpec({
                 "--quiet",
                 "--no-track",
                 "-b",
-                "task/1-x",
-                "/repo/.worktrees/x",
+                TASK_BRANCH,
+                TASK_COPY,
                 "origin/dev",
             ),
         ),
         case(
             arg1 = "копия на существующей ветке",
-            arg2 = { git: GitWorktrees -> git.addWorktreeOn(path = "/repo/.worktrees/x", name = "task/1-x") },
-            arg3 = listOf("worktree", "add", "--quiet", "/repo/.worktrees/x", "task/1-x"),
+            arg2 = { git: GitWorktrees -> git.addWorktreeOn(path = TASK_COPY, name = TASK_BRANCH) },
+            arg3 = listOf("worktree", "add", "--quiet", TASK_COPY, TASK_BRANCH),
         ),
     ) { _, call, args ->
         every { command.read(args) } returns ""
@@ -70,76 +70,64 @@ class GitWorktreesSpec : BehaviorSpec({
     }
 
     given(name = "копия на ветку") {
-        every {
-            command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big"))
-        } returns ""
+        every { command.readIn(path = TASK_COPY, args = makeSwitchArgs()) } returns ""
         `when` {
-            worktrees.switchIn(path = "/repo/.worktrees/x", name = "long/7-big")
+            worktrees.switchIn(path = TASK_COPY, name = LONG_BRANCH)
             then {
-                verifySequence {
-                    command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big"))
-                }
+                verifySequence { command.readIn(path = TASK_COPY, args = makeSwitchArgs()) }
             }
         }
     }
 
     withGivens(
         nameFn = { given -> "открыта ли ${given.arg1}" },
-        case(arg1 = "task/1-x", arg2 = "/repo/.worktrees/x"),
-        case(arg1 = "dev", arg2 = "/repo"),
+        case(arg1 = TASK_BRANCH, arg2 = TASK_COPY),
+        case(arg1 = "dev", arg2 = MAIN_ROOT),
         case(arg1 = "task/9-none", arg2 = null),
     ) { branch, expected ->
         shouldReturnTest(expected) {
-            every { command.read(args = listOf("worktree", "list", "--porcelain")) } returns WORKTREE_LIST
+            every { command.read(args = makeWorktreeListArgs()) } returns WORKTREE_LIST
             worktrees.openedAt(branch)
         }
     }
 
-    shouldReturnTest(expected = listOf("/repo", "/repo/.worktrees/x")) {
-        every { command.read(args = listOf("worktree", "list", "--porcelain")) } returns WORKTREE_LIST
+    shouldReturnTest(expected = listOf(MAIN_ROOT, TASK_COPY)) {
+        every { command.read(args = makeWorktreeListArgs()) } returns WORKTREE_LIST
         worktrees.worktrees()
     }
 
-    shouldReturnTest(expected = "/repo/.worktrees/x") {
+    shouldReturnTest(expected = TASK_COPY) {
         worktrees.copyPath(slug = "x")
     }
 
-    shouldReturnTest(expected = "def456") {
-        every { command.readIn(path = "/repo/.worktrees/x", args = listOf("rev-parse", "HEAD")) } returns "def456"
-        worktrees.head(path = "/repo/.worktrees/x")
+    shouldReturnTest(expected = TASK_HEAD) {
+        every { command.readIn(path = TASK_COPY, args = listOf("rev-parse", "HEAD")) } returns TASK_HEAD
+        worktrees.head(path = TASK_COPY)
     }
 
-    shouldReturnTest(expected = listOf(element = "local.properties")) {
+    shouldReturnTest(expected = listOf(element = INCLUDED_FILE)) {
+        every {
+            command.readLinesIn(path = INCLUDE_COPY, args = makeIgnoredByListArgs())
+        } returns listOf(INCLUDED_FILE, IGNORED_FILE)
         every {
             command.readLinesIn(
-                path = "/copy",
-                args = listOf("ls-files", "--others", "--ignored", "--exclude-from=/repo/.worktreeinclude"),
-            )
-        } returns listOf("local.properties", "build/out.txt")
-        every {
-            command.readLinesIn(
-                path = "/copy",
+                path = INCLUDE_COPY,
                 args = listOf(
                     "ls-files",
                     "--others",
                     "--ignored",
                     "--exclude-standard",
                     "--",
-                    "local.properties",
-                    "build/out.txt",
+                    INCLUDED_FILE,
+                    IGNORED_FILE,
                 ),
             )
-        } returns listOf(element = "local.properties")
-        worktrees.includedPaths(path = "/copy", listFile = "/repo/.worktreeinclude")
+        } returns listOf(element = INCLUDED_FILE)
+        worktrees.includedPaths(path = INCLUDE_COPY, listFile = INCLUDE_LIST_FILE)
     }
 
     shouldReturnTest(expected = emptyList<String>()) {
-        every {
-            command.readLinesIn(
-                path = "/copy",
-                args = listOf("ls-files", "--others", "--ignored", "--exclude-from=/repo/.worktreeinclude"),
-            )
-        } returns emptyList()
-        worktrees.includedPaths(path = "/copy", listFile = "/repo/.worktreeinclude")
+        every { command.readLinesIn(path = INCLUDE_COPY, args = makeIgnoredByListArgs()) } returns emptyList()
+        worktrees.includedPaths(path = INCLUDE_COPY, listFile = INCLUDE_LIST_FILE)
     }
 })
