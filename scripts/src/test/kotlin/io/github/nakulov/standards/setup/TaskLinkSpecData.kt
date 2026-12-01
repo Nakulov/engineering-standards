@@ -88,12 +88,20 @@ fun makeProgramPath(fileSystem: FileSystem): Path {
 }
 
 fun makeLinkFinding(status: Finding.Status, text: String): Finding {
-    return Finding(status = status, area = "машина", text = "~/.local/bin/task: $text")
+    return Finding(
+        status = status,
+        area = "машина",
+        text = "~/.local/bin/task: $text",
+    )
 }
 
 fun makePathNote(): Finding {
     val text = "~/.local/bin нет в PATH — добавьте в ~/.zshrc: export PATH=\"\$HOME/.local/bin:\$PATH\""
-    return Finding(status = Finding.Status.NOTE, area = "машина", text = text)
+    return Finding(
+        status = Finding.Status.NOTE,
+        area = "машина",
+        text = text,
+    )
 }
 
 // Путь ссылки с созданной папкой ~/.local/bin.

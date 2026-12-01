@@ -33,41 +33,59 @@ class TaskLink(
 ) : Setup.Step {
 
     override fun run(mode: Setup.Mode): List<Finding> {
+        return listOfNotNull(makeLinkFinding(mode), findPathNote())
+    }
+
+    private fun makeLinkFinding(mode: Setup.Mode): Finding {
         val link = home.resolve(LINK)
         val program = home.resolve(TaskInstallation.DIRECTORY)
             .resolve(PROGRAM)
         val hasLink = link.exists(LinkOption.NOFOLLOW_LINKS)
-        val finding = when {
-            !program.isRegularFile() -> finding(Finding.Status.NOTE, NOT_INSTALLED)
+        return when {
+            !program.isRegularFile() -> makeFinding(Finding.Status.NOTE, NOT_INSTALLED)
 
             link.isSymbolicLink() && link.readSymbolicLink() == program ->
-                finding(Finding.Status.OK, text = "ссылка на установленный task")
+                makeFinding(Finding.Status.OK, text = "ссылка на установленный task")
 
             hasLink && !isOldWrapper(link) ->
-                finding(Finding.Status.NOTE, text = "чужая программа, не трогаю — task из терминала: $program")
+                makeFinding(Finding.Status.NOTE, text = "чужая программа, не трогаю — task из терминала: $program")
 
             !mode.apply && !hasLink ->
-                finding(Finding.Status.NOTE, text = "ссылки нет — task из терминала не найдётся, поставит setup")
+                makeFinding(Finding.Status.NOTE, text = "ссылки нет — task из терминала не найдётся, поставит setup")
 
             !mode.apply ->
-                finding(Finding.Status.DEVIATION, text = "обёртка прошлой версии — setup заменит её ссылкой")
+                makeFinding(Finding.Status.DEVIATION, text = "обёртка прошлой версии — setup заменит её ссылкой")
 
-            else -> install(link, program, wasWrapper = hasLink)
+            else -> installLink(
+                link = link,
+                program = program,
+                wasWrapper = hasLink,
+            )
         }
+    }
+
+    // Заметка, когда ~/.local/bin нет в PATH: ссылка стоит, а task из терминала не находится.
+    private fun findPathNote(): Finding? {
         val bin = home.resolve(BIN)
             .toString()
-        if (path.split(':').any { entry -> entry.trimEnd('/') == bin }) {
-            return listOf(finding)
+        val hasBin = path.split(':')
+            .any { entry -> entry.trimEnd('/') == bin }
+        if (hasBin) {
+            return null
         }
         val note = "~/$BIN нет в PATH — добавьте в ~/.zshrc: export PATH=\"\$HOME/$BIN:\$PATH\""
-        return listOf(finding, Finding(status = Finding.Status.NOTE, area = AREA, text = note))
+        return Finding(
+            status = Finding.Status.NOTE,
+            area = AREA,
+            text = note,
+        )
     }
 
     private fun isOldWrapper(link: Path): Boolean {
         return !link.isSymbolicLink() && link.isRegularFile() && OLD_WRAPPER_MARKER in link.readText()
     }
 
-    private fun install(
+    private fun installLink(
         link: Path,
         program: Path,
         wasWrapper: Boolean,
@@ -81,10 +99,14 @@ class TaskLink(
             throw TaskError.Failure(message = "~/$LINK: не записана — проверьте права на ~/$BIN", cause = error)
         }
         val action = if (wasWrapper) "обёртка заменена ссылкой" else "ссылка поставлена"
-        return finding(Finding.Status.FIXED, text = "$action — $MACHINE_RECORD")
+        return makeFinding(Finding.Status.FIXED, text = "$action — $MACHINE_RECORD")
     }
 
-    private fun finding(status: Finding.Status, text: String): Finding {
-        return Finding(status = status, area = AREA, text = "~/$LINK: $text")
+    private fun makeFinding(status: Finding.Status, text: String): Finding {
+        return Finding(
+            status = status,
+            area = AREA,
+            text = "~/$LINK: $text",
+        )
     }
 }

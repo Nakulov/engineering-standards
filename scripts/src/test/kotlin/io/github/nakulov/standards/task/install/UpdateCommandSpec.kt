@@ -27,7 +27,11 @@ class UpdateCommandSpec : BehaviorSpec({
         every { read(ARCHIVE_URL, GRADLE_TOKEN) } returns makeArchive()
     }
     // Токен — из gradle.properties домашней папки: gh не вызывается, у мока нет заглушек.
-    val command = UpdateCommand(installation, token = GitHubToken(home, mockk<Shell>()), download = download)
+    val command = UpdateCommand(
+        installation = installation,
+        token = GitHubToken(home, mockk<Shell>()),
+        download = download,
+    )
     val console = mockk<Console>(relaxUnitFun = true)
 
     given(name = "task не установлен") {
@@ -62,15 +66,17 @@ class UpdateCommandSpec : BehaviorSpec({
         }
     }
 
-    given(name = "номера 1.0.9 и 1.0.10, установлена 1.0.10") {
+    given(name = "номера 1.0.9, 1.0.10 и 1.0.2, установлена 1.0.9") {
         every { download.read(METADATA_URL, GRADLE_TOKEN) } returns makeLaterMetadata()
-        makeLaterInstallation(fileSystem)
+        every { download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN) } returns makeArchive()
+        makeEarlierInstallation(fileSystem)
         `when` {
             command.run(emptyList(), console)
             then {
                 verifySequence {
                     download.read(METADATA_URL, GRADLE_TOKEN)
-                    console.line(text = "task 1.0.10 — последняя версия")
+                    download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN)
+                    console.line(text = "task обновлён: 1.0.9 → 1.0.10")
                 }
             }
         }

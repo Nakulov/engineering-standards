@@ -1,6 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
     alias(libs.plugins.kotlin.jvm)
     application
@@ -12,15 +9,6 @@ plugins {
 // младше любого выпуска: task update ставит поверх неё опубликованную версию.
 version = providers.gradleProperty(/* propertyName = */ "task.version")
     .getOrElse(/* defaultValue = */ "1.0.0")
-
-// Логику компилирует и `kotlinc` человека при первом запуске `scripts/task`: минимальная версия языка и API задаётся
-// здесь, чтобы код новее неё не прошёл сборку (#13, решение 1); то же число — в `scripts/task`. Тесты запускаются только Gradle, им ограничение не нужно.
-tasks.named<KotlinCompile>("compileKotlin") {
-    compilerOptions {
-        languageVersion.set(KotlinVersion.KOTLIN_2_2)
-        apiVersion.set(KotlinVersion.KOTLIN_2_2)
-    }
-}
 
 application {
     applicationName = "task"
@@ -91,12 +79,12 @@ standards {
     coverageMinBound = 97
 }
 
-// Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском scripts/task и scripts/setup.
+// Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.
 kover {
     reports {
         filters {
             excludes {
-                classes("io.github.nakulov.standards.task.cli.MainKt", "io.github.nakulov.standards.setup.SetupMainKt")
+                classes("io.github.nakulov.standards.task.cli.MainKt")
             }
         }
     }
@@ -104,8 +92,6 @@ kover {
 
 tasks.test {
     useJUnitPlatform()
-    systemProperty("task.launcher", file("task").absolutePath)
-    systemProperty("task.setupLauncher", file("setup").absolutePath)
     systemProperty("task.repoRoot", rootProject.projectDir.absolutePath)
     systemProperty("task.prTemplate", rootProject.file("templates/github/pull_request_template.md").absolutePath)
     systemProperty("task.cache", layout.buildDirectory.dir("test-cache").get().asFile.absolutePath)
@@ -113,7 +99,7 @@ tasks.test {
     inputs.files(
         rootProject.files(
             "skills", "agents", "rules", "docs", "templates", ".github",
-            "hooks/session-start", "scripts/task-wrapper",
+            "hooks/session-start",
         ),
     )
         .withPropertyName(/* propertyName = */ "repoFiles")

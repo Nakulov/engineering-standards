@@ -175,10 +175,11 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
   - [x] Приёмка
 - PR 8: сборка и документация без bash-запускателей
-  - [ ] Задача 16: Сборка и бейзлайн без запускателей
-  - [ ] Задача 17: Документация установки и `task setup`
-  - [ ] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
-  - [ ] Приёмка
+  - [x] Задача 16: Сборка и бейзлайн без запускателей
+  - [x] Задача 17: Документация установки и `task setup`
+  - [x] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
+  - [x] Задача 19: Исправления по ревью
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Доступ `GITHUB_TOKEN` этого репозитория к пакету KotestKit (настройки пакета, «Manage Actions access») — до первого запуска workflow.
@@ -2204,23 +2205,23 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/build.gradle.kts` — без ограничения языка 2.2 (9-16) и его импортов; без свойств `task.launcher`, `task.setupLauncher`; без входа `scripts/task-wrapper`; комментарий исключения Kover
 - Изменить: `scripts/detekt-baseline-test.xml` — удалить строки `:TaskLauncherSpec.kt:`, `:TaskLauncherSpecData.kt:`, `:TaskWrapperScriptSpec.kt:`, `:TaskWrapperScriptSpecData.kt:`, `:SessionStartHookSpecData.kt:`
 
-- [ ] 1. Тест: не применим — конфигурация сборки и бейзлайн; проверка — `check` и отсутствие строк (шаг 4).
-- [ ] 2. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `4` (было).
-- [ ] 3. Код — `scripts/build.gradle.kts`: удалить импорты `KotlinVersion`, `KotlinCompile`, комментарий и блок `tasks.named<KotlinCompile>("compileKotlin") { … }`; в `tasks.test` удалить `systemProperty("task.launcher", …)`, `systemProperty("task.setupLauncher", …)`; в `inputs.files` — `"hooks/session-start",` без `"scripts/task-wrapper"`; комментарий над `kover`:
+- [x] 1. Тест: не применим — конфигурация сборки и бейзлайн; проверка — `check` и отсутствие строк (шаг 4).
+- [x] 2. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `4` (было).
+- [x] 3. Код — `scripts/build.gradle.kts`: удалить импорты `KotlinVersion`, `KotlinCompile`, комментарий и блок `tasks.named<KotlinCompile>("compileKotlin") { … }`; в `tasks.test` удалить `systemProperty("task.launcher", …)`, `systemProperty("task.setupLauncher", …)`; в `inputs.files` — `"hooks/session-start",` без `"scripts/task-wrapper"`; комментарий над `kover`:
   ```kotlin
   // Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.
   ```
   удалить строки бейзлайна по списку выше.
-- [ ] 4. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `0`; `grep -cE ':(TaskLauncherSpec|TaskLauncherSpecData|TaskWrapperScriptSpec|TaskWrapperScriptSpecData|SessionStartHookSpecData)\.kt:' scripts/detekt-baseline-test.xml` — `0`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`.
+- [x] 4. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `0`; `grep -cE ':(TaskLauncherSpec|TaskLauncherSpecData|TaskWrapperScriptSpec|TaskWrapperScriptSpecData|SessionStartHookSpecData)\.kt:' scripts/detekt-baseline-test.xml` — `0`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`.
 
 ### Задача 17: Документация установки и `task setup`
 - Изменить: `README.md:39-57`, `docs/commands/README.md`, `docs/commands/setup.md`, `docs/README.md:13`
 
-- [ ] 1. Тест: не применим — текст документации; проверка — спеки содержимого репозитория и `grep` (шаг 4).
-- [ ] 2. Запустить `grep -rn 'scripts/setup\|обёртка для терминала' README.md docs` — строки есть (`README.md:44`, `README.md:49`).
-- [ ] 3. Текст. `README.md` — абзацы со строки «Подключает шаг `setup` …» до строки «Обновление плагина …» включительно:
+- [x] 1. Тест: не применим — текст документации; проверка — спеки содержимого репозитория и `grep` (шаг 4).
+- [x] 2. Запустить `grep -rn 'scripts/setup\|обёртка для терминала' README.md docs` — строки есть (`README.md:44`, `README.md:49`).
+- [x] 3. Текст. `README.md` — абзацы со строки «Подключает шаг `setup` …» до строки «Обновление плагина …» включительно:
   ```markdown
   Подключает шаг `task setup` (запуск в папке проекта):
 
@@ -2253,9 +2254,9 @@ PR 8 — сборка и документация без bash-запускате
   ```
   «Текст — как печатает `setup`» → «Текст — как печатает `task setup`»; «попросить владельца запустить `setup`» → «попросить владельца запустить `task setup`».
   `docs/README.md:13` — «запускаешь `task <команда>` или `setup`» → «запускаешь `task <команда>`».
-- [ ] 4. Запустить `grep -rn 'scripts/setup\|обёртка для терминала' README.md docs` — без строк; `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверки языка: не применимы — Markdown без своего стандарта в банке.
-- [ ] 6. Коммит — `README.md`, `docs/commands/README.md`, `docs/commands/setup.md`, `docs/README.md`.
+- [x] 4. Запустить `grep -rn 'scripts/setup\|обёртка для терминала' README.md docs` — без строк; `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверки языка: не применимы — Markdown без своего стандарта в банке.
+- [x] 6. Коммит — `README.md`, `docs/commands/README.md`, `docs/commands/setup.md`, `docs/README.md`.
 
 ### Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
 После PR 7 `TASK_PLUGIN_ROOT` никто не задаёт, `SetupMain.main` никто не вызывает: шаблоны — только из папки установки, сборка `setup` — в `Main.kt` (исключён из Kover как точка входа).
@@ -2264,7 +2265,7 @@ PR 8 — сборка и документация без bash-запускате
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt`
 - Изменить: `scripts/build.gradle.kts` — исключение Kover только `MainKt`
 
-- [ ] 1. Падающий тест — `PluginRootSpec.kt` целиком:
+- [x] 1. Падающий тест — `PluginRootSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2277,8 +2278,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `No value passed for parameter 'environment'`.
-- [ ] 3. Код — `PluginRoot.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `No value passed for parameter 'environment'`.
+- [x] 3. Код — `PluginRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2337,17 +2338,79 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   импорты `Main.kt`: `io.github.nakulov.standards.setup.BoardSetup`, `Environment`, `GitignoreBlock`, `InitialBranch`, `Labels`, `PluginSettings`, `PythonConfig`, `RepositorySettings`, `Rulesets`, `Setup`, `StandardFiles`, `TaskLink`, `findStandardRepository`; убрать `io.github.nakulov.standards.setup.runSetup`. Удалить `SetupMain.kt` (`git rm`). `scripts/build.gradle.kts` — в `kover … excludes` только `classes("io.github.nakulov.standards.task.cli.MainKt")`.
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, как в задаче 14; `grep -rn 'scripts/task\b\|scripts/setup\|TASK_PLUGIN_ROOT\|SetupMain' scripts hooks skills agents rules README.md docs/commands docs/README.md` — без строк.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
-- [ ] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, как в задаче 14; `git grep -n '(' -e 'scripts/task' -e 'scripts/setup' -e 'TASK_PLUGIN_ROOT' -e 'SetupMain' ')' --and --not -e 'scripts/task --help' -- scripts hooks skills agents rules README.md docs/commands docs/README.md` — без строк (`scripts/task --help` — произвольная строка проверки в тестовых данных команд, не запускатель).
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
+- [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
+
+### Задача 19: Исправления по ревью
+Ревью плана: В1 — тест порядка версий не ловит строковое сравнение; СВ1 — вызовы с тремя и более аргументами одной строкой (KT-FMT-11); СМ4 — `TaskLink.run` совмещает ссылку и PATH (KT-NAME-8); СМ3 — `install` и `finding` в `TaskLink.kt` без глагола возврата (KT-NAME-9).
+- Изменить: `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `scripts/src/test/resources/update/maven-metadata-later.xml`
+- Изменить: `TaskLink.kt`, `Main.kt`, `TaskInstallation.kt`; Kotlin-файлы из `git diff --stat b0caf7a HEAD -- scripts/src` — только перенос аргументов
+
+- [x] 1. Тест — `maven-metadata-later.xml`: `<versions>` — `1.0.9`, `1.0.10`, `1.0.2` в этом порядке. `UpdateCommandSpecData.kt`: вместо `LATER_VERSION` — `const val EARLIER_VERSION = "1.0.9"` и `const val LATER_ARCHIVE_URL = "$PACKAGES_URL/1.0.10/task-1.0.10.zip"`; комментарий над `makeLaterMetadata` — «Номера 1.0.9, 1.0.10, 1.0.2: строкой больше 1.0.9, первая — 1.0.9, последняя — 1.0.2, номером больше — 1.0.10.»; `makeLaterInstallation` → `makeEarlierInstallation`, пишет `"$EARLIER_VERSION\n"`. `UpdateCommandSpec.kt` — случай «номера 1.0.9 и 1.0.10, установлена 1.0.10» заменить:
+  ```kotlin
+      given(name = "номера 1.0.9, 1.0.10 и 1.0.2, установлена 1.0.9") {
+          every { download.read(METADATA_URL, GRADLE_TOKEN) } returns makeLaterMetadata()
+          every { download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN) } returns makeArchive()
+          makeEarlierInstallation(fileSystem)
+          `when` {
+              command.run(emptyList(), console)
+              then {
+                  verifySequence {
+                      download.read(METADATA_URL, GRADLE_TOKEN)
+                      download.read(LATER_ARCHIVE_URL, GRADLE_TOKEN)
+                      console.line(text = "task обновлён: 1.0.9 → 1.0.10")
+                  }
+              }
+          }
+      }
+  ```
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`. Проверка, что тест ловит регресс: временно в `UpdateCommand.findLatest` `.maxByOrNull { version -> toNumber(version) }` → `.maxByOrNull { version -> version }` — тест падает; вернуть как было, не коммитить.
+- [x] 3. Код — `TaskLink.kt`: `run` — две находки, ссылка и PATH; `install` → `installLink`, `finding` → `makeFinding` (все вызовы):
+  ```kotlin
+      override fun run(mode: Setup.Mode): List<Finding> {
+          return listOfNotNull(makeLinkFinding(mode), findPathNote())
+      }
+
+      private fun makeLinkFinding(mode: Setup.Mode): Finding {
+          // тело — прежние строки run от `val link` до `when` включительно; `val finding = when` → `return when`;
+          // ветка else:
+          //     else -> installLink(
+          //         link = link,
+          //         program = program,
+          //         wasWrapper = hasLink,
+          //     )
+      }
+
+      // Заметка, когда ~/.local/bin нет в PATH: ссылка стоит, а task из терминала не находится.
+      private fun findPathNote(): Finding? {
+          val bin = home.resolve(BIN)
+              .toString()
+          val hasBin = path.split(':')
+              .any { entry -> entry.trimEnd('/') == bin }
+          if (hasBin) {
+              return null
+          }
+          val note = "~/$BIN нет в PATH — добавьте в ~/.zshrc: export PATH=\"\$HOME/$BIN:\$PATH\""
+          return Finding(
+              status = Finding.Status.NOTE,
+              area = AREA,
+              text = note,
+          )
+      }
+  ```
+  `Main.kt` — столбцом: `runSetup(…)` в `main` (`val code = runSetup(directory = …, pluginRoot = …, args = invocation.args` / `.drop(n = 1))`, затем `exitProcess(code)`), `BoardSetup(…)`, `StartCommand(…)`, `DoneCommand(…)`, `FinalCommand(…)`, `NewCommand(…)`, `PlanCommand(…)`. `TaskInstallation.unpack` — `.forEach { entry ->` и `unpackEntry(zip = zip, entry = entry, target = target)` столбцом. Остальные вызовы с тремя и более аргументами одной строкой в Kotlin-файлах из `git diff --stat b0caf7a HEAD -- scripts/src` — столбцом (KT-FMT-11, и в тестах).
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`, `TaskLinkSpec` — 13 тестов, как в задаче 13.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `maven-metadata-later.xml`, `TaskLink.kt`, `Main.kt`, `TaskInstallation.kt` и файлы с перенесёнными аргументами.
 
 ### Приёмка
-- [ ] Сборка без ограничения языка 2.2; бейзлайн без строк удалённых файлов
-- [ ] Нет `TASK_PLUGIN_ROOT` и `SetupMain.kt`; `task setup` работает из установки
-- [ ] README описывает установку, `task update`, `task setup`; в `docs/` нет `scripts/setup`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
-- [ ] Документация: `README.md` «Подключение», `docs/commands/` — обновлены
+- [x] Сборка без ограничения языка 2.2; бейзлайн без строк удалённых файлов
+- [x] Нет `TASK_PLUGIN_ROOT` и `SetupMain.kt`; `task setup` работает из установки
+- [x] README описывает установку, `task update`, `task setup`; в `docs/` нет `scripts/setup`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Документация: `README.md` «Подключение», `docs/commands/` — обновлены
 
 ## Открыто
 - Доступ `GITHUB_TOKEN` этого репозитория к пакету KotestKit (настройки пакета, «Manage Actions access») — владелец — до первого запуска workflow после слияния итогового PR.
