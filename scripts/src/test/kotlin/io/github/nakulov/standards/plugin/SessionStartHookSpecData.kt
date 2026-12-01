@@ -59,7 +59,7 @@ fun makeUpdateFailedRun(plugin: File): HookRun {
 }
 
 fun makeNotInstalledRun(plugin: File): HookRun {
-    val hint = "`task` не установлен — ./gradlew -p ${plugin.path} :scripts:installDist, затем " +
+    val hint = "`task` не установлен — ./gradlew -p ${plugin.path} :app:installDist, затем " +
         "~/.local/share/engineering-standards/task/bin/task setup\n"
     return HookRun(
         code = 0,

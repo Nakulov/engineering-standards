@@ -114,10 +114,10 @@
   - [x] Задача 3: Модуль `:app` собирается с KSP
   - [x] Приёмка
 - PR 2: task ставится из модуля app
-  - [ ] Задача 4: Установка и публикация `task` — из `:app`
-  - [ ] Задача 5: Подсказки установки называют `:app:installDist`
-  - [ ] Задача 6: README и CI вызывают задачи `:app`
-  - [ ] Приёмка
+  - [x] Задача 4: Установка и публикация `task` — из `:app`
+  - [x] Задача 5: Подсказки установки называют `:app:installDist`
+  - [x] Задача 6: README и CI вызывают задачи `:app`
+  - [x] Приёмка
 - PR 3: устройство модулей описано и сверяется
   - [ ] Задача 7: Модуль `:repo-checks` собирается
   - [ ] Задача 8: Функция сверки таблицы модулей со сборкой
@@ -299,9 +299,9 @@
 
 Тест: не применим — перенос конфигурации сборки и файла без правки кода; проверка — состав архива установки и `check` обоих модулей.
 
-- [ ] 1. Переместить файл: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt`
-- [ ] 2. Запустить `./gradlew :app:compileKotlin` — падает: `Unresolved reference` на импортах `io.github.nakulov.standards.setup…` и `…task.command…` (`:app` ещё не видит `:scripts`)
-- [ ] 3. `scripts/app/build.gradle.kts` — целиком:
+- [x] 1. Переместить файл: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt`
+- [x] 2. Запустить `./gradlew :app:compileKotlin` — падает: `Unresolved reference` на импортах `io.github.nakulov.standards.setup…` и `…task.command…` (`:app` ещё не видит `:scripts`)
+- [x] 3. `scripts/app/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -401,7 +401,7 @@
       }
   }
   ```
-- [ ] 4. `scripts/build.gradle.kts` — целиком:
+- [x] 4. `scripts/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -434,9 +434,9 @@
           .withPropertyName(/* propertyName = */ "repoFiles")
   }
   ```
-- [ ] 5. Запустить `./gradlew :app:distZip` и `unzip -l scripts/app/build/distributions/task-1.0.0.zip` — в списке `task-1.0.0/bin/task`, `task-1.0.0/lib/scripts.jar`, `task-1.0.0/templates/github/labels.yml`, `task-1.0.0/VERSION`
-- [ ] 6. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится: `MainKt` и раньше был исключён. Здесь KSP с Dagger впервые обрабатывает исходники: в выводе `:app:kspKotlin` выполнена (не `NO-SOURCE`). Падение `Metaspace` — `gradle.properties` перекрыт `org.gradle.jvmargs` из `~/.gradle/gradle.properties` (⚠️, к пользователю); падение `:app:kspKotlin` на версиях каталога — условие запасного варианта (⚠️, к пользователю)
-- [ ] 7. Коммит — сборки `:app`, `:scripts` и перенос `Main.kt`
+- [x] 5. Запустить `./gradlew :app:distZip` и `unzip -l scripts/app/build/distributions/task-1.0.0.zip` — в списке `task-1.0.0/bin/task`, `task-1.0.0/lib/scripts.jar`, `task-1.0.0/templates/github/labels.yml`, `task-1.0.0/VERSION`
+- [x] 6. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится: `MainKt` и раньше был исключён. Здесь KSP с Dagger впервые обрабатывает исходники: в выводе `:app:kspKotlin` выполнена (не `NO-SOURCE`). Падение `Metaspace` — `gradle.properties` перекрыт `org.gradle.jvmargs` из `~/.gradle/gradle.properties` (⚠️, к пользователю); падение `:app:kspKotlin` на версиях каталога — условие запасного варианта (⚠️, к пользователю)
+- [x] 7. Коммит — сборки `:app`, `:scripts` и перенос `Main.kt`
 
 ### Задача 5: Подсказки установки называют `:app:installDist`
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/TaskLinkSpecData.kt:18` — ожидаемая подсказка
@@ -444,7 +444,7 @@
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/TaskLink.kt:23` — подсказка `task setup`
 - Изменить: `hooks/session-start:17` — подсказка хука сессии
 
-- [ ] 1. Падающий тест — ожидаемые подсказки с `:app:installDist`:
+- [x] 1. Падающий тест — ожидаемые подсказки с `:app:installDist`:
   `TaskLinkSpecData.kt:18`:
   ```kotlin
   const val NOT_INSTALLED_TEXT = "task не установлен — в клоне стандарта: ./gradlew :app:installDist"
@@ -453,8 +453,8 @@
   ```kotlin
       val hint = "`task` не установлен — ./gradlew -p ${plugin.path} :app:installDist, затем " +
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — падает: случаи «task не установлен» — ожидается `:app:installDist`, получено `:scripts:installDist`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — падает: случаи «task не установлен» — ожидается `:app:installDist`, получено `:scripts:installDist`
+- [x] 3. Минимальный код:
   `TaskLink.kt:23`:
   ```kotlin
   private const val NOT_INSTALLED = "task не установлен — в клоне стандарта: ./gradlew :app:installDist"
@@ -463,9 +463,9 @@
   ```sh
     echo "\`task\` не установлен — ./gradlew -p $root :app:installDist, затем ~/.local/share/engineering-standards/task/bin/task setup"
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — данные спек, `TaskLink.kt`, хук
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — данные спек, `TaskLink.kt`, хук
 
 ### Задача 6: README и CI вызывают задачи `:app`
 - Изменить: `README.md:58` — первая установка
@@ -473,22 +473,22 @@
 
 Тест: не применим — текст и конфигурация CI; проверка — поиск старых путей задач.
 
-- [ ] 1. `README.md:58`:
+- [x] 1. `README.md:58`:
   ```
       ./gradlew :app:installDist
   ```
-- [ ] 2. `.github/workflows/publish-task.yml:35`:
+- [x] 2. `.github/workflows/publish-task.yml:35`:
   ```yaml
             ./gradlew :app:publishTaskPublicationToGitHubPackagesRepository
   ```
-- [ ] 3. Запустить `./gradlew :app:tasks --all` — в выводе `publishTaskPublicationToGitHubPackagesRepository`, `installDist`
-- [ ] 4. Поиск Grep по репозиторию (без `.git`, `build`, `plans`, `.claude`) шаблона `:scripts:(installDist|publish)` — совпадений нет
-- [ ] 5. Коммит — README и CI
+- [x] 3. Запустить `./gradlew :app:tasks --all` — в выводе `publishTaskPublicationToGitHubPackagesRepository`, `installDist`
+- [x] 4. Поиск Grep по репозиторию (без `.git`, `build`, `plans`, `.claude`) шаблона `:scripts:(installDist|publish)` — совпадений нет
+- [x] 5. Коммит — README и CI
 
 ### Приёмка
-- [ ] `task` ставится из `:app`: архив `:app:distZip` содержит `bin/task`, `lib/scripts.jar`, `templates/`, `VERSION`
-- [ ] Крайние случаи: корень установки — `findPluginRoot` от jar класса `Task` в `lib/` установки (`unzip -l` — `lib/scripts.jar`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `task` ставится из `:app`: архив `:app:distZip` содержит `bin/task`, `lib/scripts.jar`, `templates/`, `VERSION`
+- [x] Крайние случаи: корень установки — `findPluginRoot` от jar класса `Task` в `lib/` установки (`unzip -l` — `lib/scripts.jar`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: устройство модулей описано и сверяется
 **Объём:** `modules.settings.gradle.kts`, `scripts/repo-checks/build.gradle.kts`, `RepoRoot.kt`, `FindArchitectureErrors.kt`, `FindArchitectureErrorsSpec.kt`, `FindArchitectureErrorsSpecData.kt`, `FindRepoArchitectureErrors.kt`, `scripts/ARCHITECTURE.md`, `docs/README.md` — описание модулей и его сверка; ≈ 9 файлов
