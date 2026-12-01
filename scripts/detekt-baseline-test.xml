@@ -2,9 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:GitSpec.kt:GitSpec$(directory = worktree)</ID>
-    <ID>ArgumentListWrapping:GitSpec.kt:GitSpec$(path)</ID>
-    <ID>ArgumentListWrapping:GitSpec.kt:GitSpec$(shell = ProcessShell(directory = worktree))</ID>
     <ID>ArgumentListWrapping:PluginSettingsSpec.kt:PluginSettingsSpec$(".claude/settings.json: permissions.allow — ожидается массив […]")</ID>
     <ID>ArgumentListWrapping:PluginSettingsSpecData.kt:("\"source\": \"directory\"", "\"path\": \"/tmp/standards\"")</ID>
     <ID>ArgumentListWrapping:PluginSettingsSpecData.kt:(enabled = "true", source = listOf("\"source\": \"directory\"", "\"path\": \"/tmp/standards\""))</ID>
@@ -12,7 +9,6 @@
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(emptyMap&lt;String, List&lt;String&gt;&gt;(), options = TestOptions(name = "нет дат и #N вне комментариев"))</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(name = "нет дат и #N вне комментариев")</ID>
     <ID>BinaryExpressionWrapping:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
-    <ID>FunctionLiteral:GitSpec.kt:GitSpec$&lt;anonymous&gt;</ID>
     <ID>FunctionLiteral:StartCommandSpec.kt:StartCommandSpec$&lt;anonymous&gt;</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeBoardUrl: String</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeCopyJq: String</ID>
@@ -21,10 +17,6 @@
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeRepositoryJq: String</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateError: String</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateRow: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSpecData.kt:fun makeInvisibleMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSpecData.kt:fun makeItemsPath: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSpecData.kt:fun makeMissingStatusMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSpecData.kt:fun makeNoBoardMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:BranchNameSpecData.kt:fun makeBadSlugMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:BranchNameSpecData.kt:fun makeLongSlug: String</ID>
     <ID>FunctionOnlyReturningConstant:CheckRunnerSpecData.kt:fun makeFailedCheckMessage: String</ID>
@@ -43,13 +35,6 @@
     <ID>FunctionOnlyReturningConstant:EnvironmentSpecData.kt:fun makeNotAdminMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitHubSpecData.kt:fun makeBadGatewayMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitHubSpecData.kt:fun makeNotFoundMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitHubSpecData.kt:fun makeTitle: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitHubSpecData.kt:fun makeUnpagedQuery: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitHubSpecData.kt:fun makeUnpagedQueryMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitSpecData.kt:fun makeNoOriginMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitSpecData.kt:fun makeNotFastForwardMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeBlock: String</ID>
     <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeBlockOnly: String</ID>
     <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeProjectLines: String</ID>
@@ -59,9 +44,6 @@
     <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeParts: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeTwoLabelsTemplate: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuesSpecData.kt:fun makeBlockersJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuesSpecData.kt:fun makeBlockersPath: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuesSpecData.kt:fun makeStateJq: String</ID>
     <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeBadLineMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeLabelsJq: String</ID>
     <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeLabelsPath: String</ID>
@@ -72,9 +54,6 @@
     <ID>FunctionOnlyReturningConstant:PluginSettingsSpecData.kt:fun makeBrokenSettings: String</ID>
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:ProcessShellSpecData.kt:fun makeMissingToolMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:PullRequestsSpecData.kt:fun makeCreateOutput: String</ID>
-    <ID>FunctionOnlyReturningConstant:PullRequestsSpecData.kt:fun makePullUrl: String</ID>
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeNotProtected: String</ID>
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsJq: String</ID>
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsPath: String</ID>
@@ -96,7 +75,6 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
     <ID>FunctionSignature:BoardSetupSpecData.kt:fun makeBoardFinding: Finding</ID>
-    <ID>FunctionSignature:GitSpecData.kt:private fun git</ID>
     <ID>FunctionSignature:GitignoreBlockSpecData.kt:fun makeGitignoreFinding: Finding</ID>
     <ID>FunctionSignature:GitignoreBlockSpecData.kt:fun writeGitignore</ID>
     <ID>FunctionSignature:InitialBranchSpecData.kt:fun makeBranchFinding: Finding</ID>
@@ -106,27 +84,17 @@
     <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
     <ID>LargeClass:StartCommandSpec.kt:StartCommandSpec : BehaviorSpec</ID>
-    <ID>MagicNumber:BoardSpec.kt:BoardSpec$2000L</ID>
-    <ID>MagicNumber:GitHubSpec.kt:GitHubSpec$1000L</ID>
-    <ID>MagicNumber:IssuesSpec.kt:IssuesSpec$13</ID>
-    <ID>MagicNumber:IssuesSpec.kt:IssuesSpec$40</ID>
-    <ID>MagicNumber:IssuesSpec.kt:IssuesSpec$41</ID>
-    <ID>MagicNumber:IssuesSpec.kt:IssuesSpec$8</ID>
-    <ID>MagicNumber:IssuesSpecData.kt:3</ID>
-    <ID>MagicNumber:IssuesSpecData.kt:8</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$13</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$40</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$8</ID>
     <ID>MagicNumber:PluginSettingsSpecData.kt:3</ID>
     <ID>MagicNumber:StartCommandSpecData.kt:3</ID>
     <ID>MagicNumber:StartCommandSpecData.kt:8</ID>
-    <ID>MaxLineLength:GitSpec.kt:GitSpec$val paths = Git(shell = ProcessShell(directory = worktree)).worktrees().map { path -&gt; File(path).canonicalPath }</ID>
     <ID>MaxLineLength:PluginSettingsSpec.kt:PluginSettingsSpec$shouldThrowWithMessageTest</ID>
     <ID>MaxLineLength:PluginSettingsSpecData.kt:return makeStandardKeys(enabled = "true", source = listOf("\"source\": \"directory\"", "\"path\": \"/tmp/standards\""))</ID>
     <ID>MaxLineLength:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
     <ID>MaxLineLength:TemplatesSpec.kt:TemplatesSpec$shouldReturnTest</ID>
     <ID>MaxLineLength:WorktreeFilesSpecData.kt:/** Основная папка с `local.properties` и `.idea/x.xml`; [include] — содержимое `.worktreeinclude`, `null` — файла нет. */</ID>
-    <ID>MaximumLineLength:GitSpec.kt:GitSpec$}</ID>
     <ID>MaximumLineLength:PluginSettingsSpec.kt:PluginSettingsSpec${</ID>
     <ID>MaximumLineLength:PluginSettingsSpecData.kt:)</ID>
     <ID>MaximumLineLength:StartCommandSpec.kt:StartCommandSpec$true</ID>
@@ -135,16 +103,6 @@
     <ID>NamedLiteralArgument:BoardSetupSpec.kt:BoardSetupSpec$"нет доски: копия шаблона и связь с репозиторием"</ID>
     <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"board"</ID>
     <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"#13 на нескольких досках"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"#13 не на доске — добавьте её на доску проекта"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"PVTI_1"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"gh: HTTP 403"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"users/owner\t10"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"добавление: видна с первой проверки"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"добавление: задача уже на доске, видна с третьей проверки"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$"смена статуса по имени"</ID>
-    <ID>NamedLiteralArgument:BoardSpec.kt:BoardSpec$2000L</ID>
-    <ID>NamedLiteralArgument:BoardSpecData.kt:"PVTI_13\tPVT_10\tPVTSSF_status\tGroomed\tBacklog=b1;Groomed=g1;In progress=p1;In review=r1;Done=d1"</ID>
     <ID>NamedLiteralArgument:BranchNameSpec.kt:BranchNameSpec$"long/13-task-scripts"</ID>
     <ID>NamedLiteralArgument:BranchNameSpec.kt:BranchNameSpec$"task/13-task-scripts"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"`scripts/b.kt` не изменён или не существует — уберите из «Файлов»"</ID>
@@ -177,91 +135,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из long-ветки, final только в origin"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"GraphQL-список"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"REST-список"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"запись: 502 не повторяется"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"чтение без сбоя"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"чтение: 404 не повторяется"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"чтение: 502 дважды"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$"чтение: 502, повтор успешен"</ID>
-    <ID>NamedLiteralArgument:GitHubSpec.kt:GitHubSpec$1000L</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"# План Q\n"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"b.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"clone"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"clone/.worktrees/x"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"copy"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"dev"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"f.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"include"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"local.properties"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"long/5-v"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"long/7-big"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"plans"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"plans/p.md"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"plans/q.md"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"q.md"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"q\n"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"sub"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"task-plan/q"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"task/1-x"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"task/2-y"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"task/3-z"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"Добавить c"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"Добавить план: Q"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"Убрать план: П"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$"второй коммит"</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$false</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$null</ID>
-    <ID>NamedLiteralArgument:GitSpec.kt:GitSpec$true</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"# План X\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"# План П\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:".github"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:".github/pull_request_template.md"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:".gitignore"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"1\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"2\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"&lt;a/&gt;\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"Closes #\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"a.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"b.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"build"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"build/\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"build/out.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"build/x"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"build/x/local.properties"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"c.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"clone"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"conf"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"conf/a.xml"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"f.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"f\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"final\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"git"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"include"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"local.properties"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"local.properties\nbuild/\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"local.properties\nconf/\nbuild/\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"local.properties\nconf/\nnotes.txt\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"long\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"message.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"new.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"notes.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"other"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"out\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"plans"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"plans/p.md"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"plans/x.md"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"r.txt"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"sdk.dir=/other\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"sdk.dir=/sdk\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"worktree"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"Добавить c\n\nЗадача плана: Задача 1\nФайлы:\n- `a.txt` — изменён\n- `c.txt` — создан\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"заметки\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"новый файл\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"новый\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:"файл проекта\n"</ID>
-    <ID>NamedLiteralArgument:GitSpecData.kt:true</ID>
     <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:".gitignore"</ID>
     <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:"setup"</ID>
     <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:"task.cache"</ID>
@@ -278,12 +151,6 @@
     <ID>NamedLiteralArgument:IssueTemplateSpec.kt:IssueTemplateSpec$"type:task"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:".github/ISSUE_TEMPLATE/$type.md"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$"9013"</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$"I_kwDOissue13"</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$"Тело задачи"</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$40</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$41</ID>
-    <ID>NamedLiteralArgument:IssuesSpec.kt:IssuesSpec$null</ID>
     <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"\"\\u0001 \\\" \\\\ \\n\""</ID>
     <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: комментарии JSON не поддерживает — уберите их"</ID>
     <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: ожидается «,» или «]»"</ID>
@@ -365,7 +232,6 @@
     <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"«dev» — не ветка задачи: task pr запускается из task/&lt;N&gt;-…"</ID>
     <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"ветку начали от long-ветки"</ID>
     <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"из long-ветки PR в dev открывает task final 13"</ID>
-    <ID>NamedLiteralArgument:ProcessShellSpecData.kt:"java.io.tmpdir"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR #32 уже слит — task done"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR --part в dev"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR блока в long-ветку"</ID>
@@ -375,8 +241,6 @@
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"использование: task pr …"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"нет файла no-such.md — сначала запишите текст PR по шаблону"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpecData.kt:"pr/body.md"</ID>
-    <ID>NamedLiteralArgument:PullRequestsSpec.kt:PullRequestsSpec$"Part of #13"</ID>
-    <ID>NamedLiteralArgument:PullRequestsSpec.kt:PullRequestsSpec$"из черновика"</ID>
     <ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение с --confirm: классическая защита удаляется"</ID>
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение: прогон check есть, ruleset'ов нет, классическая защита есть"</ID>
@@ -459,9 +323,6 @@
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"worktree-files"</ID>
     <ID>NoBlankLineBeforeRbrace:StartCommandSpec.kt:StartCommandSpec$ </ID>
-    <ID>SpecDataContent:GitSpecData.kt:fun readHeadFiles: List&lt;String&gt;</ID>
-    <ID>SpecDataContent:GitSpecData.kt:fun readHeadSubject: String</ID>
-    <ID>SpecDataContent:GitSpecData.kt:private fun git</ID>
     <ID>SpecDataContent:GitignoreBlockSpecData.kt:fun readGitignore: String</ID>
     <ID>SpecDataContent:GitignoreBlockSpecData.kt:fun writeGitignore</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:/** Правило плагина → агенты с его копией: правила плагина грузятся только основной сессии. */ private val RULE_COPIES = mapOf( "bash-commands" to listOf("plan-executor", "implementation-reviewer", "test-reviewer", "standards-reviewer"), "bank" to listOf("plan-executor", "standards-reviewer"), )</ID>
@@ -484,9 +345,6 @@
     <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.listGraphql(query = any(), jq = any(), variables = makeRepositoryVariables()) }</ID>
     <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.read(args = match { args -&gt; args.last() == makeRepositoryJq() }) }</ID>
     <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.read(args = match { args -&gt; args.last() == makeTemplateJq() }) }</ID>
-    <ID>StubsInMockBlock:BoardSpec.kt:BoardSpec$every { gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables()) }</ID>
-    <ID>StubsInMockBlock:BoardSpec.kt:BoardSpec$every { gitHub.read(args = makeRepoArgs()) }</ID>
-    <ID>StubsInMockBlock:BoardSpec.kt:BoardSpec$justRun { pause.invoke(any()) }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$every { git.addedPaths(base = "origin/dev") }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { git.commitPaths(paths = any(), messageFile = any()) }</ID>
@@ -519,7 +377,6 @@
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:GitHubSpec.kt:GitHubSpec$justRun { pause.invoke(any()) }</ID>
     <ID>StubsInMockBlock:GitignoreBlockSpec.kt:GitignoreBlockSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { issues.nodeId(number = 13) }</ID>

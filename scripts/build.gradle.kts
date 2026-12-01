@@ -4,6 +4,9 @@ plugins {
 }
 
 dependencies {
+    // Код, перенесённый по слоям: :scripts пользуется им, пока сам не уйдёт.
+    implementation(projects.core)
+    implementation(projects.adapters)
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
     testImplementation(libs.mockk)

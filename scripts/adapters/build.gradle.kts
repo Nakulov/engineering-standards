@@ -7,9 +7,22 @@ plugins {
 dependencies {
     implementation(projects.core)
     implementation(libs.jakarta.inject)
+    testImplementation(libs.jimfs)
+    testImplementation(libs.kotestkit)
+    testImplementation(libs.mockk)
 }
 
-// Порог — 0: модуль пуст; замер ставит подзадача, которая заполняет модуль (KT-TEST-7).
+// Запрет внешнего мира вне адаптеров — поверх конфига стандарта.
+extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+    config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
+}
+
+// Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
+tasks.test {
+    useJUnitPlatform()
+}
+
+// Порог — замер после переноса адаптеров с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 0
+    coverageMinBound = 99
 }

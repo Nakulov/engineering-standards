@@ -11,7 +11,7 @@
 | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject` |
 | `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters`, `:scripts` | `libs.dagger`, `libs.dagger.compiler` |
 | `:repo-checks` | спеки содержимого репозитория: банк, скиллы, эта таблица | — | — |
-| `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | — | — |
+| `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core`, `:adapters` | — |
 
 «Модули» и «Библиотеки» — зависимости `implementation`, `api` и `ksp` из `build.gradle.kts` модуля; тестовые
 (`testImplementation`) не пишутся. Таблицу сверяет со сборкой `FindArchitectureErrorsSpec` (`:repo-checks`): модуль
@@ -24,6 +24,11 @@
 - `:adapters` зависит только от `:core` и `jakarta.inject`.
 - Dagger 2 — только в `:app`. Адаптер подключается `@Inject constructor` (`jakarta.inject.Inject`, не `javax`) и
   `@Binds` к интерфейсу ядра в `:app`; классы `:core` — без аннотаций, через `@Provides`; команды — `@IntoSet`.
+- Внешний мир — только в `:adapters` и точке входа: `scripts/detekt.yml` поверх конфига стандарта запрещает в `:core`,
+  `:adapters`, `:app` `File(…)`, `Path.of`, `Paths.get`, `FileSystems.getDefault`, `Path(…)`, `System.getenv`,
+  `System.getProperty`, `Thread.sleep`. Файлы — `FileSystem` из конструктора, окружение — `Launch` ядра, пауза — `Pause`;
+  исключения — `readLaunch()` точки входа, настоящие реализации (`ThreadPause`) и папка процесса в
+  `ProcessShellSpecData` — `@Suppress` с причиной.
 - Новый модуль — без файла бейзлайна detekt: долг не переезжает в новый код.
-- Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters`, `:app` — замер после переноса кода; `:repo-checks` — 0,
-  рабочего кода нет.
+- Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters` — 99, замер после переноса; `:app` — замер после переноса
+  команд; `:repo-checks` — 0, рабочего кода нет.
