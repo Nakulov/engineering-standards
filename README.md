@@ -41,13 +41,25 @@ Claude Code, который их доставляет.
 Проект подключает плагин Claude Code из этого репозитория. Правила не копируются в проект, поэтому изменения стандартов
 доходят до всех проектов без ручной синхронизации.
 
-Подключает шаг `setup` (`scripts/setup` из клона этого репозитория, запуск в папке проекта):
+Подключает шаг `task setup` (запуск в папке проекта):
 
 - `.claude/settings.json` — маркетплейс `engineering-standards`, включённый плагин и разрешения `Bash(task:*)` и `Edit(/plans/journal/**)` (журналы и сообщение коммита — без запроса доступа).
   Остальные ключи проекта не меняются. После слияния PR с этим файлом `claude` в папке проекта предложит установить
   плагин.
-- `~/.local/bin/task` — обёртка для терминала, одна на машину: находит `task` плагина текущего проекта. Если
-  `~/.local/bin` нет в PATH, `setup` подскажет строку для `~/.zshrc`.
+- `~/.local/bin/task` — ссылка на установленный `task`, одна на машину. Если `~/.local/bin` нет в PATH, `task setup`
+  подскажет строку для `~/.zshrc`.
+
+`task` — программа на машине, одна на пользователя: `~/.local/share/engineering-standards/task`. Нужны JDK 21
+(`brew install openjdk@21`) и токен GitHub с правом `read:packages`: `gpr.key` в `~/.gradle/gradle.properties` (его же
+берёт сборка Gradle), иначе `gh` (`gh auth refresh -s read:packages`).
+
+Первая установка — один раз на машине, в клоне этого репозитория:
+
+    ./gradlew :scripts:installDist
+    ~/.local/share/engineering-standards/task/bin/task setup
+
+Дальше `task` обновляется сам: хук сессии Claude вызывает `task update`, и тот ставит последнюю версию из GitHub
+Packages. CI публикует её при слиянии в `dev`, если изменились `scripts/`, `templates/` или сборка.
 
 Обновление плагина — `/plugin update` в Claude Code; новая версия действует со следующей сессии.
 
