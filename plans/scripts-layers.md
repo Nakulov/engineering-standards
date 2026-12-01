@@ -114,7 +114,7 @@
   - [x] Задача 3: Модуль `:app` собирается с KSP
   - [x] Приёмка
 - PR 2: task ставится из модуля app
-  - [ ] Задача 4: Установка и публикация `task` — из `:app`
+  - [x] Задача 4: Установка и публикация `task` — из `:app`
   - [ ] Задача 5: Подсказки установки называют `:app:installDist`
   - [ ] Задача 6: README и CI вызывают задачи `:app`
   - [ ] Приёмка
@@ -299,9 +299,9 @@
 
 Тест: не применим — перенос конфигурации сборки и файла без правки кода; проверка — состав архива установки и `check` обоих модулей.
 
-- [ ] 1. Переместить файл: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt`
-- [ ] 2. Запустить `./gradlew :app:compileKotlin` — падает: `Unresolved reference` на импортах `io.github.nakulov.standards.setup…` и `…task.command…` (`:app` ещё не видит `:scripts`)
-- [ ] 3. `scripts/app/build.gradle.kts` — целиком:
+- [x] 1. Переместить файл: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt`
+- [x] 2. Запустить `./gradlew :app:compileKotlin` — падает: `Unresolved reference` на импортах `io.github.nakulov.standards.setup…` и `…task.command…` (`:app` ещё не видит `:scripts`)
+- [x] 3. `scripts/app/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -401,7 +401,7 @@
       }
   }
   ```
-- [ ] 4. `scripts/build.gradle.kts` — целиком:
+- [x] 4. `scripts/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -434,9 +434,9 @@
           .withPropertyName(/* propertyName = */ "repoFiles")
   }
   ```
-- [ ] 5. Запустить `./gradlew :app:distZip` и `unzip -l scripts/app/build/distributions/task-1.0.0.zip` — в списке `task-1.0.0/bin/task`, `task-1.0.0/lib/scripts.jar`, `task-1.0.0/templates/github/labels.yml`, `task-1.0.0/VERSION`
-- [ ] 6. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится: `MainKt` и раньше был исключён. Здесь KSP с Dagger впервые обрабатывает исходники: в выводе `:app:kspKotlin` выполнена (не `NO-SOURCE`). Падение `Metaspace` — `gradle.properties` перекрыт `org.gradle.jvmargs` из `~/.gradle/gradle.properties` (⚠️, к пользователю); падение `:app:kspKotlin` на версиях каталога — условие запасного варианта (⚠️, к пользователю)
-- [ ] 7. Коммит — сборки `:app`, `:scripts` и перенос `Main.kt`
+- [x] 5. Запустить `./gradlew :app:distZip` и `unzip -l scripts/app/build/distributions/task-1.0.0.zip` — в списке `task-1.0.0/bin/task`, `task-1.0.0/lib/scripts.jar`, `task-1.0.0/templates/github/labels.yml`, `task-1.0.0/VERSION`
+- [x] 6. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится: `MainKt` и раньше был исключён. Здесь KSP с Dagger впервые обрабатывает исходники: в выводе `:app:kspKotlin` выполнена (не `NO-SOURCE`). Падение `Metaspace` — `gradle.properties` перекрыт `org.gradle.jvmargs` из `~/.gradle/gradle.properties` (⚠️, к пользователю); падение `:app:kspKotlin` на версиях каталога — условие запасного варианта (⚠️, к пользователю)
+- [x] 7. Коммит — сборки `:app`, `:scripts` и перенос `Main.kt`
 
 ### Задача 5: Подсказки установки называют `:app:installDist`
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/TaskLinkSpecData.kt:18` — ожидаемая подсказка
