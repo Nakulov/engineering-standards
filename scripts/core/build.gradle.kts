@@ -8,6 +8,11 @@ dependencies {
     testImplementation(libs.kotestkit)
 }
 
+// Запрет внешнего мира вне адаптеров — поверх конфига стандарта.
+extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+    config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
+}
+
 // Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
 tasks.test {
     useJUnitPlatform()

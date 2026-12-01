@@ -173,11 +173,11 @@
   - [x] Задача 20: `Console`, `SystemConsole` в `:adapters`
   - [x] Приёмка
 - PR 10: запрет обхода адаптеров
-  - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
-  - [ ] Задача 22: подавления в точке входа, паузе и данных спеки процессов
-  - [ ] Задача 23: бейзлайн `:scripts` без перенесённых файлов
-  - [ ] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
-  - [ ] Приёмка
+  - [x] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
+  - [x] Задача 22: подавления в точке входа, паузе и данных спеки процессов
+  - [x] Задача 23: бейзлайн `:scripts` без перенесённых файлов
+  - [x] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка установленного `task` — раздел «После завершения»;
@@ -3879,7 +3879,7 @@
 - Создать: `scripts/detekt.yml`
 - Изменить: `scripts/core/build.gradle.kts`, `scripts/adapters/build.gradle.kts`, `scripts/app/build.gradle.kts`
 
-- [ ] 1. Падающий тест: проверка формата — временный файл `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/Probe.kt` (в коммит не идёт):
+- [x] 1. Падающий тест: проверка формата — временный файл `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/Probe.kt` (в коммит не идёт):
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3899,8 +3899,8 @@
           value: 'java.io.File.<init>'
   ```
   и в `scripts/core/build.gradle.kts` после `dependencies` — блок подключения из шага 3.
-- [ ] 2. Запустить `./gradlew :core:detektMain` — падает: `ForbiddenMethodCall` в `Probe.kt` (`java.io.File.<init>`) — конфиг модуля перекрывает список `methods` стандарта. Не падает (`BUILD SUCCESSFUL`) — список берётся из конфига стандарта, `config.from` модуля его не перекрывает: ⚠️ стоп, к пользователю — порядок конфигов задаёт плагин стандарта, его правка — отдельное решение
-- [ ] 3. Минимальный код: `scripts/detekt.yml` целиком:
+- [x] 2. Запустить `./gradlew :core:detektMain` — падает: `ForbiddenMethodCall` в `Probe.kt` (`java.io.File.<init>`) — конфиг модуля перекрывает список `methods` стандарта. Не падает (`BUILD SUCCESSFUL`) — список берётся из конфига стандарта, `config.from` модуля его не перекрывает: ⚠️ стоп, к пользователю — порядок конфигов задаёт плагин стандарта, его правка — отдельное решение
+- [x] 3. Минимальный код: `scripts/detekt.yml` целиком:
   ```yaml
   # Внешний мир — только в :adapters и точке входа: файлы — FileSystem из конструктора, окружение — Launch, пауза — Pause.
   # Поверх конфига стандарта (detekt.config.from): detekt берёт список methods из этого файла целиком, поэтому запреты
@@ -3943,18 +3943,18 @@
       config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
   }
   ```
-- [ ] 4. В `Probe.kt` заменить тело на `return listOf("x").also { }` (тип результата — `List<String>`, импорт `File` убрать) — `./gradlew :core:detektMain` падает `ForbiddenMethodCall` (`kotlin.also`): повторённые запреты стандарта на месте. Удалить `Probe.kt`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` (`check` запускает `detektMain` и `detektTest`) — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`), `ThreadPause.kt` и `ProcessShellSpecData.kt` (`makeWorkDirectory`, `detektTest` `:adapters`) — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
-- [ ] 6. Коммит — вместе с задачей 22 (сборка без неё красная): шаг 6 задачи 22
+- [x] 4. В `Probe.kt` заменить тело на `return listOf("x").also { }` (тип результата — `List<String>`, импорт `File` убрать) — `./gradlew :core:detektMain` падает `ForbiddenMethodCall` (`kotlin.also`): повторённые запреты стандарта на месте. Удалить `Probe.kt`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` (`check` запускает `detektMain` и `detektTest`) — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`), `ThreadPause.kt` и `ProcessShellSpecData.kt` (`makeWorkDirectory`, `detektTest` `:adapters`) — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
+- [x] 6. Коммит — вместе с задачей 22 (сборка без неё красная): шаг 6 задачи 22
 
 ### Задача 22: подавления в точке входа, паузе и данных спеки процессов
 - Изменить: `<app>/task/cli/Main.kt` — `@Suppress` на `readLaunch()`
 - Изменить: `<adapters>/task/pause/ThreadPause.kt` — `@Suppress` на `sleep`
 - Изменить: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — `@Suppress` на `makeWorkDirectory()`
 
-- [ ] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в трёх местах)
-- [ ] 2. —
-- [ ] 3. Код: `Main.kt` — над `readLaunch()` вместо комментария:
+- [x] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в трёх местах)
+- [x] 2. —
+- [x] 3. Код: `Main.kt` — над `readLaunch()` вместо комментария:
   ```kotlin
   // Точка входа — единственное место, где программа читает окружение JVM: дальше она видит только Launch.
   @Suppress("ForbiddenMethodCall")
@@ -4015,27 +4015,27 @@
       return listOf("no-such-tool", "--version")
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:detektMain :adapters:detektMain :adapters:detektTest :app:detektMain` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — задачи 21 и 22 вместе
+- [x] 4. Запустить `./gradlew :core:detektMain :adapters:detektMain :adapters:detektTest :app:detektMain` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — задачи 21 и 22 вместе
 
 ### Задача 23: бейзлайн `:scripts` без перенесённых файлов
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — бейзлайн не код; проверка — detekt `:scripts` и дифф бейзлайна только с удалениями
-- [ ] 2. —
-- [ ] 3. Код: удалить строки находок файлов, которых в `:scripts` больше нет или которые переписаны: в `detekt-baseline-main.xml` — `Board.kt`, `GitHub.kt`, `Issues.kt`, `ProcessShell.kt` и все `Git.kt`, кроме `TooManyFunctions:Git.kt:Git` (фасад — 44 функции); в `detekt-baseline-test.xml` — `BoardSpec`, `BoardSpecData`, `GitHubSpec`, `GitHubSpecData`, `GitSpecData`, `IssuesSpec`, `IssuesSpecData`, `ProcessShellSpecData`, `PullRequestsSpec`, `PullRequestsSpecData` и строки `GitSpec`, кроме `LargeClass:GitSpec.kt` — если `GitSpec.kt` больше 250 строк (`wc -l`), иначе и её
-- [ ] 4. Запустить `./gradlew :scripts:detektMain :scripts:detektTest` — `BUILD SUCCESSFUL`; удалил лишнее — падение называет находку: вернуть её строку
-- [ ] 5. Запустить `git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` — пусто (только удаления); `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 1. Тест: не применим — бейзлайн не код; проверка — detekt `:scripts` и дифф бейзлайна только с удалениями
+- [x] 2. —
+- [x] 3. Код: удалить строки находок файлов, которых в `:scripts` больше нет или которые переписаны: в `detekt-baseline-main.xml` — `Board.kt`, `GitHub.kt`, `Issues.kt`, `ProcessShell.kt` и все `Git.kt`, кроме `TooManyFunctions:Git.kt:Git` (фасад — 44 функции); в `detekt-baseline-test.xml` — `BoardSpec`, `BoardSpecData`, `GitHubSpec`, `GitHubSpecData`, `GitSpecData`, `IssuesSpec`, `IssuesSpecData`, `ProcessShellSpecData`, `PullRequestsSpec`, `PullRequestsSpecData` и строки `GitSpec`, кроме `LargeClass:GitSpec.kt` — если `GitSpec.kt` больше 250 строк (`wc -l`), иначе и её
+- [x] 4. Запустить `./gradlew :scripts:detektMain :scripts:detektTest` — `BUILD SUCCESSFUL`; удалил лишнее — падение называет находку: вернуть её строку
+- [x] 5. Запустить `git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` — пусто (только удаления); `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
 - Изменить: `scripts/adapters/build.gradle.kts` — порог по замеру
 - Изменить: `scripts/ARCHITECTURE.md:20–29` — правило запрета, порог `:adapters`
 
-- [ ] 1. Тест: проверка формата — `FindArchitectureErrorsSpec` (таблица модулей) и `koverVerify` с новым порогом
-- [ ] 2. Запустить `./gradlew :adapters:koverLog` — строка `application line coverage: NN.NN%`; записать NN (округление вниз)
-- [ ] 3. Код: `scripts/adapters/build.gradle.kts` — вместо комментария и порога 0:
+- [x] 1. Тест: проверка формата — `FindArchitectureErrorsSpec` (таблица модулей) и `koverVerify` с новым порогом
+- [x] 2. Запустить `./gradlew :adapters:koverLog` — строка `application line coverage: NN.NN%`; записать NN (округление вниз)
+- [x] 3. Код: `scripts/adapters/build.gradle.kts` — вместо комментария и порога 0:
   ```kotlin
   // Порог — замер после переноса адаптеров с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
@@ -4055,20 +4055,20 @@
   - Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters` — NN, замер после переноса; `:app` — замер после переноса
     команд; `:repo-checks` — 0, рабочего кода нет.
   ```
-- [ ] 4. Запустить `./gradlew :adapters:koverVerify :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:koverVerify :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
-- [ ] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске, кроме `ProcessShellSpecData.makeWorkDirectory()` под `@Suppress`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` — `./gradlew :core:detekt :adapters:detekt :app:detekt`
-  - [ ] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов, кроме `ProcessShellSpec`; `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` находит только `System.getProperty` в `ProcessShellSpecData.kt` под `@Suppress`; порог `:adapters` задан
-  - [ ] `:scripts` без переносимых классов, зависит от `:core`, `:adapters`; бейзлайн не вырос; порог 97
-  - [ ] `task` работает — «После завершения»
-- [ ] Документация: `scripts/ARCHITECTURE.md` — правило запрета и порог `:adapters` (задача 24)
+- [x] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
+- [x] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске, кроме `ProcessShellSpecData.makeWorkDirectory()` под `@Suppress`
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` — `./gradlew :core:detekt :adapters:detekt :app:detekt`
+  - [x] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов, кроме `ProcessShellSpec`; `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` находит только `System.getProperty` в `ProcessShellSpecData.kt` под `@Suppress`; порог `:adapters` задан
+  - [x] `:scripts` без переносимых классов, зависит от `:core`, `:adapters`; бейзлайн не вырос; порог 97
+  - [x] `task` работает — «После завершения» — ✋ вручную: проверяет человек после слияния в `dev`
+- [x] Документация: `scripts/ARCHITECTURE.md` — правило запрета и порог `:adapters` (задача 24)
 
 ## Открыто
 - Нет

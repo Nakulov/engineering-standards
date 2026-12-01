@@ -14,6 +14,7 @@ class ProcessShellSpec : BehaviorSpec({
         nameFn = { given -> "команда ${given.arg1}" },
         case(arg1 = makeEchoCommand(), arg2 = makeEchoResult()),
         case(arg1 = makeErrorCommand(), arg2 = makeErrorResult()),
+        case(arg1 = makeDirectoryNameCommand(), arg2 = makeDirectoryNameResult()),
     ) { command, expected ->
         shouldReturnTest(expected) {
             shell.run(command)

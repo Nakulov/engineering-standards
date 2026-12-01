@@ -18,12 +18,8 @@
     <ID>BlankLineBetweenWhenConditions:Rulesets.kt:Rulesets$when { !protected -&gt; null !mode.apply -&gt; Finding( status = Finding.Status.DEVIATION, area = AREA, text = "классическая защита dev — заменяется ruleset $DEV", ) !mode.confirmed -&gt; Finding( status = Finding.Status.NEEDS_CONFIRM, area = AREA, text = "удалит классическую защиту dev (ruleset $DEV уже действует)", ) else -&gt; { gitHub.write(args = listOf("api", "--method", "DELETE", "$REPOSITORY/branches/dev/protection")) Finding(status = Finding.Status.FIXED, area = AREA, text = "классическая защита dev удалена") } }</ID>
     <ID>BlankLineBetweenWhenConditions:StartCommand.kt:StartCommand$when { info.type == RESEARCH -&gt; { research(request = request, console = console) null } request.worktree -&gt; openCopy(request = request, console = console) else -&gt; { switchToBranch(request = request, console = console) null } }</ID>
     <ID>CyclomaticComplexMethod:PlanCommand.kt:PlanCommand$override fun run</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:Board.kt:Board$val (id, projectId, fieldId, status, options) = rows.first().split("\t")</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:BoardSetup.kt:BoardSetup$val (_, url, fieldId, optionsText, workflowsText) = board</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:BoardSetup.kt:BoardSetup$val (id, name, color, description) = "$line\t\t\t".split("\t")</ID>
-    <ID>FunctionSignature:Board.kt:Board$fun item: BoardItem</ID>
-    <ID>FunctionSignature:Board.kt:Board$fun move</ID>
-    <ID>FunctionSignature:Board.kt:Board$private fun isVisible: Boolean</ID>
     <ID>FunctionSignature:BoardSetup.kt:BoardSetup$private fun addStatuses</ID>
     <ID>FunctionSignature:BoardSetup.kt:BoardSetup.Companion$fun parse: Template</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
@@ -34,24 +30,8 @@
     <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun leaveBranch: Boolean</ID>
     <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun removeOwnCopy</ID>
     <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun addWorktree</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun addWorktreeOn</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun commitAll</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun commitPaths</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun createBranch</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun fastForwardIn</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun includedPaths: List&lt;String&gt;</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun isAncestor: Boolean</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun moveBranch</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun pushHead</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun removeAndCommit</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun setBase</ID>
-    <ID>FunctionSignature:Git.kt:Git$fun switchIn</ID>
-    <ID>FunctionSignature:Git.kt:Git$private fun readIn: String</ID>
-    <ID>FunctionSignature:GitHub.kt:GitHub$fun listRest: List&lt;String&gt;</ID>
     <ID>FunctionSignature:GroomedCommand.kt:GroomedCommand$override fun run</ID>
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
-    <ID>FunctionSignature:Issues.kt:Issues$fun editBody</ID>
     <ID>FunctionSignature:JsonValue.kt:private fun render: String</ID>
     <ID>FunctionSignature:Labels.kt:Labels$private fun removeDefault: Finding</ID>
     <ID>FunctionSignature:Labels.kt:Labels.Companion$fun parse: List&lt;Label&gt;</ID>
@@ -83,14 +63,12 @@
     <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$fun copyInto</ID>
     <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$private fun missing: List&lt;String&gt;</ID>
     <ID>ImplicitDefaultLocale:JsonValue.kt:"\\u%04x".format(char.code)</ID>
-    <ID>LargeClass:Git.kt:Git</ID>
     <ID>LongMethod:PlanCommand.kt:PlanCommand$override fun run</ID>
     <ID>LongMethod:StartCommand.kt:StartCommand$private fun openCopy: String</ID>
     <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
     <ID>MaxLineLength:DoneCommand.kt:DoneCommand$*</ID>
     <ID>MaxLineLength:DoneCommand.kt:DoneCommand$throw TaskError.Refusal(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>MaxLineLength:FinalCommand.kt:FinalCommand$throw TaskError.Refusal(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>MaxLineLength:Git.kt:Git$/** Копию [path] — на существующую ветку [name]: копия long-ветки отсоединена после `task done` ветки блока (#52). */</ID>
     <ID>MaxLineLength:JsonParser.kt:JsonParser.Companion$val LITERALS = mapOf("true" to JsonBoolean(value = true), "false" to JsonBoolean(value = false), "null" to JsonNull)</ID>
     <ID>MaxLineLength:PluginSettings.kt:PluginSettings$val parsed = if (text.isBlank()) JsonObject(fields = emptyMap()) else JsonParser(text = text, file = SETTINGS).parse()</ID>
     <ID>MaxLineLength:StartCommand.kt:StartCommand$*</ID>
@@ -98,11 +76,7 @@
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>MaximumLineLength:JsonParser.kt:JsonParser.Companion$)</ID>
     <ID>MaximumLineLength:PluginSettings.kt:PluginSettings$)</ID>
-    <ID>NamedLiteralArgument:Board.kt:Board$"="</ID>
     <ID>NamedLiteralArgument:BoardSetup.kt:BoardSetup$"board-statuses.json"</ID>
-    <ID>NamedLiteralArgument:Git.kt:Git$"$WORKTREES/$slug"</ID>
-    <ID>NamedLiteralArgument:Git.kt:Git$"git"</ID>
-    <ID>NamedLiteralArgument:GitHub.kt:GitHub$"gh"</ID>
     <ID>NamedLiteralArgument:GitignoreBlock.kt:GitignoreBlock$""</ID>
     <ID>NamedLiteralArgument:IssueParts.kt:IssueParts$""</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
@@ -132,7 +106,6 @@
     <ID>ReturnCount:Rulesets.kt:Rulesets$private fun sync: Finding</ID>
     <ID>SpacingAroundComma:JsonParser.kt:JsonParser$,</ID>
     <ID>SwallowedException:PlanCommand.kt:PlanCommand$error: TaskError</ID>
-    <ID>SwallowedException:ProcessShell.kt:ProcessShell$error: IOException</ID>
     <ID>ThrowsCount:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>ThrowsCount:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
     <ID>ThrowsCount:DoneCommand.kt:DoneCommand$override fun run</ID>

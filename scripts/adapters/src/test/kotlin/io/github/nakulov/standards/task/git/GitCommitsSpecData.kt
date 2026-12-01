@@ -9,13 +9,22 @@ import kotlin.io.path.writeText
 
 const val ROOT = "/repo"
 const val MESSAGE_FILE = "/tmp/message.txt"
+const val WORKING_FILE = "a.txt"
+const val DELETED_FILE = "gone.txt"
+const val GITHUB_FOLDER = ".github"
+const val GITIGNORE_FILE = ".gitignore"
+const val FIRST_COMMIT_MESSAGE = "Стандарт"
+const val PLAN_FILE = "plans/p.md"
+const val REMOVE_PLAN_MESSAGE = "Убрать план: П"
+const val COMMIT_COPY = "/copy"
+const val ADD_PLAN_MESSAGE = "Добавить план: Q"
 
 // Репозиторий в памяти: a.txt есть в рабочей папке, gone.txt удалён — commitPaths добавляет в индекс только a.txt.
 fun makeRepositoryFileSystem(): FileSystem {
     val fileSystem = Jimfs.newFileSystem(Configuration.unix())
     fileSystem.getPath(/* first = */ ROOT)
         .createDirectories()
-        .resolve(/* other = */ "a.txt")
+        .resolve(/* other = */ WORKING_FILE)
         .writeText(text = "a\n")
     return fileSystem
 }

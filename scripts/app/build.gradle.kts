@@ -79,6 +79,11 @@ dependencies {
     ksp(libs.dagger.compiler)
 }
 
+// Запрет внешнего мира вне адаптеров — поверх конфига стандарта.
+extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+    config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
+}
+
 // Порог — 0: в модуле только точка входа, она исключена ниже; замер ставит подзадача, которая переносит команды
 // (KT-TEST-7).
 standards {
