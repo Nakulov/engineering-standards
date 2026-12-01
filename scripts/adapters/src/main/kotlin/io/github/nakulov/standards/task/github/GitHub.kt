@@ -58,7 +58,7 @@ class GitHub(
         }
         val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
         val args = listOf("api", "graphql", "--paginate", "-f", "query=$query") + fields + listOf("--jq", jq)
-        return lines(text = read(args = args))
+        return lines(text = read(args))
     }
 
     private fun output(
@@ -67,7 +67,7 @@ class GitHub(
         err: String,
     ): String {
         if (code != 0) {
-            val hint = if (isTransient(err = err)) " — повторите позже" else ""
+            val hint = if (isTransient(err)) " — повторите позже" else ""
             val reason = err.trim()
                 .lineSequence()
                 .first()

@@ -2,27 +2,27 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
 
-const val PULL_REQUEST_BAD_GATEWAY_MESSAGE =
-    "gh: HTTP 502: 502 Bad Gateway (https://api.github.com/graphql) — повторите позже"
+const val ISSUE = 13
+const val PARENT = 14
+const val BLOCKER = 8
+const val OPEN_BLOCKER = 3
+const val CREATED_ISSUE = 40
+const val CREATED_PLAIN_ISSUE = 41
+const val STATE_JQ = "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
+const val BLOCKERS_PATH = "repos/{owner}/{repo}/issues/13/dependencies/blocked_by"
+const val BLOCKERS_JQ = ".[] | select(.state == \"open\") | .number"
+const val BRANCH = "task/13-x"
 
 fun makeStateArgs(): List<String> {
-    return listOf("issue", "view", "13", "--json", "state,labels", "--jq", makeStateJq())
-}
-
-fun makeStateJq(): String {
-    return "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
-}
-
-fun makeBlockersPath(): String {
-    return "repos/{owner}/{repo}/issues/13/dependencies/blocked_by"
-}
-
-fun makeBlockersJq(): String {
-    return ".[] | select(.state == \"open\") | .number"
+    return listOf("issue", "view", "13", "--json", "state,labels", "--jq", STATE_JQ)
 }
 
 fun makeNodeIdArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "id", "--jq", ".id")
+}
+
+fun makeDatabaseIdArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/issues/13", "--jq", ".id")
 }
 
 fun makePullRequestArgs(): List<String> {
@@ -30,11 +30,15 @@ fun makePullRequestArgs(): List<String> {
 }
 
 fun makeOpenTaskInfo(): IssueInfo {
-    return IssueInfo(number = 13, open = true, type = "type:task", openBlockers = listOf(3, 8))
+    return IssueInfo(number = ISSUE, open = true, type = "type:task", openBlockers = listOf(OPEN_BLOCKER, BLOCKER))
 }
 
 fun makeClosedUntypedInfo(): IssueInfo {
-    return IssueInfo(number = 13, open = false, type = null, openBlockers = emptyList())
+    return IssueInfo(number = ISSUE, open = false, type = null, openBlockers = emptyList())
+}
+
+fun makeBlockedBy(): List<Int> {
+    return listOf(ISSUE, BLOCKER)
 }
 
 fun makeNoPullRequestFailure(): TaskError.Failure {
@@ -42,7 +46,7 @@ fun makeNoPullRequestFailure(): TaskError.Failure {
 }
 
 fun makeBadGatewayFailure(): TaskError.Failure {
-    return TaskError.Failure(message = PULL_REQUEST_BAD_GATEWAY_MESSAGE)
+    return TaskError.Failure(message = BAD_GATEWAY_MESSAGE)
 }
 
 fun makeCreateIssueArgs(): List<String> {

@@ -69,7 +69,7 @@ fun main(args: Array<String>) {
         .firstOrNull()
     if (command == SETUP) {
         val code = runSetup(
-            launch = launch,
+            launch,
             directory = invocation.directory,
             args = invocation.args
                 .drop(n = 1),
@@ -146,22 +146,22 @@ private fun makeSteps(
     // совпадению корня плагина с корнем репозитория, а шаблоны установленного task лежат в папке установки.
     val sessionPlugin = findStandardRepository(directory.toPath())?.toFile() ?: pluginRoot
     return listOf(
-        StandardFiles(git = git, pluginRoot = pluginRoot),
-        PythonConfig(git = git, pluginRoot = pluginRoot),
-        GitignoreBlock(git = git, block = readTemplate(launch, path = GITIGNORE)),
-        PluginSettings(git = git, pluginRoot = sessionPlugin),
+        StandardFiles(git, pluginRoot),
+        PythonConfig(git, pluginRoot),
+        GitignoreBlock(git, block = readTemplate(launch, path = GITIGNORE)),
+        PluginSettings(git, pluginRoot = sessionPlugin),
         InitialBranch(
-            gitHub = gitHub,
-            git = git,
+            gitHub,
+            git,
             files = listOf(".github", ".gitignore", ".editorconfig", ".claude/settings.json"),
         ),
         RepositorySettings(gitHub),
-        Rulesets(gitHub = gitHub, scratch = scratch),
-        Labels(gitHub = gitHub, standard = labels),
+        Rulesets(gitHub, scratch),
+        Labels(gitHub, standard = labels),
         BoardSetup(
-            gitHub = gitHub,
+            gitHub,
             template = board,
-            scratch = scratch,
+            scratch,
         ),
         TaskLink(home = launch.home, path = launch.path),
     )

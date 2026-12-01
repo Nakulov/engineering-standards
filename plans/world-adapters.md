@@ -147,9 +147,9 @@
   - [x] Задача 6а: спека `ThreadPause`
   - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
-  - [ ] Задача 7: `Issues`, `IssueInfo` в `:adapters`
-  - [ ] Задача 8: `PullRequests`, `PullRequest` в `:adapters`
-  - [ ] Приёмка
+  - [x] Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
+  - [x] Задача 8: `PullRequests` в `:adapters`
+  - [x] Приёмка
 - PR 5: доска в `:adapters`
   - [ ] Задача 9: `Board`, `BoardItem` в `:adapters`
   - [ ] Приёмка
@@ -342,7 +342,7 @@
           .firstOrNull()
       if (command == SETUP) {
           val code = runSetup(
-              launch = launch,
+              launch,
               directory = invocation.directory,
               args = invocation.args
                   .drop(n = 1),
@@ -421,22 +421,22 @@
       // совпадению корня плагина с корнем репозитория, а шаблоны установленного task лежат в папке установки.
       val sessionPlugin = findStandardRepository(directory.toPath())?.toFile() ?: pluginRoot
       return listOf(
-          StandardFiles(git = git, pluginRoot = pluginRoot),
-          PythonConfig(git = git, pluginRoot = pluginRoot),
-          GitignoreBlock(git = git, block = readTemplate(launch, path = GITIGNORE)),
-          PluginSettings(git = git, pluginRoot = sessionPlugin),
+          StandardFiles(git, pluginRoot),
+          PythonConfig(git, pluginRoot),
+          GitignoreBlock(git, block = readTemplate(launch, path = GITIGNORE)),
+          PluginSettings(git, pluginRoot = sessionPlugin),
           InitialBranch(
-              gitHub = gitHub,
-              git = git,
+              gitHub,
+              git,
               files = listOf(".github", ".gitignore", ".editorconfig", ".claude/settings.json"),
           ),
           RepositorySettings(gitHub),
-          Rulesets(gitHub = gitHub, scratch = scratch),
-          Labels(gitHub = gitHub, standard = labels),
+          Rulesets(gitHub, scratch),
+          Labels(gitHub, standard = labels),
           BoardSetup(
-              gitHub = gitHub,
+              gitHub,
               template = board,
-              scratch = scratch,
+              scratch,
           ),
           TaskLink(home = launch.home, path = launch.path),
       )
@@ -722,12 +722,12 @@
       val pause = mockk<Pause> {
           justRun { sleep(millis = any()) }
       }
-      val gitHub = GitHub(shell = shell, pause = pause)
+      val gitHub = GitHub(shell, pause)
 
       given(name = "чтение без сбоя") {
           every { shell.run(command = makeViewCommand()) } returns makeTitleResult()
           `when` {
-              val out = gitHub.read(args = makeViewArgs())
+              val out = gitHub.read(makeViewArgs())
               then {
                   out shouldBe TITLE
                   verifySequence { shell.run(command = makeViewCommand()) }
@@ -738,7 +738,7 @@
       given(name = "чтение: 502, повтор успешен") {
           every { shell.run(command = makeViewCommand()) } returnsMany listOf(makeBadGateway(), makeTitleResult())
           `when` {
-              val out = gitHub.read(args = makeViewArgs())
+              val out = gitHub.read(makeViewArgs())
               then {
                   out shouldBe TITLE
                   verifySequence {
@@ -753,7 +753,7 @@
       given(name = "чтение: 502 дважды") {
           every { shell.run(command = makeViewCommand()) } returns makeBadGateway()
           `when` {
-              val error = shouldThrow<TaskError.Failure> { gitHub.read(args = makeViewArgs()) }
+              val error = shouldThrow<TaskError.Failure> { gitHub.read(makeViewArgs()) }
               then {
                   error.message shouldBe BAD_GATEWAY_MESSAGE
                   verifySequence {
@@ -768,7 +768,7 @@
       given(name = "чтение: 404 не повторяется") {
           every { shell.run(command = makeViewCommand()) } returns makeNotFound()
           `when` {
-              val error = shouldThrow<TaskError.Failure> { gitHub.read(args = makeViewArgs()) }
+              val error = shouldThrow<TaskError.Failure> { gitHub.read(makeViewArgs()) }
               then {
                   error.message shouldBe NOT_FOUND_MESSAGE
                   verifySequence { shell.run(command = makeViewCommand()) }
@@ -779,7 +779,7 @@
       given(name = "запись: 502 не повторяется") {
           every { shell.run(command = makeEditCommand()) } returns makeBadGateway()
           `when` {
-              val error = shouldThrow<TaskError.Failure> { gitHub.write(args = makeEditArgs()) }
+              val error = shouldThrow<TaskError.Failure> { gitHub.write(makeEditArgs()) }
               then {
                   error.message shouldBe BAD_GATEWAY_MESSAGE
                   verifySequence { shell.run(command = makeEditCommand()) }
@@ -886,7 +886,7 @@
           }
           val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
           val args = listOf("api", "graphql", "--paginate", "-f", "query=$query") + fields + listOf("--jq", jq)
-          return lines(text = read(args = args))
+          return lines(text = read(args))
       }
 
       private fun output(
@@ -895,7 +895,7 @@
           err: String,
       ): String {
           if (code != 0) {
-              val hint = if (isTransient(err = err)) " — повторите позже" else ""
+              val hint = if (isTransient(err)) " — повторите позже" else ""
               val reason = err.trim()
                   .lineSequence()
                   .first()
@@ -991,11 +991,11 @@
 ## PR 4: задачи и PR в `:adapters`
 **Объём:** `Issues`, `IssueInfo`, `PullRequests`, `PullRequest` и их спеки в `:adapters`; ≈ 8 файлов
 
-### Задача 7: `Issues`, `IssueInfo` в `:adapters`
-- Перенести: `<main>/task/github/Issues.kt`, `IssueInfo.kt` → `<adapters>/task/github/`
+### Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
+- Перенести: `<main>/task/github/Issues.kt`, `IssueInfo.kt`, `PullRequest.kt` → `<adapters>/task/github/` — `Issues.pullRequest()` возвращает `PullRequest`, без него `:adapters` не соберётся (`:adapters` от `:scripts` не зависит)
 - Перенести: `<test>/task/github/IssuesSpec.kt`, `IssuesSpecData.kt` → `<adapters-test>/task/github/`
 
-- [ ] 1. Падающий тест: `git mv` обеих спек в `<adapters-test>/task/github/`; `IssuesSpecData.kt` целиком (функции-константы — константы, числа — константы, `PULL_REQUEST_BAD_GATEWAY_MESSAGE` удалена — в пакете есть `BAD_GATEWAY_MESSAGE` из `GitHubSpecData`):
+- [x] 1. Падающий тест: `git mv` обеих спек в `<adapters-test>/task/github/`; `IssuesSpecData.kt` целиком (функции-константы — константы, числа — константы, `PULL_REQUEST_BAD_GATEWAY_MESSAGE` удалена — в пакете есть `BAD_GATEWAY_MESSAGE` из `GitHubSpecData`):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1093,22 +1093,22 @@
       isolationMode = IsolationMode.InstancePerRoot
 
       val gitHub = mockk<GitHub>()
-      val issues = Issues(gitHub = gitHub)
+      val issues = Issues(gitHub)
 
       shouldReturnTest(makeOpenTaskInfo()) {
-          every { gitHub.read(args = makeStateArgs()) } returns "OPEN\tprocess,type:task"
+          every { gitHub.read(makeStateArgs()) } returns "OPEN\tprocess,type:task"
           every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns listOf("3", "8")
           issues.info(number = ISSUE)
       }
 
       shouldReturnTest(makeClosedUntypedInfo()) {
-          every { gitHub.read(args = makeStateArgs()) } returns "CLOSED\t"
+          every { gitHub.read(makeStateArgs()) } returns "CLOSED\t"
           every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns emptyList()
           issues.info(number = ISSUE)
       }
 
       shouldReturnTest(expected = CREATED_ISSUE) {
-          every { gitHub.write(args = makeCreateIssueArgs()) } returns "https://github.com/owner/repo/issues/40"
+          every { gitHub.write(makeCreateIssueArgs()) } returns "https://github.com/owner/repo/issues/40"
           issues.create(
               title = "Задача",
               body = "Тело",
@@ -1119,7 +1119,7 @@
       }
 
       shouldReturnTest(expected = CREATED_PLAIN_ISSUE) {
-          every { gitHub.write(args = makeCreatePlainIssueArgs()) } returns "https://github.com/owner/repo/issues/41"
+          every { gitHub.write(makeCreatePlainIssueArgs()) } returns "https://github.com/owner/repo/issues/41"
           issues.create(
               title = "Задача",
               body = "Тело",
@@ -1130,48 +1130,48 @@
       }
 
       shouldReturnTest(expected = "9013") {
-          every { gitHub.read(args = makeDatabaseIdArgs()) } returns "9013"
+          every { gitHub.read(makeDatabaseIdArgs()) } returns "9013"
           issues.databaseId(number = ISSUE)
       }
 
       shouldReturnTest(expected = "I_kwDOissue13") {
-          every { gitHub.read(args = makeNodeIdArgs()) } returns "I_kwDOissue13"
+          every { gitHub.read(makeNodeIdArgs()) } returns "I_kwDOissue13"
           issues.nodeId(number = ISSUE)
       }
 
       shouldReturnTest(expected = "Тело задачи") {
-          every { gitHub.read(args = makeBodyArgs()) } returns "Тело задачи"
+          every { gitHub.read(makeBodyArgs()) } returns "Тело задачи"
           issues.body(number = ISSUE)
       }
 
       shouldReturnTest(Unit) {
-          every { gitHub.write(args = makeEditBodyArgs()) } returns "https://github.com/owner/repo/issues/13"
+          every { gitHub.write(makeEditBodyArgs()) } returns "https://github.com/owner/repo/issues/13"
           issues.editBody(number = ISSUE, body = "Новое тело")
       }
 
       shouldReturnTest(PullRequest(number = 30, merged = true)) {
-          every { gitHub.read(args = makePullRequestArgs()) } returns "30\tMERGED"
-          issues.pullRequest(branch = BRANCH)
+          every { gitHub.read(makePullRequestArgs()) } returns "30\tMERGED"
+          issues.pullRequest(BRANCH)
       }
 
       shouldReturnTest(PullRequest(number = 31, merged = false)) {
-          every { gitHub.read(args = makePullRequestArgs()) } returns "31\tOPEN"
-          issues.pullRequest(branch = BRANCH)
+          every { gitHub.read(makePullRequestArgs()) } returns "31\tOPEN"
+          issues.pullRequest(BRANCH)
       }
 
       shouldReturnTest(expected = null) {
-          every { gitHub.read(args = makePullRequestArgs()) } throws makeNoPullRequestFailure()
-          issues.pullRequest(branch = BRANCH)
+          every { gitHub.read(makePullRequestArgs()) } throws makeNoPullRequestFailure()
+          issues.pullRequest(BRANCH)
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = BAD_GATEWAY_MESSAGE) {
-          every { gitHub.read(args = makePullRequestArgs()) } throws makeBadGatewayFailure()
-          issues.pullRequest(branch = BRANCH)
+          every { gitHub.read(makePullRequestArgs()) } throws makeBadGatewayFailure()
+          issues.pullRequest(BRANCH)
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `Unresolved reference 'Issues'`
-- [ ] 3. Минимальный код: `git mv` `Issues.kt`, `IssueInfo.kt` в `<adapters>/task/github/`; `IssueInfo.kt` без изменений; `Issues.kt` целиком (константы — на верхний уровень файла, KT-CLASS-1; `editBody` одной строкой; цепочки по KT-FMT-2):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `Unresolved reference 'Issues'`, `'IssueInfo'`, `'PullRequest'` (код ещё в `:scripts`, а `:adapters` от него не зависит)
+- [x] 3. Минимальный код: `git mv` `Issues.kt`, `IssueInfo.kt`, `PullRequest.kt` в `<adapters>/task/github/`; `IssueInfo.kt` и `PullRequest.kt` без изменений; `Issues.kt` целиком (константы — на верхний уровень файла, KT-CLASS-1; `editBody` одной строкой; цепочки по KT-FMT-2):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1251,14 +1251,14 @@
 
       /** Последний PR ветки или `null`, если PR нет. */
       fun pullRequest(branch: String): PullRequest? {
-          val fields = readPullRequest(branch = branch) ?: return null
+          val fields = readPullRequest(branch) ?: return null
           return PullRequest(number = fields.first().toInt(), merged = fields.last() == "MERGED")
       }
 
       private fun readPullRequest(branch: String): List<String>? {
           val args = listOf("pr", "view", branch, "--json", "number,state", "--jq", NUMBER_AND_STATE)
           return try {
-              gitHub.read(args = args)
+              gitHub.read(args)
                   .split(TAB)
           } catch (error: TaskError.Failure) {
               if (NO_PR !in error.message.orEmpty()) throw error
@@ -1267,15 +1267,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
-### Задача 8: `PullRequests`, `PullRequest` в `:adapters`
-- Перенести: `<main>/task/github/PullRequests.kt`, `PullRequest.kt` → `<adapters>/task/github/`
+### Задача 8: `PullRequests` в `:adapters`
+- Перенести: `<main>/task/github/PullRequests.kt` → `<adapters>/task/github/` — `PullRequest.kt` уже перенесён задачей 7
 - Перенести: `<test>/task/github/PullRequestsSpec.kt`, `PullRequestsSpecData.kt` → `<adapters-test>/task/github/`
 
-- [ ] 1. Падающий тест: `git mv` обеих спек; `PullRequestsSpecData.kt` — функции-константы `makePullUrl`, `makeCreateOutput` → константы:
+- [x] 1. Падающий тест: `git mv` обеих спек; `PullRequestsSpecData.kt` — функции-константы `makePullUrl`, `makeCreateOutput` → константы:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1336,10 +1336,10 @@
       isolationMode = IsolationMode.InstancePerRoot
 
       val gitHub = mockk<GitHub>()
-      val pullRequests = PullRequests(gitHub = gitHub)
+      val pullRequests = PullRequests(gitHub)
 
       shouldReturnTest(expected = PULL_URL) {
-          every { gitHub.write(args = makeCreateDraftArgs()) } returns CREATE_OUTPUT
+          every { gitHub.write(makeCreateDraftArgs()) } returns CREATE_OUTPUT
           pullRequests.create(
               base = "dev",
               head = "task/13-x",
@@ -1350,7 +1350,7 @@
       }
 
       shouldReturnTest(expected = PULL_URL) {
-          every { gitHub.write(args = makeCreateArgs()) } returns PULL_URL
+          every { gitHub.write(makeCreateArgs()) } returns PULL_URL
           pullRequests.create(
               base = "dev",
               head = "long/13-x",
@@ -1361,28 +1361,28 @@
       }
 
       shouldReturnTest(expected = PULL_URL) {
-          every { gitHub.write(args = makePrEditArgs()) } returns PULL_URL
+          every { gitHub.write(makePrEditArgs()) } returns PULL_URL
           pullRequests.edit(head = "task/13-x", title = "Заголовок", body = "Тело")
       }
 
       shouldReturnTest(expected = "Part of #13") {
-          every { gitHub.read(args = makeLinkArgs()) } returns "Part of #13"
+          every { gitHub.read(makeLinkArgs()) } returns "Part of #13"
           pullRequests.link(head = "task/13-x")
       }
 
       given(name = "из черновика") {
-          every { gitHub.write(args = makeReadyArgs()) } returns ""
+          every { gitHub.write(makeReadyArgs()) } returns ""
           `when` {
               pullRequests.ready(head = "task/13-x")
               then {
-                  verifySequence { gitHub.write(args = makeReadyArgs()) }
+                  verifySequence { gitHub.write(makeReadyArgs()) }
               }
           }
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `Unresolved reference 'PullRequests'`
-- [ ] 3. Минимальный код: `git mv` `PullRequests.kt`, `PullRequest.kt` в `<adapters>/task/github/`; `PullRequest.kt` без изменений; `PullRequests.kt` — константа на верхний уровень файла (KT-CLASS-1), остальное без изменений:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `Unresolved reference 'PullRequests'`
+- [x] 3. Минимальный код: `git mv` `PullRequests.kt` в `<adapters>/task/github/`; `PullRequests.kt` — константа на верхний уровень файла (KT-CLASS-1), остальное без изменений:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1433,14 +1433,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `Issues`, `PullRequests` и их данные в `:adapters`; команды `:scripts` не менялись (`git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command` пуст)
-- [ ] Крайние случаи: нет PR — `null`; сбой `gh` — ошибка дальше; задача без типа и блокеров — в спеке
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `Issues`, `PullRequests`, `IssueInfo`, `PullRequest` и данные их спек в `:adapters`; команды `:scripts` не менялись (`git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command` пуст)
+- [x] Крайние случаи: нет PR — `null`; сбой `gh` — ошибка дальше; задача без типа и блокеров — в спеке
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: доска в `:adapters`
 **Объём:** `Board`, `BoardItem` и спека в `:adapters`, `Board` с `Pause`; ≈ 5 файлов
@@ -1563,13 +1563,13 @@
       isolationMode = IsolationMode.InstancePerRoot
 
       val gitHub = mockk<GitHub> {
-          every { read(args = makeRepoArgs()) } returns "owner\trepo"
+          every { read(makeRepoArgs()) } returns "owner\trepo"
           every { listGraphql(query = any(), jq = any(), variables = makeRepoVariables()) } returns makeProjectRows()
       }
       val pause = mockk<Pause> {
           justRun { sleep(millis = any()) }
       }
-      val board = Board(gitHub = gitHub, pause = pause)
+      val board = Board(gitHub, pause)
 
       shouldReturnTest(makeItem()) {
           every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
@@ -1587,17 +1587,17 @@
       }
 
       given(name = "смена статуса по имени") {
-          every { gitHub.write(args = makeMoveArgs()) } returns ""
+          every { gitHub.write(makeMoveArgs()) } returns ""
           `when` {
               board.move(item = makeItem(), status = Board.IN_PROGRESS)
               then {
-                  verifySequence { gitHub.write(args = makeMoveArgs()) }
+                  verifySequence { gitHub.write(makeMoveArgs()) }
               }
           }
       }
 
       given(name = "добавление: видна с первой проверки") {
-          every { gitHub.write(args = makeAddArgs()) } returns ""
+          every { gitHub.write(makeAddArgs()) } returns ""
           every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
           every { gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ) } returns makeVisibleItems()
           `when` {
@@ -1605,9 +1605,9 @@
               then {
                   item shouldBe makeItem()
                   verifySequence {
-                      gitHub.read(args = makeRepoArgs())
+                      gitHub.read(makeRepoArgs())
                       gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
-                      gitHub.write(args = makeAddArgs())
+                      gitHub.write(makeAddArgs())
                       gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
                       gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
                   }
@@ -1616,7 +1616,7 @@
       }
 
       given(name = "добавление: задача уже на доске, видна с третьей проверки") {
-          every { gitHub.write(args = makeAddArgs()) } throws TaskError.Failure(message = "gh: HTTP 422")
+          every { gitHub.write(makeAddArgs()) } throws TaskError.Failure(message = "gh: HTTP 422")
           every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
           every {
               gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
@@ -1626,9 +1626,9 @@
               then {
                   item shouldBe makeItem()
                   verifySequence {
-                      gitHub.read(args = makeRepoArgs())
+                      gitHub.read(makeRepoArgs())
                       gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
-                      gitHub.write(args = makeAddArgs())
+                      gitHub.write(makeAddArgs())
                       gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
                       gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
                       pause.sleep(millis = VISIBILITY_PAUSE)
@@ -1641,14 +1641,14 @@
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = INVISIBLE_MESSAGE) {
-          every { gitHub.write(args = makeAddArgs()) } returns ""
+          every { gitHub.write(makeAddArgs()) } returns ""
           every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
           every { gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ) } returns makeHiddenItems()
           board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = FORBIDDEN_MESSAGE) {
-          every { gitHub.write(args = makeAddArgs()) } throws TaskError.Failure(message = FORBIDDEN_MESSAGE)
+          every { gitHub.write(makeAddArgs()) } throws TaskError.Failure(message = FORBIDDEN_MESSAGE)
           every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns emptyList()
           board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
       }
@@ -1746,11 +1746,11 @@
               error
           }
           val item = try {
-              item(issue = issue, nodeId = nodeId)
+              item(issue, nodeId)
           } catch (refusal: TaskError.Refusal) {
               throw addError ?: refusal
           }
-          if (!isVisible(items = items, itemId = item.id)) {
+          if (!isVisible(items, itemId = item.id)) {
               throw TaskError.Failure(message = "#$issue добавлена, но не видна в списке доски — проверьте доску вручную")
           }
           return item
@@ -1927,12 +1927,12 @@
 
       /** Вывод `git [args]` без пробелов по краям; код не 0 — [TaskError.Failure]. */
       fun read(args: List<String>): String {
-          return output(args = args, result = execute(args))
+          return output(args, result = execute(args))
       }
 
       /** `git -C [path]`: ошибка называет команду, а не `-C`. */
       fun readIn(path: String, args: List<String>): String {
-          return output(args = args, result = execute(args = listOf(IN_DIRECTORY, path) + args))
+          return output(args, result = execute(args = listOf(IN_DIRECTORY, path) + args))
       }
 
       /** Непустые строки вывода [read]. */
@@ -1998,7 +1998,7 @@
       isolationMode = IsolationMode.InstancePerRoot
 
       val command = mockk<GitCommand>()
-      val repository = GitRepository(command = command, fileSystem = Jimfs.newFileSystem(Configuration.unix()))
+      val repository = GitRepository(command, fileSystem = Jimfs.newFileSystem(Configuration.unix()))
 
       withGivens(
           nameFn = { given -> "git-dir ${given.arg1}" },
@@ -2509,11 +2509,11 @@
               arg3 = listOf("merge", "--quiet", "--ff-only", "origin/long/7-big"),
           ),
       ) { _, call, args ->
-          every { command.readIn(path = "/copy", args = args) } returns ""
+          every { command.readIn(path = "/copy", args) } returns ""
           `when` {
               call(remote)
               then {
-                  verifySequence { command.readIn(path = "/copy", args = args) }
+                  verifySequence { command.readIn(path = "/copy", args) }
               }
           }
       }
@@ -2551,7 +2551,7 @@
 
       /** Коммит worktree [path] — в ветку [branch] в `origin`, без локальной ветки. */
       fun pushHead(path: String, branch: String) {
-          command.readIn(path = path, args = listOf("push", QUIET, ORIGIN, "HEAD:refs/heads/$branch"))
+          command.readIn(path, args = listOf("push", QUIET, ORIGIN, "HEAD:refs/heads/$branch"))
       }
 
       /**
@@ -2564,7 +2564,7 @@
 
       /** [fastForward] в копии [path]: ветка открыта там, а не в текущей папке. */
       fun fastForwardIn(path: String, name: String) {
-          command.readIn(path = path, args = listOf("merge", QUIET, "--ff-only", "$ORIGIN/$name"))
+          command.readIn(path, args = listOf("merge", QUIET, "--ff-only", "$ORIGIN/$name"))
       }
   }
   ```
@@ -2642,8 +2642,8 @@
           every { root() } returns ROOT
       }
       val commits = GitCommits(
-          command = command,
-          repository = repository,
+          command,
+          repository,
           fileSystem = makeRepositoryFileSystem(),
       )
 
@@ -2655,7 +2655,7 @@
                   verifySequence {
                       repository.root()
                       command.read(args = listOf("add", "--", ":/a.txt"))
-                      command.read(args = makeCommitArgs())
+                      command.read(makeCommitArgs())
                   }
               }
           }
@@ -2715,12 +2715,12 @@
       }
 
       shouldReturnTest(expected = listOf("a.txt", "new.txt", "c.txt")) {
-          every { command.execute(args = makeStatusArgs()) } returns makeStatusResult()
+          every { command.execute(makeStatusArgs()) } returns makeStatusResult()
           commits.changedPaths()
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = "git status: fatal: not a git repository") {
-          every { command.execute(args = makeStatusArgs()) } returns makeStatusFailure()
+          every { command.execute(makeStatusArgs()) } returns makeStatusFailure()
           commits.changedPaths()
       }
 
@@ -2822,12 +2822,12 @@
       }
 
       fun commitAll(path: String, message: String) {
-          command.readIn(path = path, args = listOf("add", "--all"))
-          command.readIn(path = path, args = listOf("commit", QUIET, "--message", message))
+          command.readIn(path, args = listOf("add", "--all"))
+          command.readIn(path, args = listOf("commit", QUIET, "--message", message))
       }
 
       fun hasChanges(path: String): Boolean {
-          return command.readIn(path = path, args = listOf("status", "--porcelain"))
+          return command.readIn(path, args = listOf("status", "--porcelain"))
               .isNotEmpty()
       }
 
@@ -2878,8 +2878,8 @@
           every { mainRoot() } returns "/repo"
       }
       val worktrees = GitWorktrees(
-          command = command,
-          repository = repository,
+          command,
+          repository,
           fileSystem = Jimfs.newFileSystem(Configuration.unix()),
       )
 
@@ -3058,14 +3058,14 @@
        */
       fun includedPaths(path: String, listFile: String): List<String> {
           val listed = command.readLinesIn(
-              path = path,
+              path,
               args = listOf("ls-files", "--others", "--ignored", "--exclude-from=$listFile"),
           )
           if (listed.isEmpty()) {
               return emptyList()
           }
           val ignoredArgs = listOf("ls-files", "--others", "--ignored", "--exclude-standard", "--")
-          return command.readLinesIn(path = path, args = ignoredArgs + listed)
+          return command.readLinesIn(path, args = ignoredArgs + listed)
       }
 
       /** Папки всех копий репозитория, с основной. */
@@ -3078,11 +3078,11 @@
 
       /** Копию [path] — на существующую ветку [name]: копия long-ветки отсоединена после `task done` ветки блока. */
       fun switchIn(path: String, name: String) {
-          command.readIn(path = path, args = listOf("switch", QUIET, name))
+          command.readIn(path, args = listOf("switch", QUIET, name))
       }
 
       fun head(path: String): String {
-          return command.readIn(path = path, args = listOf("rev-parse", "HEAD"))
+          return command.readIn(path, args = listOf("rev-parse", "HEAD"))
       }
   }
   ```
@@ -3607,7 +3607,7 @@
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = MISSING_TOOL_MESSAGE) {
-          shell.run(command = makeMissingToolCommand())
+          shell.run(makeMissingToolCommand())
       }
   })
   ```
@@ -3638,14 +3638,14 @@
           branchBase = GitBranchBase(command),
           remote = GitRemote(command),
           commits = GitCommits(
-              command = command,
-              repository = repository,
-              fileSystem = fileSystem,
+              command,
+              repository,
+              fileSystem,
           ),
           worktrees = GitWorktrees(
-              command = command,
-              repository = repository,
-              fileSystem = fileSystem,
+              command,
+              repository,
+              fileSystem,
           ),
       )
   }

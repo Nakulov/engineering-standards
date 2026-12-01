@@ -1,13 +1,11 @@
 package io.github.nakulov.standards.task.github
 
-fun makePullUrl(): String {
-    return "https://github.com/owner/repo/pull/32"
-}
+const val PULL_URL = "https://github.com/owner/repo/pull/32"
+const val PR_LINK_JQ = ".body | split(\"\\n\") | map(sub(\"\\r$\"; \"\")) | " +
+    "map(select(test(\"^(Closes|Part of) #[0-9]+$\"))) | .[0] // \"\""
 
 /** `gh pr create` перед ссылкой может напечатать служебные строки. */
-fun makeCreateOutput(): String {
-    return "Warning: 1 uncommitted change\nhttps://github.com/owner/repo/pull/32"
-}
+const val CREATE_OUTPUT = "Warning: 1 uncommitted change\nhttps://github.com/owner/repo/pull/32"
 
 fun makeCreateDraftArgs(): List<String> {
     return listOf(
@@ -33,8 +31,10 @@ fun makePrEditArgs(): List<String> {
     return listOf("pr", "edit", "task/13-x", "--title", "Заголовок", "--body", "Тело")
 }
 
+fun makeReadyArgs(): List<String> {
+    return listOf("pr", "ready", "task/13-x")
+}
+
 fun makeLinkArgs(): List<String> {
-    val jq = ".body | split(\"\\n\") | map(sub(\"\\r$\"; \"\")) | " +
-        "map(select(test(\"^(Closes|Part of) #[0-9]+$\"))) | .[0] // \"\""
-    return listOf("pr", "view", "task/13-x", "--json", "body", "--jq", jq)
+    return listOf("pr", "view", "task/13-x", "--json", "body", "--jq", PR_LINK_JQ)
 }
