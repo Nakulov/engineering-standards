@@ -119,7 +119,7 @@
   - [x] Задача 6: README и CI вызывают задачи `:app`
   - [x] Приёмка
 - PR 3: устройство модулей описано и сверяется
-  - [ ] Задача 7: Модуль `:repo-checks` собирается
+  - [x] Задача 7: Модуль `:repo-checks` собирается
   - [ ] Задача 8: Функция сверки таблицы модулей со сборкой
   - [ ] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
   - [ ] Задача 10: Строка BANK-9 в оглавлении банка
@@ -499,11 +499,11 @@
 
 Тест: не применим — модуль без кода; проверка — `check` модуля.
 
-- [ ] 1. `modules.settings.gradle.kts` — после `includeModule(name = "app")`:
+- [x] 1. `modules.settings.gradle.kts` — после `includeModule(name = "app")`:
   ```kotlin
   includeModule(name = "repo-checks")
   ```
-- [ ] 2. Создать `scripts/repo-checks/build.gradle.kts`:
+- [x] 2. Создать `scripts/repo-checks/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -533,8 +533,8 @@
           .withPropertyName(/* propertyName = */ "repoFiles")
   }
   ```
-- [ ] 3. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — `modules.settings.gradle.kts` и сборка `:repo-checks`
+- [x] 3. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — `modules.settings.gradle.kts` и сборка `:repo-checks`
 
 ### Задача 8: Функция сверки таблицы модулей со сборкой
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrors.kt` — ошибки таблицы против сборки

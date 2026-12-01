@@ -10,3 +10,4 @@ fun includeModule(name: String) {
 includeModule(name = "core")
 includeModule(name = "adapters")
 includeModule(name = "app")
+includeModule(name = "repo-checks")
