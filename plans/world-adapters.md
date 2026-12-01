@@ -171,7 +171,7 @@
 - PR 9: скачивание и консоль в `:adapters`
   - [x] Задача 19: `Download`, `UrlDownload` в `:adapters`
   - [x] Задача 20: `Console`, `SystemConsole` в `:adapters`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 10: запрет обхода адаптеров
   - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
   - [ ] Задача 22: подавления в точке входа, паузе и данных спеки процессов
@@ -3868,9 +3868,9 @@
 - [x] 6. Коммит
 
 ### Приёмка
-- [ ] В `:scripts` нет переносимых классов: `ls scripts/src/main/kotlin/io/github/nakulov/standards/task/{shell,github/GitHub.kt,board,install/UrlDownload.kt,cli/Console.kt}` — «No such file» для всех, кроме `github/` (остаются `IssueParts`, `IssueTemplate`, `PrBody`, `StageBody`)
-- [ ] Крайние случаи: 404 — `null`, сбой сети — `TaskError.Failure` с подсказкой — в спеке
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] В `:scripts` нет переносимых классов: `ls scripts/src/main/kotlin/io/github/nakulov/standards/task/{shell,github/GitHub.kt,board,install/UrlDownload.kt,cli/Console.kt}` — «No such file» для всех, кроме `github/` (остаются `IssueParts`, `IssueTemplate`, `PrBody`, `StageBody`)
+- [x] Крайние случаи: 404 — `null`, сбой сети — `TaskError.Failure` с подсказкой — в спеке
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 10: запрет обхода адаптеров
 **Объём:** `scripts/detekt.yml`, конфиг detekt у `:core`, `:adapters`, `:app`, подавления в `Main.kt`, `ThreadPause` и `ProcessShellSpecData`, бейзлайн `:scripts`, порог `:adapters`, `ARCHITECTURE.md`; ≈ 9 файлов
