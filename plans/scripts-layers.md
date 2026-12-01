@@ -117,7 +117,7 @@
   - [x] Задача 4: Установка и публикация `task` — из `:app`
   - [x] Задача 5: Подсказки установки называют `:app:installDist`
   - [x] Задача 6: README и CI вызывают задачи `:app`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: устройство модулей описано и сверяется
   - [ ] Задача 7: Модуль `:repo-checks` собирается
   - [ ] Задача 8: Функция сверки таблицы модулей со сборкой
@@ -486,9 +486,9 @@
 - [x] 5. Коммит — README и CI
 
 ### Приёмка
-- [ ] `task` ставится из `:app`: архив `:app:distZip` содержит `bin/task`, `lib/scripts.jar`, `templates/`, `VERSION`
-- [ ] Крайние случаи: корень установки — `findPluginRoot` от jar класса `Task` в `lib/` установки (`unzip -l` — `lib/scripts.jar`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `task` ставится из `:app`: архив `:app:distZip` содержит `bin/task`, `lib/scripts.jar`, `templates/`, `VERSION`
+- [x] Крайние случаи: корень установки — `findPluginRoot` от jar класса `Task` в `lib/` установки (`unzip -l` — `lib/scripts.jar`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: устройство модулей описано и сверяется
 **Объём:** `modules.settings.gradle.kts`, `scripts/repo-checks/build.gradle.kts`, `RepoRoot.kt`, `FindArchitectureErrors.kt`, `FindArchitectureErrorsSpec.kt`, `FindArchitectureErrorsSpecData.kt`, `FindRepoArchitectureErrors.kt`, `scripts/ARCHITECTURE.md`, `docs/README.md` — описание модулей и его сверка; ≈ 9 файлов
