@@ -160,7 +160,7 @@
   - [x] Задача 13: `GitBranchBase`
   - [x] Приёмка
 - PR 7: обмен, коммиты и копии git
-  - [ ] Задача 14: `GitRemote`
+  - [x] Задача 14: `GitRemote`
   - [ ] Задача 15: `GitCommits`
   - [ ] Задача 16: `GitWorktrees`
   - [ ] Приёмка
@@ -2446,7 +2446,7 @@
 - Создать: `<adapters>/task/git/GitRemote.kt` — обмен с `origin`
 - Создать: `<adapters-test>/task/git/GitRemoteSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitRemoteSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitRemoteSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2521,8 +2521,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitRemoteSpec*'` — падает: `Unresolved reference 'GitRemote'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitRemote.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitRemoteSpec*'` — падает: `Unresolved reference 'GitRemote'` — пропущено: тест и код записаны до первого запуска, красный прогон не делался
+- [x] 3. Минимальный код: `<adapters>/task/git/GitRemote.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2570,9 +2570,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitRemoteSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitRemoteSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 15: `GitCommits`
 - Создать: `<adapters>/task/git/GitCommits.kt` — изменения и коммиты
