@@ -14,6 +14,7 @@
 | BANK-6 | пишешь или правишь код Python (`*.py`) — в плане или в файлах | [code-style/python/README.md](code-style/python/README.md), затем файлы из его таблицы |
 | BANK-7 | пишешь или правишь тест Python (`tests/`) | BANK-6 и ещё [testing/python/README.md](testing/python/README.md) |
 | BANK-8 | пишешь или правишь JSON, формат которого задаёт проект (`*.json`, `*.schema.json`), — в плане или в файлах | [code-style/json/README.md](code-style/json/README.md), затем файлы из его таблицы |
+| BANK-9 | пишешь или правишь код в `scripts/` — в плане или в файлах | [../scripts/ARCHITECTURE.md](../scripts/ARCHITECTURE.md), затем BANK-1 / BANK-2 |
 
 Строки для твоей работы нет — банка для неё нет: работай по образцам существующего кода, правил не придумывай.
 

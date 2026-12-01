@@ -122,7 +122,7 @@
   - [x] Задача 7: Модуль `:repo-checks` собирается
   - [x] Задача 8: Функция сверки таблицы модулей со сборкой
   - [x] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
-  - [ ] Задача 10: Строка BANK-9 в оглавлении банка
+  - [x] Задача 10: Строка BANK-9 в оглавлении банка
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -930,12 +930,12 @@
 
 Тест: проверка формата — `BankIndexSpec` (`:scripts`) ловит битую ссылку оглавления.
 
-- [ ] 1. `docs/README.md` — после строки BANK-8:
+- [x] 1. `docs/README.md` — после строки BANK-8:
   ```markdown
   | BANK-9 | пишешь или правишь код в `scripts/` — в плане или в файлах | [../scripts/ARCHITECTURE.md](../scripts/ARCHITECTURE.md), затем BANK-1 / BANK-2 |
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL`; падение `битая ссылка: ../scripts/ARCHITECTURE.md` — неверный путь ссылки
-- [ ] 3. Коммит — строка BANK-9
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL`; падение `битая ссылка: ../scripts/ARCHITECTURE.md` — неверный путь ссылки
+- [x] 3. Коммит — строка BANK-9
 
 ### Приёмка
 - [ ] Устройство модулей описано и сверяется: `FindArchitectureErrorsSpec` зелёный, 8 случаев
