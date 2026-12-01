@@ -175,7 +175,7 @@
 - PR 10: запрет обхода адаптеров
   - [x] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
   - [x] Задача 22: подавления в точке входа, паузе и данных спеки процессов
-  - [ ] Задача 23: бейзлайн `:scripts` без перенесённых файлов
+  - [x] Задача 23: бейзлайн `:scripts` без перенесённых файлов
   - [ ] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
   - [ ] Приёмка
 
@@ -4022,12 +4022,12 @@
 ### Задача 23: бейзлайн `:scripts` без перенесённых файлов
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — бейзлайн не код; проверка — detekt `:scripts` и дифф бейзлайна только с удалениями
-- [ ] 2. —
-- [ ] 3. Код: удалить строки находок файлов, которых в `:scripts` больше нет или которые переписаны: в `detekt-baseline-main.xml` — `Board.kt`, `GitHub.kt`, `Issues.kt`, `ProcessShell.kt` и все `Git.kt`, кроме `TooManyFunctions:Git.kt:Git` (фасад — 44 функции); в `detekt-baseline-test.xml` — `BoardSpec`, `BoardSpecData`, `GitHubSpec`, `GitHubSpecData`, `GitSpecData`, `IssuesSpec`, `IssuesSpecData`, `ProcessShellSpecData`, `PullRequestsSpec`, `PullRequestsSpecData` и строки `GitSpec`, кроме `LargeClass:GitSpec.kt` — если `GitSpec.kt` больше 250 строк (`wc -l`), иначе и её
-- [ ] 4. Запустить `./gradlew :scripts:detektMain :scripts:detektTest` — `BUILD SUCCESSFUL`; удалил лишнее — падение называет находку: вернуть её строку
-- [ ] 5. Запустить `git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` — пусто (только удаления); `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 1. Тест: не применим — бейзлайн не код; проверка — detekt `:scripts` и дифф бейзлайна только с удалениями
+- [x] 2. —
+- [x] 3. Код: удалить строки находок файлов, которых в `:scripts` больше нет или которые переписаны: в `detekt-baseline-main.xml` — `Board.kt`, `GitHub.kt`, `Issues.kt`, `ProcessShell.kt` и все `Git.kt`, кроме `TooManyFunctions:Git.kt:Git` (фасад — 44 функции); в `detekt-baseline-test.xml` — `BoardSpec`, `BoardSpecData`, `GitHubSpec`, `GitHubSpecData`, `GitSpecData`, `IssuesSpec`, `IssuesSpecData`, `ProcessShellSpecData`, `PullRequestsSpec`, `PullRequestsSpecData` и строки `GitSpec`, кроме `LargeClass:GitSpec.kt` — если `GitSpec.kt` больше 250 строк (`wc -l`), иначе и её
+- [x] 4. Запустить `./gradlew :scripts:detektMain :scripts:detektTest` — `BUILD SUCCESSFUL`; удалил лишнее — падение называет находку: вернуть её строку
+- [x] 5. Запустить `git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` — пусто (только удаления); `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
 - Изменить: `scripts/adapters/build.gradle.kts` — порог по замеру
