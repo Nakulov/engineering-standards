@@ -148,7 +148,7 @@
   - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
   - [x] Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
-  - [ ] Задача 8: `PullRequests` в `:adapters`
+  - [x] Задача 8: `PullRequests` в `:adapters`
   - [ ] Приёмка
 - PR 5: доска в `:adapters`
   - [ ] Задача 9: `Board`, `BoardItem` в `:adapters`
@@ -1275,7 +1275,7 @@
 - Перенести: `<main>/task/github/PullRequests.kt` → `<adapters>/task/github/` — `PullRequest.kt` уже перенесён задачей 7
 - Перенести: `<test>/task/github/PullRequestsSpec.kt`, `PullRequestsSpecData.kt` → `<adapters-test>/task/github/`
 
-- [ ] 1. Падающий тест: `git mv` обеих спек; `PullRequestsSpecData.kt` — функции-константы `makePullUrl`, `makeCreateOutput` → константы:
+- [x] 1. Падающий тест: `git mv` обеих спек; `PullRequestsSpecData.kt` — функции-константы `makePullUrl`, `makeCreateOutput` → константы:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1381,8 +1381,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `Unresolved reference 'PullRequests'`
-- [ ] 3. Минимальный код: `git mv` `PullRequests.kt` в `<adapters>/task/github/`; `PullRequests.kt` — константа на верхний уровень файла (KT-CLASS-1), остальное без изменений:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `Unresolved reference 'PullRequests'`
+- [x] 3. Минимальный код: `git mv` `PullRequests.kt` в `<adapters>/task/github/`; `PullRequests.kt` — константа на верхний уровень файла (KT-CLASS-1), остальное без изменений:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1433,9 +1433,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] `Issues`, `PullRequests`, `IssueInfo`, `PullRequest` и данные их спек в `:adapters`; команды `:scripts` не менялись (`git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command` пуст)
