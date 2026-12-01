@@ -131,10 +131,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ошибка и окружение запуска в ядре
-  - [ ] Задача 1: `TaskError` в `:core`
-  - [ ] Задача 2: `Launch` в `:core`
-  - [ ] Задача 3: `readLaunch()` в точке входа
-  - [ ] Приёмка
+  - [x] Задача 1: `TaskError` в `:core`
+  - [x] Задача 2: `Launch` в `:core`
+  - [x] Задача 3: `readLaunch()` в точке входа
+  - [x] Приёмка
 - PR 2: процессы в `:adapters`
   - [ ] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
   - [ ] Приёмка
@@ -189,7 +189,7 @@
 - Изменить: `scripts/ARCHITECTURE.md:14` — у `:scripts` модуль `:core`
 - Создать: `<core-test>/task/cli/TaskErrorSpec.kt` — коды выхода
 
-- [ ] 1. Падающий тест: `scripts/core/build.gradle.kts` — блок `dependencies` после `plugins`:
+- [x] 1. Падающий тест: `scripts/core/build.gradle.kts` — блок `dependencies` после `plugins`:
   ```kotlin
   dependencies {
       testImplementation(libs.jimfs)
@@ -222,8 +222,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*'` — падает: `Unresolved reference 'TaskError'`
-- [ ] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt` — содержимое не меняется. `scripts/build.gradle.kts` — первой строкой блока `dependencies`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*'` — падает: `Unresolved reference 'TaskError'`
+- [x] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt` — содержимое не меняется. `scripts/build.gradle.kts` — первой строкой блока `dependencies`:
   ```kotlin
       // Код, перенесённый по слоям: :scripts пользуется им, пока сам не уйдёт.
       implementation(projects.core)
@@ -232,15 +232,15 @@
   ```
   | `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core` | — |
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*' :scripts:test :repo-checks:test` — зелёный (`FindArchitectureErrorsSpec` сверил строку `:scripts`)
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`; порог `:core` 100, `:scripts` 97 держится (не держится — ⚠️ стоп, к пользователю: порог не снижаем)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*' :scripts:test :repo-checks:test` — зелёный (`FindArchitectureErrorsSpec` сверил строку `:scripts`)
+- [x] 5. Запустить `./gradlew :core:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`; порог `:core` 100, `:scripts` 97 держится (не держится — ⚠️ стоп, к пользователю: порог не снижаем)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `Launch` в `:core`
 - Создать: `<core>/task/cli/Launch.kt` — окружение запуска
 - Создать: `<core-test>/task/cli/LaunchSpec.kt`, `LaunchSpecData.kt` — папка черновиков
 
-- [ ] 1. Падающий тест: `<core-test>/task/cli/LaunchSpecData.kt`:
+- [x] 1. Падающий тест: `<core-test>/task/cli/LaunchSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -279,8 +279,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — падает: `Unresolved reference 'Launch'`
-- [ ] 3. Минимальный код: `<core>/task/cli/Launch.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — падает: `Unresolved reference 'Launch'`
+- [x] 3. Минимальный код: `<core>/task/cli/Launch.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -307,16 +307,16 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, порог 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, порог 100
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: `readLaunch()` в точке входа
 - Изменить: `<app>/task/cli/Main.kt:53–247` — окружение из `Launch`, без `File(…)`, `FileSystems`, `System.*` вне `readLaunch()`
 
-- [ ] 1. Тест: не применим — точка входа исключена из покрытия (`scripts/app/build.gradle.kts`, KT-TEST-7), проверяется запуском установленного `task`; проверка — сборка `:app`
-- [ ] 2. —
-- [ ] 3. Код: `Main.kt` — импорты: убрать `java.io.File` нельзя — тип `File` остаётся у `Invocation.directory`; убрать `java.nio.file.FileSystems`; добавить `java.nio.file.Path`, `kotlin.io.path.readText`. Константы — добавить к `:44–47`:
+- [x] 1. Тест: не применим — точка входа исключена из покрытия (`scripts/app/build.gradle.kts`, KT-TEST-7), проверяется запуском установленного `task`; проверка — сборка `:app`
+- [x] 2. —
+- [x] 3. Код: `Main.kt` — импорты: убрать `java.io.File` нельзя — тип `File` остаётся у `Invocation.directory`; убрать `java.nio.file.FileSystems`; добавить `java.nio.file.Path`, `kotlin.io.path.readText`. Константы — добавить к `:44–47`:
   ```kotlin
   private const val STAGE = "templates/github/stage.md"
   private const val DEBUG_ON = "1"
@@ -438,17 +438,25 @@
       )
   }
   ```
-  `makeCommands` — сигнатура и шаблон этапа вместо `:147` и `:161`:
+  `makeCommands` — сигнатура вместо `:147`, строка `:161` удаляется, строки `:170` и `:184`:
   ```kotlin
   private fun makeCommands(launch: Launch, directory: File): Map<String, Command> {
   ```
   ```kotlin
-      val stageTemplate = launch.pluginRoot
+          "stage" to makeStageCommand(gitHub, launch.pluginRoot),
+  ```
+  ```kotlin
+          "update" to makeUpdateCommand(shell, launch.home),
+  ```
+  Шаблон этапа — в своей функции: `.resolve(STAGE)` и `.toFile()` в `makeCommands` удлинили бы её до 42 строк (KT-FUN-7, detekt `LongMethod`, предел 40). `makeStageCommand` и `makeUpdateCommand` вместо `:239–247`:
+  ```kotlin
+  private fun makeStageCommand(gitHub: GitHub, pluginRoot: Path): StageCommand {
+      val template = pluginRoot
           .resolve(STAGE)
           .toFile()
-  ```
-  и строка `:184` — `"update" to makeUpdateCommand(shell, launch.home),`. `makeUpdateCommand` вместо `:239–247`:
-  ```kotlin
+      return StageCommand(gitHub, template)
+  }
+
   private fun makeUpdateCommand(shell: Shell, home: Path): UpdateCommand {
       return UpdateCommand(
           installation = TaskInstallation(home.resolve(TaskInstallation.DIRECTORY)),
@@ -457,14 +465,14 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», код 2 (окружение прочитано, `-C` разобран)
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», код 2 (окружение прочитано, `-C` разобран)
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] `TaskError` и `Launch` в `:core`, `Main.kt` читает окружение только в `readLaunch()` (`grep -n "System\." scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — только строки `readLaunch`)
-- [ ] Крайние случаи: `-C` с относительной папкой — `task -C scripts ...` из корня работает как раньше
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `TaskError` и `Launch` в `:core`, `Main.kt` читает окружение только в `readLaunch()` (`grep -n "System\." scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — только строки `readLaunch`)
+- [x] Крайние случаи: `-C` с относительной папкой — `task -C scripts ...` из корня работает как раньше
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: процессы в `:adapters`
 **Объём:** `Shell`, `ShellResult`, `ProcessShell` в `:adapters`, удаление `ProcessShellSpec`, `:scripts` → `:adapters`; ≈ 8 файлов
