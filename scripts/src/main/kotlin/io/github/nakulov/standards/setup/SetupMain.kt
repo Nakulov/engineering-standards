@@ -6,6 +6,7 @@ import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
+import java.nio.file.FileSystems
 import kotlin.system.exitProcess
 
 private const val LABELS = "templates/github/labels.yml"
@@ -19,7 +20,14 @@ private const val GITIGNORE = "templates/project/gitignore"
  * существующую `dev`; последним — `~/.local/bin/task`: шаг машины, не репозитория (#43).
  */
 fun main(args: Array<String>) {
-    val directory = File(System.getProperty(/* key = */ "user.dir"))
+    exitProcess(runSetup(File(System.getProperty(/* key = */ "user.dir")), args.toList()))
+}
+
+/**
+ * `setup` в папке [directory]: отдельной точкой входа (`scripts/setup`) или подкомандой `task setup` — тогда папка
+ * из `-C`. Результат — код выхода.
+ */
+fun runSetup(directory: File, args: List<String>): Int {
     val shell = ProcessShell(directory)
     val gitHub = GitHub(shell, pause = { millis: Long -> Thread.sleep(millis) })
     val location = Setup::class.java
@@ -39,7 +47,7 @@ fun main(args: Array<String>) {
         console = SystemConsole,
         debug = System.getenv(/* name = */ "TASK_DEBUG") == "1",
     )
-    exitProcess(setup.run(args.toList()))
+    return setup.run(args)
 }
 
 private fun makeSteps(
@@ -68,10 +76,11 @@ private fun makeSteps(
         Rulesets(gitHub = gitHub, scratch = scratch),
         Labels(gitHub = gitHub, standard = labels),
         BoardSetup(gitHub = gitHub, template = board, scratch = scratch),
-        TaskWrapper(
-            home = File(System.getProperty(/* key = */ "user.home")),
-            pluginRoot = pluginRoot,
-            path = System.getenv(/* name = */ "PATH").orEmpty(),
+        TaskLink(
+            home = FileSystems.getDefault()
+                .getPath(System.getProperty(/* key = */ "user.home")),
+            path = System.getenv(/* name = */ "PATH")
+                .orEmpty(),
         ),
     )
 }
