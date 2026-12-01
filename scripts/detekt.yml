@@ -1,0 +1,33 @@
+# Внешний мир — только в :adapters и точке входа: файлы — FileSystem из конструктора, окружение — Launch, пауза — Pause.
+# Поверх конфига стандарта (detekt.config.from): detekt берёт список methods из этого файла целиком, поэтому запреты
+# стандарта (KT-FMT-7, KT-DOC-6) повторены — при их правке в standards/detekt.yml поправить и здесь.
+style:
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: 'KT-FMT-7: with запрещён — обращайтесь к получателю по имени.'
+        value: 'kotlin.with'
+      - reason: 'KT-FMT-7: also запрещён — отдельная строка с именованной переменной.'
+        value: 'kotlin.also'
+      - reason: 'KT-FMT-7: run запрещён — блок кода обычной функцией или локальной переменной.'
+        value: 'kotlin.run'
+      - reason: 'KT-FMT-7: apply запрещён — настройка через параметры конструктора или именованную переменную.'
+        value: 'kotlin.apply'
+      - reason: 'KT-DOC-6: заглушка TODO() запрещена — допишите код или заведите задачу.'
+        value: 'kotlin.TODO'
+      - reason: 'Файл — через FileSystem из конструктора адаптера, не java.io.File.'
+        value: 'java.io.File.<init>'
+      - reason: 'Путь — от FileSystem из конструктора адаптера, не от файловой системы по умолчанию.'
+        value: 'java.nio.file.Path.of'
+      - reason: 'Путь — от FileSystem из конструктора адаптера, не от файловой системы по умолчанию.'
+        value: 'java.nio.file.Paths.get'
+      - reason: 'Файловая система — из конструктора адаптера; по умолчанию её берёт только точка входа.'
+        value: 'java.nio.file.FileSystems.getDefault'
+      - reason: 'Путь — от FileSystem из конструктора адаптера, не от файловой системы по умолчанию.'
+        value: 'kotlin.io.path.Path'
+      - reason: 'Окружение — из Launch: его читает только точка входа.'
+        value: 'java.lang.System.getenv'
+      - reason: 'Окружение — из Launch: его читает только точка входа.'
+        value: 'java.lang.System.getProperty'
+      - reason: 'Пауза — через Pause: в тестах подменяется и не ждёт.'
+        value: 'java.lang.Thread.sleep'

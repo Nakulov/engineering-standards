@@ -93,6 +93,7 @@ fun main(args: Array<String>) {
 }
 
 // Точка входа — единственное место, где программа читает окружение JVM: дальше она видит только Launch.
+@Suppress("ForbiddenMethodCall")
 private fun readLaunch(): Launch {
     val jar = Task::class.java
         .protectionDomain

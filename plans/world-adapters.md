@@ -173,8 +173,8 @@
   - [x] Задача 20: `Console`, `SystemConsole` в `:adapters`
   - [x] Приёмка
 - PR 10: запрет обхода адаптеров
-  - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
-  - [ ] Задача 22: подавления в точке входа, паузе и данных спеки процессов
+  - [x] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
+  - [x] Задача 22: подавления в точке входа, паузе и данных спеки процессов
   - [ ] Задача 23: бейзлайн `:scripts` без перенесённых файлов
   - [ ] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
   - [ ] Приёмка
@@ -3879,7 +3879,7 @@
 - Создать: `scripts/detekt.yml`
 - Изменить: `scripts/core/build.gradle.kts`, `scripts/adapters/build.gradle.kts`, `scripts/app/build.gradle.kts`
 
-- [ ] 1. Падающий тест: проверка формата — временный файл `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/Probe.kt` (в коммит не идёт):
+- [x] 1. Падающий тест: проверка формата — временный файл `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/Probe.kt` (в коммит не идёт):
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3899,8 +3899,8 @@
           value: 'java.io.File.<init>'
   ```
   и в `scripts/core/build.gradle.kts` после `dependencies` — блок подключения из шага 3.
-- [ ] 2. Запустить `./gradlew :core:detektMain` — падает: `ForbiddenMethodCall` в `Probe.kt` (`java.io.File.<init>`) — конфиг модуля перекрывает список `methods` стандарта. Не падает (`BUILD SUCCESSFUL`) — список берётся из конфига стандарта, `config.from` модуля его не перекрывает: ⚠️ стоп, к пользователю — порядок конфигов задаёт плагин стандарта, его правка — отдельное решение
-- [ ] 3. Минимальный код: `scripts/detekt.yml` целиком:
+- [x] 2. Запустить `./gradlew :core:detektMain` — падает: `ForbiddenMethodCall` в `Probe.kt` (`java.io.File.<init>`) — конфиг модуля перекрывает список `methods` стандарта. Не падает (`BUILD SUCCESSFUL`) — список берётся из конфига стандарта, `config.from` модуля его не перекрывает: ⚠️ стоп, к пользователю — порядок конфигов задаёт плагин стандарта, его правка — отдельное решение
+- [x] 3. Минимальный код: `scripts/detekt.yml` целиком:
   ```yaml
   # Внешний мир — только в :adapters и точке входа: файлы — FileSystem из конструктора, окружение — Launch, пауза — Pause.
   # Поверх конфига стандарта (detekt.config.from): detekt берёт список methods из этого файла целиком, поэтому запреты
@@ -3943,18 +3943,18 @@
       config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
   }
   ```
-- [ ] 4. В `Probe.kt` заменить тело на `return listOf("x").also { }` (тип результата — `List<String>`, импорт `File` убрать) — `./gradlew :core:detektMain` падает `ForbiddenMethodCall` (`kotlin.also`): повторённые запреты стандарта на месте. Удалить `Probe.kt`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` (`check` запускает `detektMain` и `detektTest`) — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`), `ThreadPause.kt` и `ProcessShellSpecData.kt` (`makeWorkDirectory`, `detektTest` `:adapters`) — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
-- [ ] 6. Коммит — вместе с задачей 22 (сборка без неё красная): шаг 6 задачи 22
+- [x] 4. В `Probe.kt` заменить тело на `return listOf("x").also { }` (тип результата — `List<String>`, импорт `File` убрать) — `./gradlew :core:detektMain` падает `ForbiddenMethodCall` (`kotlin.also`): повторённые запреты стандарта на месте. Удалить `Probe.kt`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` (`check` запускает `detektMain` и `detektTest`) — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`), `ThreadPause.kt` и `ProcessShellSpecData.kt` (`makeWorkDirectory`, `detektTest` `:adapters`) — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
+- [x] 6. Коммит — вместе с задачей 22 (сборка без неё красная): шаг 6 задачи 22
 
 ### Задача 22: подавления в точке входа, паузе и данных спеки процессов
 - Изменить: `<app>/task/cli/Main.kt` — `@Suppress` на `readLaunch()`
 - Изменить: `<adapters>/task/pause/ThreadPause.kt` — `@Suppress` на `sleep`
 - Изменить: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — `@Suppress` на `makeWorkDirectory()`
 
-- [ ] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в трёх местах)
-- [ ] 2. —
-- [ ] 3. Код: `Main.kt` — над `readLaunch()` вместо комментария:
+- [x] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в трёх местах)
+- [x] 2. —
+- [x] 3. Код: `Main.kt` — над `readLaunch()` вместо комментария:
   ```kotlin
   // Точка входа — единственное место, где программа читает окружение JVM: дальше она видит только Launch.
   @Suppress("ForbiddenMethodCall")
@@ -4015,9 +4015,9 @@
       return listOf("no-such-tool", "--version")
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:detektMain :adapters:detektMain :adapters:detektTest :app:detektMain` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — задачи 21 и 22 вместе
+- [x] 4. Запустить `./gradlew :core:detektMain :adapters:detektMain :adapters:detektTest :app:detektMain` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — задачи 21 и 22 вместе
 
 ### Задача 23: бейзлайн `:scripts` без перенесённых файлов
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`

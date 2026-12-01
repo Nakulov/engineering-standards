@@ -5,6 +5,8 @@ import kotlin.io.path.Path
 
 const val MISSING_TOOL_MESSAGE = "не найдена команда no-such-tool — установите: brew install no-such-tool"
 
+// Процессу нужна настоящая папка на диске: ProcessBuilder не запускает процесс в папке Jimfs.
+@Suppress("ForbiddenMethodCall")
 fun makeWorkDirectory(): Path {
     return Path(System.getProperty(/* key = */ "java.io.tmpdir"))
 }
