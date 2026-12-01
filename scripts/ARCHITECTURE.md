@@ -11,7 +11,7 @@
 | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject` |
 | `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters`, `:scripts` | `libs.dagger`, `libs.dagger.compiler` |
 | `:repo-checks` | спеки содержимого репозитория: банк, скиллы, эта таблица | — | — |
-| `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core` | — |
+| `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core`, `:adapters` | — |
 
 «Модули» и «Библиотеки» — зависимости `implementation`, `api` и `ksp` из `build.gradle.kts` модуля; тестовые
 (`testImplementation`) не пишутся. Таблицу сверяет со сборкой `FindArchitectureErrorsSpec` (`:repo-checks`): модуль

@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.shell
 import io.github.nakulov.standards.task.cli.TaskError
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -11,16 +12,26 @@ import java.util.concurrent.CompletableFuture
 class ProcessShell(
     private val directory: File,
 ) : Shell {
+
     override fun run(command: List<String>): ShellResult {
         val program = command.first()
         val process = try {
-            ProcessBuilder(command).directory(directory).start()
+            ProcessBuilder(command).directory(directory)
+                .start()
         } catch (error: IOException) {
-            throw TaskError.Failure(message = "не найдена команда $program — установите: brew install $program")
+            throw TaskError.Failure(
+                message = "не найдена команда $program — установите: brew install $program",
+                cause = error,
+            )
         }
         // stderr читается параллельно: большой вывод в один поток не заблокирует процесс.
-        val err = CompletableFuture.supplyAsync { process.errorStream.bufferedReader().readText() }
-        val out = process.inputStream.bufferedReader().readText()
+        val err = CompletableFuture.supplyAsync { readText(process.errorStream) }
+        val out = readText(process.inputStream)
         return ShellResult(code = process.waitFor(), out = out, err = err.get())
+    }
+
+    private fun readText(stream: InputStream): String {
+        return stream.bufferedReader()
+            .readText()
     }
 }
