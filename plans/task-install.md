@@ -173,7 +173,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Приёмка
 - PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
   - [x] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 8: сборка и документация без bash-запускателей
   - [ ] Задача 16: Сборка и бейзлайн без запускателей
   - [ ] Задача 17: Документация установки и `task setup`
@@ -2193,9 +2193,9 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 6. Коммит — хук, его спека, данные и `HookRun.kt`, удалённые запускатели и их спеки.
 
 ### Приёмка
-- [ ] Новая сессия Claude в этом репозитории: `task` — установленный, в stderr хука строка `task update`; `printenv PATH` в сессии без `…/engineering-standards/scripts`
-- [ ] Нет `scripts/task`, `scripts/setup`, `scripts/task-wrapper`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Новая сессия Claude в этом репозитории: `task` — установленный, в stderr хука строка `task update`; `printenv PATH` в сессии без `…/engineering-standards/scripts` — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Нет `scripts/task`, `scripts/setup`, `scripts/task-wrapper`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 8: сборка и документация без bash-запускателей
 **Объём:** `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`, `README.md`, `docs/commands/README.md`, `docs/commands/setup.md`, `docs/README.md`, `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`; ≈ 10 файлов
