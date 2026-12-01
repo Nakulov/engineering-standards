@@ -170,7 +170,7 @@
   - [x] Приёмка
 - PR 9: скачивание и консоль в `:adapters`
   - [x] Задача 19: `Download`, `UrlDownload` в `:adapters`
-  - [ ] Задача 20: `Console`, `SystemConsole` в `:adapters`
+  - [x] Задача 20: `Console`, `SystemConsole` в `:adapters`
   - [ ] Приёмка
 - PR 10: запрет обхода адаптеров
   - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
@@ -3766,7 +3766,7 @@
 - Создать: `<adapters-test>/task/cli/SystemConsoleSpec.kt`, `SystemConsoleSpecData.kt`
 - Изменить: `<app>/task/cli/Main.kt` — `SystemConsole(out = System.out, err = System.err)`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/cli/SystemConsoleSpecData.kt` — повторяющиеся тексты — константы (KT-TEST-5, KT-CLASS-3); у `PrintStream` три аргумента, литерал — с `/* имя = */` (KT-FMT-11, KT-FUN-4):
+- [x] 1. Падающий тест: `<adapters-test>/task/cli/SystemConsoleSpecData.kt` — повторяющиеся тексты — константы (KT-TEST-5, KT-CLASS-3); у `PrintStream` три аргумента, литерал — с `/* имя = */` (KT-FMT-11, KT-FUN-4):
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3825,8 +3825,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — падает: `Unresolved reference 'SystemConsole'` (класс ещё в `:scripts`, `:adapters` его не видит)
-- [ ] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; `Console.kt` — пустая строка в начале тела (KT-FMT-3), `SystemConsole.kt` — класс на потоках вместо `object`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — падает: `Unresolved reference 'SystemConsole'` (класс ещё в `:scripts`, `:adapters` его не видит)
+- [x] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; `Console.kt` — пустая строка в начале тела (KT-FMT-3), `SystemConsole.kt` — класс на потоках вместо `object`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3863,9 +3863,9 @@
   }
   ```
   `<app>/task/cli/Main.kt` — `SystemConsole` → `SystemConsole(out = System.out, err = System.err)` в трёх местах (по содержимому, номера строк к задаче 20 сдвинуты): `SystemConsole.error(message)` в `main` → `SystemConsole(out = System.out, err = System.err).error(message)`; `console = SystemConsole,` в `main` (сборка `Task`) и в `runSetup` (сборка `Setup`) → `console = SystemConsole(out = System.out, err = System.err),`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — зелёный; `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin :app:compileKotlin` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — зелёный; `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin :app:compileKotlin` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] В `:scripts` нет переносимых классов: `ls scripts/src/main/kotlin/io/github/nakulov/standards/task/{shell,github/GitHub.kt,board,install/UrlDownload.kt,cli/Console.kt}` — «No such file» для всех, кроме `github/` (остаются `IssueParts`, `IssueTemplate`, `PrBody`, `StageBody`)
