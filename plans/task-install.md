@@ -177,7 +177,7 @@ PR 8 — сборка и документация без bash-запускате
 - PR 8: сборка и документация без bash-запускателей
   - [x] Задача 16: Сборка и бейзлайн без запускателей
   - [x] Задача 17: Документация установки и `task setup`
-  - [ ] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
+  - [x] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2337,7 +2337,7 @@ PR 8 — сборка и документация без bash-запускате
   }
   ```
   импорты `Main.kt`: `io.github.nakulov.standards.setup.BoardSetup`, `Environment`, `GitignoreBlock`, `InitialBranch`, `Labels`, `PluginSettings`, `PythonConfig`, `RepositorySettings`, `Rulesets`, `Setup`, `StandardFiles`, `TaskLink`, `findStandardRepository`; убрать `io.github.nakulov.standards.setup.runSetup`. Удалить `SetupMain.kt` (`git rm`). `scripts/build.gradle.kts` — в `kover … excludes` только `classes("io.github.nakulov.standards.task.cli.MainKt")`.
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, как в задаче 14; `grep -rn 'scripts/task\b\|scripts/setup\|TASK_PLUGIN_ROOT\|SetupMain' scripts hooks skills agents rules README.md docs/commands docs/README.md` — без строк.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, как в задаче 14; `git grep -n '(' -e 'scripts/task' -e 'scripts/setup' -e 'TASK_PLUGIN_ROOT' -e 'SetupMain' ')' --and --not -e 'scripts/task --help' -- scripts hooks skills agents rules README.md docs/commands docs/README.md` — без строк (`scripts/task --help` — произвольная строка проверки в тестовых данных команд, не запускатель).
 - [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
 - [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
 
