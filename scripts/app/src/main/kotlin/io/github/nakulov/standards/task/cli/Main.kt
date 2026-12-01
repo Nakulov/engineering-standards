@@ -69,7 +69,7 @@ fun main(args: Array<String>) {
     } catch (error: TaskError) {
         val message = error.message
             .orEmpty()
-        SystemConsole.error(message)
+        SystemConsole(out = System.out, err = System.err).error(message)
         exitProcess(error.exitCode)
     }
     // setup — подкоманда до таблицы команд: у неё свои коды выхода (--check — 1 при отклонениях), Task их не знает.
@@ -86,7 +86,7 @@ fun main(args: Array<String>) {
     }
     val task = Task(
         commands = makeCommands(launch, invocation.directory),
-        console = SystemConsole,
+        console = SystemConsole(out = System.out, err = System.err),
         debug = launch.debug,
     )
     exitProcess(task.run(invocation.args))
@@ -155,7 +155,7 @@ private fun runSetup(
             launch = launch,
             directory = directory,
         ),
-        console = SystemConsole,
+        console = SystemConsole(out = System.out, err = System.err),
         debug = launch.debug,
     )
     return setup.run(args)

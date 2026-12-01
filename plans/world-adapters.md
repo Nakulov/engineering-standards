@@ -169,9 +169,9 @@
   - [x] Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
   - [x] Приёмка
 - PR 9: скачивание и консоль в `:adapters`
-  - [ ] Задача 19: `Download`, `UrlDownload` в `:adapters`
-  - [ ] Задача 20: `Console`, `SystemConsole` в `:adapters`
-  - [ ] Приёмка
+  - [x] Задача 19: `Download`, `UrlDownload` в `:adapters`
+  - [x] Задача 20: `Console`, `SystemConsole` в `:adapters`
+  - [x] Приёмка
 - PR 10: запрет обхода адаптеров
   - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
   - [ ] Задача 22: подавления в точке входа, паузе и данных спеки процессов
@@ -3742,7 +3742,7 @@
 - Перенести: `<test>/task/install/UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt` → `<adapters-test>/task/install/`; `scripts/src/test/resources/download/sample.txt` → `scripts/adapters/src/test/resources/download/sample.txt`
 - Изменить: `<test>/task/install/UpdateCommandSpecData.kt` — своя `makeSampleBytes()`
 
-- [ ] 1. Падающий тест: перенос спеки и ресурса без изменений содержимого:
+- [x] 1. Падающий тест: перенос спеки и ресурса без изменений содержимого:
   ```
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpecData.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpecData.kt
@@ -3755,18 +3755,18 @@
       return "sample\n".toByteArray()
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`
-- [ ] 3. Минимальный код: `git mv` `Download.kt`, `UrlDownload.kt` в `<adapters>/task/install/` — содержимое не меняется (`UrlDownload` без `FileSystem` — с диском не работает).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*' :scripts:test --tests '*UpdateCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`
+- [x] 3. Минимальный код: `git mv` `Download.kt`, `UrlDownload.kt` в `<adapters>/task/install/` — содержимое не меняется (`UrlDownload` без `FileSystem` — с диском не работает).
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*' :scripts:test --tests '*UpdateCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 20: `Console`, `SystemConsole` в `:adapters`
 - Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`; `SystemConsole` — класс на `PrintStream` из конструктора
 - Создать: `<adapters-test>/task/cli/SystemConsoleSpec.kt`, `SystemConsoleSpecData.kt`
 - Изменить: `<app>/task/cli/Main.kt` — `SystemConsole(out = System.out, err = System.err)`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/cli/SystemConsoleSpecData.kt` — повторяющиеся тексты — константы (KT-TEST-5, KT-CLASS-3); у `PrintStream` три аргумента, литерал — с `/* имя = */` (KT-FMT-11, KT-FUN-4):
+- [x] 1. Падающий тест: `<adapters-test>/task/cli/SystemConsoleSpecData.kt` — повторяющиеся тексты — константы (KT-TEST-5, KT-CLASS-3); у `PrintStream` три аргумента, литерал — с `/* имя = */` (KT-FMT-11, KT-FUN-4):
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3825,8 +3825,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — падает: `Unresolved reference 'SystemConsole'` (класс ещё в `:scripts`, `:adapters` его не видит)
-- [ ] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; `Console.kt` — пустая строка в начале тела (KT-FMT-3), `SystemConsole.kt` — класс на потоках вместо `object`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — падает: `Unresolved reference 'SystemConsole'` (класс ещё в `:scripts`, `:adapters` его не видит)
+- [x] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; `Console.kt` — пустая строка в начале тела (KT-FMT-3), `SystemConsole.kt` — класс на потоках вместо `object`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3863,14 +3863,14 @@
   }
   ```
   `<app>/task/cli/Main.kt` — `SystemConsole` → `SystemConsole(out = System.out, err = System.err)` в трёх местах (по содержимому, номера строк к задаче 20 сдвинуты): `SystemConsole.error(message)` в `main` → `SystemConsole(out = System.out, err = System.err).error(message)`; `console = SystemConsole,` в `main` (сборка `Task`) и в `runSetup` (сборка `Setup`) → `console = SystemConsole(out = System.out, err = System.err),`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — зелёный; `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin :app:compileKotlin` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — зелёный; `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin :app:compileKotlin` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] В `:scripts` нет переносимых классов: `ls scripts/src/main/kotlin/io/github/nakulov/standards/task/{shell,github/GitHub.kt,board,install/UrlDownload.kt,cli/Console.kt}` — «No such file» для всех, кроме `github/` (остаются `IssueParts`, `IssueTemplate`, `PrBody`, `StageBody`)
-- [ ] Крайние случаи: 404 — `null`, сбой сети — `TaskError.Failure` с подсказкой — в спеке
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] В `:scripts` нет переносимых классов: `ls scripts/src/main/kotlin/io/github/nakulov/standards/task/{shell,github/GitHub.kt,board,install/UrlDownload.kt,cli/Console.kt}` — «No such file» для всех, кроме `github/` (остаются `IssueParts`, `IssueTemplate`, `PrBody`, `StageBody`)
+- [x] Крайние случаи: 404 — `null`, сбой сети — `TaskError.Failure` с подсказкой — в спеке
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 10: запрет обхода адаптеров
 **Объём:** `scripts/detekt.yml`, конфиг detekt у `:core`, `:adapters`, `:app`, подавления в `Main.kt`, `ThreadPause` и `ProcessShellSpecData`, бейзлайн `:scripts`, порог `:adapters`, `ARCHITECTURE.md`; ≈ 9 файлов
