@@ -20,7 +20,14 @@ private const val GITIGNORE = "templates/project/gitignore"
  * существующую `dev`; последним — `~/.local/bin/task`: шаг машины, не репозитория (#43).
  */
 fun main(args: Array<String>) {
-    val directory = File(System.getProperty(/* key = */ "user.dir"))
+    exitProcess(runSetup(File(System.getProperty(/* key = */ "user.dir")), args.toList()))
+}
+
+/**
+ * `setup` в папке [directory]: отдельной точкой входа (`scripts/setup`) или подкомандой `task setup` — тогда папка
+ * из `-C`. Результат — код выхода.
+ */
+fun runSetup(directory: File, args: List<String>): Int {
     val shell = ProcessShell(directory)
     val gitHub = GitHub(shell, pause = { millis: Long -> Thread.sleep(millis) })
     val location = Setup::class.java
@@ -40,7 +47,7 @@ fun main(args: Array<String>) {
         console = SystemConsole,
         debug = System.getenv(/* name = */ "TASK_DEBUG") == "1",
     )
-    exitProcess(setup.run(args.toList()))
+    return setup.run(args)
 }
 
 private fun makeSteps(

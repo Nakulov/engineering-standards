@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.cli
 
+import io.github.nakulov.standards.setup.runSetup
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.command.CheckRunner
 import io.github.nakulov.standards.task.command.CommitCommand
@@ -28,6 +29,8 @@ import java.io.File
 import java.nio.file.FileSystems
 import kotlin.system.exitProcess
 
+private const val SETUP = "setup"
+
 /**
  * Точка входа `task`. Шаблоны плагина — от корня из `TASK_PLUGIN_ROOT`, если он задан, иначе от папки установки
  * ([findPluginRoot]). Команды работают в текущей папке или в папке из `-C <папка>` ([WorkingDirectory]).
@@ -40,6 +43,12 @@ fun main(args: Array<String>) {
             .orEmpty()
         SystemConsole.error(message)
         exitProcess(error.exitCode)
+    }
+    // setup — подкоманда до таблицы команд: у неё свои коды выхода (--check — 1 при отклонениях), Task их не знает.
+    val command = invocation.args
+        .firstOrNull()
+    if (command == SETUP) {
+        exitProcess(runSetup(invocation.directory, invocation.args.drop(n = 1)))
     }
     val location = Task::class.java
         .protectionDomain

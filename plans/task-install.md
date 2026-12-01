@@ -169,7 +169,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Приёмка
 - PR 6: task setup ставит ссылку ~/.local/bin/task
   - [x] Задача 13: Шаг ссылки `TaskLink`
-  - [ ] Задача 14: `task setup`
+  - [x] Задача 14: `task setup`
   - [ ] Приёмка
 - PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
   - [ ] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
@@ -1972,9 +1972,9 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `runSetup(directory, args)` для `task setup`
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — подкоманда `setup` до таблицы команд
 
-- [ ] 1. Тест: не применим — точки входа исключены из Kover; поведение шагов — их спеки. Проверка — установленный `task setup --check` (шаг 4).
-- [ ] 2. Запустить `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` — падает: `неизвестная команда setup — см. task --help`.
-- [ ] 3. Код. `SetupMain.kt` — `main` и новая функция:
+- [x] 1. Тест: не применим — точки входа исключены из Kover; поведение шагов — их спеки. Проверка — установленный `task setup --check` (шаг 4).
+- [x] 2. Запустить `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` — падает: `неизвестная команда setup — см. task --help`.
+- [x] 3. Код. `SetupMain.kt` — `main` и новая функция:
   ```kotlin
   fun main(args: Array<String>) {
       exitProcess(runSetup(File(System.getProperty(/* key = */ "user.dir")), args.toList()))
@@ -2017,9 +2017,9 @@ PR 8 — сборка и документация без bash-запускате
       }
   ```
   константа над `main`: `private const val SETUP = "setup"`.
-- [ ] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, среди них `.claude/settings.json: репозиторий стандарта — …` и `~/.local/bin/task: …`; `~/.local/share/engineering-standards/task/bin/task -C <другой проект> setup --check` — строки для другого проекта.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `SetupMain.kt`, `Main.kt`.
+- [x] 4. Запустить `./gradlew :scripts:installDist` — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, среди них `.claude/settings.json: репозиторий стандарта — …` и `~/.local/bin/task: …`; `~/.local/share/engineering-standards/task/bin/task -C <другой проект> setup --check` — строки для другого проекта.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `SetupMain.kt`, `Main.kt`.
 
 ### Приёмка
 - [ ] `task setup` ставит ссылку `~/.local/bin/task` на установку; обёртку прошлых версий заменяет; чужой `task` не трогает
