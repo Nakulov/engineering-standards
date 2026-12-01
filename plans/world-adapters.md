@@ -134,7 +134,7 @@
   - [x] Задача 1: `TaskError` в `:core`
   - [x] Задача 2: `Launch` в `:core`
   - [x] Задача 3: `readLaunch()` в точке входа
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: процессы в `:adapters`
   - [ ] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
   - [ ] Приёмка
@@ -470,9 +470,9 @@
 - [x] 6. Коммит
 
 ### Приёмка
-- [ ] `TaskError` и `Launch` в `:core`, `Main.kt` читает окружение только в `readLaunch()` (`grep -n "System\." scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — только строки `readLaunch`)
-- [ ] Крайние случаи: `-C` с относительной папкой — `task -C scripts ...` из корня работает как раньше
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `TaskError` и `Launch` в `:core`, `Main.kt` читает окружение только в `readLaunch()` (`grep -n "System\." scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — только строки `readLaunch`)
+- [x] Крайние случаи: `-C` с относительной папкой — `task -C scripts ...` из корня работает как раньше
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: процессы в `:adapters`
 **Объём:** `Shell`, `ShellResult`, `ProcessShell` в `:adapters`, удаление `ProcessShellSpec`, `:scripts` → `:adapters`; ≈ 8 файлов
