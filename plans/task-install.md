@@ -2264,7 +2264,7 @@ PR 8 — сборка и документация без bash-запускате
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt`
 - Изменить: `scripts/build.gradle.kts` — исключение Kover только `MainKt`
 
-- [ ] 1. Падающий тест — `PluginRootSpec.kt` целиком:
+- [x] 1. Падающий тест — `PluginRootSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2277,8 +2277,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `No value passed for parameter 'environment'`.
-- [ ] 3. Код — `PluginRoot.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — падает: `No value passed for parameter 'environment'`.
+- [x] 3. Код — `PluginRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2338,8 +2338,8 @@ PR 8 — сборка и документация без bash-запускате
   ```
   импорты `Main.kt`: `io.github.nakulov.standards.setup.BoardSetup`, `Environment`, `GitignoreBlock`, `InitialBranch`, `Labels`, `PluginSettings`, `PythonConfig`, `RepositorySettings`, `Rulesets`, `Setup`, `StandardFiles`, `TaskLink`, `findStandardRepository`; убрать `io.github.nakulov.standards.setup.runSetup`. Удалить `SetupMain.kt` (`git rm`). `scripts/build.gradle.kts` — в `kover … excludes` только `classes("io.github.nakulov.standards.task.cli.MainKt")`.
 - [ ] 4. Запустить `./gradlew :scripts:test --tests '*PluginRootSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :scripts:installDist` и `~/.local/share/engineering-standards/task/bin/task setup --check` в корне этого репозитория — строки шагов, как в задаче 14; `grep -rn 'scripts/task\b\|scripts/setup\|TASK_PLUGIN_ROOT\|SetupMain' scripts hooks skills agents rules README.md docs/commands docs/README.md` — без строк.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
-- [ ] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (порог покрытия 97: `runSetup` и `makeSteps` — в исключённом `MainKt`, как прежде в `SetupMainKt`).
+- [x] 6. Коммит — `PluginRoot.kt`, `PluginRootSpec.kt`, `Main.kt`, удаление `SetupMain.kt`, `scripts/build.gradle.kts`.
 
 ### Приёмка
 - [ ] Сборка без ограничения языка 2.2; бейзлайн без строк удалённых файлов

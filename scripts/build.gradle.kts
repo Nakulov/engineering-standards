@@ -84,7 +84,7 @@ kover {
     reports {
         filters {
             excludes {
-                classes("io.github.nakulov.standards.task.cli.MainKt", "io.github.nakulov.standards.setup.SetupMainKt")
+                classes("io.github.nakulov.standards.task.cli.MainKt")
             }
         }
     }
