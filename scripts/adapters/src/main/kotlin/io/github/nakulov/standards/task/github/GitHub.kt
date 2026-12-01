@@ -1,22 +1,32 @@
 package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
+import io.github.nakulov.standards.task.pause.Pause
 import io.github.nakulov.standards.task.shell.Shell
 
+private const val GH = "gh"
+private const val RETRY_PAUSE_MS = 1000L
+private const val PAGE = "per_page=100"
+private val TRANSIENT = Regex(
+    pattern = "HTTP 5\\d\\d|timeout|timed out|connection reset|unexpected EOF|TLS handshake",
+    option = RegexOption.IGNORE_CASE,
+)
+
 /**
- * Вызовы `gh` (#13, решение 5). Чтение при временном сбое (`5xx`, сеть) повторяется один раз, запись — нет: она могла
- * пройти. Списки читаются только [listRest] и [listGraphql] — целиком, постранично: доска бывает больше 100 элементов
- * (#165 в ui-design-system), а у `gh … list` по умолчанию 30.
+ * Вызовы `gh`. Чтение при временном сбое (`5xx`, сеть) повторяется один раз, запись — нет: она могла пройти. Списки
+ * читаются только [listRest] и [listGraphql] — целиком, постранично: доска бывает больше 100 элементов, а у
+ * `gh … list` по умолчанию 30.
  */
 class GitHub(
     private val shell: Shell,
-    private val pause: (Long) -> Unit,
+    private val pause: Pause,
 ) {
+
     fun read(args: List<String>): String {
-        val first = shell.run(command = listOf("gh") + args)
+        val first = shell.run(command = listOf(GH) + args)
         val result = if (first.code != 0 && isTransient(err = first.err)) {
-            pause(RETRY_PAUSE_MS)
-            shell.run(command = listOf("gh") + args)
+            pause.sleep(RETRY_PAUSE_MS)
+            shell.run(command = listOf(GH) + args)
         } else {
             first
         }
@@ -24,17 +34,14 @@ class GitHub(
     }
 
     fun write(args: List<String>): String {
-        val result = shell.run(command = listOf("gh") + args)
+        val result = shell.run(command = listOf(GH) + args)
         return output(code = result.code, out = result.out, err = result.err)
     }
 
     /** Строки `--jq` по всем страницам REST-списка [path]. */
-    fun listRest(
-        path: String,
-        jq: String,
-    ): List<String> {
+    fun listRest(path: String, jq: String): List<String> {
         val separator = if ("?" in path) "&" else "?"
-        return lines(text = read(args = listOf("api", "--paginate", "$path${separator}per_page=100", "--jq", jq)))
+        return lines(text = read(args = listOf("api", "--paginate", "$path$separator$PAGE", "--jq", jq)))
     }
 
     /**
@@ -61,7 +68,10 @@ class GitHub(
     ): String {
         if (code != 0) {
             val hint = if (isTransient(err = err)) " — повторите позже" else ""
-            throw TaskError.Failure(message = "gh: ${err.trim().lineSequence().first()}$hint")
+            val reason = err.trim()
+                .lineSequence()
+                .first()
+            throw TaskError.Failure(message = "gh: $reason$hint")
         }
         return out.trim()
     }
@@ -71,14 +81,7 @@ class GitHub(
     }
 
     private fun lines(text: String): List<String> {
-        return text.lines().filter { line -> line.isNotBlank() }
-    }
-
-    private companion object {
-        const val RETRY_PAUSE_MS = 1000L
-        val TRANSIENT = Regex(
-            pattern = "HTTP 5\\d\\d|timeout|timed out|connection reset|unexpected EOF|TLS handshake",
-            option = RegexOption.IGNORE_CASE,
-        )
+        return text.lines()
+            .filter { line -> line.isNotBlank() }
     }
 }

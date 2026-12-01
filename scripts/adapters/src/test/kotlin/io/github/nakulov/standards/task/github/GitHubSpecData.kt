@@ -2,6 +2,15 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.shell.ShellResult
 
+const val TITLE = "Скрипты задачи"
+const val BAD_GATEWAY_MESSAGE = "gh: HTTP 502: 502 Bad Gateway (https://api.github.com/graphql) — повторите позже"
+const val NOT_FOUND_MESSAGE = "gh: GraphQL: Could not resolve to an issue with the number of 13."
+const val UNPAGED_QUERY = "query{user(login:\"owner\"){projectV2(number:10){items(first:100){nodes{id}}}}}"
+const val UNPAGED_QUERY_MESSAGE = "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
+const val RETRY_PAUSE = 1000L
+const val OPEN_ISSUES_PATH = "repos/owner/repo/issues?state=open"
+const val NUMBERS_JQ = ".[].number"
+
 fun makeViewArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "title", "--jq", ".title")
 }
@@ -18,10 +27,6 @@ fun makeEditCommand(): List<String> {
     return listOf("gh", "issue", "edit", "13", "--add-label", "type:task")
 }
 
-fun makeTitle(): String {
-    return "Скрипты задачи"
-}
-
 fun makeTitleResult(): ShellResult {
     return ShellResult(code = 0, out = "Скрипты задачи\n", err = "")
 }
@@ -30,16 +35,8 @@ fun makeBadGateway(): ShellResult {
     return ShellResult(code = 1, out = "", err = "HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)\n")
 }
 
-fun makeBadGatewayMessage(): String {
-    return "gh: HTTP 502: 502 Bad Gateway (https://api.github.com/graphql) — повторите позже"
-}
-
 fun makeNotFound(): ShellResult {
     return ShellResult(code = 1, out = "", err = "GraphQL: Could not resolve to an issue with the number of 13.\n")
-}
-
-fun makeNotFoundMessage(): String {
-    return "gh: GraphQL: Could not resolve to an issue with the number of 13."
 }
 
 fun makeRestListCommand(): List<String> {
@@ -64,14 +61,6 @@ fun makeGraphqlListCommand(): List<String> {
         "--jq",
         ".data.user.projectV2.items.nodes[].id",
     )
-}
-
-fun makeUnpagedQuery(): String {
-    return "query{user(login:\"owner\"){projectV2(number:10){items(first:100){nodes{id}}}}}"
-}
-
-fun makeUnpagedQueryMessage(): String {
-    return "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
 }
 
 /** Вывод `--paginate` по двум страницам — строки идут подряд, в конце перевод строки. */

@@ -72,7 +72,7 @@ class IssuesSpec :
             issues.pullRequest(branch = "task/13-x")
         }
 
-        shouldThrowWithMessageTest<TaskError.Failure>(makeBadGatewayMessage()) {
+        shouldThrowWithMessageTest<TaskError.Failure>(PULL_REQUEST_BAD_GATEWAY_MESSAGE) {
             every { gitHub.read(args = makePullRequestArgs()) } throws makeBadGatewayFailure()
             issues.pullRequest(branch = "task/13-x")
         }
