@@ -154,11 +154,11 @@
   - [x] Задача 9: `Board`, `BoardItem` в `:adapters`
   - [x] Приёмка
 - PR 6: чтение репозитория и ветки git
-  - [ ] Задача 10: `GitCommand`
-  - [ ] Задача 11: `GitRepository`
-  - [ ] Задача 12: `GitBranches`
-  - [ ] Задача 13: `GitBranchBase`
-  - [ ] Приёмка
+  - [x] Задача 10: `GitCommand`
+  - [x] Задача 11: `GitRepository`
+  - [x] Задача 12: `GitBranches`
+  - [x] Задача 13: `GitBranchBase`
+  - [x] Приёмка
 - PR 7: обмен, коммиты и копии git
   - [ ] Задача 14: `GitRemote`
   - [ ] Задача 15: `GitCommits`
@@ -1830,7 +1830,7 @@
 - Создать: `<adapters>/task/git/GitCommand.kt` — запуск `git` и ошибка
 - Создать: `<adapters-test>/task/git/GitCommandSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitCommandSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitCommandSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1867,13 +1867,13 @@
       shouldReturnTest(expected = listOf("a.txt", "b.txt")) {
           every { shell.run(command = listOf("git", "ls-files")) } returns
               ShellResult(code = 0, out = "a.txt\n\nb.txt\n", err = "")
-          command.readLines(args = listOf("ls-files"))
+          command.readLines(args = listOf(element = "ls-files"))
       }
 
-      shouldReturnTest(expected = listOf("local.properties")) {
+      shouldReturnTest(expected = listOf(element = "local.properties")) {
           every { shell.run(command = listOf("git", "-C", "/copy", "ls-files")) } returns
               ShellResult(code = 0, out = "local.properties\n", err = "")
-          command.readLinesIn(path = "/copy", args = listOf("ls-files"))
+          command.readLinesIn(path = "/copy", args = listOf(element = "ls-files"))
       }
 
       shouldReturnTest(expected = ShellResult(code = 1, out = "", err = "")) {
@@ -1906,8 +1906,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — падает: `Unresolved reference 'GitCommand'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitCommand.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — падает: `Unresolved reference 'GitCommand'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1972,15 +1972,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: `GitRepository`
 - Создать: `<adapters>/task/git/GitRepository.kt` — чтение репозитория
 - Создать: `<adapters-test>/task/git/GitRepositorySpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitRepositorySpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitRepositorySpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2051,20 +2051,22 @@
           repository.hasCommits()
       }
 
-      shouldReturnTest(expected = listOf("plans/p.md")) {
-          every { command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD")) } returns
-              listOf("plans/p.md")
+      shouldReturnTest(expected = listOf(element = "plans/p.md")) {
+          every {
+              command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD"))
+          } returns listOf(element = "plans/p.md")
           repository.addedPaths(base = "origin/dev")
       }
 
-      shouldReturnTest(expected = listOf("src/a.py")) {
-          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns listOf("src/a.py")
+      shouldReturnTest(expected = listOf(element = "src/a.py")) {
+          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns
+              listOf(element = "src/a.py")
           repository.trackedPaths(pattern = "*.py")
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference 'GitRepository'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitRepository.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference 'GitRepository'` — пропущен в попытке 1: код записан до красного прогона
+- [x] 3. Минимальный код: `<adapters>/task/git/GitRepository.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2127,15 +2129,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: `GitBranches`
 - Создать: `<adapters>/task/git/GitBranches.kt` — локальные ветки
 - Создать: `<adapters-test>/task/git/GitBranchesSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitBranchesSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitBranchesSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2219,8 +2221,8 @@
 
       withGivens(
           nameFn = { given -> "long-ветка из «${given.arg1}»" },
-          case(arg1 = listOf("refs/heads/long/7-big"), arg2 = "long/7-big"),
-          case(arg1 = listOf("refs/remotes/origin/long/7-big"), arg2 = "long/7-big"),
+          case(arg1 = listOf(element = "refs/heads/long/7-big"), arg2 = "long/7-big"),
+          case(arg1 = listOf(element = "refs/remotes/origin/long/7-big"), arg2 = "long/7-big"),
           case(arg1 = emptyList(), arg2 = null),
       ) { refs, expected ->
           shouldReturnTest(expected) {
@@ -2251,8 +2253,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — падает: `Unresolved reference 'GitBranches'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitBranches.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — падает: `Unresolved reference 'GitBranches'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitBranches.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2331,15 +2333,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 13: `GitBranchBase`
 - Создать: `<adapters>/task/git/GitBranchBase.kt` — база ветки и родство коммитов
 - Создать: `<adapters-test>/task/git/GitBranchBaseSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitBranchBaseSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitBranchBaseSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2396,8 +2398,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitBranchBase.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'` — пропущен: тест и код записаны подряд, красный прогон не выполнен
+- [x] 3. Минимальный код: `<adapters>/task/git/GitBranchBase.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2428,14 +2430,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Четыре части git в `:adapters`, каждая ≤ 10 функций и < 250 строк; `Git.kt` `:scripts` не менялся
-- [ ] Крайние случаи: ошибка `git` с многострочным stderr — первая строка; `-C` не попадает в сообщение; нет long-ветки — `null`; нет базы — `null`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Четыре части git в `:adapters`, каждая ≤ 10 функций и < 250 строк; `Git.kt` `:scripts` не менялся
+- [x] Крайние случаи: ошибка `git` с многострочным stderr — первая строка; `-C` не попадает в сообщение; нет long-ветки — `null`; нет базы — `null`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: обмен, коммиты и копии git
 **Объём:** `GitRemote`, `GitCommits`, `GitWorktrees` и их спеки в `:adapters`; ≈ 8 файлов
@@ -2664,7 +2666,7 @@
       given(name = "коммит только удалённых путей: без add") {
           every { command.read(args = any()) } returns ""
           `when` {
-              commits.commitPaths(paths = listOf("gone.txt"), messageFile = MESSAGE_FILE)
+              commits.commitPaths(paths = listOf(element = "gone.txt"), messageFile = MESSAGE_FILE)
               then {
                   verifySequence {
                       repository.root()
@@ -2691,7 +2693,7 @@
       given(name = "удаление путей с коммитом") {
           every { command.read(args = any()) } returns ""
           `when` {
-              commits.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П")
+              commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
               then {
                   verifySequence {
                       command.read(args = listOf("rm", "--quiet", "--", "plans/p.md"))
@@ -2777,7 +2779,9 @@
        * новый добавлен. Вывод не обрезается: пробел в начале — часть статуса.
        */
       fun changedPaths(): List<String> {
-          val result = command.execute(args = listOf("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all"))
+          val result = command.execute(
+              args = listOf("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all"),
+          )
           if (result.code != 0) {
               val reason = result.err
                   .trim()
@@ -2900,7 +2904,9 @@
               arg2 = { git: GitWorktrees ->
                   git.addBranchWorktree(path = "/repo/.worktrees/x", name = "task/1-x", base = "origin/dev")
               },
-              arg3 = listOf("worktree", "add", "--quiet", "--no-track", "-b", "task/1-x", "/repo/.worktrees/x", "origin/dev"),
+              arg3 = listOf(
+                  "worktree", "add", "--quiet", "--no-track", "-b", "task/1-x", "/repo/.worktrees/x", "origin/dev",
+              ),
           ),
           case(
               arg1 = "копия на существующей ветке",
@@ -2918,7 +2924,9 @@
       }
 
       given(name = "копия на ветку") {
-          every { command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big")) } returns ""
+          every {
+              command.readIn(path = "/repo/.worktrees/x", args = listOf("switch", "--quiet", "long/7-big"))
+          } returns ""
           `when` {
               worktrees.switchIn(path = "/repo/.worktrees/x", name = "long/7-big")
               then {
@@ -2955,7 +2963,7 @@
           worktrees.head(path = "/repo/.worktrees/x")
       }
 
-      shouldReturnTest(expected = listOf("local.properties")) {
+      shouldReturnTest(expected = listOf(element = "local.properties")) {
           every {
               command.readLinesIn(
                   path = "/copy",
@@ -2975,7 +2983,7 @@
                       "build/out.txt",
                   ),
               )
-          } returns listOf("local.properties")
+          } returns listOf(element = "local.properties")
           worktrees.includedPaths(path = "/copy", listFile = "/repo/.worktreeinclude")
       }
 
@@ -3183,18 +3191,22 @@
           ),
           case(
               arg1 = "firstCommit",
-              arg2 = { facade: Git -> facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(".github")) },
-              arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(".github")) },
+              arg2 = { facade: Git ->
+                  facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github"))
+              },
+              arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
           ),
           case(
               arg1 = "commitPaths",
-              arg2 = { facade: Git -> facade.commitPaths(paths = listOf("a.txt"), messageFile = "/tmp/m.txt") },
-              arg3 = { commits.commitPaths(paths = listOf("a.txt"), messageFile = "/tmp/m.txt") },
+              arg2 = { facade: Git -> facade.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
+              arg3 = { commits.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
           ),
           case(
               arg1 = "removeAndCommit",
-              arg2 = { facade: Git -> facade.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П") },
-              arg3 = { commits.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П") },
+              arg2 = { facade: Git ->
+                  facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
+              },
+              arg3 = { commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
           ),
           case(
               arg1 = "addWorktree",
@@ -3252,8 +3264,18 @@
 
       withGivens(
           nameFn = { given -> given.arg1 },
-          case(arg1 = "isWorktree", arg2 = { facade: Git -> facade.isWorktree() }, arg3 = { repository.isWorktree() }, arg4 = true),
-          case(arg1 = "isClean", arg2 = { facade: Git -> facade.isClean() }, arg3 = { repository.isClean() }, arg4 = false),
+          case(
+              arg1 = "isWorktree",
+              arg2 = { facade: Git -> facade.isWorktree() },
+              arg3 = { repository.isWorktree() },
+              arg4 = true,
+          ),
+          case(
+              arg1 = "isClean",
+              arg2 = { facade: Git -> facade.isClean() },
+              arg3 = { repository.isClean() },
+              arg4 = false,
+          ),
           case(arg1 = "root", arg2 = { facade: Git -> facade.root() }, arg3 = { repository.root() }, arg4 = "/repo"),
           case(
               arg1 = "currentBranch",
@@ -3291,12 +3313,17 @@
               arg3 = { branches.merge(ref = "origin/dev") },
               arg4 = true,
           ),
-          case(arg1 = "hasCommits", arg2 = { facade: Git -> facade.hasCommits() }, arg3 = { repository.hasCommits() }, arg4 = true),
+          case(
+              arg1 = "hasCommits",
+              arg2 = { facade: Git -> facade.hasCommits() },
+              arg3 = { repository.hasCommits() },
+              arg4 = true,
+          ),
           case(
               arg1 = "changedPaths",
               arg2 = { facade: Git -> facade.changedPaths() },
               arg3 = { commits.changedPaths() },
-              arg4 = listOf("a.txt"),
+              arg4 = listOf(element = "a.txt"),
           ),
           case(
               arg1 = "commonDir",
@@ -3304,18 +3331,23 @@
               arg3 = { repository.commonDir() },
               arg4 = "/repo/.git",
           ),
-          case(arg1 = "mainRoot", arg2 = { facade: Git -> facade.mainRoot() }, arg3 = { repository.mainRoot() }, arg4 = "/repo"),
+          case(
+              arg1 = "mainRoot",
+              arg2 = { facade: Git -> facade.mainRoot() },
+              arg3 = { repository.mainRoot() },
+              arg4 = "/repo",
+          ),
           case(
               arg1 = "addedPaths",
               arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
               arg3 = { repository.addedPaths(base = "origin/dev") },
-              arg4 = listOf("plans/p.md"),
+              arg4 = listOf(element = "plans/p.md"),
           ),
           case(
               arg1 = "trackedPaths",
               arg2 = { facade: Git -> facade.trackedPaths(pattern = "*.py") },
               arg3 = { repository.trackedPaths(pattern = "*.py") },
-              arg4 = listOf("src/a.py"),
+              arg4 = listOf(element = "src/a.py"),
           ),
           case(
               arg1 = "openedAt",
@@ -3339,13 +3371,13 @@
               arg1 = "includedPaths",
               arg2 = { facade: Git -> facade.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
               arg3 = { worktrees.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
-              arg4 = listOf("local.properties"),
+              arg4 = listOf(element = "local.properties"),
           ),
           case(
               arg1 = "worktrees",
               arg2 = { facade: Git -> facade.worktrees() },
               arg3 = { worktrees.worktrees() },
-              arg4 = listOf("/repo"),
+              arg4 = listOf(element = "/repo"),
           ),
           case(
               arg1 = "hasChanges",
