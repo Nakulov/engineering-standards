@@ -6,6 +6,7 @@ import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
+import java.nio.file.FileSystems
 import kotlin.system.exitProcess
 
 private const val LABELS = "templates/github/labels.yml"
@@ -68,10 +69,11 @@ private fun makeSteps(
         Rulesets(gitHub = gitHub, scratch = scratch),
         Labels(gitHub = gitHub, standard = labels),
         BoardSetup(gitHub = gitHub, template = board, scratch = scratch),
-        TaskWrapper(
-            home = File(System.getProperty(/* key = */ "user.home")),
-            pluginRoot = pluginRoot,
-            path = System.getenv(/* name = */ "PATH").orEmpty(),
+        TaskLink(
+            home = FileSystems.getDefault()
+                .getPath(System.getProperty(/* key = */ "user.home")),
+            path = System.getenv(/* name = */ "PATH")
+                .orEmpty(),
         ),
     )
 }

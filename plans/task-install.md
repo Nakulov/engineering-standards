@@ -168,7 +168,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 12: Документация `task update`
   - [x] Приёмка
 - PR 6: task setup ставит ссылку ~/.local/bin/task
-  - [ ] Задача 13: Шаг ссылки `TaskLink`
+  - [x] Задача 13: Шаг ссылки `TaskLink`
   - [ ] Задача 14: `task setup`
   - [ ] Приёмка
 - PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
@@ -1645,7 +1645,7 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `TaskLink` вместо `TaskWrapper`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — удалить все строки `:TaskWrapper.kt:`, `:TaskWrapperSpec.kt:`, `:TaskWrapperSpecData.kt:`
 
-- [ ] 1. Падающий тест — `TaskLinkSpecData.kt`:
+- [x] 1. Падающий тест — `TaskLinkSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -1859,8 +1859,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*'` — падает: `Unresolved reference 'TaskLink'`.
-- [ ] 3. Код — `TaskLink.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*'` — падает: `Unresolved reference 'TaskLink'`.
+- [x] 3. Код — `TaskLink.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -1964,9 +1964,9 @@ PR 8 — сборка и документация без bash-запускате
           ),
   ```
   импорт `java.nio.file.FileSystems`. Удалить `TaskWrapper.kt`, `TaskWrapperSpec.kt`, `TaskWrapperSpecData.kt` (`git rm`) и строки их файлов из обоих бейзлайнов.
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*'` — `BUILD SUCCESSFUL`, 13 тестов.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; `grep -c 'TaskWrapper' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` и `0`.
-- [ ] 6. Коммит — `TaskLink.kt`, `TaskLinkSpec.kt`, `TaskLinkSpecData.kt`, `SetupMain.kt`, удаление `TaskWrapper*`, оба бейзлайна.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*'` — `BUILD SUCCESSFUL`, 13 тестов.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; `grep -c 'TaskWrapper' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` и `0`.
+- [x] 6. Коммит — `TaskLink.kt`, `TaskLinkSpec.kt`, `TaskLinkSpecData.kt`, `SetupMain.kt`, удаление `TaskWrapper*`, оба бейзлайна.
 
 ### Задача 14: `task setup`
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/SetupMain.kt` — `runSetup(directory, args)` для `task setup`
