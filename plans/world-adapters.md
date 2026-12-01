@@ -2398,7 +2398,7 @@
       }
   })
   ```
-- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchBaseSpec*'` — падает: `Unresolved reference 'GitBranchBase'` — пропущен: тест и код записаны подряд, красный прогон не выполнен
 - [x] 3. Минимальный код: `<adapters>/task/git/GitBranchBase.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
@@ -2437,7 +2437,7 @@
 ### Приёмка
 - [x] Четыре части git в `:adapters`, каждая ≤ 10 функций и < 250 строк; `Git.kt` `:scripts` не менялся
 - [x] Крайние случаи: ошибка `git` с многострочным stderr — первая строка; `-C` не попадает в сообщение; нет long-ветки — `null`; нет базы — `null`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: обмен, коммиты и копии git
 **Объём:** `GitRemote`, `GitCommits`, `GitWorktrees` и их спеки в `:adapters`; ≈ 8 файлов
