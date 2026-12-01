@@ -156,7 +156,7 @@
 - PR 6: чтение репозитория и ветки git
   - [x] Задача 10: `GitCommand`
   - [x] Задача 11: `GitRepository`
-  - [ ] Задача 12: `GitBranches`
+  - [x] Задача 12: `GitBranches`
   - [ ] Задача 13: `GitBranchBase`
   - [ ] Приёмка
 - PR 7: обмен, коммиты и копии git
@@ -2137,7 +2137,7 @@
 - Создать: `<adapters>/task/git/GitBranches.kt` — локальные ветки
 - Создать: `<adapters-test>/task/git/GitBranchesSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitBranchesSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitBranchesSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2253,8 +2253,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — падает: `Unresolved reference 'GitBranches'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitBranches.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — падает: `Unresolved reference 'GitBranches'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitBranches.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2333,9 +2333,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitBranchesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 13: `GitBranchBase`
 - Создать: `<adapters>/task/git/GitBranchBase.kt` — база ветки и родство коммитов
