@@ -107,7 +107,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустые модули слоёв собираются
   - [x] Задача 1: Каталог и корневая сборка знают KSP и Dagger
-  - [ ] Задача 2: Модули `:core` и `:adapters` собираются
+  - [x] Задача 2: Модули `:core` и `:adapters` собираются
   - [ ] Задача 3: Модуль `:app` собирается с KSP
   - [ ] Приёмка
 - PR 2: task ставится из модуля app
@@ -181,7 +181,7 @@
 
 Тест: не применим — модули без кода; проверка — `check` модулей (detekt, Kover).
 
-- [ ] 1. `settings.gradle.kts` — после `include("scripts")`:
+- [x] 1. `settings.gradle.kts` — после `include("scripts")`:
   ```kotlin
   // Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
   include("core")
@@ -189,7 +189,7 @@
   include("adapters")
   project(/* path = */ ":adapters").projectDir = rootDir.resolve(relative = "scripts/adapters")
   ```
-- [ ] 2. Создать `scripts/core/build.gradle.kts`:
+- [x] 2. Создать `scripts/core/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -201,7 +201,7 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 3. Создать `scripts/adapters/build.gradle.kts`:
+- [x] 3. Создать `scripts/adapters/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -218,9 +218,9 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`; падение `coverageMinBound` — блок `standards` не подхватился
-- [ ] 5. Проверить, что бейзлайнов нет: `ls scripts/core scripts/adapters` — только `build.gradle.kts` (и `build/`)
-- [ ] 6. Коммит — `settings.gradle.kts` и сборки двух модулей
+- [x] 4. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`; падение `coverageMinBound` — блок `standards` не подхватился
+- [x] 5. Проверить, что бейзлайнов нет: `ls scripts/core scripts/adapters` — только `build.gradle.kts` (и `build/`)
+- [x] 6. Коммит — `settings.gradle.kts` и сборки двух модулей
 
 ### Задача 3: Модуль `:app` собирается с KSP
 - Изменить: `settings.gradle.kts` — `:app` в `scripts/app`

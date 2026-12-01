@@ -28,3 +28,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "engineering-standards"
 include("scripts")
+
+// Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
+include("core")
+project(/* path = */ ":core").projectDir = rootDir.resolve(relative = "scripts/core")
+include("adapters")
+project(/* path = */ ":adapters").projectDir = rootDir.resolve(relative = "scripts/adapters")
