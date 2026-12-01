@@ -35,6 +35,7 @@ import io.github.nakulov.standards.task.install.GitHubToken
 import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.install.UpdateCommand
 import io.github.nakulov.standards.task.install.UrlDownload
+import io.github.nakulov.standards.task.pause.ThreadPause
 import io.github.nakulov.standards.task.shell.ProcessShell
 import io.github.nakulov.standards.task.shell.Shell
 import java.io.File
@@ -114,7 +115,7 @@ private fun runSetup(
     args: List<String>,
 ): Int {
     val shell = ProcessShell(directory)
-    val gitHub = GitHub(shell, pause = { millis: Long -> Thread.sleep(millis) })
+    val gitHub = GitHub(shell, pause = ThreadPause())
     val setup = Setup(
         environment = Environment(gitHub),
         steps = makeSteps(
@@ -168,11 +169,11 @@ private fun makeSteps(
 
 private fun makeCommands(launch: Launch, directory: File): Map<String, Command> {
     val shell = ProcessShell(directory)
-    val pause = { millis: Long -> Thread.sleep(millis) }
+    val pause = ThreadPause()
     val gitHub = GitHub(shell, pause)
     val git = Git(shell)
     val issues = Issues(gitHub)
-    val board = Board(gitHub, pause)
+    val board = Board(gitHub, pause = { millis: Long -> pause.sleep(millis) })
     val pullRequests = PullRequests(gitHub)
     val publisher = makePublisher(
         shell = shell,

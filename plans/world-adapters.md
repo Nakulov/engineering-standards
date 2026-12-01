@@ -140,8 +140,8 @@
   - [x] Приёмка
 - PR 3: GitHub с интерфейсом паузы
   - [x] Задача 5: `Pause` и `ThreadPause`
-  - [ ] Задача 6: `GitHub` в `:adapters`
-  - [ ] Приёмка
+  - [x] Задача 6: `GitHub` в `:adapters`
+  - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
   - [ ] Задача 7: `Issues`, `IssueInfo` в `:adapters`
   - [ ] Задача 8: `PullRequests`, `PullRequest` в `:adapters`
@@ -593,7 +593,7 @@
 - Изменить: `<test>/task/github/IssuesSpec.kt`, `IssuesSpecData.kt` — своя константа сообщения 502
 - Изменить: `<app>/task/cli/Main.kt` — `ThreadPause`
 
-- [ ] 1. Падающий тест: перенос спеки
+- [x] 1. Падающий тест: перенос спеки
   ```
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpecData.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpecData.kt
@@ -819,8 +819,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference 'GitHub'`
-- [ ] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt`, содержимое целиком:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference 'GitHub'`
+- [x] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt`, содержимое целиком:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -924,14 +924,14 @@
   ```kotlin
       val board = Board(gitHub, pause = { millis: Long -> pause.sleep(millis) })
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*' :scripts:test --tests '*IssuesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*' :scripts:test --tests '*IssuesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `GitHub` в `:adapters`, пауза — `Pause`; спека не ждёт
-- [ ] Крайние случаи: 502 дважды, 404 без повтора, запись без повтора, пустой список, запрос без `$endCursor` — в спеке
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `GitHub` в `:adapters`, пауза — `Pause`; спека не ждёт
+- [x] Крайние случаи: 502 дважды, 404 без повтора, запись без повтора, пустой список, запрос без `$endCursor` — в спеке
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 4: задачи и PR в `:adapters`
 **Объём:** `Issues`, `IssueInfo`, `PullRequests`, `PullRequest` и их спеки в `:adapters`; ≈ 8 файлов

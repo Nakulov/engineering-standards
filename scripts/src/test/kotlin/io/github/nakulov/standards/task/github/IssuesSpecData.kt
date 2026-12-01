@@ -2,6 +2,9 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
 
+const val PULL_REQUEST_BAD_GATEWAY_MESSAGE =
+    "gh: HTTP 502: 502 Bad Gateway (https://api.github.com/graphql) — повторите позже"
+
 fun makeStateArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "state,labels", "--jq", makeStateJq())
 }
@@ -39,7 +42,7 @@ fun makeNoPullRequestFailure(): TaskError.Failure {
 }
 
 fun makeBadGatewayFailure(): TaskError.Failure {
-    return TaskError.Failure(message = makeBadGatewayMessage())
+    return TaskError.Failure(message = PULL_REQUEST_BAD_GATEWAY_MESSAGE)
 }
 
 fun makeCreateIssueArgs(): List<String> {
