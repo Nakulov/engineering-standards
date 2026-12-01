@@ -2409,7 +2409,7 @@ PR 8 — сборка и документация без bash-запускате
 - [x] Нет `TASK_PLUGIN_ROOT` и `SetupMain.kt`; `task setup` работает из установки
 - [x] README описывает установку, `task update`, `task setup`; в `docs/` нет `scripts/setup`
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 - [x] Документация: `README.md` «Подключение», `docs/commands/` — обновлены
 
 ## Открыто
