@@ -136,8 +136,8 @@
   - [x] Задача 3: `readLaunch()` в точке входа
   - [x] Приёмка
 - PR 2: процессы в `:adapters`
-  - [ ] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
-  - [ ] Приёмка
+  - [x] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
+  - [x] Приёмка
 - PR 3: GitHub с интерфейсом паузы
   - [ ] Задача 5: `Pause` и `ThreadPause`
   - [ ] Задача 6: `GitHub` в `:adapters`
@@ -484,9 +484,9 @@
 
 `ProcessShell` остаётся на `File`: на `Path` его переводит задача 18 — до PR 8 `GitSpec` строит `ProcessShell(directory = File)` десятки раз, правка ради файла, который PR 8 перепишет, не нужна.
 
-- [ ] 1. Тест: не применим — `ProcessShell` запускает процессы, в тестах они запрещены (решение 6); `Shell` и `ShellResult` без логики; проверка — сборка и ручной запуск `task`
-- [ ] 2. —
-- [ ] 3. Код: перенос:
+- [x] 1. Тест: не применим — `ProcessShell` запускает процессы, в тестах они запрещены (решение 6); `Shell` и `ShellResult` без логики; проверка — сборка и ручной запуск `task`
+- [x] 2. —
+- [x] 3. Код: перенос:
   ```
   git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/shell scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/shell
   git rm scripts/src/test/kotlin/io/github/nakulov/standards/task/shell/ProcessShellSpec.kt scripts/src/test/kotlin/io/github/nakulov/standards/task/shell/ProcessShellSpecData.kt
@@ -539,14 +539,14 @@
   ```
   | `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core`, `:adapters` | — |
   ```
-- [ ] 4. Запустить `./gradlew :adapters:check :scripts:check :app:check :repo-checks:test` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 5. Запустить `./gradlew :app:installDist` и из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», не «не найдена команда»
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:check :scripts:check :app:check :repo-checks:test` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 5. Запустить `./gradlew :app:installDist` и из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», не «не найдена команда»
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] В `:scripts` нет `task/shell/`; `:adapters` собирается без бейзлайна
-- [ ] Крайний случай: нет программы — `TaskError.Failure` с подсказкой `brew install`, исходная ошибка в `cause` (стектрейс при `TASK_DEBUG=1`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] В `:scripts` нет `task/shell/`; `:adapters` собирается без бейзлайна
+- [x] Крайний случай: нет программы — `TaskError.Failure` с подсказкой `brew install`, исходная ошибка в `cause` (стектрейс при `TASK_DEBUG=1`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: GitHub с интерфейсом паузы
 **Объём:** `Pause`, `ThreadPause`, `GitHub` и его спека в `:adapters`, тестовые зависимости `:adapters`, `IssuesSpec` — без данных `GitHubSpecData`; ≈ 9 файлов
