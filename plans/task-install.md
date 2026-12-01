@@ -170,7 +170,7 @@ PR 8 — сборка и документация без bash-запускате
 - PR 6: task setup ставит ссылку ~/.local/bin/task
   - [x] Задача 13: Шаг ссылки `TaskLink`
   - [x] Задача 14: `task setup`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
   - [ ] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
   - [ ] Приёмка
@@ -2022,10 +2022,10 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 6. Коммит — `SetupMain.kt`, `Main.kt`.
 
 ### Приёмка
-- [ ] `task setup` ставит ссылку `~/.local/bin/task` на установку; обёртку прошлых версий заменяет; чужой `task` не трогает
-- [ ] `scripts/setup` (старый) и `task setup` дают одинаковые строки шагов
-- [ ] В бейзлайнах нет строк `TaskWrapper*`
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] `task setup` ставит ссылку `~/.local/bin/task` на установку; обёртку прошлых версий заменяет; чужой `task` не трогает
+- [x] `scripts/setup` (старый) и `task setup` дают одинаковые строки шагов
+- [x] В бейзлайнах нет строк `TaskWrapper*`
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
 **Объём:** `hooks/session-start`, `SessionStartHookSpec.kt`, `SessionStartHookSpecData.kt`, удаление `scripts/task`, `scripts/setup`, `scripts/task-wrapper`, `TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt`, `TaskWrapperScriptSpec.kt`, `TaskWrapperScriptSpecData.kt`; ≈ 10 файлов
