@@ -162,7 +162,7 @@ PR 8 — сборка и документация без bash-запускате
 - PR 4: task получает доступ к GitHub Packages
   - [x] Задача 9: Скачивание по адресу с токеном
   - [x] Задача 10: Токен GitHub
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: task update ставит последнюю версию
   - [ ] Задача 11: Команда `task update`
   - [ ] Задача 12: Документация `task update`
@@ -1320,9 +1320,9 @@ PR 8 — сборка и документация без bash-запускате
 - [x] 6. Коммит — `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`.
 
 ### Приёмка
-- [ ] Скачивание: есть файл — байты, нет — `null`, сбой — сообщение с подсказкой
-- [ ] Токен: `gpr.key`, иначе `gh`, иначе сбой с подсказкой
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Скачивание: есть файл — байты, нет — `null`, сбой — сообщение с подсказкой
+- [x] Токен: `gpr.key`, иначе `gh`, иначе сбой с подсказкой
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 5: task update ставит последнюю версию
 **Объём:** `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `scripts/src/test/resources/update/maven-metadata.xml`, `maven-metadata-later.xml`, `Main.kt`, `docs/commands/update.md`, `docs/commands/README.md`; ≈ 8 файлов
