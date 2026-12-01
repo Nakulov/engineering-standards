@@ -160,7 +160,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 8: Установка из архива
   - [x] Приёмка
 - PR 4: task получает доступ к GitHub Packages
-  - [ ] Задача 9: Скачивание по адресу с токеном
+  - [x] Задача 9: Скачивание по адресу с токеном
   - [ ] Задача 10: Токен GitHub
   - [ ] Приёмка
 - PR 5: task update ставит последнюю версию
@@ -1022,7 +1022,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`
 - Создать: `scripts/src/test/resources/download/sample.txt` — `sample` и перевод строки
 
-- [ ] 1. Падающий тест — реальная реализация на реальной системе один раз (#162 решение 4): ресурс тестов по адресу `file:`, без создания файлов. Таймаут отдельным случаем не проверяется: это `SocketTimeoutException` — та же ветка `IOException`, что и `ZipException` третьего случая, а зависший сервер в тесте без сети и процессов не поднять. `UrlDownloadSpecData.kt`:
+- [x] 1. Падающий тест — реальная реализация на реальной системе один раз (#162 решение 4): ресурс тестов по адресу `file:`, без создания файлов. Таймаут отдельным случаем не проверяется: это `SocketTimeoutException` — та же ветка `IOException`, что и `ZipException` третьего случая, а зависший сервер в тесте без сети и процессов не поднять. `UrlDownloadSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1040,7 +1040,7 @@ PR 8 — сборка и документация без bash-запускате
 
   // Содержимое download/sample.txt — «sample» и перевод строки.
   fun makeSampleBytes(): ByteArray {
-      return byteArrayOf(0x73, 0x61, 0x6D, 0x70, 0x6C, 0x65, 0x0A)
+      return "sample\n".toByteArray()
   }
 
   // Текст по адресу jar: — не архив: чтение падает ZipException — сбой, а не «нет файла».
@@ -1074,8 +1074,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`.
-- [ ] 3. Код — `Download.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`.
+- [x] 3. Код — `Download.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1130,9 +1130,9 @@ PR 8 — сборка и документация без bash-запускате
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — `BUILD SUCCESSFUL`, 3 теста.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `Download.kt`, `UrlDownload.kt`, `UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`, `download/sample.txt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — `BUILD SUCCESSFUL`, 3 теста.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `Download.kt`, `UrlDownload.kt`, `UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`, `download/sample.txt`.
 
 ### Задача 10: Токен GitHub
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/install/GitHubToken.kt`
