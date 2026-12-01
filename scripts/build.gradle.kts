@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     application
-    id("standards.kotlin")
+    alias(libs.plugins.standards.kotlin)
     `maven-publish`
 }
 

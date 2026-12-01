@@ -1,7 +1,7 @@
 # Модули scripts по слоям
 
 **Цель:** разделить сборку `scripts/` на модули `:core`, `:adapters`, `:app`, `:repo-checks`, перенести точку входа `task` в `:app`, описать модули в `scripts/ARCHITECTURE.md` и сверять описание со сборкой спекой.
-**Архитектура:** модули Gradle по слоям в папках `scripts/<модуль>`, пути Gradle — `:<модуль>`; граница «ядро без внешнего мира» — зависимостями сборки. Прежний модуль `:scripts` живёт до переноса кода (#166), `:app` временно зависит от него. Таблицу модулей в `ARCHITECTURE.md` сверяет со `settings.gradle.kts` и `build.gradle.kts` модулей спека в `:repo-checks`.
+**Архитектура:** модули Gradle по слоям в папках `scripts/<модуль>`, пути Gradle — `:<модуль>`; граница «ядро без внешнего мира» — зависимостями сборки. Прежний модуль `:scripts` живёт до переноса кода (#166), `:app` временно зависит от него. Таблицу модулей в `ARCHITECTURE.md` сверяет с `modules.settings.gradle.kts` и `build.gradle.kts` модулей спека в `:repo-checks`.
 **Стек:** Gradle (Kotlin DSL, каталог версий), Kotlin 2.4.21, KSP 2.3.14, Dagger 2.60.1, плагин `standards.kotlin` (detekt, Kover), Kotest + KotestKit 2.2.0.
 
 ---
@@ -13,7 +13,7 @@
 - `:core` — только Kotlin: ни модулей, ни библиотек в `implementation`/`api`/`ksp`.
 - Dagger — только в `:app`; `@Component` не заводится — его заводит #164.
 - Новые модули — без файлов `detekt-baseline-*.xml`.
-- Пути Gradle — `:core`, `:adapters`, `:app`, `:repo-checks` (`projectDir` в `scripts/…`), не `:scripts:app`.
+- Пути Gradle — `:core`, `:adapters`, `:app`, `:repo-checks` (`includeModule` в `modules.settings.gradle.kts`, папки `scripts/…`), не `:scripts:app`.
 <!-- Упёрся в ограничение — остановись, новый круг обсуждения с пользователем. -->
 
 ## Обзор
@@ -46,8 +46,10 @@
 Сборка модулей:
 - Создать: `build.gradle.kts` — плагины Kotlin и KSP один раз на сборку (`apply false`)
 - Создать: `gradle.properties` — память демонов Gradle и Kotlin
-- Изменить: `gradle/libs.versions.toml` — версии и библиотеки Dagger, плагин KSP
-- Изменить: `settings.gradle.kts:30` — модули `:core`, `:adapters`, `:app`, `:repo-checks` и их папки
+- Изменить: `gradle/libs.versions.toml` — версии и библиотеки Dagger, плагины KSP и `standards-kotlin`
+- Изменить: `settings.gradle.kts:30` — `TYPESAFE_PROJECT_ACCESSORS`, `include("scripts")` уходит в файл модулей, `apply(from = "modules.settings.gradle.kts")`
+- Создать: `modules.settings.gradle.kts` — модули `:scripts`, `:core`, `:adapters`, `:app`, `:repo-checks`: функция `includeModule(name)` ставит папку `scripts/<модуль>`
+- Изменить: `scripts/build.gradle.kts:4` — плагин `standards.kotlin` через `alias`
 - Создать: `scripts/core/build.gradle.kts` — модуль ядра без зависимостей, порог 100
 - Создать: `scripts/adapters/build.gradle.kts` — модуль адаптеров: зависит от `:core`, `testFixtures`, порог 0
 
@@ -55,7 +57,7 @@
 - Создать: `scripts/app/build.gradle.kts` — модуль `:app`: KSP и Dagger, установка, публикация, исключение `MainKt`
 - Изменить: `scripts/build.gradle.kts:1-91` — убираются установка, публикация и исключение `MainKt`
 - Переместить: `scripts/src/main/.../task/cli/Main.kt` → `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — точка входа в `:app`
-- Изменить: `.github/workflows/publish-task.yml:8-12,35` — пути запуска, задача публикации `:app`
+- Изменить: `.github/workflows/publish-task.yml:8-12,35` — пути запуска (корневые файлы сборки, `modules.settings.gradle.kts`), задача публикации `:app`
 
 Подсказка установки:
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/TaskLink.kt:23` — `:app:installDist`
@@ -83,11 +85,12 @@
 ## Обзор решения
 - Подход и архитектура: из груминга — решения 1–6 #161 и пп. 1/5–5/5 журнала `groom-161.md`.
 - Решения:
-  - модули в `scripts/<модуль>` с путями `:<модуль>` — `projectDir` в `settings.gradle.kts`: груминг 2/5 («`:scripts:` → `:app:`»);
+  - модули в `scripts/<модуль>` с путями `:<модуль>` — `projectDir` ставит функция `includeModule` в `modules.settings.gradle.kts`: груминг 2/5 («`:scripts:` → `:app:`»), ревью PR 1 — модули отдельным файлом, без повтора пары `include` + `projectDir`;
+  - зависимости между модулями — `projects.<модуль>` (`TYPESAFE_PROJECT_ACCESSORS`, в Gradle 9.8.2 — превью): опечатку в имени ловит компилятор; плагин `standards.kotlin` — `alias(libs.plugins.standards.kotlin)` из каталога, запись без версии — плагин из `includeBuild("gradle-plugin")`: ревью PR 1, проверено `./gradlew build`;
   - корневой `build.gradle.kts` с `apply false` — предполагаю: без него каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком классов (предупреждение «loaded multiple times»); подтверждает `./gradlew build` задачи 1;
-  - `Main.kt` — в том же пакете `task.cli` в `:app`: `mainClass` установки не меняется, классы `:scripts` видны через `implementation(project(":scripts"))`;
+  - `Main.kt` — в том же пакете `task.cli` в `:app`: `mainClass` установки не меняется, классы `:scripts` видны через `implementation(projects.scripts)`;
   - литералы в вызовах Java-методов в `*.kts` — с комментарием `/* имя = */` (KT-FUN-4); переносимые строки `scripts/build.gradle.kts` — как есть, без молчаливой правки;
-  - сверка таблицы: модули — `include("…")` из `settings.gradle.kts`; зависимости — `project(":…")` и `libs.<имя>` в `implementation`/`api`/`ksp`; `testImplementation` не сверяется (груминг 5/5, формат);
+  - сверка таблицы: модули — `include("…")` и `includeModule(name = "…")` из `modules.settings.gradle.kts`; зависимости — `projects.<имя>` (`repoChecks` → `:repo-checks`) и `libs.<имя>` в `implementation`/`api`/`ksp`; `testImplementation` не сверяется (груминг 5/5, формат);
   - сборки модулей для сверки — `scripts/build.gradle.kts` (`:scripts`) и `scripts/<папка>/build.gradle.kts` (`:<папка>`), без отдельного разбора `projectDir`: нет файла — зависимости из таблицы «нет в сборке».
 - Как вписывается в систему: `task update` и CI публикуют тот же архив `task` (`groupId`, `artifactId`, имя публикации не меняются), только из `:app`.
 - Обратная совместимость: не нужна — задачи Gradle вызывают README, хук и CI этого репозитория, все правятся в плане.
@@ -99,17 +102,17 @@
   - таблица модулей `ARCHITECTURE.md` — строки `| \`:<модуль>\` | <назначение> | <модули> | <библиотеки> |`; ячейки зависимостей — коды в обратных кавычках (`:core`, `libs.dagger.compiler`) или `—`;
   - `builds` — `Map<String, String>`: путь модуля Gradle (`:app`) → текст его `build.gradle.kts`.
 - Параметры и форматы:
-  - сообщения сверки: `модуль :x есть в settings.gradle.kts, нет в scripts/ARCHITECTURE.md`; `модуль :x есть в scripts/ARCHITECTURE.md, нет в settings.gradle.kts`; `:x зависит от <зависимость> в сборке, нет в scripts/ARCHITECTURE.md`; `:x зависит от <зависимость> в scripts/ARCHITECTURE.md, нет в сборке`;
-  - порядок ошибок: модули без строки таблицы (по `settings.gradle.kts`), строки таблицы без модуля (по таблице), затем зависимости модулей по `settings.gradle.kts`: сначала из сборки, потом из таблицы.
-- Поток обработки: Gradle-задача `:repo-checks:test` → `RepoRoot.path` из `task.repoRoot` → `findRepoArchitectureErrors()` читает `scripts/ARCHITECTURE.md`, `settings.gradle.kts`, сборки модулей → `findArchitectureErrors(…)` → пустой список.
+  - сообщения сверки: `модуль :x есть в modules.settings.gradle.kts, нет в scripts/ARCHITECTURE.md`; `модуль :x есть в scripts/ARCHITECTURE.md, нет в modules.settings.gradle.kts`; `:x зависит от <зависимость> в сборке, нет в scripts/ARCHITECTURE.md`; `:x зависит от <зависимость> в scripts/ARCHITECTURE.md, нет в сборке`;
+  - порядок ошибок: модули без строки таблицы (по `modules.settings.gradle.kts`), строки таблицы без модуля (по таблице), затем зависимости модулей по `modules.settings.gradle.kts`: сначала из сборки, потом из таблицы.
+- Поток обработки: Gradle-задача `:repo-checks:test` → `RepoRoot.path` из `task.repoRoot` → `findRepoArchitectureErrors()` читает `scripts/ARCHITECTURE.md`, `modules.settings.gradle.kts`, сборки модулей → `findArchitectureErrors(…)` → пустой список.
 
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: пустые модули слоёв собираются
-  - [ ] Задача 1: Каталог и корневая сборка знают KSP и Dagger
-  - [ ] Задача 2: Модули `:core` и `:adapters` собираются
-  - [ ] Задача 3: Модуль `:app` собирается с KSP
-  - [ ] Приёмка
+  - [x] Задача 1: Каталог и корневая сборка знают KSP и Dagger
+  - [x] Задача 2: Модули `:core` и `:adapters` собираются
+  - [x] Задача 3: Модуль `:app` собирается с KSP
+  - [x] Приёмка
 - PR 2: task ставится из модуля app
   - [ ] Задача 4: Установка и публикация `task` — из `:app`
   - [ ] Задача 5: Подсказки установки называют `:app:installDist`
@@ -127,7 +130,7 @@
 - Обновление задачи #161 на GitHub: критерии готовности.
 
 ## PR 1: пустые модули слоёв собираются
-**Объём:** `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `.github/workflows/publish-task.yml`, `settings.gradle.kts`, `scripts/core/build.gradle.kts`, `scripts/adapters/build.gradle.kts`, `scripts/app/build.gradle.kts` — модули и библиотеки сборки; ≈ 8 файлов
+**Объём:** `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `.github/workflows/publish-task.yml`, `settings.gradle.kts`, `modules.settings.gradle.kts`, `scripts/build.gradle.kts`, `scripts/core/build.gradle.kts`, `scripts/adapters/build.gradle.kts`, `scripts/app/build.gradle.kts` — модули и библиотеки сборки; ≈ 10 файлов
 
 ### Задача 1: Каталог и корневая сборка знают KSP и Dagger
 - Изменить: `gradle/libs.versions.toml` — версии `dagger`, `ksp`; библиотеки `dagger`, `dagger-compiler`; плагин `ksp`
@@ -137,7 +140,7 @@
 
 Тест: не применим — конфигурация сборки без логики; проверка — сборка `:scripts` на новой корневой сборке.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.9"`:
+- [x] 1. `gradle/libs.versions.toml` — в `[versions]` после `mockk = "1.14.9"`:
   ```toml
   dagger = "2.60.1"
   ksp = "2.3.14"
@@ -150,8 +153,10 @@
   в `[plugins]` после `kotlin-jvm`:
   ```toml
   ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+  standards-kotlin = { id = "standards.kotlin" }
   ```
-- [ ] 2. Создать `build.gradle.kts`:
+  (`standards-kotlin` — правка по ревью PR 1: без версии, плагин из `includeBuild("gradle-plugin")`; `scripts/build.gradle.kts:4` — `alias(libs.plugins.standards.kotlin)` вместо `id("standards.kotlin")`)
+- [x] 2. Создать `build.gradle.kts`:
   ```kotlin
   // Плагины модулей — один раз на сборку: без apply false каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком
   // классов, и модули видят разные копии плагина.
@@ -160,40 +165,62 @@
       alias(libs.plugins.ksp) apply false
   }
   ```
-- [ ] 3. Создать `gradle.properties`:
+- [x] 3. Создать `gradle.properties`:
   ```properties
   # Память демонов: с памятью по умолчанию compileKotlin модуля с KSP падает с Metaspace (проба Dagger KSP на Kotlin 2.4.21).
   org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
   kotlin.daemon.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g
   ```
-- [ ] 4. `.github/workflows/publish-task.yml` — в `paths` после `- settings.gradle.kts`:
+- [x] 4. `.github/workflows/publish-task.yml` — в `paths` после `- settings.gradle.kts`:
   ```yaml
         - build.gradle.kts
         - gradle.properties
   ```
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; в выводе нет «Kotlin Gradle plugin was loaded multiple times»
-- [ ] 6. Коммит — каталог, корневая сборка, память, пути CI
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`; в выводе нет «Kotlin Gradle plugin was loaded multiple times»
+- [x] 6. Коммит — каталог, корневая сборка, память, пути CI
 
 ### Задача 2: Модули `:core` и `:adapters` собираются
-- Изменить: `settings.gradle.kts:30` — `:core`, `:adapters` в `scripts/core`, `scripts/adapters`
+- Изменить: `settings.gradle.kts:30` — `TYPESAFE_PROJECT_ACCESSORS`, модули из `modules.settings.gradle.kts`
+- Создать: `modules.settings.gradle.kts` — `:scripts`, `:core`, `:adapters`; `:core`, `:adapters` в `scripts/core`, `scripts/adapters`
+- Изменить: `.github/workflows/publish-task.yml:8-14` — `modules.settings.gradle.kts` в путях запуска
 - Создать: `scripts/core/build.gradle.kts` — ядро: только Kotlin, порог 100
 - Создать: `scripts/adapters/build.gradle.kts` — адаптеры: зависят от `:core`, `testFixtures`, порог 0
 
 Тест: не применим — модули без кода; проверка — `check` модулей (detekt, Kover).
 
-- [ ] 1. `settings.gradle.kts` — после `include("scripts")`:
+- [x] 1. `settings.gradle.kts` — перед `rootProject.name`:
   ```kotlin
-  // Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
-  include("core")
-  project(/* path = */ ":core").projectDir = rootDir.resolve(relative = "scripts/core")
-  include("adapters")
-  project(/* path = */ ":adapters").projectDir = rootDir.resolve(relative = "scripts/adapters")
+  // Ссылки на модули без строк: projects.core вместо project(":core"); опечатку ловит компилятор.
+  enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
   ```
-- [ ] 2. Создать `scripts/core/build.gradle.kts`:
+  строку `include("scripts")` заменить на:
+  ```kotlin
+  // Модули сборки — отдельным файлом: его же читает сверка scripts/ARCHITECTURE.md.
+  apply(from = "modules.settings.gradle.kts")
+  ```
+  создать `modules.settings.gradle.kts`:
+  ```kotlin
+  // Прежний код до переноса по слоям — в папке scripts/.
+  include("scripts")
+
+  // Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
+  fun includeModule(name: String) {
+      include(name)
+      project(/* path = */ ":$name").projectDir = rootDir.resolve(relative = "scripts/$name")
+  }
+
+  includeModule(name = "core")
+  includeModule(name = "adapters")
+  ```
+  `.github/workflows/publish-task.yml` — в `paths` после `- settings.gradle.kts`:
+  ```yaml
+        - modules.settings.gradle.kts
+  ```
+- [x] 2. Создать `scripts/core/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
-      id(/* id = */ "standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
   }
 
   // Ядро — чистая логика без внешнего мира: цель покрытия — всё (KT-TEST-7), порог не снижается.
@@ -201,16 +228,16 @@
       coverageMinBound = 100
   }
   ```
-- [ ] 3. Создать `scripts/adapters/build.gradle.kts`:
+- [x] 3. Создать `scripts/adapters/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
       `java-test-fixtures`
-      id(/* id = */ "standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
   }
 
   dependencies {
-      implementation(project(/* path = */ ":core"))
+      implementation(projects.core)
   }
 
   // Порог — 0: модуль пуст; замер ставит подзадача, которая заполняет модуль (KT-TEST-7).
@@ -218,33 +245,32 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`; падение `coverageMinBound` — блок `standards` не подхватился
-- [ ] 5. Проверить, что бейзлайнов нет: `ls scripts/core scripts/adapters` — только `build.gradle.kts` (и `build/`)
-- [ ] 6. Коммит — `settings.gradle.kts` и сборки двух модулей
+- [x] 4. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`; падение `coverageMinBound` — блок `standards` не подхватился
+- [x] 5. Проверить, что бейзлайнов нет: `ls scripts/core scripts/adapters` — только `build.gradle.kts` (и `build/`)
+- [x] 6. Коммит — `settings.gradle.kts`, `modules.settings.gradle.kts`, пути CI и сборки двух модулей
 
 ### Задача 3: Модуль `:app` собирается с KSP
-- Изменить: `settings.gradle.kts` — `:app` в `scripts/app`
+- Изменить: `modules.settings.gradle.kts` — `:app` в `scripts/app`
 - Создать: `scripts/app/build.gradle.kts` — KSP и Dagger, зависимости от `:core` и `:adapters`, порог 0
 
 Тест: не применим — модуль без кода; проверка — `check` модуля, KSP выполняется.
 
-- [ ] 1. `settings.gradle.kts` — после строк `:adapters`:
+- [x] 1. `modules.settings.gradle.kts` — после `includeModule(name = "adapters")`:
   ```kotlin
-  include("app")
-  project(/* path = */ ":app").projectDir = rootDir.resolve(relative = "scripts/app")
+  includeModule(name = "app")
   ```
-- [ ] 2. Создать `scripts/app/build.gradle.kts`:
+- [x] 2. Создать `scripts/app/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
       alias(libs.plugins.ksp)
-      id(/* id = */ "standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
   }
 
   // Dagger — только здесь: классы :core и :adapters без аннотаций, сюда они подключаются через @Provides.
   dependencies {
-      implementation(project(/* path = */ ":core"))
-      implementation(project(/* path = */ ":adapters"))
+      implementation(projects.core)
+      implementation(projects.adapters)
       implementation(libs.dagger)
       ksp(libs.dagger.compiler)
   }
@@ -254,14 +280,14 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 3. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `:app:kspKotlin` — `NO-SOURCE`: исходников в модуле нет, первый настоящий запуск KSP — задача 4
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — `settings.gradle.kts` и сборка `:app`
+- [x] 3. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `:app:kspKotlin` — `NO-SOURCE`: исходников в модуле нет, первый настоящий запуск KSP — задача 4
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — `modules.settings.gradle.kts` и сборка `:app`
 
 ### Приёмка
-- [ ] Пустые модули слоёв собираются: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Крайние случаи: в новых модулях нет `detekt-baseline-*.xml`; `:core` без зависимостей
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Пустые модули слоёв собираются: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Крайние случаи: в новых модулях нет `detekt-baseline-*.xml`; `:core` без зависимостей
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: task ставится из модуля app
 **Объём:** `scripts/app/build.gradle.kts`, `scripts/build.gradle.kts`, `Main.kt` → `scripts/app/…`, `.github/workflows/publish-task.yml`, `README.md`, `hooks/session-start`, `TaskLink.kt`, `TaskLinkSpecData.kt`, `SessionStartHookSpecData.kt` — установка и публикация из `:app`; ≈ 9 файлов
@@ -281,7 +307,7 @@
       alias(libs.plugins.kotlin.jvm)
       alias(libs.plugins.ksp)
       application
-      id(/* id = */ "standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
       `maven-publish`
   }
 
@@ -350,10 +376,10 @@
 
   // Dagger — только здесь: классы :core и :adapters без аннотаций, сюда они подключаются через @Provides.
   dependencies {
-      implementation(project(/* path = */ ":core"))
-      implementation(project(/* path = */ ":adapters"))
+      implementation(projects.core)
+      implementation(projects.adapters)
       // Прежний код до переноса по слоям: команды и setup, которые собирает Main.kt.
-      implementation(project(/* path = */ ":scripts"))
+      implementation(projects.scripts)
       implementation(libs.dagger)
       ksp(libs.dagger.compiler)
   }
@@ -379,7 +405,7 @@
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
-      id("standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
   }
 
   dependencies {
@@ -465,24 +491,23 @@
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: устройство модулей описано и сверяется
-**Объём:** `settings.gradle.kts`, `scripts/repo-checks/build.gradle.kts`, `RepoRoot.kt`, `FindArchitectureErrors.kt`, `FindArchitectureErrorsSpec.kt`, `FindArchitectureErrorsSpecData.kt`, `FindRepoArchitectureErrors.kt`, `scripts/ARCHITECTURE.md`, `docs/README.md` — описание модулей и его сверка; ≈ 9 файлов
+**Объём:** `modules.settings.gradle.kts`, `scripts/repo-checks/build.gradle.kts`, `RepoRoot.kt`, `FindArchitectureErrors.kt`, `FindArchitectureErrorsSpec.kt`, `FindArchitectureErrorsSpecData.kt`, `FindRepoArchitectureErrors.kt`, `scripts/ARCHITECTURE.md`, `docs/README.md` — описание модулей и его сверка; ≈ 9 файлов
 
 ### Задача 7: Модуль `:repo-checks` собирается
-- Изменить: `settings.gradle.kts` — `:repo-checks` в `scripts/repo-checks`
+- Изменить: `modules.settings.gradle.kts` — `:repo-checks` в `scripts/repo-checks`
 - Создать: `scripts/repo-checks/build.gradle.kts` — тесты KotestKit, свойство `task.repoRoot`, входы теста, порог 0
 
 Тест: не применим — модуль без кода; проверка — `check` модуля.
 
-- [ ] 1. `settings.gradle.kts` — после строк `:app`:
+- [ ] 1. `modules.settings.gradle.kts` — после `includeModule(name = "app")`:
   ```kotlin
-  include("repo-checks")
-  project(/* path = */ ":repo-checks").projectDir = rootDir.resolve(relative = "scripts/repo-checks")
+  includeModule(name = "repo-checks")
   ```
 - [ ] 2. Создать `scripts/repo-checks/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
-      id(/* id = */ "standards.kotlin")
+      alias(libs.plugins.standards.kotlin)
   }
 
   dependencies {
@@ -500,7 +525,7 @@
       systemProperty(/* name = */ "task.repoRoot", rootProject.projectDir.absolutePath)
       // Спеки читают эти файлы через task.repoRoot: без входов правка только в них оставляет тест UP-TO-DATE.
       inputs.files(
-          rootProject.file(/* path = */ "settings.gradle.kts"),
+          rootProject.file(/* path = */ "modules.settings.gradle.kts"),
           rootProject.fileTree(/* baseDir = */ "scripts") {
               include("ARCHITECTURE.md", "build.gradle.kts", "*/build.gradle.kts")
           },
@@ -509,7 +534,7 @@
   }
   ```
 - [ ] 3. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — `settings.gradle.kts` и сборка `:repo-checks`
+- [ ] 4. Коммит — `modules.settings.gradle.kts` и сборка `:repo-checks`
 
 ### Задача 8: Функция сверки таблицы модулей со сборкой
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrors.kt` — ошибки таблицы против сборки
@@ -530,28 +555,28 @@
       "|--------|------------|--------|------------|\n" +
       "| `:scripts` | прежний код | — | — |\n" +
       "| `:app` | команды | `:core` | `libs.dagger`, `libs.dagger.compiler` |\n"
-  const val SETTINGS = "include(\"scripts\")\ninclude(\"core\")\ninclude(\"app\")\n"
-  const val SETTINGS_WITHOUT_APP = "include(\"scripts\")\ninclude(\"core\")\n"
-  const val SCRIPTS_BUILD = "plugins {\n    id(\"standards.kotlin\")\n}\n"
+  const val SETTINGS = "include(\"scripts\")\nincludeModule(name = \"core\")\nincludeModule(name = \"app\")\n"
+  const val SETTINGS_WITHOUT_APP = "include(\"scripts\")\nincludeModule(name = \"core\")\n"
+  const val SCRIPTS_BUILD = "plugins {\n    alias(libs.plugins.standards.kotlin)\n}\n"
   const val CORE_BUILD = "dependencies {\n    testImplementation(libs.kotestkit)\n}\n"
   const val APP_BUILD = "dependencies {\n" +
-      "    implementation(project(/* path = */ \":core\"))\n" +
+      "    implementation(projects.core)\n" +
       "    implementation(libs.dagger)\n" +
       "    ksp(libs.dagger.compiler)\n" +
       "}\n"
-  const val APP_BUILD_WITH_ADAPTERS = "dependencies {\n" +
-      "    implementation(project(/* path = */ \":core\"))\n" +
-      "    implementation(project(/* path = */ \":adapters\"))\n" +
+  const val APP_BUILD_WITH_REPO_CHECKS = "dependencies {\n" +
+      "    implementation(projects.core)\n" +
+      "    implementation(projects.repoChecks)\n" +
       "    implementation(libs.dagger)\n" +
       "    ksp(libs.dagger.compiler)\n" +
       "}\n"
   const val APP_BUILD_WITHOUT_DAGGER_COMPILER = "dependencies {\n" +
-      "    implementation(project(/* path = */ \":core\"))\n" +
+      "    implementation(projects.core)\n" +
       "    implementation(libs.dagger)\n" +
       "}\n"
-  const val CORE_WITHOUT_ROW_ERROR = "модуль :core есть в settings.gradle.kts, нет в scripts/ARCHITECTURE.md"
-  const val APP_WITHOUT_INCLUDE_ERROR = "модуль :app есть в scripts/ARCHITECTURE.md, нет в settings.gradle.kts"
-  const val UNDOCUMENTED_ADAPTERS_ERROR = ":app зависит от :adapters в сборке, нет в scripts/ARCHITECTURE.md"
+  const val CORE_WITHOUT_ROW_ERROR = "модуль :core есть в modules.settings.gradle.kts, нет в scripts/ARCHITECTURE.md"
+  const val APP_WITHOUT_INCLUDE_ERROR = "модуль :app есть в scripts/ARCHITECTURE.md, нет в modules.settings.gradle.kts"
+  const val UNDOCUMENTED_REPO_CHECKS_ERROR = ":app зависит от :repo-checks в сборке, нет в scripts/ARCHITECTURE.md"
   const val UNBUILT_CORE_ERROR = ":app зависит от :core в scripts/ARCHITECTURE.md, нет в сборке"
   const val UNBUILT_DAGGER_ERROR = ":app зависит от libs.dagger в scripts/ARCHITECTURE.md, нет в сборке"
   const val UNBUILT_DAGGER_COMPILER_ERROR = ":app зависит от libs.dagger.compiler в scripts/ARCHITECTURE.md, " +
@@ -565,11 +590,11 @@
       )
   }
 
-  fun makeBuildsWithAdapters(): Map<String, String> {
+  fun makeBuildsWithRepoChecks(): Map<String, String> {
       return mapOf(
           ":scripts" to SCRIPTS_BUILD,
           ":core" to CORE_BUILD,
-          ":app" to APP_BUILD_WITH_ADAPTERS,
+          ":app" to APP_BUILD_WITH_REPO_CHECKS,
       )
   }
 
@@ -593,8 +618,8 @@
       return listOf(APP_WITHOUT_INCLUDE_ERROR)
   }
 
-  fun makeUndocumentedAdaptersErrors(): List<String> {
-      return listOf(UNDOCUMENTED_ADAPTERS_ERROR)
+  fun makeUndocumentedRepoChecksErrors(): List<String> {
+      return listOf(UNDOCUMENTED_REPO_CHECKS_ERROR)
   }
 
   fun makeUnbuiltDaggerCompilerErrors(): List<String> {
@@ -648,11 +673,11 @@
               arg5 = makeAppWithoutIncludeErrors(),
           ),
           case(
-              arg1 = "зависимость сборки без таблицы",
+              arg1 = "зависимость сборки без таблицы, projects.repoChecks — модуль :repo-checks",
               arg2 = MODULE_TABLE,
               arg3 = SETTINGS,
-              arg4 = makeBuildsWithAdapters(),
-              arg5 = makeUndocumentedAdaptersErrors(),
+              arg4 = makeBuildsWithRepoChecks(),
+              arg5 = makeUndocumentedRepoChecksErrors(),
           ),
           case(
               arg1 = "библиотека ksp из таблицы без сборки",
@@ -692,7 +717,7 @@
   package io.github.nakulov.standards.repochecks
 
   private const val ARCHITECTURE = "scripts/ARCHITECTURE.md"
-  private const val SETTINGS_FILE = "settings.gradle.kts"
+  private const val SETTINGS_FILE = "modules.settings.gradle.kts"
 
   // Строка таблицы модулей `| `:модуль` | назначение | модули | библиотеки |`: группа 1 — имя модуля, 2 и 3 — ячейки
   // зависимостей.
@@ -701,18 +726,22 @@
   // Код в обратных кавычках ячейки: группа 1 — `:модуль` или `libs.<имя>`.
   private const val CODE_PATTERN = "`([^`]+)`"
 
-  // include("модуль") в settings.gradle.kts: группа 1 — имя модуля.
-  private const val INCLUDE_PATTERN = "include\\(\"([a-z-]+)\"\\)"
+  // include("модуль") или includeModule(name = "модуль") в modules.settings.gradle.kts: группа 1 — имя модуля.
+  // include(name) в теле includeModule — без кавычек и не совпадает.
+  private const val INCLUDE_PATTERN = "include(?:Module)?\\((?:name = )?\"([a-z-]+)\"\\)"
 
-  // Зависимость implementation, api или ksp: группа 1 — `:модуль` из project(…), группа 2 — `libs.<имя>`.
+  // Зависимость implementation, api или ksp: группа 1 — имя модуля из projects.<имя>, группа 2 — `libs.<имя>`.
   // testImplementation — другое слово (заглавная I) и не совпадает.
   private const val DEPENDENCY_PATTERN =
-      "\\b(?:implementation|api|ksp)\\((?:project\\([^\"]*\"(:[a-z-]+)\"\\)|(libs\\.[a-z.]+))\\)"
+      "\\b(?:implementation|api|ksp)\\((?:projects\\.([a-zA-Z]+)|(libs\\.[a-z.]+))\\)"
 
-  // Ошибки таблицы модулей scripts/ARCHITECTURE.md против сборки: модуль только в settings.gradle.kts или только в
-  // таблице; зависимость модуля только в его build.gradle.kts ([builds]: путь модуля → текст сборки) или только в
-  // таблице. Порядок: модули без строки — по settings.gradle.kts, строки без модуля — по таблице, затем зависимости
-  // модулей по settings.gradle.kts — сначала из сборки, потом из таблицы.
+  // Заглавная буква в имени модуля из projects.<имя>: Gradle пишет repo-checks как repoChecks.
+  private const val CAPITAL_PATTERN = "[A-Z]"
+
+  // Ошибки таблицы модулей scripts/ARCHITECTURE.md против сборки: модуль только в modules.settings.gradle.kts или
+  // только в таблице; зависимость модуля только в его build.gradle.kts ([builds]: путь модуля → текст сборки) или
+  // только в таблице. Порядок: модули без строки — по modules.settings.gradle.kts, строки без модуля — по таблице,
+  // затем зависимости модулей по modules.settings.gradle.kts — сначала из сборки, потом из таблицы.
   fun findArchitectureErrors(
       architecture: String,
       settings: String,
@@ -757,8 +786,12 @@
   ): List<String> {
       val built = Regex(pattern = DEPENDENCY_PATTERN).findAll(input = build)
           .map { match ->
-              match.groupValues[1]
-                  .ifEmpty { match.groupValues[2] }
+              val accessor = match.groupValues[1]
+              if (accessor.isEmpty()) {
+                  match.groupValues[2]
+              } else {
+                  toModulePath(accessor)
+              }
           }
           .distinct()
           .toList()
@@ -767,6 +800,14 @@
       val unbuilt = documented.filterNot { dependency -> dependency in built }
           .map { dependency -> "$module зависит от $dependency в $ARCHITECTURE, нет в сборке" }
       return undocumented + unbuilt
+  }
+
+  // Путь модуля из имени в projects.<имя>: repoChecks → :repo-checks (KT-NAME-1).
+  private fun toModulePath(accessor: String): String {
+      val name = Regex(pattern = CAPITAL_PATTERN).replace(input = accessor) { capital ->
+          "-${capital.value.lowercase()}"
+      }
+      return ":$name"
   }
   ```
 - [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 7 случаев
@@ -783,8 +824,8 @@
   ```kotlin
 
       // Вне стандарта: тест проверяет не функцию, а файлы репозитория — scripts/ARCHITECTURE.md против
-      // settings.gradle.kts и build.gradle.kts модулей: новый модуль или зависимость без строки иначе молча расходятся
-      // с документом.
+      // modules.settings.gradle.kts и build.gradle.kts модулей: новый модуль или зависимость без строки иначе молча
+      // расходятся с документом.
       shouldReturnTest(
           emptyList<String>(),
           options = TestOptions(name = "таблица модулей репозитория совпадает со сборкой"),
@@ -838,7 +879,7 @@
       return findArchitectureErrors(
           architecture = scripts.resolve(/* other = */ "ARCHITECTURE.md")
               .readText(),
-          settings = root.resolve(/* other = */ "settings.gradle.kts")
+          settings = root.resolve(/* other = */ "modules.settings.gradle.kts")
               .readText(),
           builds = nested + (":scripts" to scriptsBuild),
       )

@@ -26,5 +26,10 @@ dependencyResolutionManagement {
     }
 }
 
+// Ссылки на модули без строк: projects.core вместо project(":core"); опечатку ловит компилятор.
+enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
+
 rootProject.name = "engineering-standards"
-include("scripts")
+
+// Модули сборки — отдельным файлом: его же читает сверка scripts/ARCHITECTURE.md.
+apply(from = "modules.settings.gradle.kts")
