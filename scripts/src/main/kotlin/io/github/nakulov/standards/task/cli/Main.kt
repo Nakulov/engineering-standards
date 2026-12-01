@@ -18,9 +18,14 @@ import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
+import io.github.nakulov.standards.task.install.GitHubToken
+import io.github.nakulov.standards.task.install.TaskInstallation
+import io.github.nakulov.standards.task.install.UpdateCommand
+import io.github.nakulov.standards.task.install.UrlDownload
 import io.github.nakulov.standards.task.shell.ProcessShell
 import io.github.nakulov.standards.task.shell.Shell
 import java.io.File
+import java.nio.file.FileSystems
 import kotlin.system.exitProcess
 
 /**
@@ -81,6 +86,7 @@ private fun makeCommands(directory: File, pluginRoot: File): Map<String, Command
         "commit" to CommitCommand(git, directory),
         "groomed" to GroomedCommand(issues, board),
         "plan" to PlanCommand(git = git, issues = issues, board = board, directory = directory),
+        "update" to makeUpdateCommand(shell),
     )
 }
 
@@ -96,5 +102,15 @@ private fun makePublisher(
         pullRequests = pullRequests,
         checks = CheckRunner(shell),
         archive = PlanArchive(git),
+    )
+}
+
+private fun makeUpdateCommand(shell: Shell): UpdateCommand {
+    val home = FileSystems.getDefault()
+        .getPath(System.getProperty(/* key = */ "user.home"))
+    return UpdateCommand(
+        installation = TaskInstallation(home.resolve(TaskInstallation.DIRECTORY)),
+        token = GitHubToken(home, shell),
+        download = UrlDownload(),
     )
 }

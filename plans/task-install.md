@@ -164,7 +164,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 10: Токен GitHub
   - [x] Приёмка
 - PR 5: task update ставит последнюю версию
-  - [ ] Задача 11: Команда `task update`
+  - [x] Задача 11: Команда `task update`
   - [ ] Задача 12: Документация `task update`
   - [ ] Приёмка
 - PR 6: task setup ставит ссылку ~/.local/bin/task
@@ -1333,7 +1333,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/test/resources/update/maven-metadata.xml`, `maven-metadata-later.xml`
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — `update` в таблице команд
 
-- [ ] 1. Падающий тест. `update/maven-metadata.xml`:
+- [x] 1. Падающий тест. `update/maven-metadata.xml`:
   ```xml
   <?xml version="1.0" encoding="UTF-8"?>
   <metadata>
@@ -1364,6 +1364,7 @@ PR 8 — сборка и документация без bash-запускате
   const val ARCHIVE_URL = "$PACKAGES_URL/1.0.2/task-1.0.2.zip"
   const val LATER_VERSION = "1.0.10"
   const val NO_RELEASES_MESSAGE = "в GitHub Packages нет версий task — опубликуйте: слияние в dev"
+  const val UNKNOWN_ARGUMENT = "--force"
 
   fun makeMetadata(): ByteArray {
       return UpdateCommand::class.java
@@ -1394,6 +1395,8 @@ PR 8 — сборка и документация без bash-запускате
   import io.github.nakulov.kotestkit.case
   import io.github.nakulov.kotestkit.shouldReturnTest
   import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
   import io.github.nakulov.kotestkit.withGivens
   import io.github.nakulov.standards.task.cli.Console
   import io.github.nakulov.standards.task.cli.TaskError
@@ -1486,12 +1489,12 @@ PR 8 — сборка и документация без bash-запускате
       }
 
       shouldThrowWithMessageTest<TaskError.Failure>(message = "task update — без аргументов") {
-          command.run(listOf("--force"), console)
+          command.run(args = listOf(UNKNOWN_ARGUMENT), console = console)
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — падает: `Unresolved reference 'UpdateCommand'`.
-- [ ] 3. Код — `UpdateCommand.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — падает: `Unresolved reference 'UpdateCommand'`.
+- [x] 3. Код — `UpdateCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1499,7 +1502,8 @@ PR 8 — сборка и документация без bash-запускате
   import io.github.nakulov.standards.task.cli.Console
   import io.github.nakulov.standards.task.cli.TaskError
 
-  private const val PACKAGES = "https://maven.pkg.github.com/Nakulov/engineering-standards/io/github/nakulov/standards/task"
+  private const val REPOSITORY = "https://maven.pkg.github.com/Nakulov/engineering-standards"
+  private const val PACKAGES = "$REPOSITORY/io/github/nakulov/standards/task"
   private const val NO_RELEASES = "в GitHub Packages нет версий task — опубликуйте: слияние в dev"
   private val VERSION_TAG = Regex(pattern = "<version>([^<]+)</version>")
 
@@ -1572,9 +1576,9 @@ PR 8 — сборка и документация без bash-запускате
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`, 9 тестов.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `update/maven-metadata.xml`, `update/maven-metadata-later.xml`, `Main.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`, 9 тестов.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `update/maven-metadata.xml`, `update/maven-metadata-later.xml`, `Main.kt`.
 
 ### Задача 12: Документация `task update`
 - Создать: `docs/commands/update.md`
