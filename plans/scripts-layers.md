@@ -116,7 +116,7 @@
 - PR 2: task ставится из модуля app
   - [x] Задача 4: Установка и публикация `task` — из `:app`
   - [x] Задача 5: Подсказки установки называют `:app:installDist`
-  - [ ] Задача 6: README и CI вызывают задачи `:app`
+  - [x] Задача 6: README и CI вызывают задачи `:app`
   - [ ] Приёмка
 - PR 3: устройство модулей описано и сверяется
   - [ ] Задача 7: Модуль `:repo-checks` собирается
@@ -473,17 +473,17 @@
 
 Тест: не применим — текст и конфигурация CI; проверка — поиск старых путей задач.
 
-- [ ] 1. `README.md:58`:
+- [x] 1. `README.md:58`:
   ```
       ./gradlew :app:installDist
   ```
-- [ ] 2. `.github/workflows/publish-task.yml:35`:
+- [x] 2. `.github/workflows/publish-task.yml:35`:
   ```yaml
             ./gradlew :app:publishTaskPublicationToGitHubPackagesRepository
   ```
-- [ ] 3. Запустить `./gradlew :app:tasks --all` — в выводе `publishTaskPublicationToGitHubPackagesRepository`, `installDist`
-- [ ] 4. Поиск Grep по репозиторию (без `.git`, `build`, `plans`, `.claude`) шаблона `:scripts:(installDist|publish)` — совпадений нет
-- [ ] 5. Коммит — README и CI
+- [x] 3. Запустить `./gradlew :app:tasks --all` — в выводе `publishTaskPublicationToGitHubPackagesRepository`, `installDist`
+- [x] 4. Поиск Grep по репозиторию (без `.git`, `build`, `plans`, `.claude`) шаблона `:scripts:(installDist|publish)` — совпадений нет
+- [x] 5. Коммит — README и CI
 
 ### Приёмка
 - [ ] `task` ставится из `:app`: архив `:app:distZip` содержит `bin/task`, `lib/scripts.jar`, `templates/`, `VERSION`

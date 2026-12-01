@@ -55,7 +55,7 @@ Claude Code, который их доставляет.
 
 Первая установка — один раз на машине, в клоне этого репозитория:
 
-    ./gradlew :scripts:installDist
+    ./gradlew :app:installDist
     ~/.local/share/engineering-standards/task/bin/task setup
 
 Дальше `task` обновляется сам: хук сессии Claude вызывает `task update`, и тот ставит последнюю версию из GitHub
