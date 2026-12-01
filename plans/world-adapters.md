@@ -139,7 +139,7 @@
   - [x] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
   - [x] Приёмка
 - PR 3: GitHub с интерфейсом паузы
-  - [ ] Задача 5: `Pause` и `ThreadPause`
+  - [x] Задача 5: `Pause` и `ThreadPause`
   - [ ] Задача 6: `GitHub` в `:adapters`
   - [ ] Приёмка
 - PR 4: задачи и PR в `:adapters`
@@ -554,9 +554,9 @@
 ### Задача 5: `Pause` и `ThreadPause`
 - Создать: `<adapters>/task/pause/Pause.kt`, `ThreadPause.kt`
 
-- [ ] 1. Тест: не применим — интерфейс без логики, `ThreadPause` ждёт по-настоящему (проверка запуском `task`); `Pause` проверяется в спеке `GitHub` (задача 6)
-- [ ] 2. —
-- [ ] 3. Код: `<adapters>/task/pause/Pause.kt`:
+- [x] 1. Тест: не применим — интерфейс без логики, `ThreadPause` ждёт по-настоящему (проверка запуском `task`); `Pause` проверяется в спеке `GitHub` (задача 6)
+- [x] 2. —
+- [x] 3. Код: `<adapters>/task/pause/Pause.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pause
 
@@ -582,9 +582,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:compileKotlin` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:compileKotlin` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Задача 6: `GitHub` в `:adapters`
 - Перенести: `<main>/task/github/GitHub.kt` → `<adapters>/task/github/GitHub.kt` — `Pause`, константы файла, `listRest` одной строкой
