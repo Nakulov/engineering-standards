@@ -149,7 +149,7 @@
 - PR 4: задачи и PR в `:adapters`
   - [x] Задача 7: `Issues`, `IssueInfo`, `PullRequest` в `:adapters`
   - [x] Задача 8: `PullRequests` в `:adapters`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: доска в `:adapters`
   - [ ] Задача 9: `Board`, `BoardItem` в `:adapters`
   - [ ] Приёмка
@@ -1438,9 +1438,9 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `Issues`, `PullRequests`, `IssueInfo`, `PullRequest` и данные их спек в `:adapters`; команды `:scripts` не менялись (`git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command` пуст)
-- [ ] Крайние случаи: нет PR — `null`; сбой `gh` — ошибка дальше; задача без типа и блокеров — в спеке
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `Issues`, `PullRequests`, `IssueInfo`, `PullRequest` и данные их спек в `:adapters`; команды `:scripts` не менялись (`git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command` пуст)
+- [x] Крайние случаи: нет PR — `null`; сбой `gh` — ошибка дальше; задача без типа и блокеров — в спеке
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: доска в `:adapters`
 **Объём:** `Board`, `BoardItem` и спека в `:adapters`, `Board` с `Pause`; ≈ 5 файлов
