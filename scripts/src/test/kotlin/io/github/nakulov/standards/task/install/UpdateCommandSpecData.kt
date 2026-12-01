@@ -33,3 +33,8 @@ fun makeEarlierInstallation(fileSystem: FileSystem): Path {
         .writeText(text = "$EARLIER_VERSION\n")
     return directory
 }
+
+// Содержимое скачанного файла, которое не разбирается как метаданные: «sample» и перевод строки.
+fun makeSampleBytes(): ByteArray {
+    return "sample\n".toByteArray()
+}

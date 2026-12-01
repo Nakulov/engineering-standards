@@ -169,7 +169,7 @@
   - [x] Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
   - [x] Приёмка
 - PR 9: скачивание и консоль в `:adapters`
-  - [ ] Задача 19: `Download`, `UrlDownload` в `:adapters`
+  - [x] Задача 19: `Download`, `UrlDownload` в `:adapters`
   - [ ] Задача 20: `Console`, `SystemConsole` в `:adapters`
   - [ ] Приёмка
 - PR 10: запрет обхода адаптеров
@@ -3742,7 +3742,7 @@
 - Перенести: `<test>/task/install/UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt` → `<adapters-test>/task/install/`; `scripts/src/test/resources/download/sample.txt` → `scripts/adapters/src/test/resources/download/sample.txt`
 - Изменить: `<test>/task/install/UpdateCommandSpecData.kt` — своя `makeSampleBytes()`
 
-- [ ] 1. Падающий тест: перенос спеки и ресурса без изменений содержимого:
+- [x] 1. Падающий тест: перенос спеки и ресурса без изменений содержимого:
   ```
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt
   git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpecData.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpecData.kt
@@ -3755,11 +3755,11 @@
       return "sample\n".toByteArray()
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`
-- [ ] 3. Минимальный код: `git mv` `Download.kt`, `UrlDownload.kt` в `<adapters>/task/install/` — содержимое не меняется (`UrlDownload` без `FileSystem` — с диском не работает).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*' :scripts:test --tests '*UpdateCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`
+- [x] 3. Минимальный код: `git mv` `Download.kt`, `UrlDownload.kt` в `<adapters>/task/install/` — содержимое не меняется (`UrlDownload` без `FileSystem` — с диском не работает).
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*UrlDownloadSpec*' :scripts:test --tests '*UpdateCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 20: `Console`, `SystemConsole` в `:adapters`
 - Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`; `SystemConsole` — класс на `PrintStream` из конструктора
