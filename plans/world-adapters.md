@@ -154,7 +154,7 @@
   - [x] Задача 9: `Board`, `BoardItem` в `:adapters`
   - [x] Приёмка
 - PR 6: чтение репозитория и ветки git
-  - [ ] Задача 10: `GitCommand`
+  - [x] Задача 10: `GitCommand`
   - [ ] Задача 11: `GitRepository`
   - [ ] Задача 12: `GitBranches`
   - [ ] Задача 13: `GitBranchBase`
@@ -1830,7 +1830,7 @@
 - Создать: `<adapters>/task/git/GitCommand.kt` — запуск `git` и ошибка
 - Создать: `<adapters-test>/task/git/GitCommandSpec.kt`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitCommandSpec.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitCommandSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1867,13 +1867,13 @@
       shouldReturnTest(expected = listOf("a.txt", "b.txt")) {
           every { shell.run(command = listOf("git", "ls-files")) } returns
               ShellResult(code = 0, out = "a.txt\n\nb.txt\n", err = "")
-          command.readLines(args = listOf("ls-files"))
+          command.readLines(args = listOf(element = "ls-files"))
       }
 
-      shouldReturnTest(expected = listOf("local.properties")) {
+      shouldReturnTest(expected = listOf(element = "local.properties")) {
           every { shell.run(command = listOf("git", "-C", "/copy", "ls-files")) } returns
               ShellResult(code = 0, out = "local.properties\n", err = "")
-          command.readLinesIn(path = "/copy", args = listOf("ls-files"))
+          command.readLinesIn(path = "/copy", args = listOf(element = "ls-files"))
       }
 
       shouldReturnTest(expected = ShellResult(code = 1, out = "", err = "")) {
@@ -1906,8 +1906,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — падает: `Unresolved reference 'GitCommand'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitCommand.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — падает: `Unresolved reference 'GitCommand'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1972,9 +1972,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: `GitRepository`
 - Создать: `<adapters>/task/git/GitRepository.kt` — чтение репозитория
@@ -2051,14 +2051,14 @@
           repository.hasCommits()
       }
 
-      shouldReturnTest(expected = listOf("plans/p.md")) {
+      shouldReturnTest(expected = listOf(element = "plans/p.md")) {
           every { command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD")) } returns
-              listOf("plans/p.md")
+              listOf(element = "plans/p.md")
           repository.addedPaths(base = "origin/dev")
       }
 
-      shouldReturnTest(expected = listOf("src/a.py")) {
-          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns listOf("src/a.py")
+      shouldReturnTest(expected = listOf(element = "src/a.py")) {
+          every { command.readLines(args = listOf("ls-files", "--", "*.py")) } returns listOf(element = "src/a.py")
           repository.trackedPaths(pattern = "*.py")
       }
   })
@@ -2219,8 +2219,8 @@
 
       withGivens(
           nameFn = { given -> "long-ветка из «${given.arg1}»" },
-          case(arg1 = listOf("refs/heads/long/7-big"), arg2 = "long/7-big"),
-          case(arg1 = listOf("refs/remotes/origin/long/7-big"), arg2 = "long/7-big"),
+          case(arg1 = listOf(element = "refs/heads/long/7-big"), arg2 = "long/7-big"),
+          case(arg1 = listOf(element = "refs/remotes/origin/long/7-big"), arg2 = "long/7-big"),
           case(arg1 = emptyList(), arg2 = null),
       ) { refs, expected ->
           shouldReturnTest(expected) {
@@ -2664,7 +2664,7 @@
       given(name = "коммит только удалённых путей: без add") {
           every { command.read(args = any()) } returns ""
           `when` {
-              commits.commitPaths(paths = listOf("gone.txt"), messageFile = MESSAGE_FILE)
+              commits.commitPaths(paths = listOf(element = "gone.txt"), messageFile = MESSAGE_FILE)
               then {
                   verifySequence {
                       repository.root()
@@ -2691,7 +2691,7 @@
       given(name = "удаление путей с коммитом") {
           every { command.read(args = any()) } returns ""
           `when` {
-              commits.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П")
+              commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
               then {
                   verifySequence {
                       command.read(args = listOf("rm", "--quiet", "--", "plans/p.md"))
@@ -2955,7 +2955,7 @@
           worktrees.head(path = "/repo/.worktrees/x")
       }
 
-      shouldReturnTest(expected = listOf("local.properties")) {
+      shouldReturnTest(expected = listOf(element = "local.properties")) {
           every {
               command.readLinesIn(
                   path = "/copy",
@@ -2975,7 +2975,7 @@
                       "build/out.txt",
                   ),
               )
-          } returns listOf("local.properties")
+          } returns listOf(element = "local.properties")
           worktrees.includedPaths(path = "/copy", listFile = "/repo/.worktreeinclude")
       }
 
@@ -3183,18 +3183,18 @@
           ),
           case(
               arg1 = "firstCommit",
-              arg2 = { facade: Git -> facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(".github")) },
-              arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(".github")) },
+              arg2 = { facade: Git -> facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
+              arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
           ),
           case(
               arg1 = "commitPaths",
-              arg2 = { facade: Git -> facade.commitPaths(paths = listOf("a.txt"), messageFile = "/tmp/m.txt") },
-              arg3 = { commits.commitPaths(paths = listOf("a.txt"), messageFile = "/tmp/m.txt") },
+              arg2 = { facade: Git -> facade.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
+              arg3 = { commits.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
           ),
           case(
               arg1 = "removeAndCommit",
-              arg2 = { facade: Git -> facade.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П") },
-              arg3 = { commits.removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П") },
+              arg2 = { facade: Git -> facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
+              arg3 = { commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
           ),
           case(
               arg1 = "addWorktree",
@@ -3296,7 +3296,7 @@
               arg1 = "changedPaths",
               arg2 = { facade: Git -> facade.changedPaths() },
               arg3 = { commits.changedPaths() },
-              arg4 = listOf("a.txt"),
+              arg4 = listOf(element = "a.txt"),
           ),
           case(
               arg1 = "commonDir",
@@ -3309,13 +3309,13 @@
               arg1 = "addedPaths",
               arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
               arg3 = { repository.addedPaths(base = "origin/dev") },
-              arg4 = listOf("plans/p.md"),
+              arg4 = listOf(element = "plans/p.md"),
           ),
           case(
               arg1 = "trackedPaths",
               arg2 = { facade: Git -> facade.trackedPaths(pattern = "*.py") },
               arg3 = { repository.trackedPaths(pattern = "*.py") },
-              arg4 = listOf("src/a.py"),
+              arg4 = listOf(element = "src/a.py"),
           ),
           case(
               arg1 = "openedAt",
@@ -3339,13 +3339,13 @@
               arg1 = "includedPaths",
               arg2 = { facade: Git -> facade.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
               arg3 = { worktrees.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
-              arg4 = listOf("local.properties"),
+              arg4 = listOf(element = "local.properties"),
           ),
           case(
               arg1 = "worktrees",
               arg2 = { facade: Git -> facade.worktrees() },
               arg3 = { worktrees.worktrees() },
-              arg4 = listOf("/repo"),
+              arg4 = listOf(element = "/repo"),
           ),
           case(
               arg1 = "hasChanges",
