@@ -162,8 +162,8 @@
 - PR 7: обмен, коммиты и копии git
   - [x] Задача 14: `GitRemote`
   - [x] Задача 15: `GitCommits`
-  - [ ] Задача 16: `GitWorktrees`
-  - [ ] Приёмка
+  - [x] Задача 16: `GitWorktrees`
+  - [x] Приёмка
 - PR 8: фасад `Git` поверх частей
   - [ ] Задача 17: фасад `Git` и его спека
   - [ ] Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
@@ -2849,7 +2849,7 @@
 - Создать: `<adapters>/task/git/GitWorktrees.kt` — копии репозитория
 - Создать: `<adapters-test>/task/git/GitWorktreesSpec.kt`, `GitWorktreesSpecData.kt` — вывод `worktree list`
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/git/GitWorktreesSpecData.kt`:
+- [x] 1. Падающий тест: `<adapters-test>/task/git/GitWorktreesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -2905,7 +2905,14 @@
                   git.addBranchWorktree(path = "/repo/.worktrees/x", name = "task/1-x", base = "origin/dev")
               },
               arg3 = listOf(
-                  "worktree", "add", "--quiet", "--no-track", "-b", "task/1-x", "/repo/.worktrees/x", "origin/dev",
+                  "worktree",
+                  "add",
+                  "--quiet",
+                  "--no-track",
+                  "-b",
+                  "task/1-x",
+                  "/repo/.worktrees/x",
+                  "origin/dev",
               ),
           ),
           case(
@@ -2998,8 +3005,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitWorktreesSpec*'` — падает: `Unresolved reference 'GitWorktrees'`
-- [ ] 3. Минимальный код: `<adapters>/task/git/GitWorktrees.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitWorktreesSpec*'` — падает: `Unresolved reference 'GitWorktrees'`
+- [x] 3. Минимальный код: `<adapters>/task/git/GitWorktrees.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -3095,14 +3102,14 @@
   }
   ```
   `fileSystem.getPath(first, vararg more)` — у Java-вызова литералов нет, `WORKTREES` — константа.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitWorktreesSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitWorktreesSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Шесть частей git в `:adapters` покрывают все 44 функции `Git.kt` (сверка со списком «Технические детали»)
-- [ ] Крайние случаи: удалённый путь не в `add`; статус с пробелом в начале не обрезан; ветка нигде не открыта — `null`; пустой `.worktreeinclude` — без второго вызова
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Шесть частей git в `:adapters` покрывают все 44 функции `Git.kt` (сверка со списком «Технические детали»)
+- [x] Крайние случаи: удалённый путь не в `add`; статус с пробелом в начале не обрезан; ветка нигде не открыта — `null`; пустой `.worktreeinclude` — без второго вызова
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 8: фасад `Git` поверх частей
 **Объём:** `Git.kt` `:scripts` — фасад, `GitSpec` — спека пересылок, `GitSpecData` удалён, `Main.kt` собирает части, `ProcessShell` на `Path` с `FindRuffOutput`, `FindPytestFailure`, спека `ProcessShell` и её данные в `:adapters`; ≈ 9 файлов
