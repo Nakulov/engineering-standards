@@ -165,7 +165,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Приёмка
 - PR 5: task update ставит последнюю версию
   - [x] Задача 11: Команда `task update`
-  - [ ] Задача 12: Документация `task update`
+  - [x] Задача 12: Документация `task update`
   - [ ] Приёмка
 - PR 6: task setup ставит ссылку ~/.local/bin/task
   - [ ] Задача 13: Шаг ссылки `TaskLink`
@@ -1584,9 +1584,9 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `docs/commands/update.md`
 - Изменить: `docs/commands/README.md` — строка в таблице «Файлы»
 
-- [ ] 1. Тест: не применим — текст документации; проверка — спеки содержимого репозитория (`./gradlew :scripts:test`: `docs` — их вход).
-- [ ] 2. Запустить `ls docs/commands/update.md` — падает: `No such file or directory`.
-- [ ] 3. Текст — `docs/commands/update.md`:
+- [x] 1. Тест: не применим — текст документации; проверка — спеки содержимого репозитория (`./gradlew :scripts:test`: `docs` — их вход).
+- [x] 2. Запустить `ls docs/commands/update.md` — падает: `No such file or directory`.
+- [x] 3. Текст — `docs/commands/update.md`:
   ````markdown
   # task update
 
@@ -1625,9 +1625,9 @@ PR 8 — сборка и документация без bash-запускате
   ```markdown
   | `task update` | [update.md](update.md) | поставить последнюю версию `task` из GitHub Packages |
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверки языка: не применимы — Markdown без своего стандарта в банке.
-- [ ] 6. Коммит — `docs/commands/update.md`, `docs/commands/README.md`.
+- [x] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверки языка: не применимы — Markdown без своего стандарта в банке.
+- [x] 6. Коммит — `docs/commands/update.md`, `docs/commands/README.md`.
 
 ### Приёмка
 - [ ] `task update`: не установлен — ставит; старше — ставит; последняя — ничего не меняет; порядок по номеру
