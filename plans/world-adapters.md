@@ -132,7 +132,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ошибка и окружение запуска в ядре
   - [x] Задача 1: `TaskError` в `:core`
-  - [ ] Задача 2: `Launch` в `:core`
+  - [x] Задача 2: `Launch` в `:core`
   - [ ] Задача 3: `readLaunch()` в точке входа
   - [ ] Приёмка
 - PR 2: процессы в `:adapters`
@@ -240,7 +240,7 @@
 - Создать: `<core>/task/cli/Launch.kt` — окружение запуска
 - Создать: `<core-test>/task/cli/LaunchSpec.kt`, `LaunchSpecData.kt` — папка черновиков
 
-- [ ] 1. Падающий тест: `<core-test>/task/cli/LaunchSpecData.kt`:
+- [x] 1. Падающий тест: `<core-test>/task/cli/LaunchSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -279,8 +279,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — падает: `Unresolved reference 'Launch'`
-- [ ] 3. Минимальный код: `<core>/task/cli/Launch.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — падает: `Unresolved reference 'Launch'`
+- [x] 3. Минимальный код: `<core>/task/cli/Launch.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -307,9 +307,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, порог 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*LaunchSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, порог 100
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: `readLaunch()` в точке входа
 - Изменить: `<app>/task/cli/Main.kt:53–247` — окружение из `Launch`, без `File(…)`, `FileSystems`, `System.*` вне `readLaunch()`
