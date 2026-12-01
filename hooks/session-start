@@ -14,7 +14,7 @@ installed="$HOME/.local/share/engineering-standards/task/bin/task"
 if [ -x "$installed" ]; then
   "$installed" update >&2 || echo "engineering-standards: task не обновлён — подробности выше" >&2
 else
-  echo "\`task\` не установлен — ./gradlew -p $root :scripts:installDist, затем ~/.local/share/engineering-standards/task/bin/task setup"
+  echo "\`task\` не установлен — ./gradlew -p $root :app:installDist, затем ~/.local/share/engineering-standards/task/bin/task setup"
 fi
 
 # Корень плагина — всегда: по нему правило rules/bank.md находит оглавление банка docs/README.md.

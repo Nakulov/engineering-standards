@@ -10,6 +10,9 @@ on:
       - templates/**
       - gradle/**
       - settings.gradle.kts
+      - modules.settings.gradle.kts
+      - build.gradle.kts
+      - gradle.properties
   workflow_dispatch:
 
 permissions:
@@ -32,5 +35,5 @@ jobs:
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
           VERSION: 1.0.${{ github.run_number }}
         run: >-
-          ./gradlew :scripts:publishTaskPublicationToGitHubPackagesRepository
+          ./gradlew :app:publishTaskPublicationToGitHubPackagesRepository
           -Ptask.version="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
