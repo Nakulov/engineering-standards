@@ -1,13 +1,13 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ksp)
-    id(/* id = */ "standards.kotlin")
+    alias(libs.plugins.standards.kotlin)
 }
 
 // Dagger — только здесь: классы :core и :adapters без аннотаций, сюда они подключаются через @Provides.
 dependencies {
-    implementation(project(/* path = */ ":core"))
-    implementation(project(/* path = */ ":adapters"))
+    implementation(projects.core)
+    implementation(projects.adapters)
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
 }

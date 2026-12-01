@@ -10,6 +10,7 @@ on:
       - templates/**
       - gradle/**
       - settings.gradle.kts
+      - modules.settings.gradle.kts
       - build.gradle.kts
       - gradle.properties
   workflow_dispatch:

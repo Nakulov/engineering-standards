@@ -26,13 +26,10 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "engineering-standards"
-include("scripts")
+// Ссылки на модули без строк: projects.core вместо project(":core"); опечатку ловит компилятор.
+enableFeaturePreview(/* name = */ "TYPESAFE_PROJECT_ACCESSORS")
 
-// Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
-include("core")
-project(/* path = */ ":core").projectDir = rootDir.resolve(relative = "scripts/core")
-include("adapters")
-project(/* path = */ ":adapters").projectDir = rootDir.resolve(relative = "scripts/adapters")
-include("app")
-project(/* path = */ ":app").projectDir = rootDir.resolve(relative = "scripts/app")
+rootProject.name = "engineering-standards"
+
+// Модули сборки — отдельным файлом: его же читает сверка scripts/ARCHITECTURE.md.
+apply(from = "modules.settings.gradle.kts")
