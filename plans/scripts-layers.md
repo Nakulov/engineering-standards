@@ -119,11 +119,11 @@
   - [x] Задача 6: README и CI вызывают задачи `:app`
   - [x] Приёмка
 - PR 3: устройство модулей описано и сверяется
-  - [ ] Задача 7: Модуль `:repo-checks` собирается
-  - [ ] Задача 8: Функция сверки таблицы модулей со сборкой
-  - [ ] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
-  - [ ] Задача 10: Строка BANK-9 в оглавлении банка
-  - [ ] Приёмка
+  - [x] Задача 7: Модуль `:repo-checks` собирается
+  - [x] Задача 8: Функция сверки таблицы модулей со сборкой
+  - [x] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
+  - [x] Задача 10: Строка BANK-9 в оглавлении банка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная установка `task` из `:app` и запуск в клоне.
@@ -499,11 +499,11 @@
 
 Тест: не применим — модуль без кода; проверка — `check` модуля.
 
-- [ ] 1. `modules.settings.gradle.kts` — после `includeModule(name = "app")`:
+- [x] 1. `modules.settings.gradle.kts` — после `includeModule(name = "app")`:
   ```kotlin
   includeModule(name = "repo-checks")
   ```
-- [ ] 2. Создать `scripts/repo-checks/build.gradle.kts`:
+- [x] 2. Создать `scripts/repo-checks/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -533,15 +533,15 @@
           .withPropertyName(/* propertyName = */ "repoFiles")
   }
   ```
-- [ ] 3. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 4. Коммит — `modules.settings.gradle.kts` и сборка `:repo-checks`
+- [x] 3. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 4. Коммит — `modules.settings.gradle.kts` и сборка `:repo-checks`
 
 ### Задача 8: Функция сверки таблицы модулей со сборкой
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrors.kt` — ошибки таблицы против сборки
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpec.kt` — случаи расхождений
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpecData.kt` — таблицы, `settings`, сборки, ожидаемые ошибки
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `FindArchitectureErrorsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -711,8 +711,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findArchitectureErrors'`
-- [ ] 3. Минимальный код — `FindArchitectureErrors.kt`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findArchitectureErrors'`
+- [x] 3. Минимальный код — `FindArchitectureErrors.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -770,7 +770,10 @@
   // Таблица модулей: путь модуля → коды ячеек «Модули» и «Библиотеки».
   private fun parseModuleTable(architecture: String): Map<String, List<String>> {
       return Regex(pattern = ROW_PATTERN, option = RegexOption.MULTILINE).findAll(input = architecture)
-          .associate { match -> ":${match.groupValues[1]}" to findCodes(match.groupValues[2] + match.groupValues[3]) }
+          .associate { match ->
+              val (name, modulesCell, librariesCell) = match.destructured
+              ":$name" to findCodes(modulesCell + librariesCell)
+          }
   }
 
   private fun findCodes(cells: String): List<String> {
@@ -810,9 +813,9 @@
       return ":$name"
   }
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 7 случаев
-- [ ] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — функция сверки, спека, данные
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 7 случаев
+- [x] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — функция сверки, спека, данные
 
 ### Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/RepoRoot.kt` — корень репозитория
@@ -820,7 +823,7 @@
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpec.kt` — случай файлов репозитория
 - Создать: `scripts/ARCHITECTURE.md` — таблица модулей и правила слоёв
 
-- [ ] 1. Падающий тест — в `FindArchitectureErrorsSpec.kt` после `withGivens(…) { … }`:
+- [x] 1. Падающий тест — в `FindArchitectureErrorsSpec.kt` после `withGivens(…) { … }`:
   ```kotlin
 
       // Вне стандарта: тест проверяет не функцию, а файлы репозитория — scripts/ARCHITECTURE.md против
@@ -833,8 +836,8 @@
           findRepoArchitectureErrors()
       }
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findRepoArchitectureErrors'`
-- [ ] 3. Код чтения.
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findRepoArchitectureErrors'`
+- [x] 3. Код чтения.
   `RepoRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -885,8 +888,8 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `NoSuchFileException: …/scripts/ARCHITECTURE.md`
-- [ ] 5. Создать `scripts/ARCHITECTURE.md`:
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `NoSuchFileException: …/scripts/ARCHITECTURE.md`
+- [x] 5. Создать `scripts/ARCHITECTURE.md`:
   ```markdown
   # Устройство scripts/
 
@@ -918,28 +921,28 @@
   - Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters`, `:app` — замер после переноса кода; `:repo-checks` — 0,
     рабочего кода нет.
   ```
-- [ ] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 8 случаев; падение со списком ошибок — таблица расходится со сборкой: исправить таблицу, не спеку
-- [ ] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — `RepoRoot.kt`, чтение файлов, случай спеки, `ARCHITECTURE.md`
+- [x] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 8 случаев; падение со списком ошибок — таблица расходится со сборкой: исправить таблицу, не спеку
+- [x] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — `RepoRoot.kt`, чтение файлов, случай спеки, `ARCHITECTURE.md`
 
 ### Задача 10: Строка BANK-9 в оглавлении банка
 - Изменить: `docs/README.md:16` — строка BANK-9 после BANK-8
 
 Тест: проверка формата — `BankIndexSpec` (`:scripts`) ловит битую ссылку оглавления.
 
-- [ ] 1. `docs/README.md` — после строки BANK-8:
+- [x] 1. `docs/README.md` — после строки BANK-8:
   ```markdown
   | BANK-9 | пишешь или правишь код в `scripts/` — в плане или в файлах | [../scripts/ARCHITECTURE.md](../scripts/ARCHITECTURE.md), затем BANK-1 / BANK-2 |
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL`; падение `битая ссылка: ../scripts/ARCHITECTURE.md` — неверный путь ссылки
-- [ ] 3. Коммит — строка BANK-9
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL`; падение `битая ссылка: ../scripts/ARCHITECTURE.md` — неверный путь ссылки
+- [x] 3. Коммит — строка BANK-9
 
 ### Приёмка
-- [ ] Устройство модулей описано и сверяется: `FindArchitectureErrorsSpec` зелёный, 8 случаев
-- [ ] Крайние случаи: `testImplementation` не сверяется; зависимость `ksp` сверяется; модуль без файла сборки — зависимости таблицы «нет в сборке»
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `scripts/ARCHITECTURE.md`, BANK-9 в `docs/README.md` — сделаны задачами 9 и 10
+- [x] Устройство модулей описано и сверяется: `FindArchitectureErrorsSpec` зелёный, 8 случаев
+- [x] Крайние случаи: `testImplementation` не сверяется; зависимость `ksp` сверяется; модуль без файла сборки — зависимости таблицы «нет в сборке»
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `scripts/ARCHITECTURE.md`, BANK-9 в `docs/README.md` — сделаны задачами 9 и 10
 
 ## Открыто
 - нет
