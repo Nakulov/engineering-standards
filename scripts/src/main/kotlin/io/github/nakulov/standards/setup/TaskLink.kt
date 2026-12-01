@@ -20,7 +20,7 @@ private const val LINK = ".local/bin/task"
 private const val PROGRAM = "bin/task"
 private const val OLD_WRAPPER_MARKER = "# engineering-standards task-wrapper"
 private const val MACHINE_RECORD = "запись вне репозитория, одна на машину"
-private const val NOT_INSTALLED = "task не установлен — в клоне стандарта: ./gradlew :scripts:installDist"
+private const val NOT_INSTALLED = "task не установлен — в клоне стандарта: ./gradlew :app:installDist"
 
 /**
  * Ссылка `~/.local/bin/task` на установленный task (папка [TaskInstallation.DIRECTORY]): одна на машину, единственная

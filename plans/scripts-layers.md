@@ -115,7 +115,7 @@
   - [x] Приёмка
 - PR 2: task ставится из модуля app
   - [x] Задача 4: Установка и публикация `task` — из `:app`
-  - [ ] Задача 5: Подсказки установки называют `:app:installDist`
+  - [x] Задача 5: Подсказки установки называют `:app:installDist`
   - [ ] Задача 6: README и CI вызывают задачи `:app`
   - [ ] Приёмка
 - PR 3: устройство модулей описано и сверяется
@@ -444,7 +444,7 @@
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/TaskLink.kt:23` — подсказка `task setup`
 - Изменить: `hooks/session-start:17` — подсказка хука сессии
 
-- [ ] 1. Падающий тест — ожидаемые подсказки с `:app:installDist`:
+- [x] 1. Падающий тест — ожидаемые подсказки с `:app:installDist`:
   `TaskLinkSpecData.kt:18`:
   ```kotlin
   const val NOT_INSTALLED_TEXT = "task не установлен — в клоне стандарта: ./gradlew :app:installDist"
@@ -453,8 +453,8 @@
   ```kotlin
       val hint = "`task` не установлен — ./gradlew -p ${plugin.path} :app:installDist, затем " +
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — падает: случаи «task не установлен» — ожидается `:app:installDist`, получено `:scripts:installDist`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — падает: случаи «task не установлен» — ожидается `:app:installDist`, получено `:scripts:installDist`
+- [x] 3. Минимальный код:
   `TaskLink.kt:23`:
   ```kotlin
   private const val NOT_INSTALLED = "task не установлен — в клоне стандарта: ./gradlew :app:installDist"
@@ -463,9 +463,9 @@
   ```sh
     echo "\`task\` не установлен — ./gradlew -p $root :app:installDist, затем ~/.local/share/engineering-standards/task/bin/task setup"
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — данные спек, `TaskLink.kt`, хук
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*TaskLinkSpec*' --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — данные спек, `TaskLink.kt`, хук
 
 ### Задача 6: README и CI вызывают задачи `:app`
 - Изменить: `README.md:58` — первая установка
