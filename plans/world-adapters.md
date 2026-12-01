@@ -11,7 +11,7 @@
 - Не трогать: общий конфиг стандарта `gradle-plugin/conventions/src/main/resources/standards/detekt.yml` — он для всех проектов; запрет внешнего мира — конфигом модулей `scripts/detekt.yml`.
 - Без аннотаций Dagger (`@Inject`, квалификаторы, `@Component`) — их ставит #164; до #164 `:adapters` расходится с `scripts/ARCHITECTURE.md:25` (груминг п. 6).
 - Бейзлайн `:scripts` только уменьшается, порог покрытия `:scripts` (97) не снижается; `:adapters`, `:core`, `:app` — без бейзлайна (`ARCHITECTURE.md:27`).
-- В тестах `:adapters` и `:core` — без `System.*`, без файлов на диске и процессов: свои интерфейсы и `mockk`, файлы — Jimfs (решение 6).
+- В тестах `:adapters` и `:core` — без `System.*`, без файлов на диске и процессов: свои интерфейсы и `mockk`, файлы — Jimfs (решение 6); исключение — `ProcessShellSpec`: безвредные `echo` и `sh` во временной папке, папка — `makeWorkDirectory()` под `@Suppress` (решение 6, изменено при выполнении).
 <!-- Упёрся в ограничение — остановись, новый круг обсуждения с пользователем. -->
 
 ## Обзор
@@ -20,7 +20,7 @@
 - Как встраивается: `:scripts` → `implementation(projects.core)`, `implementation(projects.adapters)`; `Main.kt` собирает адаптеры вручную (компонент Dagger — #164); сборщик фактов и исполнитель — #186.
 - Критерии цели:
   - detekt `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` с запретом `File(…)`, `Path.of`, `Paths.get`, `FileSystems.getDefault`, `Path(…)`, `System.getenv`, `System.getProperty`, `Thread.sleep`;
-  - спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов; порог покрытия `:adapters` задан по замеру с округлением вниз;
+  - спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов — кроме `ProcessShellSpec` (`echo` и `sh` во временной папке, `System.getProperty` в `ProcessShellSpecData` под `@Suppress`); `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками; порог покрытия `:adapters` задан по замеру с округлением вниз;
   - `:scripts` без переносимых классов, зависит от `:core` и `:adapters`; бейзлайн `:scripts` не вырос, порог 97 держится;
   - `task` работает после слияния (ручная проверка).
 
@@ -47,11 +47,13 @@
 Отвечает за процессы:
 - Перенести: `<main>/task/shell/Shell.kt`, `ShellResult.kt`, `ProcessShell.kt` → `<adapters>/task/shell/` — причина сбоя в `cause`; на `Path` — в PR 8, когда `GitSpec` уже без `ProcessShell`
 - Изменить: `<test>/plugin/FindRuffOutput.kt:24`, `<test>/plugin/FindPytestFailure.kt:32` — `ProcessShell(directory = project.toPath())` (PR 8)
-- Удалить: `<test>/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — запускали процессы; `ProcessShell` проверяется запуском `task`
+- Удалить: `<test>/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — из `:scripts` (PR 2)
+- Создать: `<adapters-test>/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — безвредные `echo` и `sh` во временной папке (PR 8)
 
 Отвечает за паузу:
 - Создать: `<adapters>/task/pause/Pause.kt` — интерфейс паузы; вход: `sleep(millis: Long)`
 - Создать: `<adapters>/task/pause/ThreadPause.kt` — пауза потоком
+- Создать: `<adapters-test>/task/pause/ThreadPauseSpec.kt`, `ThreadPauseSpecData.kt` — пауза ждёт не меньше заданного
 
 Отвечает за GitHub:
 - Перенести: `<main>/task/github/GitHub.kt`, `Issues.kt`, `IssueInfo.kt`, `PullRequests.kt`, `PullRequest.kt` → `<adapters>/task/github/`
@@ -76,7 +78,8 @@
 Отвечает за скачивание и консоль:
 - Перенести: `<main>/task/install/Download.kt`, `UrlDownload.kt` → `<adapters>/task/install/`; `<test>/task/install/UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt` → `<adapters-test>/task/install/`; `scripts/src/test/resources/download/sample.txt` → `scripts/adapters/src/test/resources/download/sample.txt`
 - Изменить: `<test>/task/install/UpdateCommandSpecData.kt` — своя `makeSampleBytes()`
-- Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`
+- Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`; `SystemConsole` — класс на `PrintStream` из конструктора
+- Создать: `<adapters-test>/task/cli/SystemConsoleSpec.kt`, `SystemConsoleSpecData.kt` — строка в `out`, ошибка в `err`
 
 Отвечает за сборку и запрет обхода:
 - Изменить: `<app>/task/cli/Main.kt` — `readLaunch()`, сборка адаптеров
@@ -102,8 +105,8 @@
   - `UrlDownload` — без `FileSystem`: с диском не работает, читает `URLConnection` (`UrlDownload.kt:21–36`) — изменено при плане (груминг п. 4 давал `FileSystem`);
   - запрет detekt — шесть вызовов решения 5 и ещё `FileSystems.getDefault`, `kotlin.io.path.Path` — обход того же запрета (`Main.kt:139`) — изменено при плане;
   - конфиг `scripts/detekt.yml` повторяет пять запретов стандарта (`with`, `also`, `run`, `apply`, `TODO`): detekt заменяет список `methods` целиком — дублирование вместо правки общего плагина (выбор пользователя);
-  - `readLaunch()` и `ThreadPause.sleep` — `@Suppress("ForbiddenMethodCall")` с причиной (KT-DOC-7, согласовано в плане): единственные места, где программа обязана читать окружение и ждать;
-  - `ProcessShellSpec` удаляется: процессы в тестах запрещены, `ProcessShell`, `SystemConsole`, `ThreadPause` проверяются запуском `task` («После завершения»), порог `:adapters` — по замеру без них (выбор пользователя);
+  - `readLaunch()` и `ThreadPause.sleep` — `@Suppress("ForbiddenMethodCall")` с причиной (KT-DOC-7, согласовано в плане): единственные места, где программа обязана читать окружение и ждать; в тестах — `ProcessShellSpecData.makeWorkDirectory()`: процессу нужна настоящая папка на диске (выбор пользователя, ревью PR 3);
+  - `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками (KT-TEST-7: из покрытия исключается только точка входа) — изменено при выполнении (выбор пользователя, ревью PR 3); `ProcessShellSpec` возвращается в `:adapters` — безвредные `echo` и `sh` во временной папке, папка — `makeWorkDirectory()` с `@Suppress("ForbiddenMethodCall")` и причиной; `SystemConsole` получает `PrintStream` из конструктора, точка входа передаёт `System.out` и `System.err`;
   - `Launch.getScratchDirectory()` — папка черновиков `setup` из `Main.kt:114` в ядро: одна строка логики с проверкой вместо литерала точки входа.
 - Как вписывается в систему: `:scripts` → `:core`, `:adapters`; `:app` уже зависит от трёх (`scripts/app/build.gradle.kts`).
 - Обратная совместимость: не нужна — внешний API `task` не меняется; внутренние сигнатуры меняются вместе с `Main.kt`.
@@ -113,7 +116,7 @@
   - оставить `Git` в `:scripts` до #186 — расходится с п. 1 груминга, `:scripts` дольше держит внешний мир;
   - копия в `:adapters` до #164/#165 — два `Git` до #166, долг остаётся (груминг п. 3);
   - `@Inject` при переносе — непроверяемые аннотации (груминг п. 6);
-  - спека `ProcessShell` с настоящими процессами — расходится с решением 6;
+  - проверка `ProcessShell`, `SystemConsole`, `ThreadPause` только запуском `task` — KT-TEST-7 исключает из покрытия только точку входа (ревью PR 3);
   - запрет в общем `standards/detekt.yml` — ломает чужие проекты.
 
 ## Технические детали
@@ -141,6 +144,7 @@
 - PR 3: GitHub с интерфейсом паузы
   - [x] Задача 5: `Pause` и `ThreadPause`
   - [x] Задача 6: `GitHub` в `:adapters`
+  - [ ] Задача 6а: спека `ThreadPause`
   - [x] Приёмка
 - PR 4: задачи и PR в `:adapters`
   - [ ] Задача 7: `Issues`, `IssueInfo` в `:adapters`
@@ -170,7 +174,7 @@
   - [ ] Приёмка
 - PR 10: запрет обхода адаптеров
   - [ ] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
-  - [ ] Задача 22: подавления в точке входа и паузе
+  - [ ] Задача 22: подавления в точке входа, паузе и данных спеки процессов
   - [ ] Задача 23: бейзлайн `:scripts` без перенесённых файлов
   - [ ] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
   - [ ] Приёмка
@@ -549,7 +553,7 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: GitHub с интерфейсом паузы
-**Объём:** `Pause`, `ThreadPause`, `GitHub` и его спека в `:adapters`, тестовые зависимости `:adapters`, `IssuesSpec` — без данных `GitHubSpecData`; ≈ 9 файлов
+**Объём:** `Pause`, `ThreadPause`, `GitHub` и его спека в `:adapters`, тестовые зависимости `:adapters`, `IssuesSpec` — без данных `GitHubSpecData`, спека `ThreadPause`; ≈ 12 файлов
 
 ### Задача 5: `Pause` и `ThreadPause`
 - Создать: `<adapters>/task/pause/Pause.kt`, `ThreadPause.kt`
@@ -927,6 +931,57 @@
 - [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*' :scripts:test --tests '*IssuesSpec*'` — зелёный
 - [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
 - [x] 6. Коммит — тест и код вместе
+
+### Задача 6а: спека `ThreadPause`
+- Создать: `<adapters-test>/task/pause/ThreadPauseSpec.kt`, `ThreadPauseSpecData.kt`
+- Изменить: `<adapters>/task/pause/ThreadPause.kt` — KDoc без «проверяется запуском `task`, не спекой»
+
+- [ ] 1. Тест: `<adapters-test>/task/pause/ThreadPauseSpecData.kt` (константа и ожидаемое — в данных, KT-TEST-2, KT-TEST-5, KT-TEST-6):
+  ```kotlin
+  package io.github.nakulov.standards.task.pause
+
+  import kotlin.time.Duration
+  import kotlin.time.Duration.Companion.milliseconds
+
+  const val PAUSE_MILLIS = 50L
+
+  fun makePauseDuration(): Duration {
+      return PAUSE_MILLIS.milliseconds
+  }
+  ```
+  `<adapters-test>/task/pause/ThreadPauseSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.pause
+
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.kotest.matchers.comparables.shouldBeGreaterThanOrEqualTo
+  import kotlin.time.TimeSource
+
+  class ThreadPauseSpec : BehaviorSpec({
+      given(name = "пауза потоком") {
+          `when` {
+              val mark = TimeSource.Monotonic.markNow()
+              ThreadPause().sleep(millis = PAUSE_MILLIS)
+              val elapsed = mark.elapsedNow()
+              then {
+                  elapsed shouldBeGreaterThanOrEqualTo makePauseDuration()
+              }
+          }
+      }
+  })
+  ```
+- [ ] 2. Тест ловит поломку: временно сделать тело `ThreadPause.sleep` пустым — `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` падает; вернуть тело
+- [ ] 3. Код: логика не нужна — класс есть (задача 5); `<adapters>/task/pause/ThreadPause.kt` — KDoc, класс теперь проверяется спекой:
+  ```kotlin
+  /**
+   * Пауза потоком — настоящее ожидание.
+   */
+  ```
+- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ThreadPauseSpec*'` — зелёный
+- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [ ] 6. Коммит
 
 ### Приёмка
 - [x] `GitHub` в `:adapters`, пауза — `Pause`; спека не ждёт
@@ -3042,7 +3097,7 @@
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 8: фасад `Git` поверх частей
-**Объём:** `Git.kt` `:scripts` — фасад, `GitSpec` — спека пересылок, `GitSpecData` удалён, `Main.kt` собирает части, `ProcessShell` на `Path` с `FindRuffOutput`, `FindPytestFailure`; ≈ 7 файлов
+**Объём:** `Git.kt` `:scripts` — фасад, `GitSpec` — спека пересылок, `GitSpecData` удалён, `Main.kt` собирает части, `ProcessShell` на `Path` с `FindRuffOutput`, `FindPytestFailure`, спека `ProcessShell` и её данные в `:adapters`; ≈ 9 файлов
 
 ### Задача 17: фасад `Git` и его спека
 - Изменить: `<main>/task/git/Git.kt` — фасад частей
@@ -3488,9 +3543,75 @@
 - Изменить: `<app>/task/cli/Main.kt` — `makeGit(shell, fileSystem)` вместо `Git(shell)`
 - Изменить: `<adapters>/task/shell/ProcessShell.kt` — `directory: Path`
 - Изменить: `<test>/plugin/FindRuffOutput.kt:24`, `<test>/plugin/FindPytestFailure.kt:32` — `.toPath()`
+- Создать: `<adapters-test>/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — безвредные `echo` и `sh` во временной папке (решение 6)
 
-- [ ] 1. Тест: не применим — точка входа исключена из покрытия, `ProcessShell` запускает процессы (решение 6); проверка — сборка `:app`, тесты `:scripts` и запуск `task`
-- [ ] 2. —
+- [ ] 1. Падающий тест: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — основа — спека, удалённая в задаче 4; сообщение — константа (`FunctionOnlyReturningConstant`, у `:adapters` нет бейзлайна), команды и результаты — `make…`:
+  ```kotlin
+  package io.github.nakulov.standards.task.shell
+
+  import java.nio.file.Path
+  import kotlin.io.path.Path
+
+  const val MISSING_TOOL_MESSAGE = "не найдена команда no-such-tool — установите: brew install no-such-tool"
+
+  fun makeWorkDirectory(): Path {
+      return Path(System.getProperty(/* key = */ "java.io.tmpdir"))
+  }
+
+  fun makeEchoCommand(): List<String> {
+      return listOf("echo", "привет")
+  }
+
+  fun makeEchoResult(): ShellResult {
+      return ShellResult(code = 0, out = "привет\n", err = "")
+  }
+
+  fun makeErrorCommand(): List<String> {
+      return listOf(
+          "sh",
+          "-c",
+          "echo ошибка >&2; exit 3",
+      )
+  }
+
+  fun makeErrorResult(): ShellResult {
+      return ShellResult(code = 3, out = "", err = "ошибка\n")
+  }
+
+  fun makeMissingToolCommand(): List<String> {
+      return listOf("no-such-tool", "--version")
+  }
+  ```
+  `<adapters-test>/task/shell/ProcessShellSpec.kt` — два случая с результатом однотипны: `withGivens` (KT-KIT-7):
+  ```kotlin
+  package io.github.nakulov.standards.task.shell
+
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.standards.task.cli.TaskError
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class ProcessShellSpec : BehaviorSpec({
+      val shell = ProcessShell(directory = makeWorkDirectory())
+
+      withGivens(
+          nameFn = { given -> "команда ${given.arg1}" },
+          case(arg1 = makeEchoCommand(), arg2 = makeEchoResult()),
+          case(arg1 = makeErrorCommand(), arg2 = makeErrorResult()),
+      ) { command, expected ->
+          shouldReturnTest(expected) {
+              shell.run(command)
+          }
+      }
+
+      shouldThrowWithMessageTest<TaskError.Failure>(message = MISSING_TOOL_MESSAGE) {
+          shell.run(command = makeMissingToolCommand())
+      }
+  })
+  ```
+- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — падает: `Argument type mismatch` (`ProcessShell` ещё на `File`)
 - [ ] 3. Код: `<adapters>/task/shell/ProcessShell.kt` — импорт `java.io.File` → `java.nio.file.Path`, параметр и запуск:
   ```kotlin
   class ProcessShell(
@@ -3538,7 +3659,7 @@
       val git = makeGit(shell, fileSystem = path.fileSystem)
   ```
   (в `runSetup` — аргумент `git = makeGit(shell, fileSystem = path.fileSystem)`).
-- [ ] 4. Запустить `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . plan` — сообщение «использование…», код 2
+- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — зелёный; `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . plan` — сообщение «использование…», код 2
 - [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
 - [ ] 6. Коммит — задачи 17 и 18 вместе
 
@@ -3548,7 +3669,7 @@
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 9: скачивание и консоль в `:adapters`
-**Объём:** `Download`, `UrlDownload`, их спека и ресурс, `Console`, `SystemConsole` в `:adapters`, своя `makeSampleBytes` у `UpdateCommandSpecData`; ≈ 8 файлов
+**Объём:** `Download`, `UrlDownload`, их спека и ресурс, `Console`, `SystemConsole` в `:adapters`, своя `makeSampleBytes` у `UpdateCommandSpecData`, `SystemConsole` на потоках со спекой и данными, `Main.kt` передаёт потоки; ≈ 11 файлов
 
 ### Задача 19: `Download`, `UrlDownload` в `:adapters`
 - Перенести: `<main>/task/install/Download.kt`, `UrlDownload.kt` → `<adapters>/task/install/`
@@ -3575,11 +3696,71 @@
 - [ ] 6. Коммит — тест и код вместе
 
 ### Задача 20: `Console`, `SystemConsole` в `:adapters`
-- Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`
+- Перенести: `<main>/task/cli/Console.kt`, `SystemConsole.kt` → `<adapters>/task/cli/`; `SystemConsole` — класс на `PrintStream` из конструктора
+- Создать: `<adapters-test>/task/cli/SystemConsoleSpec.kt`, `SystemConsoleSpecData.kt`
+- Изменить: `<app>/task/cli/Main.kt` — `SystemConsole(out = System.out, err = System.err)`
 
-- [ ] 1. Тест: не применим — `Console` без логики, `SystemConsole` пишет в терминал (проверка запуском `task`); проверка — сборка
-- [ ] 2. —
-- [ ] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; содержимое — пустая строка в начале тела (KT-FMT-3):
+- [ ] 1. Падающий тест: `<adapters-test>/task/cli/SystemConsoleSpecData.kt` — повторяющиеся тексты — константы (KT-TEST-5, KT-CLASS-3); у `PrintStream` три аргумента, литерал — с `/* имя = */` (KT-FMT-11, KT-FUN-4):
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import java.io.ByteArrayOutputStream
+  import java.io.PrintStream
+
+  const val CONSOLE_LINE = "PR создан"
+  const val CONSOLE_LINE_OUTPUT = "PR создан\n"
+  const val CONSOLE_ERROR = "задача не Groomed"
+  const val CONSOLE_ERROR_OUTPUT = "задача не Groomed\n"
+
+  fun makePrintStream(stream: ByteArrayOutputStream): PrintStream {
+      return PrintStream(
+          stream,
+          /* autoFlush = */ true,
+          Charsets.UTF_8,
+      )
+  }
+  ```
+  `<adapters-test>/task/cli/SystemConsoleSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.kotest.matchers.shouldBe
+  import java.io.ByteArrayOutputStream
+
+  class SystemConsoleSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val out = ByteArrayOutputStream()
+      val err = ByteArrayOutputStream()
+      val console = SystemConsole(out = makePrintStream(out), err = makePrintStream(err))
+
+      given(name = "строка") {
+          `when` {
+              console.line(CONSOLE_LINE)
+              then {
+                  out.toString(Charsets.UTF_8) shouldBe CONSOLE_LINE_OUTPUT
+                  err.toString(Charsets.UTF_8) shouldBe ""
+              }
+          }
+      }
+
+      given(name = "ошибка") {
+          `when` {
+              console.error(CONSOLE_ERROR)
+              then {
+                  out.toString(Charsets.UTF_8) shouldBe ""
+                  err.toString(Charsets.UTF_8) shouldBe CONSOLE_ERROR_OUTPUT
+              }
+          }
+      }
+  })
+  ```
+- [ ] 2. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — падает: `Unresolved reference 'SystemConsole'` (класс ещё в `:scripts`, `:adapters` его не видит)
+- [ ] 3. Код: `git mv` обоих файлов в `<adapters>/task/cli/`; `Console.kt` — пустая строка в начале тела (KT-FMT-3), `SystemConsole.kt` — класс на потоках вместо `object`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3596,21 +3777,27 @@
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
+  import java.io.PrintStream
+
   /**
-   * Вывод в терминал: строки — в stdout, ошибки — в stderr.
+   * Вывод в потоки терминала: строки — в [out], ошибки — в [err]; точка входа передаёт `System.out` и `System.err`.
    */
-  object SystemConsole : Console {
+  class SystemConsole(
+      private val out: PrintStream,
+      private val err: PrintStream,
+  ) : Console {
 
       override fun line(text: String) {
-          println(text)
+          out.println(text)
       }
 
       override fun error(text: String) {
-          System.err.println(text)
+          err.println(text)
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin` — `BUILD SUCCESSFUL`
+  `<app>/task/cli/Main.kt` — `SystemConsole` → `SystemConsole(out = System.out, err = System.err)` в трёх местах (по содержимому, номера строк к задаче 20 сдвинуты): `SystemConsole.error(message)` в `main` → `SystemConsole(out = System.out, err = System.err).error(message)`; `console = SystemConsole,` в `main` (сборка `Task`) и в `runSetup` (сборка `Setup`) → `console = SystemConsole(out = System.out, err = System.err),`.
+- [ ] 4. Запустить `./gradlew :adapters:test --tests '*SystemConsoleSpec*'` — зелёный; `./gradlew :adapters:compileKotlin :scripts:compileTestKotlin :app:compileKotlin` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
 - [ ] 6. Коммит
 
@@ -3620,7 +3807,7 @@
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 10: запрет обхода адаптеров
-**Объём:** `scripts/detekt.yml`, конфиг detekt у `:core`, `:adapters`, `:app`, подавления в `Main.kt` и `ThreadPause`, бейзлайн `:scripts`, порог `:adapters`, `ARCHITECTURE.md`; ≈ 9 файлов
+**Объём:** `scripts/detekt.yml`, конфиг detekt у `:core`, `:adapters`, `:app`, подавления в `Main.kt`, `ThreadPause` и `ProcessShellSpecData`, бейзлайн `:scripts`, порог `:adapters`, `ARCHITECTURE.md`; ≈ 9 файлов
 
 ### Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
 - Создать: `scripts/detekt.yml`
@@ -3691,14 +3878,15 @@
   }
   ```
 - [ ] 4. В `Probe.kt` заменить тело на `return listOf("x").also { }` (тип результата — `List<String>`, импорт `File` убрать) — `./gradlew :core:detektMain` падает `ForbiddenMethodCall` (`kotlin.also`): повторённые запреты стандарта на месте. Удалить `Probe.kt`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`) и `ThreadPause.kt` — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
+- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` (`check` запускает `detektMain` и `detektTest`) — падают `ForbiddenMethodCall` только в `Main.kt` (`readLaunch`), `ThreadPause.kt` и `ProcessShellSpecData.kt` (`makeWorkDirectory`, `detektTest` `:adapters`) — их закрывает задача 22; других находок нет (есть — ⚠️ стоп: адаптер обходит запрет)
 - [ ] 6. Коммит — вместе с задачей 22 (сборка без неё красная): шаг 6 задачи 22
 
-### Задача 22: подавления в точке входа и паузе
+### Задача 22: подавления в точке входа, паузе и данных спеки процессов
 - Изменить: `<app>/task/cli/Main.kt` — `@Suppress` на `readLaunch()`
 - Изменить: `<adapters>/task/pause/ThreadPause.kt` — `@Suppress` на `sleep`
+- Изменить: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — `@Suppress` на `makeWorkDirectory()`
 
-- [ ] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в двух местах)
+- [ ] 1. Тест: падающая проверка — шаг 5 задачи 21 (`ForbiddenMethodCall` в трёх местах)
 - [ ] 2. —
 - [ ] 3. Код: `Main.kt` — над `readLaunch()` вместо комментария:
   ```kotlin
@@ -3711,7 +3899,7 @@
   package io.github.nakulov.standards.task.pause
 
   /**
-   * Пауза потоком — настоящее ожидание; проверяется запуском `task`, не спекой.
+   * Пауза потоком — настоящее ожидание.
    */
   class ThreadPause : Pause {
 
@@ -3720,6 +3908,45 @@
       override fun sleep(millis: Long) {
           Thread.sleep(millis)
       }
+  }
+  ```
+  `ProcessShellSpecData.kt` целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.shell
+
+  import java.nio.file.Path
+  import kotlin.io.path.Path
+
+  const val MISSING_TOOL_MESSAGE = "не найдена команда no-such-tool — установите: brew install no-such-tool"
+
+  // Процессу нужна настоящая папка на диске: ProcessBuilder не запускает процесс в папке Jimfs.
+  @Suppress("ForbiddenMethodCall")
+  fun makeWorkDirectory(): Path {
+      return Path(System.getProperty(/* key = */ "java.io.tmpdir"))
+  }
+
+  fun makeEchoCommand(): List<String> {
+      return listOf("echo", "привет")
+  }
+
+  fun makeEchoResult(): ShellResult {
+      return ShellResult(code = 0, out = "привет\n", err = "")
+  }
+
+  fun makeErrorCommand(): List<String> {
+      return listOf(
+          "sh",
+          "-c",
+          "echo ошибка >&2; exit 3",
+      )
+  }
+
+  fun makeErrorResult(): ShellResult {
+      return ShellResult(code = 3, out = "", err = "ошибка\n")
+  }
+
+  fun makeMissingToolCommand(): List<String> {
+      return listOf("no-such-tool", "--version")
   }
   ```
 - [ ] 4. Запустить `./gradlew :core:detektMain :adapters:detektMain :adapters:detektTest :app:detektMain` — `BUILD SUCCESSFUL`
@@ -3744,8 +3971,7 @@
 - [ ] 2. Запустить `./gradlew :adapters:koverLog` — строка `application line coverage: NN.NN%`; записать NN (округление вниз)
 - [ ] 3. Код: `scripts/adapters/build.gradle.kts` — вместо комментария и порога 0:
   ```kotlin
-  // Порог — замер после переноса адаптеров с округлением вниз (KT-TEST-7); ProcessShell, SystemConsole, ThreadPause
-  // проверяются запуском task, не спекой. Поднимается, не снижается.
+  // Порог — замер после переноса адаптеров с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
       coverageMinBound = NN
   }
@@ -3755,7 +3981,8 @@
   - Внешний мир — только в `:adapters` и точке входа: `scripts/detekt.yml` поверх конфига стандарта запрещает в `:core`,
     `:adapters`, `:app` `File(…)`, `Path.of`, `Paths.get`, `FileSystems.getDefault`, `Path(…)`, `System.getenv`,
     `System.getProperty`, `Thread.sleep`. Файлы — `FileSystem` из конструктора, окружение — `Launch` ядра, пауза — `Pause`;
-    исключения — `readLaunch()` точки входа и настоящие реализации (`ThreadPause`) — `@Suppress` с причиной.
+    исключения — `readLaunch()` точки входа, настоящие реализации (`ThreadPause`) и папка процесса в
+    `ProcessShellSpecData` — `@Suppress` с причиной.
   ```
   и строка порогов (`:28–29`):
   ```
@@ -3768,11 +3995,11 @@
 
 ### Приёмка
 - [ ] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
-- [ ] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске
+- [ ] Крайние случаи: тесты `:adapters` и `:core` под запретом (`detektTest`) зелёные — без `System.*` и файлов на диске, кроме `ProcessShellSpecData.makeWorkDirectory()` под `@Suppress`
 - [ ] Полный набор тестов зелёный: `./gradlew build`
 - [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
   - [ ] `ForbiddenMethodCall` зелёный в `:core`, `:adapters`, `:app` — `./gradlew :core:detekt :adapters:detekt :app:detekt`
-  - [ ] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` пусто; порог `:adapters` задан
+  - [ ] спеки адаптеров зелёные, без `System.*`, файлов на диске и процессов, кроме `ProcessShellSpec`; `ProcessShell`, `SystemConsole`, `ThreadPause` покрыты спеками — `grep -rnE "System\.|Files\.createTemp|ProcessBuilder" scripts/adapters/src/test` находит только `System.getProperty` в `ProcessShellSpecData.kt` под `@Suppress`; порог `:adapters` задан
   - [ ] `:scripts` без переносимых классов, зависит от `:core`, `:adapters`; бейзлайн не вырос; порог 97
   - [ ] `task` работает — «После завершения»
 - [ ] Документация: `scripts/ARCHITECTURE.md` — правило запрета и порог `:adapters` (задача 24)
