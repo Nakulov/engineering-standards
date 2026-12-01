@@ -120,7 +120,7 @@
   - [x] Приёмка
 - PR 3: устройство модулей описано и сверяется
   - [x] Задача 7: Модуль `:repo-checks` собирается
-  - [ ] Задача 8: Функция сверки таблицы модулей со сборкой
+  - [x] Задача 8: Функция сверки таблицы модулей со сборкой
   - [ ] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
   - [ ] Задача 10: Строка BANK-9 в оглавлении банка
   - [ ] Приёмка
@@ -541,7 +541,7 @@
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpec.kt` — случаи расхождений
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpecData.kt` — таблицы, `settings`, сборки, ожидаемые ошибки
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `FindArchitectureErrorsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -711,8 +711,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findArchitectureErrors'`
-- [ ] 3. Минимальный код — `FindArchitectureErrors.kt`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findArchitectureErrors'`
+- [x] 3. Минимальный код — `FindArchitectureErrors.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -770,7 +770,10 @@
   // Таблица модулей: путь модуля → коды ячеек «Модули» и «Библиотеки».
   private fun parseModuleTable(architecture: String): Map<String, List<String>> {
       return Regex(pattern = ROW_PATTERN, option = RegexOption.MULTILINE).findAll(input = architecture)
-          .associate { match -> ":${match.groupValues[1]}" to findCodes(match.groupValues[2] + match.groupValues[3]) }
+          .associate { match ->
+              val (name, modulesCell, librariesCell) = match.destructured
+              ":$name" to findCodes(modulesCell + librariesCell)
+          }
   }
 
   private fun findCodes(cells: String): List<String> {
@@ -810,9 +813,9 @@
       return ":$name"
   }
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 7 случаев
-- [ ] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — функция сверки, спека, данные
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 7 случаев
+- [x] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — функция сверки, спека, данные
 
 ### Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/RepoRoot.kt` — корень репозитория
