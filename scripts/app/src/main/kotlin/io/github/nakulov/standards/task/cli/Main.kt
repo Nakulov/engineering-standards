@@ -173,7 +173,7 @@ private fun makeCommands(launch: Launch, directory: File): Map<String, Command> 
     val gitHub = GitHub(shell, pause)
     val git = Git(shell)
     val issues = Issues(gitHub)
-    val board = Board(gitHub, pause = { millis: Long -> pause.sleep(millis) })
+    val board = Board(gitHub, pause)
     val pullRequests = PullRequests(gitHub)
     val publisher = makePublisher(
         shell = shell,

@@ -151,7 +151,7 @@
   - [x] Задача 8: `PullRequests` в `:adapters`
   - [x] Приёмка
 - PR 5: доска в `:adapters`
-  - [ ] Задача 9: `Board`, `BoardItem` в `:adapters`
+  - [x] Задача 9: `Board`, `BoardItem` в `:adapters`
   - [ ] Приёмка
 - PR 6: чтение репозитория и ветки git
   - [ ] Задача 10: `GitCommand`
@@ -1450,7 +1450,7 @@
 - Перенести: `<test>/task/board/BoardSpec.kt`, `BoardSpecData.kt` → `<adapters-test>/task/board/`
 - Изменить: `<app>/task/cli/Main.kt` — `Board(gitHub, pause)`
 
-- [ ] 1. Падающий тест: `git mv` обеих спек; `BoardSpecData.kt` целиком (функции-константы — константы; одиночный `listOf` — с именем `element`):
+- [x] 1. Падающий тест: `git mv` обеих спек; `BoardSpecData.kt` целиком (функции-константы — константы; одиночный `listOf` — с именем `element`):
   ```kotlin
   package io.github.nakulov.standards.task.board
 
@@ -1663,8 +1663,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `Unresolved reference 'Board'`
-- [ ] 3. Минимальный код: `git mv` `Board.kt`, `BoardItem.kt` в `<adapters>/task/board/`; `BoardItem.kt` без изменений; `Board.kt` целиком (`Pause`; разбор строки без деструктуризации на пять; сигнатуры с двумя параметрами — одной строкой; `companion object` первым, `move` до приватных функций — KT-CLASS-4/5; приватные константы — на верхний уровень):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `Unresolved reference 'Board'` — пропущен в попытке 1: код записан до красного прогона
+- [x] 3. Минимальный код: `git mv` `Board.kt`, `BoardItem.kt` в `<adapters>/task/board/`; `BoardItem.kt` без изменений; `Board.kt` целиком (`Pause`; разбор строки без деструктуризации на пять; сигнатуры с двумя параметрами — одной строкой; `companion object` первым, `move` до приватных функций — KT-CLASS-4/5; приватные константы — на верхний уровень):
   ```kotlin
   package io.github.nakulov.standards.task.board
 
@@ -1808,15 +1808,15 @@
       private fun parseOptions(text: String): Map<String, String> {
           return text.split(";")
               .associate { option ->
-                  option.substringBefore(delimiter = OPTION_SEPARATOR) to option.substringAfter(delimiter = OPTION_SEPARATOR)
+                  option.substringBefore(OPTION_SEPARATOR) to option.substringAfter(OPTION_SEPARATOR)
               }
       }
   }
   ```
   `Main.kt` — в `makeCommands`: `val board = Board(gitHub, pause)`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`; порог `:scripts` 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] `Board` в `:adapters`, пауза — `Pause`; `StartCommandSpecData` своя `makeItem(status)` не задета
