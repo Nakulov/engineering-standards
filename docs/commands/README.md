@@ -17,6 +17,7 @@
 | `task groomed` | [groomed.md](groomed.md) | груминг закончен: задача из Backlog в Groomed |
 | `task plan` | [plan.md](plan.md) | сохранить план в ветку задачи |
 | `task stage` | [stage.md](stage.md) | завести веху этапа |
+| `task update` | [update.md](update.md) | поставить последнюю версию `task` из GitHub Packages |
 | `setup` | [setup.md](setup.md) | настроить репозиторий по стандарту или сверить настройки |
 
 ## Коды выхода
