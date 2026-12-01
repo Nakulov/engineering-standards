@@ -131,7 +131,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: ошибка и окружение запуска в ядре
-  - [ ] Задача 1: `TaskError` в `:core`
+  - [x] Задача 1: `TaskError` в `:core`
   - [ ] Задача 2: `Launch` в `:core`
   - [ ] Задача 3: `readLaunch()` в точке входа
   - [ ] Приёмка
@@ -189,7 +189,7 @@
 - Изменить: `scripts/ARCHITECTURE.md:14` — у `:scripts` модуль `:core`
 - Создать: `<core-test>/task/cli/TaskErrorSpec.kt` — коды выхода
 
-- [ ] 1. Падающий тест: `scripts/core/build.gradle.kts` — блок `dependencies` после `plugins`:
+- [x] 1. Падающий тест: `scripts/core/build.gradle.kts` — блок `dependencies` после `plugins`:
   ```kotlin
   dependencies {
       testImplementation(libs.jimfs)
@@ -222,8 +222,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*'` — падает: `Unresolved reference 'TaskError'`
-- [ ] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt` — содержимое не меняется. `scripts/build.gradle.kts` — первой строкой блока `dependencies`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*'` — падает: `Unresolved reference 'TaskError'`
+- [x] 3. Минимальный код: `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt scripts/core/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskError.kt` — содержимое не меняется. `scripts/build.gradle.kts` — первой строкой блока `dependencies`:
   ```kotlin
       // Код, перенесённый по слоям: :scripts пользуется им, пока сам не уйдёт.
       implementation(projects.core)
@@ -232,9 +232,9 @@
   ```
   | `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core` | — |
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*' :scripts:test :repo-checks:test` — зелёный (`FindArchitectureErrorsSpec` сверил строку `:scripts`)
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`; порог `:core` 100, `:scripts` 97 держится (не держится — ⚠️ стоп, к пользователю: порог не снижаем)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskErrorSpec*' :scripts:test :repo-checks:test` — зелёный (`FindArchitectureErrorsSpec` сверил строку `:scripts`)
+- [x] 5. Запустить `./gradlew :core:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`; порог `:core` 100, `:scripts` 97 держится (не держится — ⚠️ стоп, к пользователю: порог не снижаем)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `Launch` в `:core`
 - Создать: `<core>/task/cli/Launch.kt` — окружение запуска
