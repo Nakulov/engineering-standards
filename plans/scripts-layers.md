@@ -121,7 +121,7 @@
 - PR 3: устройство модулей описано и сверяется
   - [x] Задача 7: Модуль `:repo-checks` собирается
   - [x] Задача 8: Функция сверки таблицы модулей со сборкой
-  - [ ] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
+  - [x] Задача 9: `ARCHITECTURE.md` сверяется с файлами репозитория
   - [ ] Задача 10: Строка BANK-9 в оглавлении банка
   - [ ] Приёмка
 
@@ -823,7 +823,7 @@
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindArchitectureErrorsSpec.kt` — случай файлов репозитория
 - Создать: `scripts/ARCHITECTURE.md` — таблица модулей и правила слоёв
 
-- [ ] 1. Падающий тест — в `FindArchitectureErrorsSpec.kt` после `withGivens(…) { … }`:
+- [x] 1. Падающий тест — в `FindArchitectureErrorsSpec.kt` после `withGivens(…) { … }`:
   ```kotlin
 
       // Вне стандарта: тест проверяет не функцию, а файлы репозитория — scripts/ARCHITECTURE.md против
@@ -836,8 +836,8 @@
           findRepoArchitectureErrors()
       }
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findRepoArchitectureErrors'`
-- [ ] 3. Код чтения.
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `Unresolved reference 'findRepoArchitectureErrors'`
+- [x] 3. Код чтения.
   `RepoRoot.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -888,8 +888,8 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `NoSuchFileException: …/scripts/ARCHITECTURE.md`
-- [ ] 5. Создать `scripts/ARCHITECTURE.md`:
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `NoSuchFileException: …/scripts/ARCHITECTURE.md`
+- [x] 5. Создать `scripts/ARCHITECTURE.md`:
   ```markdown
   # Устройство scripts/
 
@@ -921,9 +921,9 @@
   - Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters`, `:app` — замер после переноса кода; `:repo-checks` — 0,
     рабочего кода нет.
   ```
-- [ ] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 8 случаев; падение со списком ошибок — таблица расходится со сборкой: исправить таблицу, не спеку
-- [ ] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — `RepoRoot.kt`, чтение файлов, случай спеки, `ARCHITECTURE.md`
+- [x] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`, 8 случаев; падение со списком ошибок — таблица расходится со сборкой: исправить таблицу, не спеку
+- [x] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — `RepoRoot.kt`, чтение файлов, случай спеки, `ARCHITECTURE.md`
 
 ### Задача 10: Строка BANK-9 в оглавлении банка
 - Изменить: `docs/README.md:16` — строка BANK-9 после BANK-8

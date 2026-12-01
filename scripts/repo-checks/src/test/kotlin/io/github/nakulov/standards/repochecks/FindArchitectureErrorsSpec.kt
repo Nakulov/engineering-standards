@@ -67,4 +67,14 @@ class FindArchitectureErrorsSpec : BehaviorSpec({
             )
         }
     }
+
+    // Вне стандарта: тест проверяет не функцию, а файлы репозитория — scripts/ARCHITECTURE.md против
+    // modules.settings.gradle.kts и build.gradle.kts модулей: новый модуль или зависимость без строки иначе молча
+    // расходятся с документом.
+    shouldReturnTest(
+        emptyList<String>(),
+        options = TestOptions(name = "таблица модулей репозитория совпадает со сборкой"),
+    ) {
+        findRepoArchitectureErrors()
+    }
 })
