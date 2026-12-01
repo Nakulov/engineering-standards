@@ -108,8 +108,8 @@
 - PR 1: пустые модули слоёв собираются
   - [x] Задача 1: Каталог и корневая сборка знают KSP и Dagger
   - [x] Задача 2: Модули `:core` и `:adapters` собираются
-  - [ ] Задача 3: Модуль `:app` собирается с KSP
-  - [ ] Приёмка
+  - [x] Задача 3: Модуль `:app` собирается с KSP
+  - [x] Приёмка
 - PR 2: task ставится из модуля app
   - [ ] Задача 4: Установка и публикация `task` — из `:app`
   - [ ] Задача 5: Подсказки установки называют `:app:installDist`
@@ -228,12 +228,12 @@
 
 Тест: не применим — модуль без кода; проверка — `check` модуля, KSP выполняется.
 
-- [ ] 1. `settings.gradle.kts` — после строк `:adapters`:
+- [x] 1. `settings.gradle.kts` — после строк `:adapters`:
   ```kotlin
   include("app")
   project(/* path = */ ":app").projectDir = rootDir.resolve(relative = "scripts/app")
   ```
-- [ ] 2. Создать `scripts/app/build.gradle.kts`:
+- [x] 2. Создать `scripts/app/build.gradle.kts`:
   ```kotlin
   plugins {
       alias(libs.plugins.kotlin.jvm)
@@ -254,14 +254,14 @@
       coverageMinBound = 0
   }
   ```
-- [ ] 3. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `:app:kspKotlin` — `NO-SOURCE`: исходников в модуле нет, первый настоящий запуск KSP — задача 4
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — `settings.gradle.kts` и сборка `:app`
+- [x] 3. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `:app:kspKotlin` — `NO-SOURCE`: исходников в модуле нет, первый настоящий запуск KSP — задача 4
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — `settings.gradle.kts` и сборка `:app`
 
 ### Приёмка
-- [ ] Пустые модули слоёв собираются: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Крайние случаи: в новых модулях нет `detekt-baseline-*.xml`; `:core` без зависимостей
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Пустые модули слоёв собираются: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Крайние случаи: в новых модулях нет `detekt-baseline-*.xml`; `:core` без зависимостей
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: task ставится из модуля app
 **Объём:** `scripts/app/build.gradle.kts`, `scripts/build.gradle.kts`, `Main.kt` → `scripts/app/…`, `.github/workflows/publish-task.yml`, `README.md`, `hooks/session-start`, `TaskLink.kt`, `TaskLinkSpecData.kt`, `SessionStartHookSpecData.kt` — установка и публикация из `:app`; ≈ 9 файлов
