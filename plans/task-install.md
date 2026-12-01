@@ -160,9 +160,9 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 8: Установка из архива
   - [x] Приёмка
 - PR 4: task получает доступ к GitHub Packages
-  - [ ] Задача 9: Скачивание по адресу с токеном
-  - [ ] Задача 10: Токен GitHub
-  - [ ] Приёмка
+  - [x] Задача 9: Скачивание по адресу с токеном
+  - [x] Задача 10: Токен GitHub
+  - [x] Приёмка
 - PR 5: task update ставит последнюю версию
   - [ ] Задача 11: Команда `task update`
   - [ ] Задача 12: Документация `task update`
@@ -1022,7 +1022,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`
 - Создать: `scripts/src/test/resources/download/sample.txt` — `sample` и перевод строки
 
-- [ ] 1. Падающий тест — реальная реализация на реальной системе один раз (#162 решение 4): ресурс тестов по адресу `file:`, без создания файлов. Таймаут отдельным случаем не проверяется: это `SocketTimeoutException` — та же ветка `IOException`, что и `ZipException` третьего случая, а зависший сервер в тесте без сети и процессов не поднять. `UrlDownloadSpecData.kt`:
+- [x] 1. Падающий тест — реальная реализация на реальной системе один раз (#162 решение 4): ресурс тестов по адресу `file:`, без создания файлов. Таймаут отдельным случаем не проверяется: это `SocketTimeoutException` — та же ветка `IOException`, что и `ZipException` третьего случая, а зависший сервер в тесте без сети и процессов не поднять. `UrlDownloadSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1040,7 +1040,7 @@ PR 8 — сборка и документация без bash-запускате
 
   // Содержимое download/sample.txt — «sample» и перевод строки.
   fun makeSampleBytes(): ByteArray {
-      return byteArrayOf(0x73, 0x61, 0x6D, 0x70, 0x6C, 0x65, 0x0A)
+      return "sample\n".toByteArray()
   }
 
   // Текст по адресу jar: — не архив: чтение падает ZipException — сбой, а не «нет файла».
@@ -1074,8 +1074,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`.
-- [ ] 3. Код — `Download.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — падает: `Unresolved reference 'UrlDownload'`.
+- [x] 3. Код — `Download.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1130,15 +1130,15 @@ PR 8 — сборка и документация без bash-запускате
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — `BUILD SUCCESSFUL`, 3 теста.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `Download.kt`, `UrlDownload.kt`, `UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`, `download/sample.txt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*UrlDownloadSpec*'` — `BUILD SUCCESSFUL`, 3 теста.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `Download.kt`, `UrlDownload.kt`, `UrlDownloadSpec.kt`, `UrlDownloadSpecData.kt`, `download/sample.txt`.
 
 ### Задача 10: Токен GitHub
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/install/GitHubToken.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`
 
-- [ ] 1. Падающий тест — `GitHubTokenSpecData.kt` (`HOME` — из `TaskInstallationSpecData.kt`, тот же пакет):
+- [x] 1. Падающий тест — `GitHubTokenSpecData.kt` (`HOME` — из `TaskInstallationSpecData.kt`, тот же пакет):
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1264,8 +1264,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference 'GitHubToken'`.
-- [ ] 3. Код — `GitHubToken.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference 'GitHubToken'`.
+- [x] 3. Код — `GitHubToken.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1309,20 +1309,20 @@ PR 8 — сборка и документация без bash-запускате
           return properties.readLines()
               .map { line -> line.split('=', limit = 2) }
               .firstOrNull { parts -> parts.size == 2 && parts[0].trim() == GPR_KEY }
-              ?.get(1)
+              ?.get(index = 1)
               ?.trim()
               ?.takeIf { value -> value.isNotEmpty() }
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — `BUILD SUCCESSFUL`, 6 тестов.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — `BUILD SUCCESSFUL`, 6 тестов.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`.
 
 ### Приёмка
-- [ ] Скачивание: есть файл — байты, нет — `null`, сбой — сообщение с подсказкой
-- [ ] Токен: `gpr.key`, иначе `gh`, иначе сбой с подсказкой
-- [ ] Полный набор тестов зелёный: `./gradlew :scripts:check`
+- [x] Скачивание: есть файл — байты, нет — `null`, сбой — сообщение с подсказкой
+- [x] Токен: `gpr.key`, иначе `gh`, иначе сбой с подсказкой
+- [x] Полный набор тестов зелёный: `./gradlew :scripts:check`
 
 ## PR 5: task update ставит последнюю версию
 **Объём:** `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`, `scripts/src/test/resources/update/maven-metadata.xml`, `maven-metadata-later.xml`, `Main.kt`, `docs/commands/update.md`, `docs/commands/README.md`; ≈ 8 файлов
