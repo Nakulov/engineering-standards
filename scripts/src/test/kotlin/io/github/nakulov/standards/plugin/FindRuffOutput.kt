@@ -21,7 +21,7 @@ fun findRuffOutput(files: Map<String, String>, args: List<String>): List<String>
     files.forEach { (path, text) -> writeProjectFile(project, path, text) }
     val command = listOf("uv", "tool", "run", "ruff@${match.groupValues[1]}") + args +
         listOf("--no-cache", "--config", CONFIG)
-    val result = ProcessShell(directory = project).run(command)
+    val result = ProcessShell(directory = project.toPath()).run(command)
     val lines = result.out
         .lines()
         .filter { line -> line.isNotBlank() }

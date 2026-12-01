@@ -29,7 +29,7 @@ fun findPytestFailure(files: Map<String, String>): List<String> {
     files.forEach { (path, text) -> writeProjectFile(project, path, text) }
     val command = listOf("uv", "tool", "run", "--from", PYTEST, "--with", PYTEST_COV) +
         listOf("pytest", "-p", "no:cacheprovider")
-    val result = ProcessShell(directory = project).run(command)
+    val result = ProcessShell(directory = project.toPath()).run(command)
     val failures = result.out
         .lines()
         .filter { line -> line.startsWith(prefix = FAILURE) }
