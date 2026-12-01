@@ -133,7 +133,7 @@
 - PR 1: ошибка и окружение запуска в ядре
   - [x] Задача 1: `TaskError` в `:core`
   - [x] Задача 2: `Launch` в `:core`
-  - [ ] Задача 3: `readLaunch()` в точке входа
+  - [x] Задача 3: `readLaunch()` в точке входа
   - [ ] Приёмка
 - PR 2: процессы в `:adapters`
   - [ ] Задача 4: `Shell`, `ShellResult`, `ProcessShell` в `:adapters`
@@ -314,9 +314,9 @@
 ### Задача 3: `readLaunch()` в точке входа
 - Изменить: `<app>/task/cli/Main.kt:53–247` — окружение из `Launch`, без `File(…)`, `FileSystems`, `System.*` вне `readLaunch()`
 
-- [ ] 1. Тест: не применим — точка входа исключена из покрытия (`scripts/app/build.gradle.kts`, KT-TEST-7), проверяется запуском установленного `task`; проверка — сборка `:app`
-- [ ] 2. —
-- [ ] 3. Код: `Main.kt` — импорты: убрать `java.io.File` нельзя — тип `File` остаётся у `Invocation.directory`; убрать `java.nio.file.FileSystems`; добавить `java.nio.file.Path`, `kotlin.io.path.readText`. Константы — добавить к `:44–47`:
+- [x] 1. Тест: не применим — точка входа исключена из покрытия (`scripts/app/build.gradle.kts`, KT-TEST-7), проверяется запуском установленного `task`; проверка — сборка `:app`
+- [x] 2. —
+- [x] 3. Код: `Main.kt` — импорты: убрать `java.io.File` нельзя — тип `File` остаётся у `Invocation.directory`; убрать `java.nio.file.FileSystems`; добавить `java.nio.file.Path`, `kotlin.io.path.readText`. Константы — добавить к `:44–47`:
   ```kotlin
   private const val STAGE = "templates/github/stage.md"
   private const val DEBUG_ON = "1"
@@ -438,17 +438,25 @@
       )
   }
   ```
-  `makeCommands` — сигнатура и шаблон этапа вместо `:147` и `:161`:
+  `makeCommands` — сигнатура вместо `:147`, строка `:161` удаляется, строки `:170` и `:184`:
   ```kotlin
   private fun makeCommands(launch: Launch, directory: File): Map<String, Command> {
   ```
   ```kotlin
-      val stageTemplate = launch.pluginRoot
+          "stage" to makeStageCommand(gitHub, launch.pluginRoot),
+  ```
+  ```kotlin
+          "update" to makeUpdateCommand(shell, launch.home),
+  ```
+  Шаблон этапа — в своей функции: `.resolve(STAGE)` и `.toFile()` в `makeCommands` удлинили бы её до 42 строк (KT-FUN-7, detekt `LongMethod`, предел 40). `makeStageCommand` и `makeUpdateCommand` вместо `:239–247`:
+  ```kotlin
+  private fun makeStageCommand(gitHub: GitHub, pluginRoot: Path): StageCommand {
+      val template = pluginRoot
           .resolve(STAGE)
           .toFile()
-  ```
-  и строка `:184` — `"update" to makeUpdateCommand(shell, launch.home),`. `makeUpdateCommand` вместо `:239–247`:
-  ```kotlin
+      return StageCommand(gitHub, template)
+  }
+
   private fun makeUpdateCommand(shell: Shell, home: Path): UpdateCommand {
       return UpdateCommand(
           installation = TaskInstallation(home.resolve(TaskInstallation.DIRECTORY)),
@@ -457,9 +465,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», код 2 (окружение прочитано, `-C` разобран)
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . groomed` — сообщение «использование…», код 2 (окружение прочитано, `-C` разобран)
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] `TaskError` и `Launch` в `:core`, `Main.kt` читает окружение только в `readLaunch()` (`grep -n "System\." scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — только строки `readLaunch`)
