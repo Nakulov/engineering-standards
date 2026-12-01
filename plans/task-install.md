@@ -172,7 +172,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 14: `task setup`
   - [x] Приёмка
 - PR 7: сессия Claude работает с установленным task, bash-запускатели уходят
-  - [ ] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
+  - [x] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
   - [ ] Приёмка
 - PR 8: сборка и документация без bash-запускателей
   - [ ] Задача 16: Сборка и бейзлайн без запускателей
@@ -2033,21 +2033,26 @@ PR 8 — сборка и документация без bash-запускате
 ### Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
 Одна задача: спеки bash-запускателей берут `LauncherRun`, `makeGitProject`, `runGit`, `makeRootKey` из данных спеки хука — без них тесты не компилируются, а новая спека хука их не держит.
 - Изменить: `hooks/session-start` — `task update` установленной программы; без PATH к `scripts/` и записи корня
-- Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/SessionStartHookSpec.kt`, `SessionStartHookSpecData.kt` — свои `HookRun` и запуск, случаи установки; без `LauncherRun`, `runGit`, `makeGitProject`, `makeRootKey`, `readRootRecord`
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/HookRun.kt` — результат запуска хука; отдельный файл: detekt `MatchingDeclarationName` требует, чтобы имя файла с одним классом совпадало с классом
+- Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/SessionStartHookSpec.kt`, `SessionStartHookSpecData.kt` — запуск и случаи установки; без `LauncherRun`, `runGit`, `makeGitProject`, `makeRootKey`, `readRootRecord`
 - Удалить: `scripts/task`, `scripts/setup`, `scripts/task-wrapper`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/TaskWrapperScriptSpec.kt`, `TaskWrapperScriptSpecData.kt`
 
-- [ ] 1. Падающий тест. Удалить спеки bash-запускателей — `git rm scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpec.kt scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpecData.kt scripts/src/test/kotlin/io/github/nakulov/standards/plugin/TaskWrapperScriptSpec.kt scripts/src/test/kotlin/io/github/nakulov/standards/plugin/TaskWrapperScriptSpecData.kt`. `SessionStartHookSpecData.kt` целиком:
+- [x] 1. Падающий тест. Удалить спеки bash-запускателей — `git rm scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpec.kt scripts/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpecData.kt scripts/src/test/kotlin/io/github/nakulov/standards/plugin/TaskWrapperScriptSpec.kt scripts/src/test/kotlin/io/github/nakulov/standards/plugin/TaskWrapperScriptSpecData.kt`. `HookRun.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.plugin
-
-  import java.io.File
-  import java.nio.file.Files
 
   data class HookRun(
       val code: Int,
       val out: String,
       val err: String,
   )
+  ```
+  `SessionStartHookSpecData.kt` целиком:
+  ```kotlin
+  package io.github.nakulov.standards.plugin
+
+  import java.io.File
+  import java.nio.file.Files
 
   // Пустая папка в кеше тестов модуля.
   fun makeTempDir(prefix: String): File {
@@ -2150,8 +2155,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*SessionStartHookSpec*'` — падает: «task установлен — обновлён» и «обновление упало — сессия идёт» — `err` пустой вместо `task update` (старый хук не зовёт установленный task); «task не установлен — подсказка» — в `out` нет строки подсказки.
-- [ ] 3. Код. Удалить bash-запускатели — `git rm scripts/task scripts/setup scripts/task-wrapper`. `hooks/session-start` целиком:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*SessionStartHookSpec*'` — падает: «task установлен — обновлён» и «обновление упало — сессия идёт» — `err` пустой вместо `task update` (старый хук не зовёт установленный task); «task не установлен — подсказка» — в `out` нет строки подсказки.
+- [x] 3. Код. Удалить bash-запускатели — `git rm scripts/task scripts/setup scripts/task-wrapper`. `hooks/session-start` целиком:
   ```bash
   #!/bin/bash
   # Хук SessionStart плагина engineering-standards (#43, решение 9): свежий установленный task (task update), корень
@@ -2183,9 +2188,9 @@ PR 8 — сборка и документация без bash-запускате
   done
   exit 0
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`, 3 теста; `grep -rn 'scripts/task\b\|scripts/setup\|task-wrapper' scripts/src/test hooks skills agents rules` — без строк (KDoc в `scripts/src/main`, `README.md` и `docs/` — PR 8).
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — хук, его спека и данные, удалённые запускатели и их спеки.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`, 3 теста; `grep -rn 'scripts/task\b\|scripts/setup\|task-wrapper' scripts/src/test hooks skills agents rules` — только строки, которые не запускают удалённые скрипты: `scripts/task --help` — строка проверки в данных спек `task/command/*` (`PublisherSpec`, `PublisherSpecData`, `PrCommandSpecData`, `PullRequestDraftSpecData`, `FinalCommandSpecData`) и `task-wrapper` — метка старой обёртки `OLD_WRAPPER` в `setup/TaskLinkSpecData.kt`; других строк нет (KDoc в `scripts/src/main`, `README.md` и `docs/` — PR 8).
+- [x] 5. Перенести `HookRun` из `SessionStartHookSpecData.kt` в новый `HookRun.kt`, как в коде шага 1. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — хук, его спека, данные и `HookRun.kt`, удалённые запускатели и их спеки.
 
 ### Приёмка
 - [ ] Новая сессия Claude в этом репозитории: `task` — установленный, в stderr хука строка `task update`; `printenv PATH` в сессии без `…/engineering-standards/scripts`
