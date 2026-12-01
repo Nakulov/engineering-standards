@@ -86,7 +86,6 @@
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeDivergedMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeFastForwardLine: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeNoLongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskLauncherSpecData.kt:fun makeBarePath: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureTraceStart: String</ID>
@@ -104,9 +103,6 @@
     <ID>FunctionSignature:PluginSettingsSpecData.kt:fun makeSettingsFinding: Finding</ID>
     <ID>FunctionSignature:PluginSettingsSpecData.kt:fun writeSettings</ID>
     <ID>FunctionSignature:PluginSettingsSpecData.kt:private fun makeStandardKeys: String</ID>
-    <ID>FunctionSignature:SessionStartHookSpecData.kt:fun readRootRecord: String</ID>
-    <ID>FunctionSignature:SessionStartHookSpecData.kt:fun runGit: String</ID>
-    <ID>FunctionSignature:TaskWrapperScriptSpecData.kt:private fun writeScript</ID>
     <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
     <ID>LargeClass:StartCommandSpec.kt:StartCommandSpec : BehaviorSpec</ID>
@@ -386,9 +382,6 @@
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение: прогон check есть, ruleset'ов нет, классическая защита есть"</ID>
     <ID>NamedLiteralArgument:RulesetsSpecData.kt:"rulesets"</ID>
     <ID>NamedLiteralArgument:RulesetsSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:SessionStartHookSpecData.kt:"git"</ID>
-    <ID>NamedLiteralArgument:SessionStartHookSpecData.kt:"rules/$name"</ID>
-    <ID>NamedLiteralArgument:SessionStartHookSpecData.kt:true</ID>
     <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--check"</ID>
     <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--confirm"</ID>
     <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--force"</ID>
@@ -429,15 +422,6 @@
     <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"часть long-ветки: --from"</ID>
     <ID>NamedLiteralArgument:StartCommandSpecData.kt:"start"</ID>
     <ID>NamedLiteralArgument:StartCommandSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpec.kt:TaskLauncherSpec$"--help"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"#!/bin/sh\necho 'info: kotlinc-jvm 2.1.20 (JRE 17.0.21)' &gt;&amp;2\n"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"PATH"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"kotlinc"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"old-kotlin"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"task.launcher"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:"task.setupLauncher"</ID>
-    <ID>NamedLiteralArgument:TaskLauncherSpecData.kt:true</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"--help"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"nope"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"команда отказывает"</ID>
@@ -448,18 +432,6 @@
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"сбой с TASK_DEBUG=1"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"справка без команд"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"справка с командой"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpec.kt:TaskWrapperScriptSpec$"removed"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"${root.path}\n"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:".claude-plugin/plugin.json"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"copy"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"engineering-standards/roots/${makeRootKey(project = project)}"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"scripts/task"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"scripts/task-wrapper"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"task"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:"{\n \"name\": \"engineering-standards\"\n}\n"</ID>
-    <ID>NamedLiteralArgument:TaskWrapperScriptSpecData.kt:true</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"ISSUE_TEMPLATE"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"labels.yml"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"task.repoRoot"</ID>
@@ -503,15 +475,8 @@
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateChecks: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
-    <ID>SpecDataContent:SessionStartHookSpecData.kt:fun readRootRecord: String</ID>
-    <ID>SpecDataContent:SessionStartHookSpecData.kt:fun runGit: String</ID>
-    <ID>SpecDataContent:SessionStartHookSpecData.kt:fun runHook: LauncherRun</ID>
     <ID>SpecDataContent:StandardFilesSpecData.kt:fun readProjectFiles: Map&lt;String, String&gt;</ID>
     <ID>SpecDataContent:StandardFilesSpecData.kt:fun writeProjectFile</ID>
-    <ID>SpecDataContent:TaskLauncherSpecData.kt:fun runLauncher: LauncherRun</ID>
-    <ID>SpecDataContent:TaskWrapperScriptSpecData.kt:fun runWrapper: LauncherRun</ID>
-    <ID>SpecDataContent:TaskWrapperScriptSpecData.kt:fun writeRootRecord</ID>
-    <ID>SpecDataContent:TaskWrapperScriptSpecData.kt:private fun writeScript</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findConcreteContent: Map&lt;String, List&lt;String&gt;&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findTemplatesWithoutLabel: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val COMMENT = Regex(pattern = "&lt;!--.*?--&gt;", option = RegexOption.DOT_MATCHES_ALL)</ID>

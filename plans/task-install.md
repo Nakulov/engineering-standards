@@ -175,7 +175,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Задача 15: Хук ставит свежий `task`, bash-запускатели уходят
   - [x] Приёмка
 - PR 8: сборка и документация без bash-запускателей
-  - [ ] Задача 16: Сборка и бейзлайн без запускателей
+  - [x] Задача 16: Сборка и бейзлайн без запускателей
   - [ ] Задача 17: Документация установки и `task setup`
   - [ ] Задача 18: Без запасного пути `TASK_PLUGIN_ROOT` и `SetupMain.kt`
   - [ ] Приёмка
@@ -2204,16 +2204,16 @@ PR 8 — сборка и документация без bash-запускате
 - Изменить: `scripts/build.gradle.kts` — без ограничения языка 2.2 (9-16) и его импортов; без свойств `task.launcher`, `task.setupLauncher`; без входа `scripts/task-wrapper`; комментарий исключения Kover
 - Изменить: `scripts/detekt-baseline-test.xml` — удалить строки `:TaskLauncherSpec.kt:`, `:TaskLauncherSpecData.kt:`, `:TaskWrapperScriptSpec.kt:`, `:TaskWrapperScriptSpecData.kt:`, `:SessionStartHookSpecData.kt:`
 
-- [ ] 1. Тест: не применим — конфигурация сборки и бейзлайн; проверка — `check` и отсутствие строк (шаг 4).
-- [ ] 2. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `4` (было).
-- [ ] 3. Код — `scripts/build.gradle.kts`: удалить импорты `KotlinVersion`, `KotlinCompile`, комментарий и блок `tasks.named<KotlinCompile>("compileKotlin") { … }`; в `tasks.test` удалить `systemProperty("task.launcher", …)`, `systemProperty("task.setupLauncher", …)`; в `inputs.files` — `"hooks/session-start",` без `"scripts/task-wrapper"`; комментарий над `kover`:
+- [x] 1. Тест: не применим — конфигурация сборки и бейзлайн; проверка — `check` и отсутствие строк (шаг 4).
+- [x] 2. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `4` (было).
+- [x] 3. Код — `scripts/build.gradle.kts`: удалить импорты `KotlinVersion`, `KotlinCompile`, комментарий и блок `tasks.named<KotlinCompile>("compileKotlin") { … }`; в `tasks.test` удалить `systemProperty("task.launcher", …)`, `systemProperty("task.setupLauncher", …)`; в `inputs.files` — `"hooks/session-start",` без `"scripts/task-wrapper"`; комментарий над `kover`:
   ```kotlin
   // Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.
   ```
   удалить строки бейзлайна по списку выше.
-- [ ] 4. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `0`; `grep -cE ':(TaskLauncherSpec|TaskLauncherSpecData|TaskWrapperScriptSpec|TaskWrapperScriptSpecData|SessionStartHookSpecData)\.kt:' scripts/detekt-baseline-test.xml` — `0`.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`.
+- [x] 4. Запустить `grep -c 'KOTLIN_2_2\|task.launcher\|task-wrapper' scripts/build.gradle.kts` — `0`; `grep -cE ':(TaskLauncherSpec|TaskLauncherSpecData|TaskWrapperScriptSpec|TaskWrapperScriptSpecData|SessionStartHookSpecData)\.kt:' scripts/detekt-baseline-test.xml` — `0`.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`.
 
 ### Задача 17: Документация установки и `task setup`
 - Изменить: `README.md:39-57`, `docs/commands/README.md`, `docs/commands/setup.md`, `docs/README.md:13`
