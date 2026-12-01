@@ -176,7 +176,7 @@
   - [x] Задача 21: `scripts/detekt.yml` в `:core`, `:adapters`, `:app`
   - [x] Задача 22: подавления в точке входа, паузе и данных спеки процессов
   - [x] Задача 23: бейзлайн `:scripts` без перенесённых файлов
-  - [ ] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
+  - [x] Задача 24: порог покрытия `:adapters` и правило в ARCHITECTURE.md
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -4033,9 +4033,9 @@
 - Изменить: `scripts/adapters/build.gradle.kts` — порог по замеру
 - Изменить: `scripts/ARCHITECTURE.md:20–29` — правило запрета, порог `:adapters`
 
-- [ ] 1. Тест: проверка формата — `FindArchitectureErrorsSpec` (таблица модулей) и `koverVerify` с новым порогом
-- [ ] 2. Запустить `./gradlew :adapters:koverLog` — строка `application line coverage: NN.NN%`; записать NN (округление вниз)
-- [ ] 3. Код: `scripts/adapters/build.gradle.kts` — вместо комментария и порога 0:
+- [x] 1. Тест: проверка формата — `FindArchitectureErrorsSpec` (таблица модулей) и `koverVerify` с новым порогом
+- [x] 2. Запустить `./gradlew :adapters:koverLog` — строка `application line coverage: NN.NN%`; записать NN (округление вниз)
+- [x] 3. Код: `scripts/adapters/build.gradle.kts` — вместо комментария и порога 0:
   ```kotlin
   // Порог — замер после переноса адаптеров с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
@@ -4055,9 +4055,9 @@
   - Порог покрытия (KT-TEST-7): `:core` — 100; `:adapters` — NN, замер после переноса; `:app` — замер после переноса
     команд; `:repo-checks` — 0, рабочего кода нет.
   ```
-- [ ] 4. Запустить `./gradlew :adapters:koverVerify :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :adapters:koverVerify :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Запрет ловит обход: проба `File(…)` и `also` в задаче 21 упала
