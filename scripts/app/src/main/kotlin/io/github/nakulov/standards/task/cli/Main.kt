@@ -28,6 +28,13 @@ import io.github.nakulov.standards.task.command.StageCommand
 import io.github.nakulov.standards.task.command.StartCommand
 import io.github.nakulov.standards.task.command.WorktreeFiles
 import io.github.nakulov.standards.task.git.Git
+import io.github.nakulov.standards.task.git.GitBranchBase
+import io.github.nakulov.standards.task.git.GitBranches
+import io.github.nakulov.standards.task.git.GitCommand
+import io.github.nakulov.standards.task.git.GitCommits
+import io.github.nakulov.standards.task.git.GitRemote
+import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.git.GitWorktrees
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
@@ -39,6 +46,7 @@ import io.github.nakulov.standards.task.pause.ThreadPause
 import io.github.nakulov.standards.task.shell.ProcessShell
 import io.github.nakulov.standards.task.shell.Shell
 import java.io.File
+import java.nio.file.FileSystem
 import java.nio.file.Path
 import kotlin.io.path.readText
 import kotlin.system.exitProcess
@@ -109,18 +117,41 @@ private fun readTemplate(launch: Launch, path: String): String {
         .readText()
 }
 
+// Git :scripts — фасад частей :adapters, пока команды не переведены на факты и действия.
+private fun makeGit(shell: Shell, fileSystem: FileSystem): Git {
+    val command = GitCommand(shell)
+    val repository = GitRepository(command, fileSystem)
+    return Git(
+        repository = repository,
+        branches = GitBranches(command),
+        branchBase = GitBranchBase(command),
+        remote = GitRemote(command),
+        commits = GitCommits(
+            command,
+            repository,
+            fileSystem,
+        ),
+        worktrees = GitWorktrees(
+            command,
+            repository,
+            fileSystem,
+        ),
+    )
+}
+
 private fun runSetup(
     launch: Launch,
     directory: File,
     args: List<String>,
 ): Int {
-    val shell = ProcessShell(directory)
+    val path = directory.toPath()
+    val shell = ProcessShell(path)
     val gitHub = GitHub(shell, pause = ThreadPause())
     val setup = Setup(
         environment = Environment(gitHub),
         steps = makeSteps(
             gitHub = gitHub,
-            git = Git(shell),
+            git = makeGit(shell, fileSystem = path.fileSystem),
             launch = launch,
             directory = directory,
         ),
@@ -168,10 +199,11 @@ private fun makeSteps(
 }
 
 private fun makeCommands(launch: Launch, directory: File): Map<String, Command> {
-    val shell = ProcessShell(directory)
+    val path = directory.toPath()
+    val shell = ProcessShell(path)
     val pause = ThreadPause()
     val gitHub = GitHub(shell, pause)
-    val git = Git(shell)
+    val git = makeGit(shell, fileSystem = path.fileSystem)
     val issues = Issues(gitHub)
     val board = Board(gitHub, pause)
     val pullRequests = PullRequests(gitHub)

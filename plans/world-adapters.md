@@ -165,9 +165,9 @@
   - [x] Задача 16: `GitWorktrees`
   - [x] Приёмка
 - PR 8: фасад `Git` поверх частей
-  - [ ] Задача 17: фасад `Git` и его спека
-  - [ ] Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
-  - [ ] Приёмка
+  - [x] Задача 17: фасад `Git` и его спека
+  - [x] Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
+  - [x] Приёмка
 - PR 9: скачивание и консоль в `:adapters`
   - [ ] Задача 19: `Download`, `UrlDownload` в `:adapters`
   - [ ] Задача 20: `Console`, `SystemConsole` в `:adapters`
@@ -3118,7 +3118,7 @@
 - Изменить: `<main>/task/git/Git.kt` — фасад частей
 - Изменить: `<test>/task/git/GitSpec.kt` — спека пересылок; удалить `<test>/task/git/GitSpecData.kt`
 
-- [ ] 1. Падающий тест: `git rm scripts/src/test/kotlin/io/github/nakulov/standards/task/git/GitSpecData.kt`; `<test>/task/git/GitSpec.kt` целиком:
+- [x] 1. Падающий тест: `git rm scripts/src/test/kotlin/io/github/nakulov/standards/task/git/GitSpecData.kt`; `<test>/task/git/GitSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -3283,13 +3283,6 @@
               arg3 = { repository.isClean() },
               arg4 = false,
           ),
-          case(arg1 = "root", arg2 = { facade: Git -> facade.root() }, arg3 = { repository.root() }, arg4 = "/repo"),
-          case(
-              arg1 = "currentBranch",
-              arg2 = { facade: Git -> facade.currentBranch() },
-              arg3 = { repository.currentBranch() },
-              arg4 = "task/1-x",
-          ),
           case(
               arg1 = "hasLocalBranch",
               arg2 = { facade: Git -> facade.hasLocalBranch(name = "dev") },
@@ -3301,18 +3294,6 @@
               arg2 = { facade: Git -> facade.hasRemoteBranch(name = "dev") },
               arg3 = { branches.hasRemoteBranch(name = "dev") },
               arg4 = true,
-          ),
-          case(
-              arg1 = "base",
-              arg2 = { facade: Git -> facade.base(branch = "task/5-v") },
-              arg3 = { branchBase.base(branch = "task/5-v") },
-              arg4 = "long/5-v",
-          ),
-          case(
-              arg1 = "longBranch",
-              arg2 = { facade: Git -> facade.longBranch(issue = 7) },
-              arg3 = { branches.longBranch(issue = 7) },
-              arg4 = "long/7-big",
           ),
           case(
               arg1 = "merge",
@@ -3327,10 +3308,32 @@
               arg4 = true,
           ),
           case(
-              arg1 = "changedPaths",
-              arg2 = { facade: Git -> facade.changedPaths() },
-              arg3 = { commits.changedPaths() },
-              arg4 = listOf(element = "a.txt"),
+              arg1 = "isAncestor",
+              arg2 = { facade: Git -> facade.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
+              arg3 = { branchBase.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
+              arg4 = true,
+          ),
+          case(
+              arg1 = "hasChanges",
+              arg2 = { facade: Git -> facade.hasChanges(path = "/c") },
+              arg3 = { commits.hasChanges(path = "/c") },
+              arg4 = true,
+          ),
+      ) { _, call, delegate, expected ->
+          shouldReturnTest(expected) {
+              every { delegate() } returns expected
+              call(git)
+          }
+      }
+
+      withGivens(
+          nameFn = { given -> given.arg1 },
+          case(arg1 = "root", arg2 = { facade: Git -> facade.root() }, arg3 = { repository.root() }, arg4 = "/repo"),
+          case(
+              arg1 = "currentBranch",
+              arg2 = { facade: Git -> facade.currentBranch() },
+              arg3 = { repository.currentBranch() },
+              arg4 = "task/1-x",
           ),
           case(
               arg1 = "commonDir",
@@ -3345,52 +3348,10 @@
               arg4 = "/repo",
           ),
           case(
-              arg1 = "addedPaths",
-              arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
-              arg3 = { repository.addedPaths(base = "origin/dev") },
-              arg4 = listOf(element = "plans/p.md"),
-          ),
-          case(
-              arg1 = "trackedPaths",
-              arg2 = { facade: Git -> facade.trackedPaths(pattern = "*.py") },
-              arg3 = { repository.trackedPaths(pattern = "*.py") },
-              arg4 = listOf(element = "src/a.py"),
-          ),
-          case(
-              arg1 = "openedAt",
-              arg2 = { facade: Git -> facade.openedAt(branch = "task/1-x") },
-              arg3 = { worktrees.openedAt(branch = "task/1-x") },
-              arg4 = "/repo/.worktrees/x",
-          ),
-          case(
-              arg1 = "isAncestor",
-              arg2 = { facade: Git -> facade.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
-              arg3 = { branchBase.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
-              arg4 = true,
-          ),
-          case(
               arg1 = "copyPath",
               arg2 = { facade: Git -> facade.copyPath(slug = "x") },
               arg3 = { worktrees.copyPath(slug = "x") },
               arg4 = "/repo/.worktrees/x",
-          ),
-          case(
-              arg1 = "includedPaths",
-              arg2 = { facade: Git -> facade.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
-              arg3 = { worktrees.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
-              arg4 = listOf(element = "local.properties"),
-          ),
-          case(
-              arg1 = "worktrees",
-              arg2 = { facade: Git -> facade.worktrees() },
-              arg3 = { worktrees.worktrees() },
-              arg4 = listOf(element = "/repo"),
-          ),
-          case(
-              arg1 = "hasChanges",
-              arg2 = { facade: Git -> facade.hasChanges(path = "/c") },
-              arg3 = { commits.hasChanges(path = "/c") },
-              arg4 = true,
           ),
           case(
               arg1 = "head",
@@ -3404,11 +3365,77 @@
               call(git)
           }
       }
+
+      withGivens(
+          nameFn = { given -> given.arg1 },
+          case(
+              arg1 = "base",
+              arg2 = { facade: Git -> facade.base(branch = "task/5-v") },
+              arg3 = { branchBase.base(branch = "task/5-v") },
+              arg4 = "long/5-v",
+          ),
+          case(
+              arg1 = "longBranch",
+              arg2 = { facade: Git -> facade.longBranch(issue = 7) },
+              arg3 = { branches.longBranch(issue = 7) },
+              arg4 = "long/7-big",
+          ),
+          case(
+              arg1 = "openedAt",
+              arg2 = { facade: Git -> facade.openedAt(branch = "task/1-x") },
+              arg3 = { worktrees.openedAt(branch = "task/1-x") },
+              arg4 = "/repo/.worktrees/x",
+          ),
+      ) { _, call, delegate, expected ->
+          shouldReturnTest(expected) {
+              every { delegate() } returns expected
+              call(git)
+          }
+      }
+
+      withGivens(
+          nameFn = { given -> given.arg1 },
+          case(
+              arg1 = "changedPaths",
+              arg2 = { facade: Git -> facade.changedPaths() },
+              arg3 = { commits.changedPaths() },
+              arg4 = listOf(element = "a.txt"),
+          ),
+          case(
+              arg1 = "addedPaths",
+              arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
+              arg3 = { repository.addedPaths(base = "origin/dev") },
+              arg4 = listOf(element = "plans/p.md"),
+          ),
+          case(
+              arg1 = "trackedPaths",
+              arg2 = { facade: Git -> facade.trackedPaths(pattern = "*.py") },
+              arg3 = { repository.trackedPaths(pattern = "*.py") },
+              arg4 = listOf(element = "src/a.py"),
+          ),
+          case(
+              arg1 = "includedPaths",
+              arg2 = { facade: Git -> facade.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
+              arg3 = { worktrees.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
+              arg4 = listOf(element = "local.properties"),
+          ),
+          case(
+              arg1 = "worktrees",
+              arg2 = { facade: Git -> facade.worktrees() },
+              arg3 = { worktrees.worktrees() },
+              arg4 = listOf(element = "/repo"),
+          ),
+      ) { _, call, delegate, expected ->
+          shouldReturnTest(expected) {
+              every { delegate() } returns expected
+              call(git)
+          }
+      }
   })
   ```
   Строки `case` длиннее 120 символов — каждый аргумент с новой строки (KT-FMT-11), как у остальных.
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*GitSpec*'` — падает: `No parameter with name 'repository' found` (фасада ещё нет — у `Git` один параметр `shell`)
-- [ ] 3. Минимальный код: `<main>/task/git/Git.kt` целиком:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*GitSpec*'` — падает: `No parameter with name 'repository' found` (фасада ещё нет — у `Git` один параметр `shell`)
+- [x] 3. Минимальный код: `<main>/task/git/Git.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -3574,9 +3601,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*GitSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (`:scripts` от `Main.kt` не зависит); бейзлайн не вырос (`git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` пусто); порог 97 держится (иначе ⚠️ стоп)
-- [ ] 6. Коммит — вместе с задачей 18: без неё `:app` не компилируется (`Main.kt` зовёт `Git(shell)`) — шаг 6 задачи 18
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*GitSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (`:scripts` от `Main.kt` не зависит); бейзлайн не вырос (`git diff -U0 scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml | grep '^+<'` пусто); порог 97 держится (иначе ⚠️ стоп)
+- [x] 6. Коммит — вместе с задачей 18: без неё `:app` не компилируется (`Main.kt` зовёт `Git(shell)`) — шаг 6 задачи 18
 
 ### Задача 18: сборка частей в точке входа, `ProcessShell` на `Path`
 - Изменить: `<app>/task/cli/Main.kt` — `makeGit(shell, fileSystem)` вместо `Git(shell)`
@@ -3584,7 +3611,7 @@
 - Изменить: `<test>/plugin/FindRuffOutput.kt:24`, `<test>/plugin/FindPytestFailure.kt:32` — `.toPath()`
 - Создать: `<adapters-test>/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — безвредные `echo` и `sh` во временной папке (решение 6)
 
-- [ ] 1. Падающий тест: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — основа — спека, удалённая в задаче 4; сообщение — константа (`FunctionOnlyReturningConstant`, у `:adapters` нет бейзлайна), команды и результаты — `make…`:
+- [x] 1. Падающий тест: `<adapters-test>/task/shell/ProcessShellSpecData.kt` — основа — спека, удалённая в задаче 4; сообщение — константа (`FunctionOnlyReturningConstant`, у `:adapters` нет бейзлайна), команды и результаты — `make…`:
   ```kotlin
   package io.github.nakulov.standards.task.shell
 
@@ -3650,8 +3677,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — падает: `Argument type mismatch` (`ProcessShell` ещё на `File`)
-- [ ] 3. Код: `<adapters>/task/shell/ProcessShell.kt` — импорт `java.io.File` → `java.nio.file.Path`, параметр и запуск:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — падает: `Argument type mismatch` (`ProcessShell` ещё на `File`)
+- [x] 3. Код: `<adapters>/task/shell/ProcessShell.kt` — импорт `java.io.File` → `java.nio.file.Path`, параметр и запуск:
   ```kotlin
   class ProcessShell(
       private val directory: Path,
@@ -3698,14 +3725,14 @@
       val git = makeGit(shell, fileSystem = path.fileSystem)
   ```
   (в `runSetup` — аргумент `git = makeGit(shell, fileSystem = path.fileSystem)`).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — зелёный; `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . plan` — сообщение «использование…», код 2
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — задачи 17 и 18 вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — зелёный; `./gradlew :app:installDist` — `BUILD SUCCESSFUL`; из корня репозитория `~/.local/share/engineering-standards/task/bin/task -C . plan` — сообщение «использование…», код 2
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — задачи 17 и 18 вместе
 
 ### Приёмка
-- [ ] Команды и setup `:scripts` не менялись: `git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command scripts/src/main/kotlin/io/github/nakulov/standards/setup` пуст
-- [ ] Крайние случаи: `setBase` и `createBranch` — параметр `base` уходит части как значение (случаи в спеке)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Команды и setup `:scripts` не менялись: `git diff --stat dev -- scripts/src/main/kotlin/io/github/nakulov/standards/task/command scripts/src/main/kotlin/io/github/nakulov/standards/setup` пуст
+- [x] Крайние случаи: `setBase` и `createBranch` — параметр `base` уходит части как значение (случаи в спеке)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 9: скачивание и консоль в `:adapters`
 **Объём:** `Download`, `UrlDownload`, их спека и ресурс, `Console`, `SystemConsole` в `:adapters`, своя `makeSampleBytes` у `UpdateCommandSpecData`, `SystemConsole` на потоках со спекой и данными, `Main.kt` передаёт потоки; ≈ 11 файлов

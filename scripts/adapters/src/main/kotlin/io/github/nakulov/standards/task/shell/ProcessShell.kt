@@ -1,22 +1,22 @@
 package io.github.nakulov.standards.task.shell
 
 import io.github.nakulov.standards.task.cli.TaskError
-import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.nio.file.Path
 import java.util.concurrent.CompletableFuture
 
 /**
  * Запуск команды процессом в [directory]. Нет программы — [TaskError.Failure] с подсказкой.
  */
 class ProcessShell(
-    private val directory: File,
+    private val directory: Path,
 ) : Shell {
 
     override fun run(command: List<String>): ShellResult {
         val program = command.first()
         val process = try {
-            ProcessBuilder(command).directory(directory)
+            ProcessBuilder(command).directory(directory.toFile())
                 .start()
         } catch (error: IOException) {
             throw TaskError.Failure(

@@ -1,380 +1,312 @@
 package io.github.nakulov.standards.task.git
 
-import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
-import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
-import io.github.nakulov.standards.task.cli.TaskError
-import io.github.nakulov.standards.task.shell.ProcessShell
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
-import java.io.File
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verifySequence
 
-// Вне стандарта: спека работает с настоящим `git` во временных репозиториях — worktree на подмене честно не проверить
-// (#13, решение 7). Подготовка репозиториев — в GitSpecData.
-class GitSpec :
-    BehaviorSpec({
-        shouldReturnTest(false, options = TestOptions(name = "основной клон — не worktree")) {
-            Git(shell = ProcessShell(directory = makeClone())).isWorktree()
-        }
+// Фасад до перевода команд на факты и действия: каждый метод — пересылка части; проверяется, какой и с чем.
+class GitSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
 
-        shouldReturnTest(true, options = TestOptions(name = "worktree")) {
-            Git(shell = ProcessShell(directory = makeWorktree())).isWorktree()
-        }
+    val repository = mockk<GitRepository>()
+    val branches = mockk<GitBranches>(relaxUnitFun = true)
+    val branchBase = mockk<GitBranchBase>(relaxUnitFun = true)
+    val remote = mockk<GitRemote>(relaxUnitFun = true)
+    val commits = mockk<GitCommits>(relaxUnitFun = true)
+    val worktrees = mockk<GitWorktrees>(relaxUnitFun = true)
+    val git = Git(
+        repository = repository,
+        branches = branches,
+        branchBase = branchBase,
+        remote = remote,
+        commits = commits,
+        worktrees = worktrees,
+    )
 
-        shouldReturnTest(true, options = TestOptions(name = "чистое дерево")) {
-            Git(shell = ProcessShell(directory = makeClone())).isClean()
+    withGivens(
+        nameFn = { given -> given.arg1 },
+        case(arg1 = "fetch", arg2 = { facade: Git -> facade.fetch() }, arg3 = { remote.fetch() }),
+        case(
+            arg1 = "createBranch",
+            arg2 = { facade: Git -> facade.createBranch(name = "task/1-x", base = "origin/dev") },
+            arg3 = { branches.createBranch(name = "task/1-x", base = "origin/dev") },
+        ),
+        case(
+            arg1 = "switchTo",
+            arg2 = { facade: Git -> facade.switchTo(name = "task/1-x") },
+            arg3 = { branches.switchTo(name = "task/1-x") },
+        ),
+        case(
+            arg1 = "fastForward",
+            arg2 = { facade: Git -> facade.fastForward(name = "dev") },
+            arg3 = { remote.fastForward(name = "dev") },
+        ),
+        case(
+            arg1 = "detach",
+            arg2 = { facade: Git -> facade.detach(ref = "origin/dev") },
+            arg3 = { branches.detach(ref = "origin/dev") },
+        ),
+        case(arg1 = "updateDev", arg2 = { facade: Git -> facade.updateDev() }, arg3 = { branches.updateDev() }),
+        case(
+            arg1 = "deleteBranch",
+            arg2 = { facade: Git -> facade.deleteBranch(name = "task/1-x") },
+            arg3 = { branches.deleteBranch(name = "task/1-x") },
+        ),
+        case(
+            arg1 = "push",
+            arg2 = { facade: Git -> facade.push(name = "task/1-x") },
+            arg3 = { remote.push(name = "task/1-x") },
+        ),
+        case(
+            arg1 = "setBase",
+            arg2 = { facade: Git -> facade.setBase(branch = "task/5-v", base = "long/5-v") },
+            arg3 = { branchBase.setBase(branch = "task/5-v", base = "long/5-v") },
+        ),
+        case(
+            arg1 = "deleteRemoteBranch",
+            arg2 = { facade: Git -> facade.deleteRemoteBranch(name = "long/7-big") },
+            arg3 = { remote.deleteRemoteBranch(name = "long/7-big") },
+        ),
+        case(
+            arg1 = "firstCommit",
+            arg2 = { facade: Git ->
+                facade.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github"))
+            },
+            arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
+        ),
+        case(
+            arg1 = "commitPaths",
+            arg2 = { facade: Git -> facade.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
+            arg3 = { commits.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
+        ),
+        case(
+            arg1 = "removeAndCommit",
+            arg2 = { facade: Git ->
+                facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")
+            },
+            arg3 = { commits.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П") },
+        ),
+        case(
+            arg1 = "addWorktree",
+            arg2 = { facade: Git -> facade.addWorktree(path = "/tmp/plan", ref = "origin/task/1-x") },
+            arg3 = { worktrees.addWorktree(path = "/tmp/plan", ref = "origin/task/1-x") },
+        ),
+        case(
+            arg1 = "removeWorktree",
+            arg2 = { facade: Git -> facade.removeWorktree(path = "/tmp/plan") },
+            arg3 = { worktrees.removeWorktree(path = "/tmp/plan") },
+        ),
+        case(
+            arg1 = "addBranchWorktree",
+            arg2 = { facade: Git -> facade.addBranchWorktree(path = "/c", name = "task/1-x", base = "origin/dev") },
+            arg3 = { worktrees.addBranchWorktree(path = "/c", name = "task/1-x", base = "origin/dev") },
+        ),
+        case(
+            arg1 = "addWorktreeOn",
+            arg2 = { facade: Git -> facade.addWorktreeOn(path = "/c", name = "task/1-x") },
+            arg3 = { worktrees.addWorktreeOn(path = "/c", name = "task/1-x") },
+        ),
+        case(
+            arg1 = "fastForwardIn",
+            arg2 = { facade: Git -> facade.fastForwardIn(path = "/c", name = "long/7-big") },
+            arg3 = { remote.fastForwardIn(path = "/c", name = "long/7-big") },
+        ),
+        case(
+            arg1 = "switchIn",
+            arg2 = { facade: Git -> facade.switchIn(path = "/c", name = "long/7-big") },
+            arg3 = { worktrees.switchIn(path = "/c", name = "long/7-big") },
+        ),
+        case(
+            arg1 = "commitAll",
+            arg2 = { facade: Git -> facade.commitAll(path = "/c", message = "Добавить план: Q") },
+            arg3 = { commits.commitAll(path = "/c", message = "Добавить план: Q") },
+        ),
+        case(
+            arg1 = "pushHead",
+            arg2 = { facade: Git -> facade.pushHead(path = "/c", branch = "task/1-x") },
+            arg3 = { remote.pushHead(path = "/c", branch = "task/1-x") },
+        ),
+        case(
+            arg1 = "moveBranch",
+            arg2 = { facade: Git -> facade.moveBranch(branch = "long/7-big", commit = "abc123") },
+            arg3 = { branches.moveBranch(branch = "long/7-big", commit = "abc123") },
+        ),
+    ) { _, call, delegate ->
+        `when` {
+            call(git)
+            then {
+                verifySequence { delegate() }
+            }
         }
+    }
 
-        shouldReturnTest(false, options = TestOptions(name = "новый файл — дерево грязное")) {
-            Git(shell = ProcessShell(directory = makeDirtyClone())).isClean()
+    withGivens(
+        nameFn = { given -> given.arg1 },
+        case(
+            arg1 = "isWorktree",
+            arg2 = { facade: Git -> facade.isWorktree() },
+            arg3 = { repository.isWorktree() },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "isClean",
+            arg2 = { facade: Git -> facade.isClean() },
+            arg3 = { repository.isClean() },
+            arg4 = false,
+        ),
+        case(
+            arg1 = "hasLocalBranch",
+            arg2 = { facade: Git -> facade.hasLocalBranch(name = "dev") },
+            arg3 = { branches.hasLocalBranch(name = "dev") },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "hasRemoteBranch",
+            arg2 = { facade: Git -> facade.hasRemoteBranch(name = "dev") },
+            arg3 = { branches.hasRemoteBranch(name = "dev") },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "merge",
+            arg2 = { facade: Git -> facade.merge(ref = "origin/dev") },
+            arg3 = { branches.merge(ref = "origin/dev") },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "hasCommits",
+            arg2 = { facade: Git -> facade.hasCommits() },
+            arg3 = { repository.hasCommits() },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "isAncestor",
+            arg2 = { facade: Git -> facade.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
+            arg3 = { branchBase.isAncestor(ancestor = "task/1-x", descendant = "origin/dev") },
+            arg4 = true,
+        ),
+        case(
+            arg1 = "hasChanges",
+            arg2 = { facade: Git -> facade.hasChanges(path = "/c") },
+            arg3 = { commits.hasChanges(path = "/c") },
+            arg4 = true,
+        ),
+    ) { _, call, delegate, expected ->
+        shouldReturnTest(expected) {
+            every { delegate() } returns expected
+            call(git)
         }
+    }
 
-        shouldReturnTest(true, options = TestOptions(name = "корень репозитория из подпапки")) {
-            val clone = makeClone()
-            File(clone, "sub").mkdirs()
-            Git(shell = ProcessShell(directory = File(clone, "sub"))).root() == clone.canonicalPath
+    withGivens(
+        nameFn = { given -> given.arg1 },
+        case(arg1 = "root", arg2 = { facade: Git -> facade.root() }, arg3 = { repository.root() }, arg4 = "/repo"),
+        case(
+            arg1 = "currentBranch",
+            arg2 = { facade: Git -> facade.currentBranch() },
+            arg3 = { repository.currentBranch() },
+            arg4 = "task/1-x",
+        ),
+        case(
+            arg1 = "commonDir",
+            arg2 = { facade: Git -> facade.commonDir() },
+            arg3 = { repository.commonDir() },
+            arg4 = "/repo/.git",
+        ),
+        case(
+            arg1 = "mainRoot",
+            arg2 = { facade: Git -> facade.mainRoot() },
+            arg3 = { repository.mainRoot() },
+            arg4 = "/repo",
+        ),
+        case(
+            arg1 = "copyPath",
+            arg2 = { facade: Git -> facade.copyPath(slug = "x") },
+            arg3 = { worktrees.copyPath(slug = "x") },
+            arg4 = "/repo/.worktrees/x",
+        ),
+        case(
+            arg1 = "head",
+            arg2 = { facade: Git -> facade.head(path = "/c") },
+            arg3 = { worktrees.head(path = "/c") },
+            arg4 = "abc123",
+        ),
+    ) { _, call, delegate, expected ->
+        shouldReturnTest(expected) {
+            every { delegate() } returns expected
+            call(git)
         }
+    }
 
-        shouldReturnTest("dev", options = TestOptions(name = "ветка основного клона")) {
-            Git(shell = ProcessShell(directory = makeClone())).currentBranch()
+    withGivens(
+        nameFn = { given -> given.arg1 },
+        case(
+            arg1 = "base",
+            arg2 = { facade: Git -> facade.base(branch = "task/5-v") },
+            arg3 = { branchBase.base(branch = "task/5-v") },
+            arg4 = "long/5-v",
+        ),
+        case(
+            arg1 = "longBranch",
+            arg2 = { facade: Git -> facade.longBranch(issue = 7) },
+            arg3 = { branches.longBranch(issue = 7) },
+            arg4 = "long/7-big",
+        ),
+        case(
+            arg1 = "openedAt",
+            arg2 = { facade: Git -> facade.openedAt(branch = "task/1-x") },
+            arg3 = { worktrees.openedAt(branch = "task/1-x") },
+            arg4 = "/repo/.worktrees/x",
+        ),
+    ) { _, call, delegate, expected ->
+        shouldReturnTest(expected) {
+            every { delegate() } returns expected
+            call(git)
         }
+    }
 
-        shouldReturnTest("task/1-x", options = TestOptions(name = "ветка worktree")) {
-            Git(shell = ProcessShell(directory = makeWorktree())).currentBranch()
+    withGivens(
+        nameFn = { given -> given.arg1 },
+        case(
+            arg1 = "changedPaths",
+            arg2 = { facade: Git -> facade.changedPaths() },
+            arg3 = { commits.changedPaths() },
+            arg4 = listOf(element = "a.txt"),
+        ),
+        case(
+            arg1 = "addedPaths",
+            arg2 = { facade: Git -> facade.addedPaths(base = "origin/dev") },
+            arg3 = { repository.addedPaths(base = "origin/dev") },
+            arg4 = listOf(element = "plans/p.md"),
+        ),
+        case(
+            arg1 = "trackedPaths",
+            arg2 = { facade: Git -> facade.trackedPaths(pattern = "*.py") },
+            arg3 = { repository.trackedPaths(pattern = "*.py") },
+            arg4 = listOf(element = "src/a.py"),
+        ),
+        case(
+            arg1 = "includedPaths",
+            arg2 = { facade: Git -> facade.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
+            arg3 = { worktrees.includedPaths(path = "/c", listFile = "/repo/.worktreeinclude") },
+            arg4 = listOf(element = "local.properties"),
+        ),
+        case(
+            arg1 = "worktrees",
+            arg2 = { facade: Git -> facade.worktrees() },
+            arg3 = { worktrees.worktrees() },
+            arg4 = listOf(element = "/repo"),
+        ),
+    ) { _, call, delegate, expected ->
+        shouldReturnTest(expected) {
+            every { delegate() } returns expected
+            call(git)
         }
-
-        shouldReturnTest(Unit, options = TestOptions(name = "fetch из origin")) {
-            Git(shell = ProcessShell(directory = makeClone())).fetch()
-        }
-
-        shouldThrowWithMessageTest<TaskError.Failure>(makeNoOriginMessage()) {
-            Git(shell = ProcessShell(directory = makeRepoWithoutOrigin())).fetch()
-        }
-
-        shouldReturnTest("task/2-y", options = TestOptions(name = "новая ветка от origin/dev")) {
-            val git = Git(shell = ProcessShell(directory = makeClone()))
-            git.createBranch(name = "task/2-y", base = "origin/dev")
-            git.currentBranch()
-        }
-
-        shouldReturnTest(listOf(false, true), options = TestOptions(name = "ветка только в origin")) {
-            val git = Git(shell = ProcessShell(directory = makeCloneWithRemoteBranch()))
-            listOf(git.hasLocalBranch(name = "task/3-z"), git.hasRemoteBranch(name = "task/3-z"))
-        }
-
-        shouldReturnTest("task/3-z", options = TestOptions(name = "переключение на ветку из origin")) {
-            val git = Git(shell = ProcessShell(directory = makeCloneWithRemoteBranch()))
-            git.switchTo(name = "task/3-z")
-            git.currentBranch()
-        }
-
-        shouldReturnTest(listOf("", "dev"), options = TestOptions(name = "worktree уходит с ветки, dev не тронут")) {
-            val worktree = makeWorktree()
-            Git(shell = ProcessShell(directory = worktree)).detach(ref = "origin/dev")
-            listOf(
-                Git(shell = ProcessShell(directory = worktree)).currentBranch(),
-                Git(shell = ProcessShell(directory = File(worktree.parentFile, "clone"))).currentBranch(),
-            )
-        }
-
-        shouldReturnTest(false, options = TestOptions(name = "ветка удалена")) {
-            val worktree = makeWorktree()
-            val git = Git(shell = ProcessShell(directory = worktree))
-            git.detach(ref = "origin/dev")
-            git.deleteBranch(name = "task/1-x")
-            git.hasLocalBranch(name = "task/1-x")
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "push отправляет ветку в origin")) {
-            val git = Git(shell = ProcessShell(directory = makeClone()))
-            git.createBranch(name = "long/5-v", base = "origin/dev")
-            git.push(name = "long/5-v")
-            git.hasRemoteBranch(name = "long/5-v")
-        }
-
-        shouldReturnTest(null, options = TestOptions(name = "базы ветки нет — PR в dev")) {
-            Git(shell = ProcessShell(directory = makeClone())).base(branch = "task/6-u")
-        }
-
-        shouldReturnTest("long/5-v", options = TestOptions(name = "база ветки в настройке git")) {
-            val git = Git(shell = ProcessShell(directory = makeClone()))
-            git.setBase(branch = "task/6-u", base = "long/5-v")
-            git.base(branch = "task/6-u")
-        }
-
-        shouldReturnTest("второй коммит", options = TestOptions(name = "dev перематывается до origin/dev")) {
-            val clone = makeCloneBehindOrigin()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.fetch()
-            git.updateDev()
-            readHeadSubject(directory = clone)
-        }
-
-        shouldReturnTest(listOf(false, true), options = TestOptions(name = "коммиты: пустой репозиторий и клон")) {
-            val empty = Git(shell = ProcessShell(directory = makeRepoWithoutOrigin())).hasCommits()
-            val clone = Git(shell = ProcessShell(directory = makeClone())).hasCommits()
-            listOf(empty, clone)
-        }
-
-        shouldReturnTest(makeFirstCommitResult(), options = TestOptions(name = "первый коммит — файлы стандарта")) {
-            val repository = makeEmptyRepoWithFiles()
-            val git = Git(shell = ProcessShell(directory = repository))
-            git.firstCommit(branch = "dev", message = "Начальная настройка", paths = listOf(".gitignore", ".github"))
-            listOf(git.currentBranch(), readHeadSubject(directory = repository)) + readHeadFiles(directory = repository)
-        }
-
-        shouldReturnTest(
-            listOf("a.txt", "b.txt", "c.txt", "plans/x.md"),
-            options = TestOptions(name = "изменённые пути"),
-        ) {
-            Git(shell = ProcessShell(directory = makeCloneWithChanges())).changedPaths().sorted()
-        }
-
-        shouldReturnTest(
-            listOf("Добавить c", "b.txt", "plans/x.md"),
-            options = TestOptions(name = "коммит только путей"),
-        ) {
-            val clone = makeCloneWithChanges()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.commitPaths(paths = listOf("a.txt", "c.txt"), messageFile = makeMessageFile(directory = clone))
-            listOf(readHeadSubject(directory = clone)) + git.changedPaths().sorted()
-        }
-
-        shouldReturnTest("Добавить c", options = TestOptions(name = "коммит путей из подпапки")) {
-            val clone = makeCloneWithChanges()
-            Git(shell = ProcessShell(directory = File(clone, "plans")))
-                .commitPaths(paths = listOf("a.txt", "c.txt"), messageFile = makeMessageFile(directory = clone))
-            readHeadSubject(directory = clone)
-        }
-
-        shouldReturnTest(
-            listOf("a.txt", "r.txt", "r2.txt"),
-            options = TestOptions(name = "изменённые пути: git rm и git mv — каждый путь"),
-        ) {
-            Git(shell = ProcessShell(directory = makeCloneWithIndexChanges())).changedPaths().sorted()
-        }
-
-        shouldReturnTest(
-            emptyList<String>(),
-            options = TestOptions(name = "коммит удаления и переименования из индекса"),
-        ) {
-            val clone = makeCloneWithIndexChanges()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.commitPaths(
-                paths = listOf("a.txt", "r.txt", "r2.txt"),
-                messageFile = makeMessageFile(directory = clone),
-            )
-            git.changedPaths()
-        }
-
-        shouldReturnTest(listOf("c.txt", "plans/x.md"), options = TestOptions(name = "коммит удаления без git rm")) {
-            val clone = makeCloneWithChanges()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.commitPaths(paths = listOf("a.txt", "b.txt"), messageFile = makeMessageFile(directory = clone))
-            git.changedPaths().sorted()
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "основная папка из worktree")) {
-            val worktree = makeWorktree()
-            val main = Git(shell = ProcessShell(directory = worktree)).mainRoot()
-            File(main).canonicalPath == File(worktree.parentFile, "clone").canonicalPath
-        }
-
-        shouldReturnTest(listOf("plans/p.md"), options = TestOptions(name = "добавленные в ветке пути")) {
-            Git(shell = ProcessShell(directory = makeCloneWithPlanBranch())).addedPaths(base = "origin/dev")
-        }
-
-        shouldReturnTest(listOf("a.txt", "b.txt"), options = TestOptions(name = "отслеживаемые файлы по шаблону")) {
-            Git(shell = ProcessShell(directory = makeCloneWithChanges())).trackedPaths(pattern = "*.txt")
-        }
-
-        shouldReturnTest(listOf("Убрать план: П"), options = TestOptions(name = "удаление и коммит")) {
-            val clone = makeCloneWithPlanBranch()
-            Git(shell = ProcessShell(directory = clone))
-                .removeAndCommit(paths = listOf("plans/p.md"), message = "Убрать план: П")
-            listOf(readHeadSubject(directory = clone)) +
-                readHeadFiles(directory = clone).filter { path -> path.startsWith(prefix = "plans/") }
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "где открыта ветка")) {
-            val worktree = makeWorktree()
-            val clone = File(worktree.parentFile, "clone")
-            val opened = Git(shell = ProcessShell(directory = clone)).openedAt(branch = "task/1-x")
-            File(checkNotNull(opened)).canonicalPath == worktree.canonicalPath
-        }
-
-        shouldReturnTest(listOf(true, false), options = TestOptions(name = "предок ветки")) {
-            val git = Git(shell = ProcessShell(directory = makeCloneWithPlanBranch()))
-            listOf(
-                git.isAncestor(ancestor = "origin/dev", descendant = "task/7-p"),
-                git.isAncestor(ancestor = "task/7-p", descendant = "origin/dev"),
-            )
-        }
-
-        shouldReturnTest(
-            listOf(true, true, false),
-            options = TestOptions(name = "коммит во временном worktree и push"),
-        ) {
-            val clone = makeIdentityClone()
-            val git = Git(shell = ProcessShell(directory = clone))
-            val temp = File(git.commonDir(), "task-plan/q").path
-            git.addWorktree(path = temp, ref = "origin/dev")
-            File(temp, "plans").mkdirs()
-            File(temp, "plans/q.md").writeText("# План Q\n")
-            val changed = git.hasChanges(path = temp)
-            git.commitAll(path = temp, message = "Добавить план: Q")
-            git.pushHead(path = temp, branch = "task/8-q")
-            git.removeWorktree(path = temp)
-            git.fetch()
-            listOf(changed, git.hasRemoteBranch(name = "task/8-q"), File(temp).exists())
-        }
-
-        shouldReturnTest("Добавить план: Q", options = TestOptions(name = "локальная ветка перематывается на коммит")) {
-            val clone = makeIdentityClone()
-            val git = Git(shell = ProcessShell(directory = clone))
-            val temp = File(git.commonDir(), "task-plan/q").path
-            git.addWorktree(path = temp, ref = "origin/dev")
-            File(temp, "q.md").writeText("q\n")
-            git.commitAll(path = temp, message = "Добавить план: Q")
-            val commit = git.head(path = temp)
-            git.removeWorktree(path = temp)
-            git.moveBranch(branch = "task/8-q", commit = commit)
-            git.switchTo(name = "task/8-q")
-            readHeadSubject(directory = clone)
-        }
-
-        shouldReturnTest(
-            listOf("блок слит", true, true),
-            options = TestOptions(name = "открытая ветка перематывается до origin вместе с файлами"),
-        ) {
-            val clone = makeCloneOnBranchBehindOrigin()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.fastForward(name = "task/9-f")
-            listOf(readHeadSubject(directory = clone), File(clone, "f.txt").exists(), git.isClean())
-        }
-
-        shouldThrowWithMessageTest<TaskError.Failure>(
-            makeNotFastForwardMessage(),
-            options = TestOptions(name = "разошедшаяся ветка не перематывается"),
-        ) {
-            Git(shell = ProcessShell(directory = makeCloneOnDivergedBranch())).fastForward(name = "task/9-f")
-        }
-
-        shouldReturnTest(listOf("task/5-c", true), options = TestOptions(name = "копия на новой ветке от origin/dev")) {
-            val clone = makeClone()
-            val git = Git(shell = ProcessShell(directory = clone))
-            val copy = File(clone.parentFile, "copy")
-            git.addBranchWorktree(path = copy.path, name = "task/5-c", base = "origin/dev")
-            val opened = git.openedAt(branch = "task/5-c")
-            listOf(
-                Git(shell = ProcessShell(directory = copy)).currentBranch(),
-                File(checkNotNull(opened)).canonicalPath == copy.canonicalPath,
-            )
-        }
-
-        shouldReturnTest("task/3-z", options = TestOptions(name = "копия на ветке, которая есть только в origin")) {
-            val clone = makeCloneWithRemoteBranch()
-            val copy = File(clone.parentFile, "copy")
-            Git(shell = ProcessShell(directory = clone)).addWorktreeOn(path = copy.path, name = "task/3-z")
-            Git(shell = ProcessShell(directory = copy)).currentBranch()
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "ветка в копии перематывается до origin")) {
-            val clone = makeCloneOnBranchBehindOrigin()
-            val git = Git(shell = ProcessShell(directory = clone))
-            git.switchTo(name = "dev")
-            val copy = File(clone.parentFile, "copy")
-            git.addWorktreeOn(path = copy.path, name = "task/9-f")
-            git.fastForwardIn(path = copy.path, name = "task/9-f")
-            File(copy, "f.txt").exists()
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "путь копии — в основной папке, и из другой копии")) {
-            val worktree = makeWorktree()
-            val path = Git(shell = ProcessShell(directory = worktree)).copyPath(slug = "x")
-            File(path).canonicalPath == File(worktree.parentFile, "clone/.worktrees/x").canonicalPath
-        }
-
-        shouldReturnTest(true, options = TestOptions(name = "список копий — с основной папкой")) {
-            val worktree = makeWorktree()
-            val paths = Git(shell = ProcessShell(directory = worktree)).worktrees().map { path -> File(path).canonicalPath }
-            paths.containsAll(listOf(worktree.canonicalPath, File(worktree.parentFile, "clone").canonicalPath))
-        }
-
-        shouldReturnTest("task/1-x", options = TestOptions(name = "отсоединённая копия переключается на ветку")) {
-            val worktree = makeWorktree()
-            Git(shell = ProcessShell(directory = worktree)).detach(ref = "origin/dev")
-            Git(shell = ProcessShell(directory = File(worktree.parentFile, "clone"))).switchIn(
-                path = worktree.path,
-                name = "task/1-x",
-            )
-            Git(shell = ProcessShell(directory = worktree)).currentBranch()
-        }
-
-        shouldReturnTest(
-            listOf("conf/a.xml", "local.properties"),
-            options = TestOptions(name = "файлы по списку — только игнорируемые git"),
-        ) {
-            val clone = makeCloneWithIgnoredFiles()
-            Git(shell = ProcessShell(directory = clone)).includedPaths(
-                path = clone.path,
-                listFile = File(clone.parentFile, "include").path,
-            )
-        }
-
-        shouldReturnTest(
-            listOf("build/x/local.properties", "local.properties"),
-            options = TestOptions(name = "шаблон без / — файлы на любой глубине"),
-        ) {
-            val clone = makeCloneWithNestedProperties(include = "local.properties\n")
-            Git(shell = ProcessShell(directory = clone)).includedPaths(
-                path = clone.path,
-                listFile = File(clone.parentFile, "include").path,
-            )
-        }
-
-        shouldReturnTest(
-            listOf("local.properties"),
-            options = TestOptions(name = "шаблон с / — только файл корня (#81)"),
-        ) {
-            val clone = makeCloneWithNestedProperties(include = "/local.properties\n")
-            Git(shell = ProcessShell(directory = clone)).includedPaths(
-                path = clone.path,
-                listFile = File(clone.parentFile, "include").path,
-            )
-        }
-
-        shouldReturnTest(false, options = TestOptions(name = "копия удаляет себя изнутри, без -C")) {
-            val worktree = makeWorktree()
-            Git(shell = ProcessShell(directory = worktree)).removeWorktree(path = worktree.path)
-            worktree.exists()
-        }
-
-        shouldReturnTest("long/7-big", options = TestOptions(name = "long-ветка задачи — локальная")) {
-            Git(shell = ProcessShell(directory = makeCloneWithLongBranch())).longBranch(issue = 7)
-        }
-
-        shouldReturnTest("long/7-big", options = TestOptions(name = "long-ветка задачи — только в origin")) {
-            Git(shell = ProcessShell(directory = makeCloneWithRemoteLongBranch())).longBranch(issue = 7)
-        }
-
-        shouldReturnTest(null, options = TestOptions(name = "у задачи нет long-ветки")) {
-            Git(shell = ProcessShell(directory = makeClone())).longBranch(issue = 7)
-        }
-
-        shouldReturnTest(listOf(true, true), options = TestOptions(name = "свежая long влита в final")) {
-            val clone = makeFinalBranchBehindLong(conflict = false)
-            val merged = Git(shell = ProcessShell(directory = clone)).merge(ref = "origin/long/7-big")
-            listOf(merged, File(clone, "b.txt").exists())
-        }
-
-        shouldReturnTest(false, options = TestOptions(name = "слияние long в final с конфликтом")) {
-            Git(shell = ProcessShell(directory = makeFinalBranchBehindLong(conflict = true)))
-                .merge(ref = "origin/long/7-big")
-        }
-
-        shouldReturnTest(false, options = TestOptions(name = "long-ветка удалена в origin")) {
-            val git = Git(shell = ProcessShell(directory = makeCloneWithLongBranch()))
-            git.deleteRemoteBranch(name = "long/7-big")
-            git.hasRemoteBranch(name = "long/7-big")
-        }
-    })
+    }
+})
