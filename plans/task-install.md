@@ -161,7 +161,7 @@ PR 8 — сборка и документация без bash-запускате
   - [x] Приёмка
 - PR 4: task получает доступ к GitHub Packages
   - [x] Задача 9: Скачивание по адресу с токеном
-  - [ ] Задача 10: Токен GitHub
+  - [x] Задача 10: Токен GitHub
   - [ ] Приёмка
 - PR 5: task update ставит последнюю версию
   - [ ] Задача 11: Команда `task update`
@@ -1138,7 +1138,7 @@ PR 8 — сборка и документация без bash-запускате
 - Создать: `scripts/src/main/kotlin/io/github/nakulov/standards/task/install/GitHubToken.kt`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`
 
-- [ ] 1. Падающий тест — `GitHubTokenSpecData.kt` (`HOME` — из `TaskInstallationSpecData.kt`, тот же пакет):
+- [x] 1. Падающий тест — `GitHubTokenSpecData.kt` (`HOME` — из `TaskInstallationSpecData.kt`, тот же пакет):
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1264,8 +1264,8 @@ PR 8 — сборка и документация без bash-запускате
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference 'GitHubToken'`.
-- [ ] 3. Код — `GitHubToken.kt`:
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference 'GitHubToken'`.
+- [x] 3. Код — `GitHubToken.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.install
 
@@ -1309,15 +1309,15 @@ PR 8 — сборка и документация без bash-запускате
           return properties.readLines()
               .map { line -> line.split('=', limit = 2) }
               .firstOrNull { parts -> parts.size == 2 && parts[0].trim() == GPR_KEY }
-              ?.get(1)
+              ?.get(index = 1)
               ?.trim()
               ?.takeIf { value -> value.isNotEmpty() }
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — `BUILD SUCCESSFUL`, 6 тестов.
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`.
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*GitHubTokenSpec*'` — `BUILD SUCCESSFUL`, 6 тестов.
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `GitHubToken.kt`, `GitHubTokenSpec.kt`, `GitHubTokenSpecData.kt`.
 
 ### Приёмка
 - [ ] Скачивание: есть файл — байты, нет — `null`, сбой — сообщение с подсказкой
