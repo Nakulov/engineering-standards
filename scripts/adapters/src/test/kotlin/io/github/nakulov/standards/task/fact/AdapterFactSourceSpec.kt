@@ -87,9 +87,27 @@ class AdapterFactSourceSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "связь в теле PR: «${case.arg2}»" },
-        case(arg1 = makeClosingPullRequestFacts(), arg2 = CLOSES_LINK, arg3 = makeMergedPullRequest()),
-        case(arg1 = makePartOfPullRequestFacts(), arg2 = PART_OF_LINK, arg3 = makeOpenPullRequest()),
+        nameFn = { case -> "связь в теле PR: «${case.arg2}», слит: ${case.arg3.merged}" },
+        case(
+            arg1 = makeMergedClosingPullRequestFacts(),
+            arg2 = CLOSES_LINK,
+            arg3 = makeMergedPullRequest(),
+        ),
+        case(
+            arg1 = makeOpenClosingPullRequestFacts(),
+            arg2 = CLOSES_LINK,
+            arg3 = makeOpenPullRequest(),
+        ),
+        case(
+            arg1 = makeMergedPartOfPullRequestFacts(),
+            arg2 = PART_OF_LINK,
+            arg3 = makeMergedPullRequest(),
+        ),
+        case(
+            arg1 = makeOpenPartOfPullRequestFacts(),
+            arg2 = PART_OF_LINK,
+            arg3 = makeOpenPullRequest(),
+        ),
     ) { expected, link, pullRequest ->
         every { issues.pullRequest(BRANCH) } returns pullRequest
         every { pullRequests.link(head = BRANCH) } returns link
