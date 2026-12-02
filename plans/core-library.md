@@ -132,7 +132,7 @@
   - [x] Приёмка
 - PR 3: правило «не ветка задачи» в ядре
   - [x] Задача 8: `BranchName` переезжает в `:core`
-  - [ ] Задача 9: Правило «не ветка задачи»
+  - [x] Задача 9: Правило «не ветка задачи»
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1081,7 +1081,7 @@ interface FactSource {
 - Изменить: `main/rules/Rules.kt` — `findNotTaskBranchRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — ветка задачи, чужая ветка, отсоединённый HEAD
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — константа под `FIRST_REFUSAL`:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — константа под `FIRST_REFUSAL`:
 ```kotlin
 const val PR_HINT = "task pr запускается из task/<N>-…"
 ```
@@ -1122,8 +1122,8 @@ fun makeDetachedWorkspace(): Workspace {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotTaskBranchRefusal`
-- [ ] 3. Минимальный код. В `Rules.kt` — импорт `io.github.nakulov.standards.task.git.BranchName`, константа над `UNCOMMITTED`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotTaskBranchRefusal`
+- [x] 3. Минимальный код. В `Rules.kt` — импорт `io.github.nakulov.standards.task.git.BranchName`, константа над `UNCOMMITTED`:
 ```kotlin
 private const val DETACHED = "HEAD отсоединён"
 ```
@@ -1136,9 +1136,9 @@ private const val DETACHED = "HEAD отсоединён"
         return Decision.Refused(text = "$shown — не ветка задачи: $hint")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] PR даёт правило «не ветка задачи» в форме `done`: ветка, чужая ветка, отсоединённый HEAD

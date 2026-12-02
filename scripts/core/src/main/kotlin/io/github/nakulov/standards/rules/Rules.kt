@@ -5,9 +5,11 @@ import io.github.nakulov.standards.fact.BranchFacts
 import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
+import io.github.nakulov.standards.task.git.BranchName
 
 typealias RefusalSupplier = () -> Decision.Refused?
 
+private const val DETACHED = "HEAD отсоединён"
 private const val UNCOMMITTED = "в рабочей папке незакоммиченные изменения — закоммитьте или уберите их"
 
 /**
@@ -55,5 +57,12 @@ object Rules {
     fun findMergedPullRequestRefusal(pullRequest: PullRequestFacts?): Decision.Refused? {
         if (pullRequest == null || !pullRequest.isMerged) return null
         return Decision.Refused(text = "PR #${pullRequest.number} уже слит — task done")
+    }
+
+    /** [hint] — откуда запускается команда, например «task pr запускается из task/<N>-…». */
+    fun findNotTaskBranchRefusal(workspace: Workspace, hint: String): Decision.Refused? {
+        if (BranchName.parse(workspace.currentBranch) != null) return null
+        val shown = workspace.currentBranch.ifEmpty { DETACHED }
+        return Decision.Refused(text = "$shown — не ветка задачи: $hint")
     }
 }
