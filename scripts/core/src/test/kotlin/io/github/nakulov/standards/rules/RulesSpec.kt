@@ -7,6 +7,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.action.Decision
+import io.github.nakulov.standards.fact.Sync
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.confirmVerified
@@ -71,14 +72,17 @@ class RulesSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "ветка расходится с origin: ${case.arg2.isDiverged}" },
+        nameFn = { case -> "положение ветки относительно origin: ${case.arg2.sync}" },
         case(
             arg1 = Decision.Refused(
                 text = "локальная task/163-core-library расходится с origin/task/163-core-library — сведите вручную",
             ),
-            arg2 = makeDivergedBranch(),
+            arg2 = makeBranch(Sync.DIVERGED),
         ),
-        case(arg1 = null, arg2 = makeSyncedBranch()),
+        case(arg1 = null, arg2 = makeBranch(Sync.SAME)),
+        case(arg1 = null, arg2 = makeBranch(Sync.AHEAD)),
+        case(arg1 = null, arg2 = makeBranch(Sync.BEHIND)),
+        case(arg1 = null, arg2 = makeRemoteOnlyBranch()),
     ) { expected, branch ->
         shouldReturnTest(expected) {
             Rules.findDivergedRefusal(branch)

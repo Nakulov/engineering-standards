@@ -101,7 +101,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: факты для решений команд
-  - [ ] Задача 1: положение ветки `Sync` в `:core`
+  - [x] Задача 1: положение ветки `Sync` в `:core`
   - [ ] Задача 2: факты git — `GitFacts`
   - [ ] Задача 3: сборщик фактов — `AdapterFactSource`
   - [ ] Приёмка
@@ -121,7 +121,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/rules/Rules.kt:43` — отказ по `DIVERGED`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/rules/RulesSpec.kt:73`, `RulesSpecData.kt:60-86` — случаи по `Sync` и `null`
 
-- [ ] 1. Падающий тест: отказ только при `DIVERGED`; `SAME`, `AHEAD`, `BEHIND` и `null` — не отказ.
+- [x] 1. Падающий тест: отказ только при `DIVERGED`; `SAME`, `AHEAD`, `BEHIND` и `null` — не отказ.
   `RulesSpecData.kt` — добавить импорт `io.github.nakulov.standards.fact.Sync` (по алфавиту, после `PullRequestFacts`), заменить `makeDivergedBranch`, `makeSyncedBranch` и приватный `makeBranch(isDiverged)` (строки 60–66 и 76–86) на:
   ```kotlin
   fun makeBranch(sync: Sync): BranchFacts {
@@ -164,8 +164,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference 'Sync'`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference 'Sync'`
+- [x] 3. Минимальный код.
   `Sync.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -203,9 +203,9 @@
   ```kotlin
           if (branch.sync != Sync.DIVERGED) return null
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
-- [ ] 6. Коммит — тест и код вместе: «Положение ветки относительно origin — перечисление Sync»
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
+- [x] 6. Коммит — тест и код вместе: «Положение ветки относительно origin — перечисление Sync»
 
 ### Задача 2: факты git — `GitFacts`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt` — `Workspace` и `BranchFacts` из адаптеров git
