@@ -156,8 +156,8 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 9: исполнитель-маршрутизатор
   - [x] Приёмка
 - PR 5: порт фактов по областям
-  - [ ] Задача 10: порт фактов по областям
-  - [ ] Приёмка
+  - [x] Задача 10: порт фактов по областям
+  - [x] Приёмка
 - PR 6: порты ядра в рабочем графе
   - [ ] Задача 11: порты ядра в рабочем графе
   - [ ] Задача 12: оболочка решения `runDecision`
@@ -2401,7 +2401,7 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/adapters/src/test/.../task/fact/GitHubFactsSpec.kt`
 - Изменить: `scripts/adapters/src/test/.../task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающие тесты. `git mv AdapterFactSourceSpecData.kt GitHubFactsSpecData.kt` — содержимое без изменений. `GitHubFactsSpec.kt` — перенос случаев `getTask` и `findPullRequest` из `AdapterFactSourceSpec.kt:45-117` как есть, объект проверки — `facts`:
+- [x] 1. Падающие тесты. `git mv AdapterFactSourceSpecData.kt GitHubFactsSpecData.kt` — содержимое без изменений. `GitHubFactsSpec.kt` — перенос случаев `getTask` и `findPullRequest` из `AdapterFactSourceSpec.kt:45-117` как есть, объект проверки — `facts`:
   ```kotlin
   class GitHubFactsSpec : BehaviorSpec({
       isolationMode = IsolationMode.InstancePerRoot
@@ -2463,8 +2463,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'GitHubFacts'`.
-- [ ] 3. Код. `GitFactSource.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'GitHubFacts'`.
+- [x] 3. Код. `GitFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
 
@@ -2595,13 +2595,13 @@ PR 6 — порты ядра в рабочем графе:
       GitFactSource by git,
       GitHubFactSource by gitHub
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — порты, адаптеры и спеки вместе.
+- [x] 4. Запустить `./gradlew :adapters:test` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — порты, адаптеры и спеки вместе.
 
 ### Приёмка
-- [ ] `FactSource` — объединение `GitFactSource` и `GitHubFactSource`; случаи `getTask`/`findPullRequest` — в `GitHubFactsSpec` без потерь
-- [ ] `./gradlew build` — зелёный
+- [x] `FactSource` — объединение `GitFactSource` и `GitHubFactSource`; случаи `getTask`/`findPullRequest` — в `GitHubFactsSpec` без потерь
+- [x] `./gradlew build` — зелёный
 
 ## PR 6: порты ядра в рабочем графе
 **Объём:** `scripts/app/`, `scripts/ARCHITECTURE.md`; ≈ 9 файлов
