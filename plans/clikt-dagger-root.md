@@ -161,7 +161,7 @@ PR 6 — порты ядра в рабочем графе:
 - PR 6: порты ядра в рабочем графе
   - [x] Задача 11: порты ядра в рабочем графе
   - [x] Задача 12: оболочка решения `runDecision`
-  - [ ] Задача 13: порог покрытия `:app`
+  - [x] Задача 13: порог покрытия `:app`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2780,9 +2780,9 @@ PR 6 — порты ядра в рабочем графе:
 ### Задача 13: порог покрытия `:app`
 - Изменить: `scripts/app/build.gradle.kts:87-91`, `scripts/ARCHITECTURE.md` (раздел «Правила», строка «Порог покрытия»)
 
-- [ ] 1. Тест: проверка формата — `koverVerify` с новым порогом (входит в `:app:check`).
-- [ ] 2. Запустить `./gradlew :app:koverLog` — строка `application line coverage: <N>%`; записать N.
-- [ ] 3. `scripts/app/build.gradle.kts`:
+- [x] 1. Тест: проверка формата — `koverVerify` с новым порогом (входит в `:app:check`).
+- [x] 2. Запустить `./gradlew :app:koverLog` — строка `application line coverage: <N>%`; записать N.
+- [x] 3. `scripts/app/build.gradle.kts`:
   ```kotlin
   // Порог — замер после корня Clikt и графа Dagger с округлением вниз (KT-TEST-7). Поднимается, не снижается.
   standards {
@@ -2790,9 +2790,9 @@ PR 6 — порты ядра в рабочем графе:
   }
   ```
   `scripts/ARCHITECTURE.md` — в строке порогов: «`:app` — <N>, замер после корня Clikt; поднимается переводом команд».
-- [ ] 4. Запустить `./gradlew :app:koverVerify` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :app:check :repo-checks:test` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — порог и документ вместе.
+- [x] 4. Запустить `./gradlew :app:koverVerify` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :app:check :repo-checks:test` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — порог и документ вместе.
 
 ### Приёмка
 - [ ] `FactSource` и `ActionExecutor` из рабочего графа — `WorkspaceComponentSpec` зелёный
