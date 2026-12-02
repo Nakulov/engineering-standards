@@ -28,16 +28,36 @@ object TaskLifecycle {
         TransitionRow.Refuse(from = setOf(Status.BACKLOG, Status.IN_REVIEW, Status.DONE), text = NOT_GROOMED),
     )
     private val pullRequestReadyRows = listOf(
-        TransitionRow.Move(from = anyStatus, to = Status.IN_REVIEW, isLastPart = true),
-        TransitionRow.Stay(from = anyStatus, note = NOT_LAST_PULL_REQUEST, isLastPart = false),
+        TransitionRow.Move(
+            from = anyStatus,
+            to = Status.IN_REVIEW,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = anyStatus,
+            note = NOT_LAST_PULL_REQUEST,
+            isLastPart = false,
+        ),
     )
     private val finalRows = listOf(
         TransitionRow.Move(from = anyStatus, to = Status.IN_REVIEW),
     )
     private val doneRows = listOf(
-        TransitionRow.Move(from = anyStatus - Status.DONE, to = Status.DONE, isLastPart = true),
-        TransitionRow.Stay(from = setOf(Status.DONE), note = ALREADY_DONE, isLastPart = true),
-        TransitionRow.Stay(from = anyStatus, note = STILL_OPEN, isLastPart = false),
+        TransitionRow.Move(
+            from = anyStatus - Status.DONE,
+            to = Status.DONE,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = setOf(Status.DONE),
+            note = ALREADY_DONE,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = anyStatus,
+            note = STILL_OPEN,
+            isLastPart = false,
+        ),
     )
 
     fun decideOnGroomed(issue: Int, status: Status): Decision {
