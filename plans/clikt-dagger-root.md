@@ -160,7 +160,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Приёмка
 - PR 6: порты ядра в рабочем графе
   - [x] Задача 11: порты ядра в рабочем графе
-  - [ ] Задача 12: оболочка решения `runDecision`
+  - [x] Задача 12: оболочка решения `runDecision`
   - [ ] Задача 13: порог покрытия `:app`
   - [ ] Приёмка
 
@@ -2659,7 +2659,7 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/RunDecision.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/RunDecisionSpec.kt`, `RunDecisionSpecData.kt`
 
-- [ ] 1. Падающий тест. `RunDecisionSpecData.kt`:
+- [x] 1. Падающий тест. `RunDecisionSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2742,8 +2742,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — падает: `Unresolved reference 'runDecision'`.
-- [ ] 3. Код. `RunDecision.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — падает: `Unresolved reference 'runDecision'`.
+- [x] 3. Код. `RunDecision.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2765,6 +2765,7 @@ PR 6 — порты ядра в рабочем графе:
               console.error(decision.text)
               throw ProgramResult(statusCode = 1)
           }
+
           is Decision.Proceed -> {
               decision.notes.forEach { note -> console.line(note) }
               executor.execute(actions = decision.actions, isDryRun = false)
@@ -2772,9 +2773,9 @@ PR 6 — порты ядра в рабочем графе:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — оболочка и спека вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — оболочка и спека вместе.
 
 ### Задача 13: порог покрытия `:app`
 - Изменить: `scripts/app/build.gradle.kts:87-91`, `scripts/ARCHITECTURE.md` (раздел «Правила», строка «Порог покрытия»)
