@@ -1,5 +1,7 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
+
 private const val HEADS = "refs/heads/"
 private const val REMOTES = "refs/remotes/origin/"
 private const val LONG = "long/"
@@ -9,7 +11,8 @@ private const val QUIET = "--quiet"
 /**
  * Локальные ветки: создать, переключить, удалить, найти long-ветку задачи, слить.
  */
-class GitBranches(
+class GitBranches
+@Inject constructor(
     private val command: GitCommand,
 ) {
 

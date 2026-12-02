@@ -1,7 +1,7 @@
 package io.github.nakulov.standards.lifecycle
 
-import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.Decision
+import io.github.nakulov.standards.action.GitHubAction
 
 private const val ISSUE_TOKEN = "<N>"
 private const val STATUS_TOKEN = "<статус>"
@@ -34,7 +34,7 @@ internal sealed interface TransitionRow {
     ) : TransitionRow {
 
         override fun toDecision(issue: Int, status: Status): Decision {
-            return Decision.Proceed(actions = listOf(Action.MoveCard(issue = issue, status = to)))
+            return Decision.Proceed(actions = listOf(GitHubAction.MoveCard(issue = issue, status = to)))
         }
     }
 

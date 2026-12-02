@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.git
 
 import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 import java.nio.file.FileSystem
 import kotlin.io.path.exists
 
@@ -14,7 +15,8 @@ private const val QUIET = "--quiet"
 /**
  * Изменения рабочей папки и коммиты: что изменено, коммит путей, первый коммит, удаление с коммитом.
  */
-class GitCommits(
+class GitCommits
+@Inject constructor(
     private val command: GitCommand,
     private val repository: GitRepository,
     private val fileSystem: FileSystem,

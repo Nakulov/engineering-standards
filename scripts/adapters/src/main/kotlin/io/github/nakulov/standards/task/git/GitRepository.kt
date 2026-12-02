@@ -1,11 +1,13 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
 import java.nio.file.FileSystem
 
 /**
  * Чтение репозитория: где он лежит, чистый ли, какая ветка открыта, какие файлы в нём.
  */
-class GitRepository(
+class GitRepository
+@Inject constructor(
     private val command: GitCommand,
     private val fileSystem: FileSystem,
 ) {
