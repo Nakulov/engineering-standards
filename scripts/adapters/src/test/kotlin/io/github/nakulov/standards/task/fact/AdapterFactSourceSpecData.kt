@@ -78,18 +78,26 @@ fun makeOpenPullRequest(): PullRequest {
     return PullRequest(number = PULL_REQUEST, merged = false)
 }
 
-fun makeClosingPullRequestFacts(): PullRequestFacts {
-    return PullRequestFacts(
-        number = PULL_REQUEST,
-        isMerged = true,
-        isClosingIssue = true,
-    )
+fun makeMergedClosingPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = true, isClosingIssue = true)
 }
 
-fun makePartOfPullRequestFacts(): PullRequestFacts {
+fun makeOpenClosingPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = false, isClosingIssue = true)
+}
+
+fun makeMergedPartOfPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = true, isClosingIssue = false)
+}
+
+fun makeOpenPartOfPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = false, isClosingIssue = false)
+}
+
+private fun makePullRequestFacts(isMerged: Boolean, isClosingIssue: Boolean): PullRequestFacts {
     return PullRequestFacts(
         number = PULL_REQUEST,
-        isMerged = false,
-        isClosingIssue = false,
+        isMerged = isMerged,
+        isClosingIssue = isClosingIssue,
     )
 }
