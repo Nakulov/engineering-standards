@@ -2,18 +2,19 @@ package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.ActionExecutor
-import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.task.cli.Console
-import io.github.nakulov.standards.task.github.Issues
+import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 
 /**
- * Исполнитель действий решения через адаптеры. Сбой останавливает выполнение на первом действии: ошибка адаптера
- * идёт дальше без обёртки, отката нет — повтор команды заново читает факты. Тип [Action] получает обработчик в PR
- * решения, которое его создаёт.
+ * Исполнитель действий решения: маршрутизатор по обработчикам областей. Сбой останавливает выполнение на первом
+ * действии: ошибка адаптера идёт дальше без обёртки, отката нет — повтор команды заново читает факты. Новая область —
+ * свой sealed-интерфейс в `:core`, свой обработчик и ветка здесь.
  */
-class AdapterActionExecutor(
-    private val issues: Issues,
-    private val board: Board,
+class AdapterActionExecutor
+@Inject constructor(
+    private val gitHub: GitHubActionHandler,
     private val console: Console,
 ) : ActionExecutor {
 
@@ -28,14 +29,15 @@ class AdapterActionExecutor(
         }
     }
 
+    // Action — не sealed (области в своих файлах, KT-NAME-3): тип без обработчика ловится здесь, а не компилятором.
     private fun perform(action: Action) {
-        when (action) {
-            is Action.MoveCard -> moveCard(action)
+        if (action is GitHubAction) {
+            gitHub.perform(action)
+        } else {
+            throw TaskError.Failure(
+                message = "нет обработчика действия «${action.describe()}» — область без обработчика в " +
+                    "AdapterActionExecutor",
+            )
         }
-    }
-
-    private fun moveCard(action: Action.MoveCard) {
-        val item = board.item(issue = action.issue, nodeId = issues.nodeId(action.issue))
-        board.move(item, status = action.status.title)
     }
 }

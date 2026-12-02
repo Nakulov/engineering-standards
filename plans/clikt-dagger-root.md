@@ -152,8 +152,8 @@ PR 6 — порты ядра в рабочем графе:
   - [x] ➕ Задача 6а: тесты корня по слоям
   - [x] Приёмка
 - PR 4: действия по областям
-  - [ ] Задача 8: действия области GitHub в ядре
-  - [ ] Задача 9: исполнитель-маршрутизатор
+  - [x] Задача 8: действия области GitHub в ядре
+  - [x] Задача 9: исполнитель-маршрутизатор
   - [ ] Приёмка
 - PR 5: порт фактов по областям
   - [ ] Задача 10: порт фактов по областям
@@ -2062,7 +2062,7 @@ PR 6 — порты ядра в рабочем графе:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/lifecycle/TransitionRow.kt:37`, `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpecData.kt:9`
 - Переименовать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/ActionSpec.kt` → `GitHubActionSpec.kt`
 
-- [ ] 1. Тест под новую сигнатуру (рефакторинг): `git mv` `ActionSpec.kt` → `GitHubActionSpec.kt`, класс `GitHubActionSpec`, `Action.MoveCard` → `GitHubAction.MoveCard`; проверки прежние:
+- [x] 1. Тест под новую сигнатуру (рефакторинг): `git mv` `ActionSpec.kt` → `GitHubActionSpec.kt`, класс `GitHubActionSpec`, `Action.MoveCard` → `GitHubAction.MoveCard`; проверки прежние:
   ```kotlin
   class GitHubActionSpec : BehaviorSpec({
       val moveCard = GitHubAction.MoveCard(issue = 163, status = Status.IN_REVIEW)
@@ -2070,8 +2070,8 @@ PR 6 — порты ядра в рабочем графе:
   })
   ```
   `TaskLifecycleSpecData.kt:9` — `GitHubAction.MoveCard(issue = TASK_NUMBER, status = status)`, импорт `io.github.nakulov.standards.action.GitHubAction`.
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'GitHubAction'`.
-- [ ] 3. Код. `Action.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'GitHubAction'`.
+- [x] 3. Код. `Action.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -2119,9 +2119,9 @@ PR 6 — порты ядра в рабочем графе:
   }
   ```
   `TransitionRow.kt:37` — `GitHubAction.MoveCard(issue = issue, status = to)`, импорт `GitHubAction` вместо `Action`, если `Action` в файле больше не нужен.
-- [ ] 4. Запустить `./gradlew :core:test` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
-- [ ] 6. Коммит — `:adapters` после этой задачи не компилируется до задачи 9: задачи 8 и 9 — один коммит (рефакторинг одной сигнатуры через модули); отметить оба пункта.
+- [x] 4. Запустить `./gradlew :core:test` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
+- [x] 6. Коммит — `:adapters` после этой задачи не компилируется до задачи 9: задачи 8 и 9 — один коммит (рефакторинг одной сигнатуры через модули); отметить оба пункта.
 
 ### Задача 9: исполнитель-маршрутизатор
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt`
@@ -2129,7 +2129,7 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt`
 - Изменить: `.../task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`
 
-- [ ] 1. Падающие тесты. `GitHubActionHandlerSpecData.kt` — перенос из `AdapterActionExecutorSpecData.kt`: `ISSUE`, `NODE_ID`, `IN_PROGRESS`, `makeItem()`; новое:
+- [x] 1. Падающие тесты. `GitHubActionHandlerSpecData.kt` — перенос из `AdapterActionExecutorSpecData.kt`: `ISSUE`, `NODE_ID`, `IN_PROGRESS`, `makeItem()`; новое:
   ```kotlin
   fun makeMoveToInProgress(): GitHubAction.MoveCard {
       return GitHubAction.MoveCard(issue = ISSUE, status = Status.IN_PROGRESS)
@@ -2192,7 +2192,7 @@ PR 6 — порты ядра в рабочем графе:
   const val NEXT_MOVE_DESCRIPTION = "перевести #164 в «Done»"
   const val MOVE_FAILURE_MESSAGE = "на доске нет статуса «Done» — статусы по стандарту: Backlog, Groomed"
   const val UNKNOWN_AREA_MESSAGE = "нет обработчика действия «удалить всё» — область без обработчика в " +
-    "AdapterActionExecutor"
+      "AdapterActionExecutor"
   const val UNKNOWN_DESCRIPTION = "удалить всё"
 
   fun makeMove(): GitHubAction.MoveCard {
@@ -2305,8 +2305,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference 'GitHubActionHandler'`.
-- [ ] 3. Код. `GitHubActionHandler.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference 'GitHubActionHandler'`.
+- [x] 3. Код. `GitHubActionHandler.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -2380,9 +2380,9 @@ PR 6 — порты ядра в рабочем графе:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL` (порог `:adapters` — 99).
-- [ ] 6. Коммит — задачи 8 и 9 вместе (см. задачу 8, шаг 6).
+- [x] 4. Запустить `./gradlew :adapters:test` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL` (порог `:adapters` — 99).
+- [x] 6. Коммит — задачи 8 и 9 вместе (см. задачу 8, шаг 6).
 
 ### Приёмка
 - [ ] `Action` — обычный интерфейс; `MoveCard` — в `GitHubAction`; исполнитель — маршрутизатор с `GitHubActionHandler`
