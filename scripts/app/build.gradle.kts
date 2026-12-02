@@ -73,10 +73,17 @@ publishing {
 dependencies {
     implementation(projects.core)
     implementation(projects.adapters)
-    // Прежний код до переноса по слоям: команды и setup, которые собирает Main.kt.
+    // Прежний код до переноса по слоям: команды и setup, которые собирает граф Dagger.
     implementation(projects.scripts)
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
+    testImplementation(libs.kotestkit)
+    testImplementation(libs.mockk)
+}
+
+// Kotest — на JUnit Platform: плагин standards.kotlin его не включает, без строки Gradle не найдёт спеки.
+tasks.test {
+    useJUnitPlatform()
 }
 
 // Запрет внешнего мира вне адаптеров — поверх конфига стандарта.
@@ -84,8 +91,7 @@ extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
     config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
 }
 
-// Порог — 0: в модуле только точка входа, она исключена ниже; замер ставит подзадача, которая переносит команды
-// (KT-TEST-7).
+// Порог — 0 до замера: замер ставит последний блок #164 (KT-TEST-7).
 standards {
     coverageMinBound = 0
 }
