@@ -1,12 +1,15 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
+
 private const val BASE_KEY = "task-base"
 
 /**
  * База ветки — long-ветка, от которой её начали (`task start --from`), и родство коммитов: куда открывать PR и слита
  * ли ветка.
  */
-class GitBranchBase(
+class GitBranchBase
+@Inject constructor(
     private val command: GitCommand,
 ) {
 

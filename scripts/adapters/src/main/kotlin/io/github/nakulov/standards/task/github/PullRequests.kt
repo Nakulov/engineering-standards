@@ -1,12 +1,15 @@
 package io.github.nakulov.standards.task.github
 
+import jakarta.inject.Inject
+
 private const val LINK_JQ = ".body | split(\"\\n\") | map(sub(\"\\r$\"; \"\")) | " +
     "map(select(test(\"^(Closes|Part of) #[0-9]+$\"))) | .[0] // \"\""
 
 /**
  * Запись PR через `gh`: создать, обновить, перевести из черновика. Ссылку на PR `gh` печатает сам.
  */
-class PullRequests(
+class PullRequests
+@Inject constructor(
     private val gitHub: GitHub,
 ) {
 

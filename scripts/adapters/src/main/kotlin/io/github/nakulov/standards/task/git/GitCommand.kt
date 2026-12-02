@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.git
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.shell.Shell
 import io.github.nakulov.standards.task.shell.ShellResult
+import jakarta.inject.Inject
 
 private const val GIT = "git"
 private const val IN_DIRECTORY = "-C"
@@ -10,7 +11,8 @@ private const val IN_DIRECTORY = "-C"
 /**
  * Запуск `git` для частей git: ошибка — [TaskError.Failure] с именем команды и первой строкой stderr.
  */
-class GitCommand(
+class GitCommand
+@Inject constructor(
     private val shell: Shell,
 ) {
 

@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
 import java.nio.file.FileSystem
 
 private const val WORKTREE = "worktree "
@@ -9,7 +10,8 @@ private const val QUIET = "--quiet"
 /**
  * Копии репозитория (worktree): создать, удалить, найти, где открыта ветка, отобрать файлы для копии.
  */
-class GitWorktrees(
+class GitWorktrees
+@Inject constructor(
     private val command: GitCommand,
     private val repository: GitRepository,
     private val fileSystem: FileSystem,

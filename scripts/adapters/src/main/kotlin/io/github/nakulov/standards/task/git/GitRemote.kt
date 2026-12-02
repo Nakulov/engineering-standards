@@ -1,12 +1,15 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
+
 private const val ORIGIN = "origin"
 private const val QUIET = "--quiet"
 
 /**
  * Обмен с `origin`: получить, отправить, удалить ветку, перемотать до `origin`.
  */
-class GitRemote(
+class GitRemote
+@Inject constructor(
     private val command: GitCommand,
 ) {
 

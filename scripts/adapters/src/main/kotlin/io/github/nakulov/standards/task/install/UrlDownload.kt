@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.install
 
 import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.net.URI
@@ -16,7 +17,8 @@ private const val READ_TIMEOUT_MILLIS = 30_000
  * вне Gradle). Нет файла (404) — `null`; другой сбой сети или доступа, в том числе таймаут, — [TaskError.Failure] с
  * подсказкой. Таймауты — потому что `task update` зовёт хук при старте каждой сессии: зависшая сеть не вешает сессию.
  */
-class UrlDownload : Download {
+class UrlDownload
+@Inject constructor() : Download {
 
     override fun read(url: String, token: String): ByteArray? {
         val credentials = Base64.getEncoder()
