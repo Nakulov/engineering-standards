@@ -134,8 +134,8 @@ PR 6 — порты ядра в рабочем графе:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: адаптеры готовы к графу Dagger
-  - [ ] Задача 1: квалификатор папки и `@Inject` на адаптерах
-  - [ ] Приёмка
+  - [x] Задача 1: квалификатор папки и `@Inject` на адаптерах
+  - [x] Приёмка
 - PR 2: прежние команды собирает Dagger
   - [ ] Задача 2: рабочий граф прежних команд
   - [ ] Задача 3: `setup` и точка входа из графа
@@ -169,8 +169,8 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/shell/TaskDirectory.kt`
 - Изменить: `ProcessShell.kt:12`, `ThreadPause.kt:6`, `UrlDownload.kt:19`, `GitCommand.kt:13`, `GitRepository.kt:8`, `GitBranches.kt:12`, `GitBranchBase.kt:9`, `GitRemote.kt:9`, `GitCommits.kt:17`, `GitWorktrees.kt:12`, `GitHub.kt:20`, `Issues.kt:13`, `PullRequests.kt:9`, `Board.kt:30`
 
-- [ ] 1. Тест: не применим — аннотации без поведения; граф, который их проверяет (`[Dagger/MissingBinding]` на `kspKotlin`), появляется в задаче 2.
-- [ ] 2. Квалификатор:
+- [x] 1. Тест: не применим — аннотации без поведения; граф, который их проверяет (`[Dagger/MissingBinding]` на `kspKotlin`), появляется в задаче 2.
+- [x] 2. Квалификатор:
   ```kotlin
   package io.github.nakulov.standards.task.shell
 
@@ -184,7 +184,7 @@ PR 6 — порты ядра в рабочем графе:
   @Retention(AnnotationRetention.RUNTIME)
   annotation class TaskDirectory
   ```
-- [ ] 3. `ProcessShell.kt` — импорт `jakarta.inject.Inject`, конструктор:
+- [x] 3. `ProcessShell.kt` — импорт `jakarta.inject.Inject`, конструктор:
   ```kotlin
   class ProcessShell
   @Inject constructor(
@@ -209,13 +209,13 @@ PR 6 — порты ядра в рабочем графе:
   ) {
   ```
   Так же: `GitRepository`, `GitBranches`, `GitBranchBase`, `GitRemote`, `GitCommits`, `GitWorktrees`, `GitHub`, `Issues`, `PullRequests`, `Board`.
-- [ ] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`: спеки создают адаптеры прежними конструкторами.
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение `AnnotationOnSeparateLine` или `ClassSignature` — перенос `@Inject constructor` не по KT-FMT-1.
-- [ ] 6. Коммит — квалификатор и аннотации вместе.
+- [x] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`: спеки создают адаптеры прежними конструкторами.
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение `AnnotationOnSeparateLine` или `ClassSignature` — перенос `@Inject constructor` не по KT-FMT-1.
+- [x] 6. Коммит — квалификатор и аннотации вместе.
 
 ### Приёмка
-- [ ] Все 14 адаптеров с `@Inject constructor`, `ProcessShell` — с `@TaskDirectory`
-- [ ] `./gradlew build` — зелёный
+- [x] Все 14 адаптеров с `@Inject constructor`, `ProcessShell` — с `@TaskDirectory`
+- [x] `./gradlew build` — зелёный
 
 ## PR 2: прежние команды собирает Dagger
 **Объём:** `scripts/app/` — компоненты, модули, `Main.kt`, спека; ≈ 13 файлов

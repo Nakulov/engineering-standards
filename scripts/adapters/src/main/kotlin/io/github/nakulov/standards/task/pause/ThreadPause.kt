@@ -1,9 +1,12 @@
 package io.github.nakulov.standards.task.pause
 
+import jakarta.inject.Inject
+
 /**
  * Пауза потоком — настоящее ожидание.
  */
-class ThreadPause : Pause {
+class ThreadPause
+@Inject constructor() : Pause {
 
     // Настоящая реализация паузы: ждать можно только здесь, остальной код ждёт через Pause.
     @Suppress("ForbiddenMethodCall")

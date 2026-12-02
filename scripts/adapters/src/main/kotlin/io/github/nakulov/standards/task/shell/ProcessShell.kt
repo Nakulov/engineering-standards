@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.shell
 
 import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 import java.io.IOException
 import java.io.InputStream
 import java.nio.file.Path
@@ -9,7 +10,9 @@ import java.util.concurrent.CompletableFuture
 /**
  * Запуск команды процессом в [directory]. Нет программы — [TaskError.Failure] с подсказкой.
  */
-class ProcessShell(
+class ProcessShell
+@Inject constructor(
+    @TaskDirectory
     private val directory: Path,
 ) : Shell {
 

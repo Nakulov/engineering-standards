@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 
 private const val STATE_AND_LABELS = "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
 private const val NUMBER_AND_STATE = "[.number, .state] | @tsv"
@@ -10,7 +11,8 @@ private const val TAB = "\t"
 /**
  * Чтение задач и PR текущего репозитория через `gh` (`{owner}/{repo}` подставляет сам `gh`).
  */
-class Issues(
+class Issues
+@Inject constructor(
     private val gitHub: GitHub,
 ) {
 

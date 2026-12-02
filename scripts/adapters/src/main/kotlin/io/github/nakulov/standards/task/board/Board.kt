@@ -4,6 +4,7 @@ import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.pause.Pause
+import jakarta.inject.Inject
 
 private const val VISIBILITY_CHECKS = 3
 private const val VISIBILITY_PAUSE_MS = 2000L
@@ -27,7 +28,8 @@ private const val ITEMS_JQ = ".data.node.projectItems.nodes[] | [.id, .project.i
  * Доска задачи. Поле Status и его варианты ищутся по именам из стандарта, id нигде не хранятся. Доска новой задачи —
  * единственная доска, связанная с репозиторием.
  */
-class Board(
+class Board
+@Inject constructor(
     private val gitHub: GitHub,
     private val pause: Pause,
 ) {

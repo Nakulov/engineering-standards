@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.github
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.pause.Pause
 import io.github.nakulov.standards.task.shell.Shell
+import jakarta.inject.Inject
 
 private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
@@ -17,7 +18,8 @@ private val TRANSIENT = Regex(
  * читаются только [listRest] и [listGraphql] — целиком, постранично: доска бывает больше 100 элементов, а у
  * `gh … list` по умолчанию 30.
  */
-class GitHub(
+class GitHub
+@Inject constructor(
     private val shell: Shell,
     private val pause: Pause,
 ) {
