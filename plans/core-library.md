@@ -120,7 +120,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: решение статуса задачи по таблице переходов
   - [x] Задача 1: Действие и результат решения
-  - [ ] Задача 2: Статусы и таблица переходов
+  - [x] Задача 2: Статусы и таблица переходов
   - [ ] Задача 3: `Board` берёт статусы из `Status`
   - [ ] Приёмка
 - PR 2: общие правила отказов над кусками фактов
@@ -255,7 +255,7 @@ interface ActionExecutor {
 - Создать: `main/lifecycle/TaskLifecycle.kt` — таблица переходов по командам
 - Создать: `test/lifecycle/TaskLifecycleSpec.kt`, `TaskLifecycleSpecData.kt` — случай на каждую строку таблицы
 
-- [ ] 1. Падающий тест: строки таблицы — `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpecData.kt`
+- [x] 1. Падающий тест: строки таблицы — `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpecData.kt`
 ```kotlin
 package io.github.nakulov.standards.lifecycle
 
@@ -371,8 +371,8 @@ class TaskLifecycleSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: `Unresolved reference: Decision` (и `TaskLifecycle`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: `Unresolved reference: Decision` (и `TaskLifecycle`)
+- [x] 3. Минимальный код.
 
 `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/Decision.kt`:
 ```kotlin
@@ -492,7 +492,7 @@ private const val STILL_OPEN = "#<N> открыта — не последний 
 /**
  * Жизненный цикл задачи — таблица переходов статуса доски по командам `task`. Строка: исходные статусы, условие
  * «PR последний» и исход — перевести, оставить с сообщением или отказать. Машина проверяет переход, а не владеет
- * состоянием: статус — факт на входе. Таблица записана по `docs/commands/*.md`.
+ * состоянием: статус — факт на входе. Таблица записана по документам команд в `docs/commands/`.
  */
 object TaskLifecycle {
 
@@ -524,27 +524,27 @@ object TaskLifecycle {
 
     fun decideOnGroomed(issue: Int, status: Status): Decision {
         return decide(
-            groomedRows,
-            issue,
-            status,
+            rows = groomedRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
 
     fun decideOnPlan(issue: Int, status: Status): Decision {
         return decide(
-            planRows,
-            issue,
-            status,
+            rows = planRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
 
     fun decideOnStart(issue: Int, status: Status): Decision {
         return decide(
-            startRows,
-            issue,
-            status,
+            rows = startRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
@@ -556,18 +556,18 @@ object TaskLifecycle {
         isLastPart: Boolean,
     ): Decision {
         return decide(
-            pullRequestReadyRows,
-            issue,
-            status,
-            isLastPart,
+            rows = pullRequestReadyRows,
+            issue = issue,
+            status = status,
+            isLastPart = isLastPart,
         )
     }
 
     fun decideOnFinal(issue: Int, status: Status): Decision {
         return decide(
-            finalRows,
-            issue,
-            status,
+            rows = finalRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
@@ -579,10 +579,10 @@ object TaskLifecycle {
         isLastPart: Boolean,
     ): Decision {
         return decide(
-            doneRows,
-            issue,
-            status,
-            isLastPart,
+            rows = doneRows,
+            issue = issue,
+            status = status,
+            isLastPart = isLastPart,
         )
     }
 
@@ -598,9 +598,9 @@ object TaskLifecycle {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: каждая строка таблицы и каждый тип `TransitionRow` — в случаях спеки)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: каждая строка таблицы и каждый тип `TransitionRow` — в случаях спеки)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: `Board` берёт статусы из `Status`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:34-42` — константы и `STATUSES` ссылаются на `Status`
