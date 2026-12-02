@@ -141,7 +141,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 3: `setup` и точка входа из графа
   - [x] Приёмка
 - PR 3: корень `task` на Clikt
-  - [ ] Задача 4: Clikt в сборке
+  - [x] Задача 4: Clikt в сборке
   - [ ] Задача 5: обёртки прежних команд
   - [ ] Задача 6: корень `task` с `-C` и запуск
   - [ ] Задача 7: корень в графе и тест справки
@@ -862,19 +862,19 @@ PR 6 — порты ядра в рабочем графе:
 ### Задача 4: Clikt в сборке
 - Изменить: `gradle/libs.versions.toml:10-20`, `scripts/app/build.gradle.kts`, `scripts/ARCHITECTURE.md:12`
 
-- [ ] 1. Тест — `FindArchitectureErrorsSpec` (`:repo-checks`): зависимость без строки в таблице роняет сборку. Сначала зависимость. `libs.versions.toml`: в `[versions]` — `clikt = "5.2.1"`; в `[libraries]` — `clikt-core = { module = "com.github.ajalt.clikt:clikt-core", version.ref = "clikt" }`. `scripts/app/build.gradle.kts` в `dependencies` после `implementation(projects.scripts)`:
+- [x] 1. Тест — `FindArchitectureErrorsSpec` (`:repo-checks`): зависимость без строки в таблице роняет сборку. Сначала зависимость. `libs.versions.toml`: в `[versions]` — `clikt = "5.2.1"`; в `[libraries]` — `clikt-core = { module = "com.github.ajalt.clikt:clikt-core", version.ref = "clikt" }`. `scripts/app/build.gradle.kts` в `dependencies` после `implementation(projects.scripts)`:
   ```kotlin
       // Разбор аргументов: только clikt-core — без mordant и цветного вывода (#164, решение 2).
       implementation(libs.clikt.core)
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: у `:app` библиотека `libs.clikt.core` без строки в таблице.
-- [ ] 3. `scripts/ARCHITECTURE.md:12` — строка `:app`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: у `:app` библиотека `libs.clikt.core` без строки в таблице.
+- [x] 3. `scripts/ARCHITECTURE.md:12` — строка `:app`:
   ```
   | `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters`, `:scripts` | `libs.dagger`, `libs.dagger.compiler`, `libs.clikt.core` |
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL` (`clikt-core` скачан, `mordant` в `./gradlew :app:dependencies --configuration runtimeClasspath` нет).
-- [ ] 6. Коммит — зависимость и таблица вместе.
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL` (`clikt-core` скачан, `mordant` в `./gradlew :app:dependencies --configuration runtimeClasspath` нет).
+- [x] 6. Коммит — зависимость и таблица вместе.
 
 ### Задача 5: обёртки прежних команд
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/LegacyCommand.kt`, `LegacySetupCommand.kt`
