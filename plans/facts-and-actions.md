@@ -102,7 +102,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: факты для решений команд
   - [x] Задача 1: положение ветки `Sync` в `:core`
-  - [ ] Задача 2: факты git — `GitFacts`
+  - [x] Задача 2: факты git — `GitFacts`
   - [ ] Задача 3: сборщик фактов — `AdapterFactSource`
   - [ ] Приёмка
 - PR 2: выполнение действий решения
@@ -212,7 +212,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt` — поля, `Sync`, порядок вызовов
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpecData.kt` — данные
 
-- [ ] 1. Падающий тест: поля `Workspace` из своих адаптеров, чистая и грязная папка; `Sync` — четыре значения по двум `isAncestor`; без локальной или без удалённой — `sync = null` без вызова `isAncestor` (мок без заглушки упадёт на вызове); `fetch` — первым.
+- [x] 1. Падающий тест: поля `Workspace` из своих адаптеров, чистая и грязная папка; `Sync` — четыре значения по двум `isAncestor`; без локальной или без удалённой — `sync = null` без вызова `isAncestor` (мок без заглушки упадёт на вызове); `fetch` — первым.
   `GitFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -400,8 +400,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference 'GitFacts'`
-- [ ] 3. Минимальный код — `GitFacts.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference 'GitFacts'`
+- [x] 3. Минимальный код — `GitFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -473,9 +473,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты git для сборщика фактов»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты git для сборщика фактов»
 
 ### Задача 3: сборщик фактов — `AdapterFactSource`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — реализация `FactSource`
