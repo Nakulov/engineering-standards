@@ -126,7 +126,7 @@
   - [x] Приёмка
 - PR 2: общие правила отказов над кусками фактов
   - [x] Задача 4: Рабочая папка и порядок правил
-  - [ ] Задача 5: Правила задачи
+  - [x] Задача 5: Правила задачи
   - [ ] Задача 6: Правила ветки и PR
   - [ ] Задача 7: Порт сбора фактов
   - [ ] Приёмка
@@ -780,7 +780,7 @@ object Rules {
 - Изменить: `main/rules/Rules.kt` — `findClosedRefusal`, `findEpicRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — случаи закрытой задачи и эпика
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.TaskFacts`, `io.github.nakulov.standards.lifecycle.Status` и функции:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.TaskFacts`, `io.github.nakulov.standards.lifecycle.Status` и функции:
 ```kotlin
 fun makeOpenTask(): TaskFacts {
     return makeTask(isOpen = true, isEpic = false)
@@ -826,8 +826,8 @@ private fun makeTask(isOpen: Boolean, isEpic: Boolean): TaskFacts {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: TaskFacts`
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/TaskFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: TaskFacts`
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/TaskFacts.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -857,9 +857,9 @@ data class TaskFacts(
         return Decision.Refused(text = "#${task.number} — эпик: $hint")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Правила ветки и PR
 - Создать: `main/fact/BranchFacts.kt` — факты ветки

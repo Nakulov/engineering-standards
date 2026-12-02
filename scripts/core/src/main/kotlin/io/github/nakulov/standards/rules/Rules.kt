@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.rules
 
 import io.github.nakulov.standards.action.Decision
+import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 
 typealias RefusalSupplier = () -> Decision.Refused?
@@ -21,5 +22,16 @@ object Rules {
     fun findUncommittedRefusal(workspace: Workspace): Decision.Refused? {
         if (workspace.isClean) return null
         return Decision.Refused(text = UNCOMMITTED)
+    }
+
+    fun findClosedRefusal(task: TaskFacts): Decision.Refused? {
+        if (task.isOpen) return null
+        return Decision.Refused(text = "#${task.number} закрыта")
+    }
+
+    /** [hint] — что делать с эпиком в этой команде, например «план — на подзадачу». */
+    fun findEpicRefusal(task: TaskFacts, hint: String): Decision.Refused? {
+        if (!task.isEpic) return null
+        return Decision.Refused(text = "#${task.number} — эпик: $hint")
     }
 }

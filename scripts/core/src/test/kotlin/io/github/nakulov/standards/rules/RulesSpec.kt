@@ -49,4 +49,24 @@ class RulesSpec : BehaviorSpec({
             Rules.findUncommittedRefusal(workspace)
         }
     }
+
+    withGivens(
+        nameFn = { case -> "задача открыта: ${case.arg2.isOpen}" },
+        case(arg1 = Decision.Refused(text = "#163 закрыта"), arg2 = makeClosedTask()),
+        case(arg1 = null, arg2 = makeOpenTask()),
+    ) { expected, task ->
+        shouldReturnTest(expected) {
+            Rules.findClosedRefusal(task)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "эпик: ${case.arg2.isEpic}" },
+        case(arg1 = Decision.Refused(text = "#163 — эпик: план — на подзадачу"), arg2 = makeEpic()),
+        case(arg1 = null, arg2 = makeOpenTask()),
+    ) { expected, task ->
+        shouldReturnTest(expected) {
+            Rules.findEpicRefusal(task, hint = "план — на подзадачу")
+        }
+    }
 })
