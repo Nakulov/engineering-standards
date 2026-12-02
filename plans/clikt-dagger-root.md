@@ -150,7 +150,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 6: корень `task` с `-C` и запуск
   - [x] Задача 7: корень в графе и тест справки
   - [x] ➕ Задача 6а: тесты корня по слоям
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: действия по областям
   - [ ] Задача 8: действия области GitHub в ядре
   - [ ] Задача 9: исполнитель-маршрутизатор
@@ -2050,8 +2050,8 @@ PR 6 — порты ядра в рабочем графе:
 - [x] Корень Clikt: `task --help` — справка со всеми командами; `task -C` — `Error: option -C requires a value`, код 2; `task -C /нет start` — код 2, одна строка
 - [x] `task -C <папка> start …`, `task setup --check` (код 0/1) — как до PR
 - [x] Набор команд против справки — `TaskComponentSpec` зелёный
-- [ ] Запуск — на моке корня (`TaskLauncherSpec`: все ветки `run`, вкл. `ProgramResult` и `TASK_DEBUG=1`), разбор — на настоящем Clikt (`TaskCommandSpec`); случаи прежней `TaskLauncherSpec` — без потерь
-- [ ] `./gradlew build` — зелёный
+- [x] Запуск — на моке корня (`TaskLauncherSpec`: все ветки `run`, вкл. `ProgramResult` и `TASK_DEBUG=1`), разбор — на настоящем Clikt (`TaskCommandSpec`); случаи прежней `TaskLauncherSpec` — без потерь
+- [x] `./gradlew build` — зелёный
 
 ## PR 4: действия по областям
 **Объём:** `scripts/core/`, `scripts/adapters/` — действия и исполнитель; ≈ 11 файлов
