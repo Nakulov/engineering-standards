@@ -10,8 +10,9 @@ import io.github.nakulov.standards.task.cli.LegacyCommand
 import io.github.nakulov.standards.task.cli.LegacySetupCommand
 
 // Справка прежних команд без рабочего графа: Command.usage — свойство экземпляра. Подзадача перевода команды убирает
-// её строку и добавляет свою Clikt-команду @IntoSet.
-private val LEGACY_USAGES = mapOf(
+// её строку и добавляет свою Clikt-команду @IntoSet. Копию с Command.usage сверяет WorkspaceComponentSpec — отсюда
+// internal.
+internal val LEGACY_USAGES = mapOf(
     "commit" to "--message-file <файл> — коммит по шаблону задачи плана: файлы — из раздела «Файлы:»",
     "done" to "— после слияния PR: свежий dev, ветка удалена, статус Done",
     "final" to "<N> --title «…» --body-file <файл> [--check «команда»]… — итоговый PR task/<N>-final → dev из " +

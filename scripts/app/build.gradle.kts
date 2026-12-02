@@ -93,9 +93,9 @@ extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
     config.from(rootProject.file(/* path = */ "scripts/detekt.yml"))
 }
 
-// Порог — 0 до замера: замер ставит последний блок #164 (KT-TEST-7).
+// Порог — замер после корня Clikt и графа Dagger с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 0
+    coverageMinBound = 45
 }
 
 // Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.

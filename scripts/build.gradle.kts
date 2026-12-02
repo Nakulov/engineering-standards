@@ -7,6 +7,8 @@ dependencies {
     // Код, перенесённый по слоям: :scripts пользуется им, пока сам не уйдёт.
     implementation(projects.core)
     implementation(projects.adapters)
+    // Фасад Git — @Inject constructor, как адаптеры: граф :app собирает его без @Provides на шесть параметров.
+    implementation(libs.jakarta.inject)
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
     testImplementation(libs.mockk)
