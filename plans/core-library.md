@@ -128,7 +128,7 @@
   - [x] Задача 4: Рабочая папка и порядок правил
   - [x] Задача 5: Правила задачи
   - [x] Задача 6: Правила ветки и PR
-  - [ ] Задача 7: Порт сбора фактов
+  - [x] Задача 7: Порт сбора фактов
   - [ ] Приёмка
 - PR 3: правило «не ветка задачи» в ядре
   - [ ] Задача 8: `BranchName` переезжает в `:core`
@@ -1013,9 +1013,9 @@ data class PullRequestFacts(
 - Создать: `main/fact/FactSource.kt` — порт сбора кусков фактов
 - Изменить: `scripts/ARCHITECTURE.md:10` — пакет `fact/` в строке `:core`
 
-- [ ] 1. Тест: не применим — интерфейс без логики, реализация и её спеки — #186
-- [ ] 2. Не применим
-- [ ] 3. Код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt`:
+- [x] 1. Тест: не применим — интерфейс без логики, реализация и её спеки — #186
+- [x] 2. Не применим
+- [x] 3. Код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -1044,9 +1044,9 @@ interface FactSource {
 ```
 | `:core` | чистое ядро: решения команд, setup, правил, цикла задачи и действий, куски фактов — пакеты `task/`, `setup/`, `rules/`, `lifecycle/`, `action/`, `fact/` | — | — |
 ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] PR даёт общие правила: по одному правилу на незакоммиченные, закрыта, эпик, расходится с origin, нет PR, уже слит; тексты — как в командах (`Контекст`, копии проверок)
