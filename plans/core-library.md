@@ -125,7 +125,7 @@
   - [x] Задача 3: `Board` берёт статусы из `Status`
   - [x] Приёмка
 - PR 2: общие правила отказов над кусками фактов
-  - [ ] Задача 4: Рабочая папка и порядок правил
+  - [x] Задача 4: Рабочая папка и порядок правил
   - [ ] Задача 5: Правила задачи
   - [ ] Задача 6: Правила ветки и PR
   - [ ] Задача 7: Порт сбора фактов
@@ -620,7 +620,7 @@ object TaskLifecycle {
 - Создать: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — порядок правил, незакоммиченные изменения
 - Изменить: `scripts/core/build.gradle.kts:8-9` — mockk в тестах `:core`: спека проверяет, что правила после отказа не вызываются
 
-- [ ] 1. Падающий тест. В `scripts/core/build.gradle.kts` в `dependencies` после `testImplementation(libs.kotestkit)` — строка (как в `scripts/build.gradle.kts:12`; тестовые зависимости в таблицу `ARCHITECTURE.md` не пишутся):
+- [x] 1. Падающий тест. В `scripts/core/build.gradle.kts` в `dependencies` после `testImplementation(libs.kotestkit)` — строка (как в `scripts/build.gradle.kts:12`; тестовые зависимости в таблицу `ARCHITECTURE.md` не пишутся):
 ```kotlin
     testImplementation(libs.mockk)
 ```
@@ -633,6 +633,7 @@ import io.github.nakulov.standards.fact.Workspace
 const val BRANCH = "task/163-core-library"
 const val ROOT = "/repo"
 const val FIRST_REFUSAL = "первый"
+private const val CHANGED_FILE = "README.md"
 
 fun makeCleanWorkspace(): Workspace {
     return makeWorkspace(
@@ -645,7 +646,7 @@ fun makeCleanWorkspace(): Workspace {
 fun makeDirtyWorkspace(): Workspace {
     return makeWorkspace(
         isClean = false,
-        changes = listOf("README.md"),
+        changes = listOf(CHANGED_FILE),
         currentBranch = BRANCH,
     )
 }
@@ -678,8 +679,8 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.action.Decision
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.core.spec.style.IsolationMode
 import io.mockk.confirmVerified
 import io.mockk.mockk
 
@@ -722,8 +723,8 @@ class RulesSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: Workspace` (и `Rules`)
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/Workspace.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: Workspace` (и `Rules`)
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/Workspace.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -770,9 +771,9 @@ object Rules {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: Правила задачи
 - Создать: `main/fact/TaskFacts.kt` — факты задачи
