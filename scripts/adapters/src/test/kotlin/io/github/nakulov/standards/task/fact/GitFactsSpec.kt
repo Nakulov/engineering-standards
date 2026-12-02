@@ -1,0 +1,112 @@
+package io.github.nakulov.standards.task.fact
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.then
+import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.standards.fact.Sync
+import io.github.nakulov.standards.task.git.GitBranchBase
+import io.github.nakulov.standards.task.git.GitBranches
+import io.github.nakulov.standards.task.git.GitCommits
+import io.github.nakulov.standards.task.git.GitRemote
+import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.git.GitWorktrees
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.every
+import io.mockk.justRun
+import io.mockk.mockk
+import io.mockk.verifySequence
+
+class GitFactsSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val repository = mockk<GitRepository> {
+        every { root() } returns ROOT
+        every { mainRoot() } returns ROOT
+        every { commonDir() } returns COMMON_DIR
+        every { isWorktree() } returns false
+        every { currentBranch() } returns BRANCH
+    }
+    val commits = mockk<GitCommits>()
+    val worktrees = mockk<GitWorktrees> {
+        every { worktrees() } returns makeWorktreePaths()
+        every { openedAt(BRANCH) } returns WORKTREE
+    }
+    val remote = mockk<GitRemote> {
+        justRun { fetch() }
+    }
+    val branches = mockk<GitBranches>()
+    val branchBase = mockk<GitBranchBase> {
+        every { base(BRANCH) } returns BASE_BRANCH
+    }
+    val git = GitFacts(
+        repository = repository,
+        commits = commits,
+        worktrees = worktrees,
+        remote = remote,
+        branches = branches,
+        branchBase = branchBase,
+    )
+
+    withGivens(
+        nameFn = { case -> "изменённые файлы: ${case.arg2}" },
+        case(arg1 = makeCleanWorkspace(), arg2 = emptyList<String>()),
+        case(arg1 = makeDirtyWorkspace(), arg2 = makeChangedPaths()),
+    ) { expected, changes ->
+        every { commits.changedPaths() } returns changes
+        shouldReturnTest(expected) {
+            git.getWorkspace()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "origin — предок локальной: ${case.arg2}, локальная — предок origin: ${case.arg3}" },
+        case(arg1 = makeBranch(Sync.SAME), arg2 = true, arg3 = true),
+        case(arg1 = makeBranch(Sync.AHEAD), arg2 = true, arg3 = false),
+        case(arg1 = makeBranch(Sync.BEHIND), arg2 = false, arg3 = true),
+        case(arg1 = makeBranch(Sync.DIVERGED), arg2 = false, arg3 = false),
+    ) { expected, isRemoteAncestor, isLocalAncestor ->
+        every { branches.hasLocalBranch(BRANCH) } returns true
+        every { branches.hasRemoteBranch(BRANCH) } returns true
+        every { branchBase.isAncestor(ancestor = ORIGIN_BRANCH, descendant = BRANCH) } returns isRemoteAncestor
+        every { branchBase.isAncestor(ancestor = BRANCH, descendant = ORIGIN_BRANCH) } returns isLocalAncestor
+        shouldReturnTest(expected) {
+            git.getBranch(BRANCH)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "локальная есть: ${case.arg2}, в origin есть: ${case.arg3}" },
+        case(arg1 = makeRemoteOnlyBranch(), arg2 = false, arg3 = true),
+        case(arg1 = makeLocalOnlyBranch(), arg2 = true, arg3 = false),
+    ) { expected, hasLocal, hasRemote ->
+        every { branches.hasLocalBranch(BRANCH) } returns hasLocal
+        every { branches.hasRemoteBranch(BRANCH) } returns hasRemote
+        shouldReturnTest(expected) {
+            git.getBranch(BRANCH)
+        }
+    }
+
+    given(name = "ветка есть локально и в origin") {
+        every { branches.hasLocalBranch(BRANCH) } returns true
+        every { branches.hasRemoteBranch(BRANCH) } returns true
+        every { branchBase.isAncestor(ancestor = ORIGIN_BRANCH, descendant = BRANCH) } returns true
+        every { branchBase.isAncestor(ancestor = BRANCH, descendant = ORIGIN_BRANCH) } returns true
+        `when` {
+            git.getBranch(BRANCH)
+            then {
+                verifySequence {
+                    remote.fetch()
+                    branches.hasLocalBranch(BRANCH)
+                    branches.hasRemoteBranch(BRANCH)
+                    branchBase.isAncestor(ancestor = ORIGIN_BRANCH, descendant = BRANCH)
+                    branchBase.isAncestor(ancestor = BRANCH, descendant = ORIGIN_BRANCH)
+                    branchBase.base(BRANCH)
+                    worktrees.openedAt(BRANCH)
+                }
+            }
+        }
+    }
+})

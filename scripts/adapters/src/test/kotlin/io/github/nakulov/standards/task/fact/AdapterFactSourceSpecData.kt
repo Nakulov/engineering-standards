@@ -1,0 +1,103 @@
+package io.github.nakulov.standards.task.fact
+
+import io.github.nakulov.standards.fact.PullRequestFacts
+import io.github.nakulov.standards.fact.TaskFacts
+import io.github.nakulov.standards.lifecycle.Status
+import io.github.nakulov.standards.task.board.BoardItem
+import io.github.nakulov.standards.task.github.IssueInfo
+import io.github.nakulov.standards.task.github.PullRequest
+
+const val ISSUE = 186
+const val BLOCKER = 164
+const val NODE_ID = "I_186"
+const val PULL_REQUEST = 210
+const val IN_PROGRESS = "In progress"
+const val DONE = "Done"
+const val NON_STANDARD_STATUS = "Ready"
+const val STANDARD_STATUSES = "Backlog, Groomed, In progress, In review, Done"
+const val NON_STANDARD_STATUS_MESSAGE = "на доске у #186 статус «Ready» — статусы по стандарту: $STANDARD_STATUSES"
+const val EMPTY_STATUS_MESSAGE = "на доске у #186 статус «» — статусы по стандарту: $STANDARD_STATUSES"
+const val NOT_ON_BOARD_MESSAGE = "#186 не на доске — добавьте её на доску проекта"
+const val GH_FAILURE_MESSAGE = "GraphQL: Could not resolve to an issue or pull request with the number of 186."
+const val CLOSES_LINK = "Closes #186"
+const val PART_OF_LINK = "Part of #186"
+
+fun makeOpenTaskInfo(): IssueInfo {
+    return IssueInfo(
+        number = ISSUE,
+        open = true,
+        type = "type:task",
+        openBlockers = listOf(BLOCKER),
+    )
+}
+
+fun makeClosedEpicInfo(): IssueInfo {
+    return IssueInfo(
+        number = ISSUE,
+        open = false,
+        type = "type:epic",
+        openBlockers = emptyList(),
+    )
+}
+
+fun makeOpenTaskFacts(): TaskFacts {
+    return TaskFacts(
+        number = ISSUE,
+        isOpen = true,
+        isEpic = false,
+        openBlockers = listOf(BLOCKER),
+        status = Status.IN_PROGRESS,
+    )
+}
+
+fun makeClosedEpicFacts(): TaskFacts {
+    return TaskFacts(
+        number = ISSUE,
+        isOpen = false,
+        isEpic = true,
+        openBlockers = emptyList(),
+        status = Status.DONE,
+    )
+}
+
+fun makeBoardItem(status: String): BoardItem {
+    return BoardItem(
+        id = "PVTI_186",
+        projectId = "PVT_10",
+        fieldId = "PVTSSF_status",
+        status = status,
+        options = emptyMap(),
+    )
+}
+
+fun makeMergedPullRequest(): PullRequest {
+    return PullRequest(number = PULL_REQUEST, merged = true)
+}
+
+fun makeOpenPullRequest(): PullRequest {
+    return PullRequest(number = PULL_REQUEST, merged = false)
+}
+
+fun makeMergedClosingPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = true, isClosingIssue = true)
+}
+
+fun makeOpenClosingPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = false, isClosingIssue = true)
+}
+
+fun makeMergedPartOfPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = true, isClosingIssue = false)
+}
+
+fun makeOpenPartOfPullRequestFacts(): PullRequestFacts {
+    return makePullRequestFacts(isMerged = false, isClosingIssue = false)
+}
+
+private fun makePullRequestFacts(isMerged: Boolean, isClosingIssue: Boolean): PullRequestFacts {
+    return PullRequestFacts(
+        number = PULL_REQUEST,
+        isMerged = isMerged,
+        isClosingIssue = isClosingIssue,
+    )
+}

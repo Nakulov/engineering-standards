@@ -3,6 +3,7 @@ package io.github.nakulov.standards.rules
 import io.github.nakulov.standards.action.Decision
 import io.github.nakulov.standards.fact.BranchFacts
 import io.github.nakulov.standards.fact.PullRequestFacts
+import io.github.nakulov.standards.fact.Sync
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 import io.github.nakulov.standards.task.git.BranchName
@@ -40,7 +41,7 @@ object Rules {
     }
 
     fun findDivergedRefusal(branch: BranchFacts): Decision.Refused? {
-        if (!branch.isDiverged) return null
+        if (branch.sync != Sync.DIVERGED) return null
         return Decision.Refused(text = "локальная ${branch.name} расходится с origin/${branch.name} — сведите вручную")
     }
 
