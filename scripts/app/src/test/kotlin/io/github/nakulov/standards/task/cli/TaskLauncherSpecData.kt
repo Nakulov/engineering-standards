@@ -1,63 +1,52 @@
 package io.github.nakulov.standards.task.cli
 
-import java.nio.file.Path
+import com.github.ajalt.clikt.core.PrintHelpMessage
+import com.github.ajalt.clikt.core.ProgramResult
+import com.github.ajalt.clikt.core.UsageError
 
-const val CHILD_DIRECTORY = "child"
-const val MISSING_DIRECTORY = "missing"
-const val NO_DIRECTORY_LINE = "Error: option -C requires a value"
-const val MISSING_DIRECTORY_LINE = "Error: invalid value for -C: нет такой папки — проверьте путь"
-const val UNKNOWN_COMMAND_LINE = "Error: no such subcommand nope"
+const val PRINTED_HELP = "Usage: task start [<options>]"
+const val USAGE_LINE = "Error: got unexpected extra argument (x)"
+const val PROGRAM_RESULT_CODE = 1
 const val REFUSAL_MESSAGE = "#164 не в Groomed — сначала task groomed 164"
-const val FAILURE_LINE = "сбой скрипта: java.lang.IllegalStateException: сломалось — подробности: TASK_DEBUG=1"
+const val COMMAND_FAILURE_MESSAGE = "gh не ответил — проверьте сеть"
 const val FAILURE_MESSAGE = "сломалось"
+const val FAILURE_LINE = "сбой скрипта: java.lang.IllegalStateException: сломалось — подробности: TASK_DEBUG=1"
 
-// Справка корня с одной подкомандой start: её печатают и `task` без аргументов, и `task --help`.
-const val ROOT_HELP = """Usage: task [<options>] <command> [<args>]...
+// Текст стектрейса исключения без кадров стека (см. makeScriptFailure): «класс: сообщение» и перевод строки.
+const val FAILURE_TRACE = "java.lang.IllegalStateException: сломалось\n"
 
-  механика процесса: ветки, PR, доска
+// Справка Clikt с ошибкой разбора — «Usage: …», пустая строка, «Error: …»: в stderr идёт только последняя строка.
+const val USAGE_HELP = """Usage: task start [<options>]
 
-Options:
-  -C=<папка>  работать в указанной папке, как git -C
-  -h, --help  Show this message and exit
+Error: got unexpected extra argument (x)"""
 
-Commands:
-  start  <N> <slug> — ветка задачи"""
-
-fun makeNoArgs(): List<String> {
-    return emptyList()
+fun makeTaskArgs(): List<String> {
+    return listOf("start", "x")
 }
 
-fun makeHelpArgs(): List<String> {
-    return listOf(element = "--help")
+fun makeHelpMessage(): PrintHelpMessage {
+    return PrintHelpMessage(context = null)
 }
 
-fun makeLaunch(directory: Path): Launch {
-    return Launch(
-        directory = directory,
-        debug = false,
-        home = directory,
-        path = "",
-        tempDirectory = directory,
-        pluginRoot = directory,
-    )
+fun makeUsageError(): UsageError {
+    return UsageError(message = "got unexpected extra argument (x)")
 }
 
-fun makeNoDirectoryArgs(): List<String> {
-    return listOf(element = "-C")
+fun makeProgramResult(): ProgramResult {
+    return ProgramResult(statusCode = PROGRAM_RESULT_CODE)
 }
 
-fun makeMissingDirectoryArgs(): List<String> {
-    return listOf("-C", MISSING_DIRECTORY, START)
+fun makeRefusal(): TaskError {
+    return TaskError.Refusal(message = REFUSAL_MESSAGE)
 }
 
-fun makeUnknownCommandArgs(): List<String> {
-    return listOf(element = "nope")
+fun makeCommandFailure(): TaskError {
+    return TaskError.Failure(message = COMMAND_FAILURE_MESSAGE)
 }
 
-fun makeChildStartArgs(): List<String> {
-    return listOf("-C", CHILD_DIRECTORY, START) + makeStartArgs()
-}
-
-fun makeStartCommandArgs(): List<String> {
-    return listOf(START) + makeStartArgs()
+// Без кадров стека: текст стектрейса не зависит от места создания исключения и сверяется с FAILURE_TRACE.
+fun makeScriptFailure(): IllegalStateException {
+    val failure = IllegalStateException(FAILURE_MESSAGE)
+    failure.stackTrace = emptyArray()
+    return failure
 }

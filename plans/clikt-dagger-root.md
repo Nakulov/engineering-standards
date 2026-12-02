@@ -20,7 +20,7 @@
 - Как встраивается: подзадача перевода команды заменяет имя в таблице `LEGACY_USAGES` своей Clikt-командой `@IntoSet`, берёт порты из `WorkspaceComponent`, решение отдаёт в `runDecision`.
 - Критерии цели:
   - тест набора команд против `task --help` (`TaskComponentSpec`) зелёный;
-  - неверный аргумент корня (`-C` без папки, несуществующая папка, неизвестная команда) — код 2, одна строка в stderr (`TaskLauncherSpec`);
+  - неверный аргумент корня (`-C` без папки, несуществующая папка, неизвестная команда) — код 2, одна строка в stderr (текст ошибки — `TaskCommandSpec`, код и строка — `TaskLauncherSpec`);
   - `task --help`, `task -C <папка> start …`, `task setup --check` работают после каждого слияния;
   - порог покрытия `:app` поставлен по замеру с округлением вниз.
 
@@ -35,7 +35,7 @@
   - `scripts/adapters/.../task/action/AdapterActionExecutor.kt`, `.../task/fact/AdapterFactSource.kt`, `.../task/fact/GitFacts.kt` — реализации #186.
   - `scripts/app/build.gradle.kts` — Dagger и KSP подключены, тестов нет, `coverageMinBound = 0`.
 - Паттерны: адаптер — `@Inject constructor` + `@Binds` к интерфейсу в `:app`; классы `:core` и `:scripts` — `@Provides`; спеки — `BehaviorSpec`, `mockk`, `verifySequence`, данные в `<Имя>SpecData.kt`; папка на диске в тестах — `createTempDirectory` (как `ProcessShellSpecData.kt`).
-- Зависимости: Clikt API сверен по исходникам `clikt-core-jvm` 5.2.1: `CoreCliktCommand`, `parse(argv)`, `PrintHelpMessage`, `UsageError`, `ProgramResult`, `getFormattedHelp(error)` («Usage…», пустая строка, «Error: …»), `treatUnknownOptionsAsArgs`, `requireObject`, `context { obj = … }` (`context` и `obj` — расширения: импорт `com.github.ajalt.clikt.core.context`, `…core.obj`).
+- Зависимости: Clikt API сверен по исходникам `clikt-core-jvm` 5.2.1: `CoreCliktCommand`, `parse(argv)`, `PrintHelpMessage`, `UsageError`, `ProgramResult`, `getFormattedHelp(error)` («Usage…», пустая строка, «Error: …»), `treatUnknownOptionsAsArgs`, `requireObject`, `context { obj = … }` (`context` и `obj` — расширения: импорт `com.github.ajalt.clikt.core.context`, `…core.obj`). `CoreNoOpCliktCommand(name)` — команда без действий для подкоманд в `TaskCommandSpec`; `getFormattedHelp(error: CliktError? = null): String?` — `final` у `BaseCliktCommand`: закрывает одноимённую функцию интерфейса `RootCommand` без кода в `TaskCommand` (проверено компиляцией 2026-12-02).
 
 ## Структура файлов
 PR 1 — адаптеры готовы к графу:
@@ -63,13 +63,16 @@ PR 3 — корень Clikt:
 - Изменить: `scripts/ARCHITECTURE.md` — `libs.clikt.core` в строке `:app`.
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/LegacyCommand.kt` — обёртка прежней команды; вход: `LegacyCommand(name, usage, component, console)`.
 - Создать: `.../task/cli/LegacySetupCommand.kt` — обёртка `setup` со своим кодом выхода; вход: `LegacySetupCommand(component)`.
-- Создать: `.../task/cli/TaskCommand.kt` — корень `task` с `-C`; вход: `TaskCommand(launch, commands)`.
-- Создать: `.../task/cli/TaskLauncher.kt` — разбор и ошибки → код выхода; вход: `run(args: List<String>): Int`.
+- Создать: `.../task/cli/RootCommand.kt` — свой интерфейс корня для запуска; вход: `execute(args: List<String>)`, `getFormattedHelp(error: CliktError?): String?`.
+- Создать: `.../task/cli/TaskCommand.kt` — корень `task` с `-C`, реализует `RootCommand`; вход: `TaskCommand(launch, commands)`.
+- Создать: `.../task/cli/TaskLauncher.kt` — разбор и ошибки → код выхода; вход: `TaskLauncher(root: RootCommand, console, isDebug)`, `run(args: List<String>): Int`.
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — корень и запуск в графе.
 - Создать: `.../task/graph/LegacyCliModule.kt` — обёртки прежних команд `@IntoSet`.
 - Изменить: `.../task/graph/TaskComponent.kt` — `getTaskCommand()`, `getLauncher()`.
 - Изменить: `.../task/cli/Main.kt` — запуск через `TaskLauncher`.
-- Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/LegacyCommandSpec.kt`, `LegacyCommandSpecData.kt`, `LegacySetupCommandSpec.kt`, `LegacySetupCommandSpecData.kt`, `TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt` — обёртки, `-C`, коды выхода.
+- Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/LegacyCommandSpec.kt`, `LegacyCommandSpecData.kt`, `LegacySetupCommandSpec.kt`, `LegacySetupCommandSpecData.kt` — обёртки.
+- Создать: `.../task/cli/TaskCommandSpec.kt`, `TaskCommandSpecData.kt` — разбор настоящим корнем Clikt: `-C`, ошибки разбора, справка.
+- Создать: `.../task/cli/TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt` — коды выхода и строки консоли на моке `RootCommand`.
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/TaskComponentSpec.kt`, `TaskComponentSpecData.kt` — набор команд против `task --help`.
 
 PR 4 — действия по областям:
@@ -115,8 +118,9 @@ PR 6 — порты ядра в рабочем графе:
   - Справка прежних команд — строки `usage` скопированы в `LEGACY_USAGES`: `Command.usage` — свойство экземпляра, экземпляр есть только в рабочем графе; `Command` удаляется последней подзадачей перевода — дубль временный.
   - Обёртка получает `TaskComponent` (Dagger отдаёт компонент как зависимость) и строит рабочий граф в `run()` от папки из контекста Clikt.
   - Подкоманды в справке — по имени (`sortedBy`): порядок набора Dagger не гарантирован.
-  - Ошибка разбора — последняя строка `getFormattedHelp(error)` («Error: …») в stderr, код 2; `PrintHelpMessage` — справка в stdout, его `statusCode` — 0 и для `task --help`, и для `task` без аргументов (как прежний `Task.kt:28`; `TaskLauncherSpec`); `ProgramResult` — его код.
+  - Ошибка разбора — последняя строка `getFormattedHelp(error)` («Error: …») в stderr, код 2; `PrintHelpMessage` — справка в stdout, его `statusCode` — 0 и для `task --help`, и для `task` без аргументов (как прежний `Task.kt:28`; `TaskCommandSpec`); `ProgramResult` — его код.
   - `@Suppress("TooGenericExceptionCaught")` в `TaskLauncher.run` — граница CLI, как в `Task.kt:19` (KT-DOC-7: согласовано пользователем 2026-12-02). Других подавлений в плане нет.
+  - Запуск зависит от своего интерфейса корня `RootCommand` (`execute`, `getFormattedHelp`), а не от `TaskCommand` — изменено после ревью PR #214 (решение пользователя 2026-12-02): `TaskLauncherSpec` проверяет только запуск на моке корня, разбор — `TaskCommandSpec` на настоящем Clikt. Реализует интерфейс сам `TaskCommand`: `execute` — `parse(args)`, `getFormattedHelp` — унаследованная функция Clikt; обёртка дала бы лишний класс и спеку. Имя `execute`, а не `parse`: результата нет (KT-NAME-10), и член `parse` перекрыл бы расширение Clikt. `mockkStatic` расширения `parse` не нужен. Граф не меняется: `CliModule` передаёт `TaskCommand` как `RootCommand`.
   - Задачи 8 и 9 — один коммит: смена `Action` ломает компиляцию `:adapters` до маршрутизатора.
   - Деление по областям — только существующие: `GitHubAction` с `MoveCard`, `GitHubActionHandler`, `GitFactSource`/`GitHubFactSource`; области git и «файлы» заводит первая подзадача с таким действием по тому же образцу — изменено при плане (решение пользователя 2026-12-02): пустые области — заглушка (KT-DOC-6). Зачем сейчас, при одном действии и четырёх функциях порта: параллельные подзадачи перевода команд добавляют типы и функции в файлы своей области, а не в общий `when` и общий порт, — до порогов KT-CLASS-10 и `TooManyFunctions` они дошли бы вместе.
   - Маршрутизатор — `if`/`else` с отказом-сбоем для действия без области (KT-FMT-9: одна область); вторая область превращает его в `when`.
@@ -124,12 +128,12 @@ PR 6 — порты ядра в рабочем графе:
 - Как вписывается: `Main.kt` — только `readLaunch()` и запуск `TaskLauncher`; команды и адаптеры — из графа.
 - Обратная совместимость: нужна — `task` рабочий после каждого слияния (эпик #107); прежние команды получают аргументы как есть. Меняется: `task <команда> --help` и `task setup --help` показывают справку Clikt; сообщения разбора корня — на английском (решение 3).
 - Запасной: нет — подходы выбраны на груминге, пп. 1–2.
-- Отклонено: см. «Результаты обсуждения» #164; при плане — «все три области сразу» (пустые типы и обработчики — заглушка, KT-DOC-6); «три блока PR» (каждый 19–28 файлов). Шесть блоков — решение пользователя 2026-12-02; PR 1 (≈ 15, один механический приём), PR 2 (≈ 13), PR 3 (≈ 22), PR 4 (≈ 11) — сверх лимита 10 файлов по его согласию.
+- Отклонено: см. «Результаты обсуждения» #164; при плане — «все три области сразу» (пустые типы и обработчики — заглушка, KT-DOC-6); «три блока PR» (каждый 19–28 файлов). Шесть блоков — решение пользователя 2026-12-02; PR 1 (≈ 15, один механический приём), PR 2 (≈ 13), PR 3 (≈ 25), PR 4 (≈ 11) — сверх лимита 10 файлов по его согласию.
 
 ## Технические детали
 - Структуры данных: `WorkspaceModule(directory: Path)`, `LaunchModule(launch: Launch)` — модули с конструктором; `DaggerTaskComponent.builder().launchModule(…).build()`.
 - Параметры и форматы: `-C <папка>` — относительный путь от `Launch.directory`; не папка — `Error: invalid value for -C: нет такой папки — проверьте путь`; без значения — `Error: option -C requires a value`; неизвестная команда — `Error: no such subcommand <имя>`.
-- Поток: `main` → `TaskLauncher.run(args)` → `TaskCommand.parse` → `run()` кладёт папку в `currentContext.obj` → подкоманда `requireObject<Path>()` → `component.createWorkspace(WorkspaceModule(папка))` → прежняя команда / `Setup` / (подзадачи) порты ядра → `runDecision`.
+- Поток: `main` → `TaskLauncher.run(args)` → `RootCommand.execute` (`TaskCommand`: Clikt `parse`) → `run()` кладёт папку в `currentContext.obj` → подкоманда `requireObject<Path>()` → `component.createWorkspace(WorkspaceModule(папка))` → прежняя команда / `Setup` / (подзадачи) порты ядра → `runDecision`.
 
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
@@ -145,7 +149,8 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 5: обёртки прежних команд
   - [x] Задача 6: корень `task` с `-C` и запуск
   - [x] Задача 7: корень в графе и тест справки
-  - [x] Приёмка
+  - [x] ➕ Задача 6а: тесты корня по слоям
+  - [ ] Приёмка
 - PR 4: действия по областям
   - [ ] Задача 8: действия области GitHub в ядре
   - [ ] Задача 9: исполнитель-маршрутизатор
@@ -1585,11 +1590,468 @@ PR 6 — порты ядра в рабочем графе:
 - [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
 - [x] 6. Коммит — модули корня, `Main.kt` и спека вместе.
 
+### Задача 6а: тесты корня по слоям
+- Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/RootCommand.kt`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskCommand.kt` — реализует `RootCommand`, `execute`
+- Изменить: `.../task/cli/TaskLauncher.kt` — корень — `RootCommand`, вызов `execute`
+- Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskCommandSpec.kt`, `TaskCommandSpecData.kt`
+- Изменить: `.../task/cli/TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt` — моки корня и консоли
+- Изменить: `.../task/cli/LegacyCommandSpec.kt` — папка из контекста в `WorkspaceModule`; `LegacyCommandSpecData.kt` — комментарий об общих данных
+- Граф (`CliModule.kt`, `TaskComponent.kt`), `Main.kt`, `TaskComponentSpec` — без изменений: `provideLauncher(root: TaskCommand, …)` передаёт `TaskCommand` как `RootCommand`, новой привязки Dagger не нужно.
+
+Задача 6 закрыта как есть; 6а — правка по ревью PR #214: запуск (`TaskLauncher`) проверяется на моках, разбор (`TaskCommand`) — на настоящем Clikt. Случаи прежней `TaskLauncherSpec` переходят без потерь; новые — `ProgramResult`, `TaskError.Failure`, `TASK_DEBUG=1`, «без `-C`», порядок подкоманд в справке.
+
+- [x] 1. Падающие тесты. `TaskLauncherSpecData.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import com.github.ajalt.clikt.core.PrintHelpMessage
+  import com.github.ajalt.clikt.core.ProgramResult
+  import com.github.ajalt.clikt.core.UsageError
+
+  const val PRINTED_HELP = "Usage: task start [<options>]"
+  const val USAGE_LINE = "Error: got unexpected extra argument (x)"
+  const val PROGRAM_RESULT_CODE = 1
+  const val REFUSAL_MESSAGE = "#164 не в Groomed — сначала task groomed 164"
+  const val COMMAND_FAILURE_MESSAGE = "gh не ответил — проверьте сеть"
+  const val FAILURE_MESSAGE = "сломалось"
+  const val FAILURE_LINE = "сбой скрипта: java.lang.IllegalStateException: сломалось — подробности: TASK_DEBUG=1"
+
+  // Текст стектрейса исключения без кадров стека (см. makeScriptFailure): «класс: сообщение» и перевод строки.
+  const val FAILURE_TRACE = "java.lang.IllegalStateException: сломалось\n"
+
+  // Справка Clikt с ошибкой разбора — «Usage: …», пустая строка, «Error: …»: в stderr идёт только последняя строка.
+  const val USAGE_HELP = """Usage: task start [<options>]
+
+  Error: got unexpected extra argument (x)"""
+
+  fun makeTaskArgs(): List<String> {
+      return listOf("start", "x")
+  }
+
+  fun makeHelpMessage(): PrintHelpMessage {
+      return PrintHelpMessage(context = null)
+  }
+
+  fun makeUsageError(): UsageError {
+      return UsageError(message = "got unexpected extra argument (x)")
+  }
+
+  fun makeProgramResult(): ProgramResult {
+      return ProgramResult(statusCode = PROGRAM_RESULT_CODE)
+  }
+
+  fun makeRefusal(): TaskError {
+      return TaskError.Refusal(message = REFUSAL_MESSAGE)
+  }
+
+  fun makeCommandFailure(): TaskError {
+      return TaskError.Failure(message = COMMAND_FAILURE_MESSAGE)
+  }
+
+  // Без кадров стека: текст стектрейса не зависит от места создания исключения и сверяется с FAILURE_TRACE.
+  fun makeScriptFailure(): IllegalStateException {
+      val failure = IllegalStateException(FAILURE_MESSAGE)
+      failure.stackTrace = emptyArray()
+      return failure
+  }
+  ```
+  `TaskLauncherSpec.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.kotestkit.withGivens
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.kotest.matchers.shouldBe
+  import io.mockk.confirmVerified
+  import io.mockk.every
+  import io.mockk.justRun
+  import io.mockk.mockk
+  import io.mockk.verifySequence
+
+  class TaskLauncherSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val root = mockk<RootCommand>()
+      val console = mockk<Console>(relaxUnitFun = true)
+      val launcher = TaskLauncher(
+          root,
+          console,
+          isDebug = false,
+      )
+
+      given(name = "команда выполнена") {
+          justRun { root.execute(makeTaskArgs()) }
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe 0
+                  verifySequence { root.execute(makeTaskArgs()) }
+                  confirmVerified(console)
+              }
+          }
+      }
+
+      given(name = "справка") {
+          val error = makeHelpMessage()
+          every { root.execute(makeTaskArgs()) } throws error
+          every { root.getFormattedHelp(error) } returns PRINTED_HELP
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe 0
+                  verifySequence { console.line(PRINTED_HELP) }
+              }
+          }
+      }
+
+      given(name = "ошибка разбора") {
+          val error = makeUsageError()
+          every { root.execute(makeTaskArgs()) } throws error
+          every { root.getFormattedHelp(error) } returns USAGE_HELP
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe 2
+                  verifySequence { console.error(USAGE_LINE) }
+              }
+          }
+      }
+
+      given(name = "команда вернула свой код") {
+          every { root.execute(makeTaskArgs()) } throws makeProgramResult()
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe PROGRAM_RESULT_CODE
+                  confirmVerified(console)
+              }
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "ошибка команды: ${case.arg2}" },
+          case(arg1 = makeRefusal(), arg2 = REFUSAL_MESSAGE, arg3 = 1),
+          case(arg1 = makeCommandFailure(), arg2 = COMMAND_FAILURE_MESSAGE, arg3 = 2),
+      ) { error, line, expected ->
+          every { root.execute(makeTaskArgs()) } throws error
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe expected
+                  verifySequence { console.error(line) }
+              }
+          }
+      }
+
+      given(name = "сбой скрипта") {
+          every { root.execute(makeTaskArgs()) } throws makeScriptFailure()
+          `when` {
+              val code = launcher.run(makeTaskArgs())
+              then {
+                  code shouldBe 2
+                  verifySequence { console.error(FAILURE_LINE) }
+              }
+          }
+      }
+
+      given(name = "сбой скрипта при TASK_DEBUG=1") {
+          val debugLauncher = TaskLauncher(
+              root,
+              console,
+              isDebug = true,
+          )
+          every { root.execute(makeTaskArgs()) } throws makeScriptFailure()
+          `when` {
+              val code = debugLauncher.run(makeTaskArgs())
+              then {
+                  code shouldBe 2
+                  verifySequence {
+                      console.error(FAILURE_LINE)
+                      console.error(FAILURE_TRACE)
+                  }
+              }
+          }
+      }
+  })
+  ```
+  `TaskCommandSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import com.github.ajalt.clikt.core.CoreCliktCommand
+  import com.github.ajalt.clikt.core.CoreNoOpCliktCommand
+  import java.nio.file.Path
+
+  const val UPDATE = "update"
+  const val CHILD_DIRECTORY = "child"
+  const val MISSING_DIRECTORY = "missing"
+
+  // Справка Clikt с ошибкой разбора корня — «Usage: …», пустая строка, «Error: …»; запуск печатает последнюю строку.
+  const val NO_DIRECTORY_HELP = """Usage: task [<options>] <command> [<args>]...
+
+  Error: option -C requires a value"""
+  const val MISSING_DIRECTORY_HELP = """Usage: task [<options>] <command> [<args>]...
+
+  Error: invalid value for -C: нет такой папки — проверьте путь"""
+  const val UNKNOWN_COMMAND_HELP = """Usage: task [<options>] <command> [<args>]...
+
+  Error: no such subcommand nope"""
+
+  // Справка корня с подкомандами без описаний: её печатают и `task` без аргументов, и `task --help`; команды — по имени.
+  const val ROOT_HELP = """Usage: task [<options>] <command> [<args>]...
+
+    механика процесса: ветки, PR, доска
+
+  Options:
+    -C=<папка>  работать в указанной папке, как git -C
+    -h, --help  Show this message and exit
+
+  Commands:
+    start
+    update"""
+
+  fun makeLaunch(directory: Path): Launch {
+      return Launch(
+          directory = directory,
+          debug = false,
+          home = directory,
+          path = "",
+          tempDirectory = directory,
+          pluginRoot = directory,
+      )
+  }
+
+  // Подкоманды — настоящие команды Clikt без действий: спека проверяет корень, а не подкоманду.
+  fun makeUpdateCommand(): CoreCliktCommand {
+      return CoreNoOpCliktCommand(name = UPDATE)
+  }
+
+  fun makeStartCommand(): CoreCliktCommand {
+      return CoreNoOpCliktCommand(name = START)
+  }
+
+  fun makeNoArgs(): List<String> {
+      return emptyList()
+  }
+
+  fun makeHelpArgs(): List<String> {
+      return listOf(element = "--help")
+  }
+
+  fun makeNoDirectoryArgs(): List<String> {
+      return listOf(element = "-C")
+  }
+
+  fun makeMissingDirectoryArgs(): List<String> {
+      return listOf("-C", MISSING_DIRECTORY, START)
+  }
+
+  fun makeUnknownCommandArgs(): List<String> {
+      return listOf(element = "nope")
+  }
+
+  fun makeChildStartArgs(): List<String> {
+      return listOf("-C", CHILD_DIRECTORY, START)
+  }
+
+  fun makeStartCommandArgs(): List<String> {
+      return listOf(element = START)
+  }
+  ```
+  Отступы строк raw-констант (`USAGE_HELP`, `*_HELP`, `ROOT_HELP`) — от первой колонки файла (без отступа блока плана). Тексты справки сверены запуском Clikt 5.2.1: подкоманда без описания — строка `  start` без хвостовых пробелов.
+  `TaskCommandSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import com.github.ajalt.clikt.core.PrintHelpMessage
+  import com.github.ajalt.clikt.core.UsageError
+  import com.github.ajalt.clikt.core.obj
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.then
+  import io.github.nakulov.kotestkit.`when`
+  import io.github.nakulov.kotestkit.withGivens
+  import io.kotest.assertions.throwables.shouldThrow
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.kotest.matchers.shouldBe
+  import kotlin.io.path.createDirectory
+
+  class TaskCommandSpec : BehaviorSpec({
+      // Корень Clikt хранит контекст разбора, а случай с -C создаёт папку: каждому случаю — свой корень и своя папка.
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val directory = makeWorkDirectory()
+      // update раньше start: справка ставит команды по имени, а не по порядку набора.
+      val root = TaskCommand(
+          launch = makeLaunch(directory),
+          commands = setOf(makeUpdateCommand(), makeStartCommand()),
+      )
+
+      withGivens(
+          nameFn = { case -> "аргументы корня: ${case.arg1}" },
+          case(arg1 = makeNoDirectoryArgs(), arg2 = NO_DIRECTORY_HELP),
+          case(arg1 = makeMissingDirectoryArgs(), arg2 = MISSING_DIRECTORY_HELP),
+          case(arg1 = makeUnknownCommandArgs(), arg2 = UNKNOWN_COMMAND_HELP),
+      ) { args, help ->
+          `when` {
+              val error = shouldThrow<UsageError> {
+                  root.execute(args)
+              }
+              then {
+                  root.getFormattedHelp(error) shouldBe help
+              }
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "справка: ${case.arg1}" },
+          case(arg1 = makeNoArgs()),
+          case(arg1 = makeHelpArgs()),
+      ) { args ->
+          `when` {
+              val error = shouldThrow<PrintHelpMessage> {
+                  root.execute(args)
+              }
+              then {
+                  error.statusCode shouldBe 0
+                  root.getFormattedHelp(error) shouldBe ROOT_HELP
+              }
+          }
+      }
+
+      given(name = "-C с относительной папкой") {
+          val child = directory.resolve(CHILD_DIRECTORY)
+              .createDirectory()
+          `when` {
+              root.execute(makeChildStartArgs())
+              then {
+                  root.currentContext.obj shouldBe child
+              }
+          }
+      }
+
+      given(name = "без -C") {
+          `when` {
+              root.execute(makeStartCommandArgs())
+              then {
+                  root.currentContext.obj shouldBe directory
+              }
+          }
+      }
+  })
+  ```
+  `LegacyCommandSpecData.kt:6-7` — комментарий об общих данных:
+  ```kotlin
+  // Общие данные спек пакета cli: makeWorkDirectory берут и LegacySetupCommandSpec, TaskCommandSpec; START — и
+  // TaskCommandSpec.
+  ```
+  `LegacyCommandSpec.kt:43` — проверка папки, которую раньше давала `TaskLauncherSpec` («-C с относительной папкой» → `createWorkspace`): `component.createWorkspace(any())` в `verifySequence` заменить на
+  ```kotlin
+                      component.createWorkspace(match { module -> module.directory == directory })
+  ```
+  (заглушка `every { createWorkspace(any()) }` в моке остаётся). Этот случай зелёный и до кода — он ужесточает проверку, а не требует нового кода.
+- [x] 2. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*' --tests '*TaskCommandSpec*'` — падает компиляция тестов: `Unresolved reference 'RootCommand'` (`TaskLauncherSpec`), `Unresolved reference 'execute' on receiver of type 'TaskCommand'` (`TaskCommandSpec`).
+- [x] 3. Код. `RootCommand.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import com.github.ajalt.clikt.core.CliktError
+
+  /**
+   * Корень разбора `task` для [TaskLauncher]: выполнить аргументы и дать справку по ошибке Clikt. Свой интерфейс, а не
+   * класс Clikt: запуск проверяется моком корня, разбор — спекой [TaskCommand]. [getFormattedHelp] — с сигнатурой
+   * `BaseCliktCommand.getFormattedHelp`: [TaskCommand] реализует её унаследованной функцией Clikt.
+   */
+  interface RootCommand {
+
+      fun execute(args: List<String>)
+
+      fun getFormattedHelp(error: CliktError?): String?
+  }
+  ```
+  `TaskCommand.kt` — целиком (новое: импорт `parse`, супертип `RootCommand`, KDoc про `execute`, `override fun execute`):
+  ```kotlin
+  package io.github.nakulov.standards.task.cli
+
+  import com.github.ajalt.clikt.core.Context
+  import com.github.ajalt.clikt.core.CoreCliktCommand
+  import com.github.ajalt.clikt.core.obj
+  import com.github.ajalt.clikt.core.parse
+  import com.github.ajalt.clikt.core.subcommands
+  import com.github.ajalt.clikt.parameters.options.check
+  import com.github.ajalt.clikt.parameters.options.convert
+  import com.github.ajalt.clikt.parameters.options.default
+  import com.github.ajalt.clikt.parameters.options.option
+  import java.nio.file.Path
+  import kotlin.io.path.isDirectory
+
+  private const val HELP = "механика процесса: ветки, PR, доска"
+
+  /**
+   * Корень `task`: опция `-C <папка>`, как у `git -C`, и подкоманды из графа. Папка — в контексте Clikt: подкоманда
+   * берёт её `requireObject` и строит от неё рабочий граф. [execute] — разбор Clikt `parse`.
+   */
+  class TaskCommand(
+      launch: Launch,
+      commands: Set<CoreCliktCommand>,
+  ) : CoreCliktCommand(name = "task"),
+      RootCommand {
+
+      private val directory: Path by option(
+          "-C",
+          metavar = "<папка>",
+          help = "работать в указанной папке, как git -C",
+      ).convert { value -> launch.directory.resolve(value) }
+          .default(launch.directory)
+          .check(message = "нет такой папки — проверьте путь") { path -> path.isDirectory() }
+
+      init {
+          // Порядок набора Dagger не гарантирован — справка по имени.
+          subcommands(commands.sortedBy { command -> command.commandName })
+      }
+
+      override fun help(context: Context): String {
+          return HELP
+      }
+
+      override fun run() {
+          currentContext.obj = directory
+      }
+
+      override fun execute(args: List<String>) {
+          parse(args)
+      }
+  }
+  ```
+  `TaskLauncher.kt` — убрать импорт `com.github.ajalt.clikt.core.parse`; в KDoc «разбор корнем Clikt» → «разбор корнем [root]»; конструктор и первая строка `try`:
+  ```kotlin
+  class TaskLauncher(
+      private val root: RootCommand,
+      private val console: Console,
+      private val isDebug: Boolean,
+  ) {
+
+      fun run(args: List<String>): Int {
+          return try {
+              root.execute(args)
+              0
+  ```
+  Остальное в `TaskLauncher.kt` — без изменений, `@Suppress("TooGenericExceptionCaught")` остаётся единственным подавлением.
+- [x] 4. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*' --tests '*TaskCommandSpec*' --tests '*LegacyCommandSpec*'` — зелёный (8 + 7 + 1 случай).
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL` (`kspKotlin` собирает граф с прежним `CliModule`; падение `ClassSignature` у `TaskCommand` — супертипы не по ktlint_official: `) : CoreCliktCommand(name = "task"),` и `RootCommand {` с новой строки).
+- [x] 6. Коммит — интерфейс корня, `TaskCommand`, `TaskLauncher` и спеки вместе.
+
 ### Приёмка
 - [x] Корень Clikt: `task --help` — справка со всеми командами; `task -C` — `Error: option -C requires a value`, код 2; `task -C /нет start` — код 2, одна строка
 - [x] `task -C <папка> start …`, `task setup --check` (код 0/1) — как до PR
 - [x] Набор команд против справки — `TaskComponentSpec` зелёный
-- [x] `./gradlew build` — зелёный
+- [ ] Запуск — на моке корня (`TaskLauncherSpec`: все ветки `run`, вкл. `ProgramResult` и `TASK_DEBUG=1`), разбор — на настоящем Clikt (`TaskCommandSpec`); случаи прежней `TaskLauncherSpec` — без потерь
+- [ ] `./gradlew build` — зелёный
 
 ## PR 4: действия по областям
 **Объём:** `scripts/core/`, `scripts/adapters/` — действия и исполнитель; ≈ 11 файлов

@@ -40,7 +40,7 @@ class LegacyCommandSpec : BehaviorSpec({
             command.parse(makeStartArgs())
             then {
                 verifySequence {
-                    component.createWorkspace(any())
+                    component.createWorkspace(match { module -> module.directory == directory })
                     workspace.getCommands()
                     start.run(args = makeStartArgs(), console = console)
                 }

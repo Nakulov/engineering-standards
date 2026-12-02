@@ -3,21 +3,20 @@ package io.github.nakulov.standards.task.cli
 import com.github.ajalt.clikt.core.PrintHelpMessage
 import com.github.ajalt.clikt.core.ProgramResult
 import com.github.ajalt.clikt.core.UsageError
-import com.github.ajalt.clikt.core.parse
 
 /**
- * Запуск `task`: разбор корнем Clikt, ошибки — в код выхода (0 — сделано, 1 — отказ, 2 — сбой). Ошибка разбора —
+ * Запуск `task`: разбор корнем [root], ошибки — в код выхода (0 — сделано, 1 — отказ, 2 — сбой). Ошибка разбора —
  * одна строка в stderr; стектрейс сбоя — только при [isDebug] (`TASK_DEBUG=1`).
  */
 class TaskLauncher(
-    private val root: TaskCommand,
+    private val root: RootCommand,
     private val console: Console,
     private val isDebug: Boolean,
 ) {
 
     fun run(args: List<String>): Int {
         return try {
-            root.parse(args)
+            root.execute(args)
             0
         } catch (error: PrintHelpMessage) {
             console.line(root.getFormattedHelp(error).orEmpty())

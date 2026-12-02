@@ -3,8 +3,8 @@ package io.github.nakulov.standards.task.cli
 import java.nio.file.Path
 import kotlin.io.path.createTempDirectory
 
-// Общие данные спек пакета cli: makeWorkDirectory берут и LegacySetupCommandSpec, TaskLauncherSpec;
-// START, START_USAGE, makeStartArgs — и TaskLauncherSpec.
+// Общие данные спек пакета cli: makeWorkDirectory берут и LegacySetupCommandSpec, TaskCommandSpec; START — и
+// TaskCommandSpec.
 const val START = "start"
 const val START_USAGE = "<N> <slug> — ветка задачи"
 const val WORK_DIRECTORY_PREFIX = "legacy-command-spec"

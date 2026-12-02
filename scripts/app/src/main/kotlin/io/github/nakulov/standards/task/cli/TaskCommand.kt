@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.cli
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.CoreCliktCommand
 import com.github.ajalt.clikt.core.obj
+import com.github.ajalt.clikt.core.parse
 import com.github.ajalt.clikt.core.subcommands
 import com.github.ajalt.clikt.parameters.options.check
 import com.github.ajalt.clikt.parameters.options.convert
@@ -15,12 +16,13 @@ private const val HELP = "механика процесса: ветки, PR, д�
 
 /**
  * Корень `task`: опция `-C <папка>`, как у `git -C`, и подкоманды из графа. Папка — в контексте Clikt: подкоманда
- * берёт её `requireObject` и строит от неё рабочий граф.
+ * берёт её `requireObject` и строит от неё рабочий граф. [execute] — разбор Clikt `parse`.
  */
 class TaskCommand(
     launch: Launch,
     commands: Set<CoreCliktCommand>,
-) : CoreCliktCommand(name = "task") {
+) : CoreCliktCommand(name = "task"),
+    RootCommand {
 
     private val directory: Path by option(
         "-C",
@@ -41,5 +43,9 @@ class TaskCommand(
 
     override fun run() {
         currentContext.obj = directory
+    }
+
+    override fun execute(args: List<String>) {
+        parse(args)
     }
 }
