@@ -1,11 +1,11 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
-import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.TaskError
-import io.github.nakulov.standards.task.github.Issues
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -19,31 +19,21 @@ import io.mockk.verifySequence
 class AdapterActionExecutorSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
-    val issues = mockk<Issues> {
-        every { nodeId(ISSUE) } returns NODE_ID
-        every { nodeId(NEXT_ISSUE) } returns NEXT_NODE_ID
-    }
-    val board = mockk<Board> {
-        every { item(issue = ISSUE, nodeId = NODE_ID) } returns makeItem()
-        every { item(issue = NEXT_ISSUE, nodeId = NEXT_NODE_ID) } returns makeNextItem()
-    }
+    val gitHub = mockk<GitHubActionHandler>()
     val console = mockk<Console>(relaxUnitFun = true)
-    val executor = AdapterActionExecutor(
-        issues,
-        board,
-        console,
-    )
+    val executor = AdapterActionExecutor(gitHub, console)
 
-    given(name = "перевод карточки") {
-        justRun { board.move(makeItem(), status = IN_PROGRESS) }
+    given(name = "два действия области GitHub") {
+        justRun { gitHub.perform(makeMove()) }
+        justRun { gitHub.perform(makeNextMove()) }
         `when` {
-            executor.execute(actions = makeMoveToInProgress(), isDryRun = false)
+            executor.execute(actions = makeTwoMoves(), isDryRun = false)
             then {
                 verifySequence {
-                    issues.nodeId(ISSUE)
-                    board.item(issue = ISSUE, nodeId = NODE_ID)
-                    board.move(makeItem(), status = IN_PROGRESS)
+                    gitHub.perform(makeMove())
                     console.line(MOVED_REPORT)
+                    gitHub.perform(makeNextMove())
+                    console.line(NEXT_MOVED_REPORT)
                 }
             }
         }
@@ -57,15 +47,15 @@ class AdapterActionExecutorSpec : BehaviorSpec({
                     console.line(MOVE_DESCRIPTION)
                     console.line(NEXT_MOVE_DESCRIPTION)
                 }
-                confirmVerified(issues, board)
+                confirmVerified(gitHub)
             }
         }
     }
 
     given(name = "второе действие упало") {
         val failure = makeMoveFailure()
-        justRun { board.move(makeItem(), status = IN_PROGRESS) }
-        every { board.move(makeNextItem(), status = DONE) } throws failure
+        justRun { gitHub.perform(makeMove()) }
+        every { gitHub.perform(makeNextMove()) } throws failure
         `when` {
             val error = shouldThrow<TaskError.Failure> {
                 executor.execute(actions = makeTwoMoves(), isDryRun = false)
@@ -73,15 +63,20 @@ class AdapterActionExecutorSpec : BehaviorSpec({
             then {
                 error shouldBeSameInstanceAs failure
                 verifySequence {
-                    issues.nodeId(ISSUE)
-                    board.item(issue = ISSUE, nodeId = NODE_ID)
-                    board.move(makeItem(), status = IN_PROGRESS)
+                    gitHub.perform(makeMove())
                     console.line(MOVED_REPORT)
-                    issues.nodeId(NEXT_ISSUE)
-                    board.item(issue = NEXT_ISSUE, nodeId = NEXT_NODE_ID)
-                    board.move(makeNextItem(), status = DONE)
+                    gitHub.perform(makeNextMove())
                 }
             }
+        }
+    }
+
+    given(name = "действие области без обработчика") {
+        val action = mockk<Action> {
+            every { describe() } returns UNKNOWN_DESCRIPTION
+        }
+        shouldThrowWithMessageTest<TaskError.Failure>(message = UNKNOWN_AREA_MESSAGE) {
+            executor.execute(actions = listOf(action), isDryRun = false)
         }
     }
 
@@ -89,7 +84,7 @@ class AdapterActionExecutorSpec : BehaviorSpec({
         `when` {
             executor.execute(actions = emptyList(), isDryRun = false)
             then {
-                confirmVerified(issues, board, console)
+                confirmVerified(gitHub, console)
             }
         }
     }
