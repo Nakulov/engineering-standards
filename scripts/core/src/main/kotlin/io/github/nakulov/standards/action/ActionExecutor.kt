@@ -1,10 +1,11 @@
 package io.github.nakulov.standards.action
 
 /**
- * Исполнитель действий решения — один на все команды; реализация — в `:adapters`.
+ * Исполнитель действий решения — один на все команды; реализация — в `:adapters`. Не печатает: что напечатать и
+ * выполнять ли действие, решает вызывающий.
  */
 interface ActionExecutor {
 
-    /** Выполняет [actions] по порядку и печатает `report()` каждого; [isDryRun] — только печатает `describe()`. */
-    fun execute(actions: List<Action>, isDryRun: Boolean)
+    /** Выполняет [action] во внешнем мире. */
+    fun perform(action: Action)
 }

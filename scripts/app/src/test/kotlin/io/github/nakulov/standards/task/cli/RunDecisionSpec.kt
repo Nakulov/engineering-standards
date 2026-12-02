@@ -8,7 +8,9 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.types.shouldBeSameInstanceAs
 import io.mockk.confirmVerified
+import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
@@ -36,8 +38,9 @@ class RunDecisionSpec : BehaviorSpec({
         }
     }
 
-    given(name = "действия с заметкой") {
-        justRun { executor.execute(actions = makeActions(), isDryRun = false) }
+    given(name = "два действия с заметкой") {
+        justRun { executor.perform(makeMove()) }
+        justRun { executor.perform(makeNextMove()) }
         `when` {
             runDecision(
                 makeProceedWithNote(),
@@ -47,7 +50,33 @@ class RunDecisionSpec : BehaviorSpec({
             then {
                 verifySequence {
                     console.line(NOTE)
-                    executor.execute(actions = makeActions(), isDryRun = false)
+                    executor.perform(makeMove())
+                    console.line(MOVED_REPORT)
+                    executor.perform(makeNextMove())
+                    console.line(NEXT_MOVED_REPORT)
+                }
+            }
+        }
+    }
+
+    given(name = "второе действие упало") {
+        val failure = makeMoveFailure()
+        justRun { executor.perform(makeMove()) }
+        every { executor.perform(makeNextMove()) } throws failure
+        `when` {
+            val error = shouldThrow<TaskError.Failure> {
+                runDecision(
+                    makeProceed(),
+                    executor,
+                    console,
+                )
+            }
+            then {
+                error shouldBeSameInstanceAs failure
+                verifySequence {
+                    executor.perform(makeMove())
+                    console.line(MOVED_REPORT)
+                    executor.perform(makeNextMove())
                 }
             }
         }
