@@ -104,7 +104,7 @@
   - [x] Задача 1: положение ветки `Sync` в `:core`
   - [x] Задача 2: факты git — `GitFacts`
   - [x] Задача 3: сборщик фактов — `AdapterFactSource`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: выполнение действий решения
   - [ ] Задача 4: исполнитель — `AdapterActionExecutor` с `MoveCard`
   - [ ] Приёмка
@@ -760,9 +760,9 @@
 - [x] 6. Коммит — тест и код вместе: «Сборщик фактов для решений команд»
 
 ### Приёмка
-- [ ] Факты для решений собираются: `FactSource` реализован, `Sync` в `:core` — проверено спеками `RulesSpec`, `GitFactsSpec`, `AdapterFactSourceSpec`
-- [ ] Крайние случаи: нет локальной / удалённой копии, статус пустой и не по стандарту, задачи нет на доске, `gh` упал, PR нет
-- [ ] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] Факты для решений собираются: `FactSource` реализован, `Sync` в `:core` — проверено спеками `RulesSpec`, `GitFactsSpec`, `AdapterFactSourceSpec`
+- [x] Крайние случаи: нет локальной / удалённой копии, статус пустой и не по стандарту, задачи нет на доске, `gh` упал, PR нет
+- [x] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
 
 ## PR 2: выполнение действий решения
 **Объём:** `:adapters` — `AdapterActionExecutor.kt`, `AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`; ≈ 3 файла
