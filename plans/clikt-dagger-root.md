@@ -35,7 +35,7 @@
   - `scripts/adapters/.../task/action/AdapterActionExecutor.kt`, `.../task/fact/AdapterFactSource.kt`, `.../task/fact/GitFacts.kt` — реализации #186.
   - `scripts/app/build.gradle.kts` — Dagger и KSP подключены, тестов нет, `coverageMinBound = 0`.
 - Паттерны: адаптер — `@Inject constructor` + `@Binds` к интерфейсу в `:app`; классы `:core` и `:scripts` — `@Provides`; спеки — `BehaviorSpec`, `mockk`, `verifySequence`, данные в `<Имя>SpecData.kt`; папка на диске в тестах — `createTempDirectory` (как `ProcessShellSpecData.kt`).
-- Зависимости: Clikt API сверен по исходникам `clikt-core-jvm` 5.2.1: `CoreCliktCommand`, `parse(argv)`, `PrintHelpMessage`, `UsageError`, `ProgramResult`, `getFormattedHelp(error)` («Usage…», пустая строка, «Error: …»), `treatUnknownOptionsAsArgs`, `requireObject`, `context { obj = … }`.
+- Зависимости: Clikt API сверен по исходникам `clikt-core-jvm` 5.2.1: `CoreCliktCommand`, `parse(argv)`, `PrintHelpMessage`, `UsageError`, `ProgramResult`, `getFormattedHelp(error)` («Usage…», пустая строка, «Error: …»), `treatUnknownOptionsAsArgs`, `requireObject`, `context { obj = … }` (`context` и `obj` — расширения: импорт `com.github.ajalt.clikt.core.context`, `…core.obj`).
 
 ## Структура файлов
 PR 1 — адаптеры готовы к графу:
@@ -116,7 +116,7 @@ PR 6 — порты ядра в рабочем графе:
   - Обёртка получает `TaskComponent` (Dagger отдаёт компонент как зависимость) и строит рабочий граф в `run()` от папки из контекста Clikt.
   - Подкоманды в справке — по имени (`sortedBy`): порядок набора Dagger не гарантирован.
   - Ошибка разбора — последняя строка `getFormattedHelp(error)` («Error: …») в stderr, код 2; `PrintHelpMessage` — справка в stdout, его `statusCode` — 0 и для `task --help`, и для `task` без аргументов (как прежний `Task.kt:28`; `TaskLauncherSpec`); `ProgramResult` — его код.
-  - `@Suppress("TooGenericExceptionCaught")` в `TaskLauncher.run` — граница CLI, как в `Task.kt:19` (KT-DOC-7: согласовано этим планом); `@Suppress` длины строки на `TASK_HELP` — только если detekt его требует (задача 7).
+  - `@Suppress("TooGenericExceptionCaught")` в `TaskLauncher.run` — граница CLI, как в `Task.kt:19` (KT-DOC-7: согласовано пользователем 2026-12-02). Других подавлений в плане нет.
   - Задачи 8 и 9 — один коммит: смена `Action` ломает компиляцию `:adapters` до маршрутизатора.
   - Деление по областям — только существующие: `GitHubAction` с `MoveCard`, `GitHubActionHandler`, `GitFactSource`/`GitHubFactSource`; области git и «файлы» заводит первая подзадача с таким действием по тому же образцу — изменено при плане (решение пользователя 2026-12-02): пустые области — заглушка (KT-DOC-6). Зачем сейчас, при одном действии и четырёх функциях порта: параллельные подзадачи перевода команд добавляют типы и функции в файлы своей области, а не в общий `when` и общий порт, — до порогов KT-CLASS-10 и `TooManyFunctions` они дошли бы вместе.
   - Маршрутизатор — `if`/`else` с отказом-сбоем для действия без области (KT-FMT-9: одна область); вторая область превращает его в `when`.
@@ -142,7 +142,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Приёмка
 - PR 3: корень `task` на Clikt
   - [x] Задача 4: Clikt в сборке
-  - [ ] Задача 5: обёртки прежних команд
+  - [x] Задача 5: обёртки прежних команд
   - [ ] Задача 6: корень `task` с `-C` и запуск
   - [ ] Задача 7: корень в графе и тест справки
   - [ ] Приёмка
@@ -880,7 +880,7 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/LegacyCommand.kt`, `LegacySetupCommand.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/LegacyCommandSpec.kt`, `LegacyCommandSpecData.kt`, `LegacySetupCommandSpec.kt`, `LegacySetupCommandSpecData.kt`
 
-- [ ] 1. Падающий тест. `LegacyCommandSpecData.kt`:
+- [x] 1. Падающий тест. `LegacyCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -908,13 +908,15 @@ PR 6 — порты ядра в рабочем графе:
   const val SETUP_FAILING = 1
 
   fun makeSetupArgs(): List<String> {
-      return listOf("--check")
+      return listOf(element = "--check")
   }
   ```
   `LegacyCommandSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
+  import com.github.ajalt.clikt.core.context
+  import com.github.ajalt.clikt.core.obj
   import com.github.ajalt.clikt.core.parse
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
@@ -967,6 +969,8 @@ PR 6 — порты ядра в рабочем графе:
   package io.github.nakulov.standards.task.cli
 
   import com.github.ajalt.clikt.core.ProgramResult
+  import com.github.ajalt.clikt.core.context
+  import com.github.ajalt.clikt.core.obj
   import com.github.ajalt.clikt.core.parse
   import io.github.nakulov.kotestkit.then
   import io.github.nakulov.kotestkit.`when`
@@ -1014,8 +1018,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*Legacy*Spec*'` — падает: `Unresolved reference 'LegacyCommand'`.
-- [ ] 3. Минимальный код. `LegacyCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*Legacy*Spec*'` — падает: `Unresolved reference 'LegacyCommand'`.
+- [x] 3. Минимальный код. `LegacyCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1069,8 +1073,9 @@ PR 6 — порты ядра в рабочем графе:
   import io.github.nakulov.standards.task.graph.WorkspaceModule
   import java.nio.file.Path
 
-  private const val SETUP_HELP = "[--check | --confirm] — настройка репозитория по стандарту; --check — только сверить: " +
-      "0 — соответствует, 1 — отклонения"
+  private const val SETUP_HELP =
+      "[--check | --confirm] — настройка репозитория по стандарту; --check — только сверить: " +
+          "0 — соответствует, 1 — отклонения"
 
   /**
    * Прежний `setup` под корнем Clikt до #165: аргументы — как есть, код выхода `Setup` — через [ProgramResult]
@@ -1096,9 +1101,9 @@ PR 6 — порты ядра в рабочем графе:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*Legacy*Spec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — обёртки и спеки вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*Legacy*Spec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — обёртки и спеки вместе.
 
 ### Задача 6: корень `task` с `-C` и запуск
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskCommand.kt`, `TaskLauncher.kt`
@@ -1136,7 +1141,7 @@ PR 6 — порты ядра в рабочем графе:
   }
 
   fun makeHelpArgs(): List<String> {
-      return listOf("--help")
+      return listOf(element = "--help")
   }
 
   fun makeLaunch(directory: Path): Launch {
@@ -1151,7 +1156,7 @@ PR 6 — порты ядра в рабочем графе:
   }
 
   fun makeNoDirectoryArgs(): List<String> {
-      return listOf("-C")
+      return listOf(element = "-C")
   }
 
   fun makeMissingDirectoryArgs(): List<String> {
@@ -1159,7 +1164,7 @@ PR 6 — порты ядра в рабочем графе:
   }
 
   fun makeUnknownCommandArgs(): List<String> {
-      return listOf("nope")
+      return listOf(element = "nope")
   }
 
   fun makeChildStartArgs(): List<String> {
@@ -1294,6 +1299,7 @@ PR 6 — порты ядра в рабочем графе:
 
   import com.github.ajalt.clikt.core.Context
   import com.github.ajalt.clikt.core.CoreCliktCommand
+  import com.github.ajalt.clikt.core.obj
   import com.github.ajalt.clikt.core.subcommands
   import com.github.ajalt.clikt.parameters.options.check
   import com.github.ajalt.clikt.parameters.options.convert
@@ -1427,7 +1433,7 @@ PR 6 — порты ядра в рабочем графе:
     start    <N> <slug> [--long | --from long/<M>-…] [--worktree] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>
     update   — поставить последнюю версию task из GitHub Packages"""
   ```
-  Отступы строк константы — от первой колонки файла (без отступа блока плана). Строки справки длиннее 120 символов — вывод Clikt, их не перенести: если detekt роняет `MaxLineLength`/`MaximumLineLength` на константе — `@Suppress` на самой `const val` с комментарием «Справка Clikt не переносит строки — константа повторяет её дословно» (KT-DOC-7: согласовано этим планом). Раскладку колонок задаёт Clikt (`PlaintextHelpFormatter`): если тест упал только на пробелах или на виде `-C=<папка>`, а набор и тексты команд совпали — поправить константу по фактическому выводу, код не менять.
+  Отступы строк константы — от первой колонки файла (без отступа блока плана). Строки справки длиннее 120 символов — внутри raw-строки: `MaxLineLength` их не считает (`excludeRawStrings`, по умолчанию). Если detekt всё же упал по длине строки на константе — ⚠️ ошибка в плане, `@Suppress` не ставить. Раскладку колонок задаёт Clikt (`PlaintextHelpFormatter`): если тест упал только на пробелах или на виде `-C=<папка>`, а набор и тексты команд совпали — поправить константу по фактическому выводу, код не менять.
   `TaskComponentSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.graph
