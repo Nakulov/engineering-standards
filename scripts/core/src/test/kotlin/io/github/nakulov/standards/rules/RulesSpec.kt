@@ -69,4 +69,44 @@ class RulesSpec : BehaviorSpec({
             Rules.findEpicRefusal(task, hint = "план — на подзадачу")
         }
     }
+
+    withGivens(
+        nameFn = { case -> "ветка расходится с origin: ${case.arg2.isDiverged}" },
+        case(
+            arg1 = Decision.Refused(
+                text = "локальная task/163-core-library расходится с origin/task/163-core-library — сведите вручную",
+            ),
+            arg2 = makeDivergedBranch(),
+        ),
+        case(arg1 = null, arg2 = makeSyncedBranch()),
+    ) { expected, branch ->
+        shouldReturnTest(expected) {
+            Rules.findDivergedRefusal(branch)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "нет PR — PR ветки: ${case.arg2}" },
+        case(arg1 = Decision.Refused(text = "у ветки task/163-core-library нет PR — сначала task pr"), arg2 = null),
+        case(arg1 = null, arg2 = makeOpenPullRequest()),
+    ) { expected, pullRequest ->
+        shouldReturnTest(expected) {
+            Rules.findMissingPullRequestRefusal(
+                BRANCH,
+                pullRequest,
+                hint = "сначала task pr",
+            )
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "уже слит — PR ветки: ${case.arg2}" },
+        case(arg1 = Decision.Refused(text = "PR #200 уже слит — task done"), arg2 = makeMergedPullRequest()),
+        case(arg1 = null, arg2 = makeOpenPullRequest()),
+        case(arg1 = null, arg2 = null),
+    ) { expected, pullRequest ->
+        shouldReturnTest(expected) {
+            Rules.findMergedPullRequestRefusal(pullRequest)
+        }
+    }
 })

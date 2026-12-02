@@ -1,11 +1,14 @@
 package io.github.nakulov.standards.rules
 
+import io.github.nakulov.standards.fact.BranchFacts
+import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 import io.github.nakulov.standards.lifecycle.Status
 
 const val BRANCH = "task/163-core-library"
 const val ROOT = "/repo"
+const val DEV = "dev"
 const val FIRST_REFUSAL = "первый"
 private const val CHANGED_FILE = "README.md"
 
@@ -35,6 +38,42 @@ fun makeClosedTask(): TaskFacts {
 
 fun makeEpic(): TaskFacts {
     return makeTask(isOpen = true, isEpic = true)
+}
+
+fun makeDivergedBranch(): BranchFacts {
+    return makeBranch(isDiverged = true)
+}
+
+fun makeSyncedBranch(): BranchFacts {
+    return makeBranch(isDiverged = false)
+}
+
+fun makeOpenPullRequest(): PullRequestFacts {
+    return makePullRequest(isMerged = false)
+}
+
+fun makeMergedPullRequest(): PullRequestFacts {
+    return makePullRequest(isMerged = true)
+}
+
+private fun makeBranch(isDiverged: Boolean): BranchFacts {
+    return BranchFacts(
+        name = BRANCH,
+        hasLocal = true,
+        hasRemote = true,
+        isMerged = false,
+        isDiverged = isDiverged,
+        base = DEV,
+        openedAt = ROOT,
+    )
+}
+
+private fun makePullRequest(isMerged: Boolean): PullRequestFacts {
+    return PullRequestFacts(
+        number = 200,
+        isMerged = isMerged,
+        isClosingIssue = true,
+    )
 }
 
 private fun makeTask(isOpen: Boolean, isEpic: Boolean): TaskFacts {

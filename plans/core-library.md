@@ -127,7 +127,7 @@
 - PR 2: общие правила отказов над кусками фактов
   - [x] Задача 4: Рабочая папка и порядок правил
   - [x] Задача 5: Правила задачи
-  - [ ] Задача 6: Правила ветки и PR
+  - [x] Задача 6: Правила ветки и PR
   - [ ] Задача 7: Порт сбора фактов
   - [ ] Приёмка
 - PR 3: правило «не ветка задачи» в ядре
@@ -867,7 +867,7 @@ data class TaskFacts(
 - Изменить: `main/rules/Rules.kt` — `findDivergedRefusal`, `findMissingPullRequestRefusal`, `findMergedPullRequestRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — случаи ветки и PR
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.BranchFacts`, `io.github.nakulov.standards.fact.PullRequestFacts`, константа под `ROOT`:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.BranchFacts`, `io.github.nakulov.standards.fact.PullRequestFacts`, константа под `ROOT`:
 ```kotlin
 const val DEV = "dev"
 ```
@@ -951,8 +951,8 @@ private fun makePullRequest(isMerged: Boolean): PullRequestFacts {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: BranchFacts`
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BranchFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: BranchFacts`
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BranchFacts.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -1005,9 +1005,9 @@ data class PullRequestFacts(
         return Decision.Refused(text = "PR #${pullRequest.number} уже слит — task done")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: Порт сбора фактов
 - Создать: `main/fact/FactSource.kt` — порт сбора кусков фактов

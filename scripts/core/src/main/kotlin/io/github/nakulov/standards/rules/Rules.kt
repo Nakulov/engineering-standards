@@ -1,6 +1,8 @@
 package io.github.nakulov.standards.rules
 
 import io.github.nakulov.standards.action.Decision
+import io.github.nakulov.standards.fact.BranchFacts
+import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 
@@ -33,5 +35,25 @@ object Rules {
     fun findEpicRefusal(task: TaskFacts, hint: String): Decision.Refused? {
         if (!task.isEpic) return null
         return Decision.Refused(text = "#${task.number} — эпик: $hint")
+    }
+
+    fun findDivergedRefusal(branch: BranchFacts): Decision.Refused? {
+        if (!branch.isDiverged) return null
+        return Decision.Refused(text = "локальная ${branch.name} расходится с origin/${branch.name} — сведите вручную")
+    }
+
+    /** [hint] — как открыть PR в этой команде, например «сначала task pr». */
+    fun findMissingPullRequestRefusal(
+        branch: String,
+        pullRequest: PullRequestFacts?,
+        hint: String,
+    ): Decision.Refused? {
+        if (pullRequest != null) return null
+        return Decision.Refused(text = "у ветки $branch нет PR — $hint")
+    }
+
+    fun findMergedPullRequestRefusal(pullRequest: PullRequestFacts?): Decision.Refused? {
+        if (pullRequest == null || !pullRequest.isMerged) return null
+        return Decision.Refused(text = "PR #${pullRequest.number} уже слит — task done")
     }
 }
