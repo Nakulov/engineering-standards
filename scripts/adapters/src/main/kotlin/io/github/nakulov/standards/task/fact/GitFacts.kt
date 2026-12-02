@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.fact
 
 import io.github.nakulov.standards.fact.BranchFacts
+import io.github.nakulov.standards.fact.GitFactSource
 import io.github.nakulov.standards.fact.Sync
 import io.github.nakulov.standards.fact.Workspace
 import io.github.nakulov.standards.task.git.GitBranchBase
@@ -9,23 +10,22 @@ import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
 import io.github.nakulov.standards.task.git.GitWorktrees
+import jakarta.inject.Inject
 
 private const val ORIGIN = "origin/"
 
-/**
- * Факты git для сборщика фактов: рабочая папка и ветка. Отдельно от фактов `gh` — у сборщика иначе девять
- * адаптеров в конструкторе.
- */
-class GitFacts(
+/** Факты git: рабочая папка и ветка. */
+class GitFacts
+@Inject constructor(
     private val repository: GitRepository,
     private val commits: GitCommits,
     private val worktrees: GitWorktrees,
     private val remote: GitRemote,
     private val branches: GitBranches,
     private val branchBase: GitBranchBase,
-) {
+) : GitFactSource {
 
-    fun getWorkspace(): Workspace {
+    override fun getWorkspace(): Workspace {
         val changes = commits.changedPaths()
         return Workspace(
             root = repository.root(),
@@ -39,8 +39,7 @@ class GitFacts(
         )
     }
 
-    /** `git fetch` — до чтения веток: положение считается по свежему origin. */
-    fun getBranch(name: String): BranchFacts {
+    override fun getBranch(name: String): BranchFacts {
         remote.fetch()
         val hasLocal = branches.hasLocalBranch(name)
         val hasRemote = branches.hasRemoteBranch(name)
