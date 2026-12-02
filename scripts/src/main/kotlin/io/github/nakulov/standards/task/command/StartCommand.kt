@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
@@ -52,11 +53,11 @@ class StartCommand(
                 null
             }
         }
-        if (item.status == Board.IN_PROGRESS) {
-            console.line(text = "#${branch.issue} уже ${Board.IN_PROGRESS}")
+        if (item.status == Status.IN_PROGRESS.title) {
+            console.line(text = "#${branch.issue} уже ${Status.IN_PROGRESS.title}")
         } else {
-            board.move(item = item, status = Board.IN_PROGRESS)
-            console.line(text = "#${branch.issue} → ${Board.IN_PROGRESS}")
+            board.move(item = item, status = Status.IN_PROGRESS.title)
+            console.line(text = "#${branch.issue} → ${Status.IN_PROGRESS.title}")
         }
         if (copy != null) {
             console.line(text = copy)
@@ -86,10 +87,11 @@ class StartCommand(
         info: IssueInfo,
         status: String,
     ) {
+        val startable = listOf(Status.GROOMED.title, Status.IN_PROGRESS.title)
         val reason = when {
             !info.open -> "закрыта"
             info.type == EPIC -> "— эпик: в работу берутся его подзадачи"
-            status != Board.GROOMED && status != Board.IN_PROGRESS -> "в статусе «$status» — сначала груминг"
+            status !in startable -> "в статусе «$status» — сначала груминг"
             info.openBlockers.isNotEmpty() -> "заблокирована: ${blockers(info = info)} открыты"
             else -> null
         }

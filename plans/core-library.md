@@ -21,7 +21,7 @@
   - спеки `:core` зелёные, порог покрытия `:core` — 100 (`./gradlew :core:check`);
   - таблица переходов воспроизводит поведение `task`: каждая строка — случай `TaskLifecycleSpec`;
   - общие проверки — по одному правилу: незакоммиченные, закрыта, эпик, расходится с origin, нет PR, уже слит, не ветка задачи;
-  - единственный перечень статусов — `Status`: `Board.STATUSES` и константы `Board` ссылаются на него;
+  - единственный перечень статусов — `Status`: `Board.STATUSES` ссылается на него; константы статусов `Board` убраны — вызовы берут `Status.<…>.title`;
   - `./gradlew build` зелёный.
 
 ## Контекст
@@ -48,7 +48,8 @@
 - Создать: `main/lifecycle/TransitionRow.kt` — строка таблицы: исходные статусы, условие, исход → `Decision`
 - Создать: `main/lifecycle/TaskLifecycle.kt` — таблица переходов; вход: `decideOn<Команда>(issue: Int, status: Status[, isLastPart: Boolean]): Decision`
 - Создать: `test/lifecycle/TaskLifecycleSpec.kt`, `TaskLifecycleSpecData.kt` — по случаю на строку таблицы
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:34-42` — константы и `STATUSES` из `Status`
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:34-42` — константы статусов убрать, `STATUSES` из `Status`
+- Изменить: вызовы `Board.BACKLOG`…`Board.DONE` → `Status.<…>.title` — 6 команд `scripts/src/main/kotlin/…/task/command/`, 3 спеки `scripts/src/test/kotlin/…/task/command/`, `BoardSpec` (задача 3)
 
 Факты и правила:
 - Создать: `main/fact/Workspace.kt` — рабочая папка
@@ -88,7 +89,7 @@
   - пакет фактов — `fact/`: куски нужны и правилам, и решениям команд; строка `:core` в `ARCHITECTURE.md` дополняется;
   - `Status.entries`, `Status.BACKLOG.title` — получатель `Status.<имя>`, цепочкой по KT-FMT-2 не считается.
 - Как вписывается в систему: ядро в `dev` до #164 не вызывается — кроме `Status` через `Board`; неудобный API всплывёт в #164 → «Решено в работе» #163.
-- Обратная совместимость: нужна для `Board` — константы остаются (`val` вместо `const val`), 8 файлов `:scripts` их не замечают; ядро новое.
+- Обратная совместимость: не нужна — константы статусов `Board` убраны, их 23 вызова в 10 файлах переходят на `Status.<…>.title` (задача 3); `Board.STATUSES` остаётся; ядро новое.
 - Запасной: решения всех команд в #163 — переходим, если в #164 окажется, что API ядра без решений команд не проверить.
 - Отклонено:
   - все типы `Action` в #163 — ≈ 50 файлов / 6 PR, типы по чтению старых `run` без запуска;
@@ -119,10 +120,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: решение статуса задачи по таблице переходов
-  - [ ] Задача 1: Действие и результат решения
-  - [ ] Задача 2: Статусы и таблица переходов
-  - [ ] Задача 3: `Board` берёт статусы из `Status`
-  - [ ] Приёмка
+  - [x] Задача 1: Действие и результат решения
+  - [x] Задача 2: Статусы и таблица переходов
+  - [x] Задача 3: `Board` берёт статусы из `Status`
+  - [x] Приёмка
 - PR 2: общие правила отказов над кусками фактов
   - [ ] Задача 4: Рабочая папка и порядок правил
   - [ ] Задача 5: Правила задачи
@@ -141,7 +142,7 @@
 - ручной критерий #163 «перечень статусов доски найден и записан в задачу спеки сверки» — закрыт при груминге комментарием в #166 (issuecomment-7312112662): перечня в стандарте нет, раздел «Доска» пишет #166; отметить в теле #163.
 
 ## PR 1: решение статуса задачи по таблице переходов
-**Объём:** `main/action/` — результат решения и действие; `main/lifecycle/` — статусы и таблица; `Board.kt` — статусы из `Status`; ≈ 10 файлов
+**Объём:** `main/action/` — результат решения и действие; `main/lifecycle/` — статусы и таблица; `Board.kt` и вызовы его констант — статусы из `Status`; ≈ 20 файлов
 
 ### Задача 1: Действие и результат решения
 - Создать: `main/lifecycle/Status.kt` — перечень статусов (нужен `MoveCard`)
@@ -149,7 +150,7 @@
 - Создать: `main/action/ActionExecutor.kt` — порт исполнителя
 - Создать: `test/action/ActionSpec.kt` — тексты и признак `MoveCard`
 
-- [ ] 1. Падающий тест: тексты и признак `MoveCard` — `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/ActionSpec.kt`
+- [x] 1. Падающий тест: тексты и признак `MoveCard` — `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/ActionSpec.kt`
 ```kotlin
 package io.github.nakulov.standards.action
 
@@ -174,8 +175,8 @@ class ActionSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — падает: `Unresolved reference: Action` (и `Status`)
-- [ ] 3. Минимальный код. `Status` нужен спеке — создаётся здесь, таблица — в задаче 2.
+- [x] 2. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — падает: `Unresolved reference: Action` (и `Status`)
+- [x] 3. Минимальный код. `Status` нужен спеке — создаётся здесь, таблица — в задаче 2.
 
 `scripts/core/src/main/kotlin/io/github/nakulov/standards/lifecycle/Status.kt`:
 ```kotlin
@@ -208,7 +209,6 @@ sealed interface Action {
 
     /** Удаляющее действие — режимы setup спрашивают подтверждение. */
     val isDestructive: Boolean
-        get() = false
 
     /** Что будет сделано — строка `--dry-run`. */
     fun describe(): String
@@ -220,6 +220,7 @@ sealed interface Action {
     data class MoveCard(
         val issue: Int,
         val status: Status,
+        override val isDestructive: Boolean = false,
     ) : Action {
 
         override fun describe(): String {
@@ -245,9 +246,9 @@ interface ActionExecutor {
     fun execute(actions: List<Action>, isDryRun: Boolean)
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: `Status` и `MoveCard` создаются спекой, у `ActionExecutor` строк нет)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: `Status` и `MoveCard` создаются спекой, у `ActionExecutor` строк нет)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Статусы и таблица переходов
 - Создать: `main/action/Decision.kt` — отказ или действия с заметками
@@ -255,7 +256,7 @@ interface ActionExecutor {
 - Создать: `main/lifecycle/TaskLifecycle.kt` — таблица переходов по командам
 - Создать: `test/lifecycle/TaskLifecycleSpec.kt`, `TaskLifecycleSpecData.kt` — случай на каждую строку таблицы
 
-- [ ] 1. Падающий тест: строки таблицы — `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpecData.kt`
+- [x] 1. Падающий тест: строки таблицы — `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpecData.kt`
 ```kotlin
 package io.github.nakulov.standards.lifecycle
 
@@ -293,16 +294,6 @@ class TaskLifecycleSpec : BehaviorSpec({
     ) { expected, status ->
         shouldReturnTest(expected) {
             TaskLifecycle.decideOnGroomed(TASK_NUMBER, status)
-        }
-    }
-
-    withGivens(
-        nameFn = { case -> "plan из ${case.arg2.title}" },
-        case(arg1 = makeMove(status = Status.GROOMED), arg2 = Status.BACKLOG),
-        case(arg1 = makeNote(text = "#163 уже в «Done»"), arg2 = Status.DONE),
-    ) { expected, status ->
-        shouldReturnTest(expected) {
-            TaskLifecycle.decideOnPlan(TASK_NUMBER, status)
         }
     }
 
@@ -371,8 +362,8 @@ class TaskLifecycleSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: `Unresolved reference: Decision` (и `TaskLifecycle`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: `Unresolved reference: Decision` (и `TaskLifecycle`)
+- [x] 3. Минимальный код.
 
 `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/Decision.kt`:
 ```kotlin
@@ -405,24 +396,20 @@ import io.github.nakulov.standards.action.Decision
 private const val ISSUE_TOKEN = "<N>"
 private const val STATUS_TOKEN = "<статус>"
 
+private fun fill(
+    template: String,
+    issue: Int,
+    status: Status,
+): String {
+    return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
+        .replace(oldValue = STATUS_TOKEN, newValue = status.title)
+}
+
 /**
  * Строка таблицы переходов: из статусов [from] при условии [isLastPart] (`null` — без условия) — исход. В текстах
  * `<N>` и `<статус>` заменяются номером и текущим статусом задачи.
  */
 internal sealed interface TransitionRow {
-
-    companion object {
-
-        // Не private: вызывают наследники — вложенные классы интерфейса; сам интерфейс internal.
-        fun fill(
-            template: String,
-            issue: Int,
-            status: Status,
-        ): String {
-            return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
-                .replace(oldValue = STATUS_TOKEN, newValue = status.title)
-        }
-    }
 
     val from: Set<Status>
     val isLastPart: Boolean?
@@ -492,7 +479,7 @@ private const val STILL_OPEN = "#<N> открыта — не последний 
 /**
  * Жизненный цикл задачи — таблица переходов статуса доски по командам `task`. Строка: исходные статусы, условие
  * «PR последний» и исход — перевести, оставить с сообщением или отказать. Машина проверяет переход, а не владеет
- * состоянием: статус — факт на входе. Таблица записана по `docs/commands/*.md`.
+ * состоянием: статус — факт на входе. Таблица записана по документам команд в `docs/commands/`.
  */
 object TaskLifecycle {
 
@@ -502,8 +489,6 @@ object TaskLifecycle {
         TransitionRow.Stay(from = anyStatus - Status.BACKLOG, note = ALREADY_IN),
     )
 
-    // plan переводит статус так же, как groomed (plan.md: «как task groomed»).
-    private val planRows = groomedRows
     private val startRows = listOf(
         TransitionRow.Move(from = setOf(Status.GROOMED), to = Status.IN_PROGRESS),
         TransitionRow.Stay(from = setOf(Status.IN_PROGRESS), note = ALREADY_IN_PROGRESS),
@@ -524,27 +509,18 @@ object TaskLifecycle {
 
     fun decideOnGroomed(issue: Int, status: Status): Decision {
         return decide(
-            groomedRows,
-            issue,
-            status,
-            isLastPart = null,
-        )
-    }
-
-    fun decideOnPlan(issue: Int, status: Status): Decision {
-        return decide(
-            planRows,
-            issue,
-            status,
+            rows = groomedRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
 
     fun decideOnStart(issue: Int, status: Status): Decision {
         return decide(
-            startRows,
-            issue,
-            status,
+            rows = startRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
@@ -556,18 +532,18 @@ object TaskLifecycle {
         isLastPart: Boolean,
     ): Decision {
         return decide(
-            pullRequestReadyRows,
-            issue,
-            status,
-            isLastPart,
+            rows = pullRequestReadyRows,
+            issue = issue,
+            status = status,
+            isLastPart = isLastPart,
         )
     }
 
     fun decideOnFinal(issue: Int, status: Status): Decision {
         return decide(
-            finalRows,
-            issue,
-            status,
+            rows = finalRows,
+            issue = issue,
+            status = status,
             isLastPart = null,
         )
     }
@@ -579,10 +555,10 @@ object TaskLifecycle {
         isLastPart: Boolean,
     ): Decision {
         return decide(
-            doneRows,
-            issue,
-            status,
-            isLastPart,
+            rows = doneRows,
+            issue = issue,
+            status = status,
+            isLastPart = isLastPart,
         )
     }
 
@@ -598,36 +574,42 @@ object TaskLifecycle {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: каждая строка таблицы и каждый тип `TransitionRow` — в случаях спеки)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: каждая строка таблицы и каждый тип `TransitionRow` — в случаях спеки)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: `Board` берёт статусы из `Status`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:34-42` — константы и `STATUSES` ссылаются на `Status`
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:34-42` — константы статусов убрать, `STATUSES` из `Status`
+- Изменить: вызовы констант статусов `Board` → `Status.<…>.title` (23 места, 10 файлов; `Board.STATUSES` не трогать):
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/StartCommand.kt:55,56,58,59,92` (в 92 — две константы)
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/NewCommand.kt:53,54,56`
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/DoneCommand.kt:117,118,120`
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/Grooming.kt:17,20,21`
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/FinalCommand.kt:48,49`
+  - `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PrCommand.kt:69,70`
+  - `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt:175,204`
+  - `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/GroomingSpec.kt:33`
+  - `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/GroomedCommandSpec.kt:43`
+  - `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/board/BoardSpec.kt:48`
 
-- [ ] 1. Тест: не применим — поведение `Board` не меняется; прежние `BoardSpec` и спеки `:scripts`, которые зовут `Board.GROOMED` и др., — проверка
-- [ ] 2. Не применим — новой проверки нет
-- [ ] 3. Код: в `Board.kt` заменить блок `companion object` и добавить импорт `io.github.nakulov.standards.lifecycle.Status`:
+- [x] 1. Тест: не применим — поведение не меняется, строки статусов те же; прежние `BoardSpec` и спеки `:scripts` — проверка
+- [x] 2. Не применим — новой проверки нет
+- [x] 3. Код. В `Board.kt` заменить блок `companion object` и добавить импорт `io.github.nakulov.standards.lifecycle.Status`:
 ```kotlin
     companion object {
 
-        // Статусы — из перечня ядра; константы остаются, пока на них ссылаются команды (#164, #165).
-        val BACKLOG = Status.BACKLOG.title
-        val GROOMED = Status.GROOMED.title
-        val IN_PROGRESS = Status.IN_PROGRESS.title
-        val IN_REVIEW = Status.IN_REVIEW.title
-        val DONE = Status.DONE.title
         val STATUSES = Status.entries.map { status -> status.title }
     }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL` (порог `:adapters` 99, `:scripts` 97)
-- [ ] 6. Коммит
+В каждом файле из списка «Изменить» — замена по месту: `Board.BACKLOG` → `Status.BACKLOG.title`, так же `GROOMED`, `IN_PROGRESS`, `IN_REVIEW`, `DONE`; в шаблонах строк — `${Status.BACKLOG.title}`. Импорт `io.github.nakulov.standards.lifecycle.Status` — в каждый файл; импорт `Board` убрать там, где `Board` больше не используется. После замены `grep -rnE 'Board\.(BACKLOG|GROOMED|IN_PROGRESS|IN_REVIEW|DONE)\b' scripts` — пусто.
+- [x] 4. Запустить `./gradlew :adapters:test :scripts:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check` — `BUILD SUCCESSFUL` (порог `:adapters` 99, `:scripts` 97)
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] PR даёт решение статуса по таблице: `TaskLifecycleSpec` — по случаю на строку таблицы «Технических деталей» (11 строк)
-- [ ] Крайние случаи: `done` из Done, `start` вне Groomed / In progress, `Part of` у `pr --ready` и `done`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] PR даёт решение статуса по таблице: `TaskLifecycleSpec` — по случаю на строку таблицы «Технических деталей» (11 строк)
+- [x] Крайние случаи: `done` из Done, `start` вне Groomed / In progress, `Part of` у `pr --ready` и `done`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: общие правила отказов над кусками фактов
 **Объём:** `main/fact/` — куски фактов и порт; `main/rules/` — правила; `ARCHITECTURE.md` — пакет `fact/`; `core/build.gradle.kts` — mockk в тестах; ≈ 10 файлов

@@ -5,6 +5,7 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.TaskError
@@ -40,7 +41,7 @@ class GroomedCommandSpec :
                         issues.info(number = 13)
                         issues.nodeId(number = 13)
                         board.item(issue = 13, nodeId = "I_issue13")
-                        board.move(item = makeBacklogItem(), status = Board.GROOMED)
+                        board.move(item = makeBacklogItem(), status = Status.GROOMED.title)
                         console.line(text = "#13 → Groomed")
                     }
                 }

@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.github.Issues
 
@@ -14,10 +15,10 @@ class Grooming(
     /** Строка для консоли: переход или текущий статус. */
     fun groom(number: Int): String {
         val item = board.item(issue = number, nodeId = issues.nodeId(number = number))
-        if (item.status != Board.BACKLOG) {
+        if (item.status != Status.BACKLOG.title) {
             return "#$number уже в «${item.status}»"
         }
-        board.move(item = item, status = Board.GROOMED)
-        return "#$number → ${Board.GROOMED}"
+        board.move(item = item, status = Status.GROOMED.title)
+        return "#$number → ${Status.GROOMED.title}"
     }
 }
