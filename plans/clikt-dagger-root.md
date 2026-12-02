@@ -144,7 +144,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 4: Clikt в сборке
   - [x] Задача 5: обёртки прежних команд
   - [x] Задача 6: корень `task` с `-C` и запуск
-  - [ ] Задача 7: корень в графе и тест справки
+  - [x] Задача 7: корень в графе и тест справки
   - [ ] Приёмка
 - PR 4: действия по областям
   - [ ] Задача 8: действия области GitHub в ядре
@@ -1407,7 +1407,7 @@ PR 6 — порты ядра в рабочем графе:
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — запуск через `TaskLauncher`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/TaskComponentSpec.kt`, `TaskComponentSpecData.kt`
 
-- [ ] 1. Падающий тест. `TaskComponentSpecData.kt` (рядом с `WorkspaceComponentSpecData.kt` того же пакета: `makeWorkDirectory`, `makeLaunch` — оттуда):
+- [x] 1. Падающий тест. `TaskComponentSpecData.kt` (рядом с `WorkspaceComponentSpecData.kt` того же пакета: `makeWorkDirectory`, `makeLaunch` — оттуда):
   ```kotlin
   package io.github.nakulov.standards.task.graph
 
@@ -1452,8 +1452,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*TaskComponentSpec*'` — падает: `Unresolved reference 'getTaskCommand'`.
-- [ ] 3. Минимальный код. `LegacyCliModule.kt` (строки — из `override val usage` прежних команд, `scripts/src/main/kotlin/…/command/*Command.kt`, `install/UpdateCommand.kt:22`):
+- [x] 2. Запустить `./gradlew :app:test --tests '*TaskComponentSpec*'` — падает: `Unresolved reference 'getTaskCommand'`.
+- [x] 3. Минимальный код. `LegacyCliModule.kt` (строки — из `override val usage` прежних команд, `scripts/src/main/kotlin/…/command/*Command.kt`, `install/UpdateCommand.kt:22`):
   ```kotlin
   package io.github.nakulov.standards.task.graph
 
@@ -1581,9 +1581,9 @@ PR 6 — порты ядра в рабочем графе:
       exitProcess(component.getLauncher().run(args.toList()))
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — модули корня, `Main.kt` и спека вместе.
+- [x] 4. Запустить `./gradlew :app:test` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — модули корня, `Main.kt` и спека вместе.
 
 ### Приёмка
 - [ ] Корень Clikt: `task --help` — справка со всеми командами; `task -C` — `Error: option -C requires a value`, код 2; `task -C /нет start` — код 2, одна строка
