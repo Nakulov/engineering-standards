@@ -75,6 +75,8 @@ dependencies {
     implementation(projects.adapters)
     // Прежний код до переноса по слоям: команды и setup, которые собирает граф Dagger.
     implementation(projects.scripts)
+    // Разбор аргументов: только clikt-core — без mordant и цветного вывода (#164, решение 2).
+    implementation(libs.clikt.core)
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
     testImplementation(libs.kotestkit)
