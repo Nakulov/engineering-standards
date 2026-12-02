@@ -125,11 +125,11 @@
   - [x] Задача 3: `Board` берёт статусы из `Status`
   - [x] Приёмка
 - PR 2: общие правила отказов над кусками фактов
-  - [ ] Задача 4: Рабочая папка и порядок правил
-  - [ ] Задача 5: Правила задачи
-  - [ ] Задача 6: Правила ветки и PR
-  - [ ] Задача 7: Порт сбора фактов
-  - [ ] Приёмка
+  - [x] Задача 4: Рабочая папка и порядок правил
+  - [x] Задача 5: Правила задачи
+  - [x] Задача 6: Правила ветки и PR
+  - [x] Задача 7: Порт сбора фактов
+  - [x] Приёмка
 - PR 3: правило «не ветка задачи» в ядре
   - [ ] Задача 8: `BranchName` переезжает в `:core`
   - [ ] Задача 9: Правило «не ветка задачи»
@@ -620,7 +620,7 @@ object TaskLifecycle {
 - Создать: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — порядок правил, незакоммиченные изменения
 - Изменить: `scripts/core/build.gradle.kts:8-9` — mockk в тестах `:core`: спека проверяет, что правила после отказа не вызываются
 
-- [ ] 1. Падающий тест. В `scripts/core/build.gradle.kts` в `dependencies` после `testImplementation(libs.kotestkit)` — строка (как в `scripts/build.gradle.kts:12`; тестовые зависимости в таблицу `ARCHITECTURE.md` не пишутся):
+- [x] 1. Падающий тест. В `scripts/core/build.gradle.kts` в `dependencies` после `testImplementation(libs.kotestkit)` — строка (как в `scripts/build.gradle.kts:12`; тестовые зависимости в таблицу `ARCHITECTURE.md` не пишутся):
 ```kotlin
     testImplementation(libs.mockk)
 ```
@@ -633,6 +633,7 @@ import io.github.nakulov.standards.fact.Workspace
 const val BRANCH = "task/163-core-library"
 const val ROOT = "/repo"
 const val FIRST_REFUSAL = "первый"
+private const val CHANGED_FILE = "README.md"
 
 fun makeCleanWorkspace(): Workspace {
     return makeWorkspace(
@@ -645,7 +646,7 @@ fun makeCleanWorkspace(): Workspace {
 fun makeDirtyWorkspace(): Workspace {
     return makeWorkspace(
         isClean = false,
-        changes = listOf("README.md"),
+        changes = listOf(CHANGED_FILE),
         currentBranch = BRANCH,
     )
 }
@@ -678,8 +679,8 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.action.Decision
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
-import io.kotest.core.spec.style.IsolationMode
 import io.mockk.confirmVerified
 import io.mockk.mockk
 
@@ -722,8 +723,8 @@ class RulesSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: Workspace` (и `Rules`)
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/Workspace.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: Workspace` (и `Rules`)
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/Workspace.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -770,16 +771,16 @@ object Rules {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: Правила задачи
 - Создать: `main/fact/TaskFacts.kt` — факты задачи
 - Изменить: `main/rules/Rules.kt` — `findClosedRefusal`, `findEpicRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — случаи закрытой задачи и эпика
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.TaskFacts`, `io.github.nakulov.standards.lifecycle.Status` и функции:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.TaskFacts`, `io.github.nakulov.standards.lifecycle.Status` и функции:
 ```kotlin
 fun makeOpenTask(): TaskFacts {
     return makeTask(isOpen = true, isEpic = false)
@@ -825,8 +826,8 @@ private fun makeTask(isOpen: Boolean, isEpic: Boolean): TaskFacts {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: TaskFacts`
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/TaskFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: TaskFacts`
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/TaskFacts.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -856,9 +857,9 @@ data class TaskFacts(
         return Decision.Refused(text = "#${task.number} — эпик: $hint")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Правила ветки и PR
 - Создать: `main/fact/BranchFacts.kt` — факты ветки
@@ -866,7 +867,7 @@ data class TaskFacts(
 - Изменить: `main/rules/Rules.kt` — `findDivergedRefusal`, `findMissingPullRequestRefusal`, `findMergedPullRequestRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — случаи ветки и PR
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.BranchFacts`, `io.github.nakulov.standards.fact.PullRequestFacts`, константа под `ROOT`:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — импорты `io.github.nakulov.standards.fact.BranchFacts`, `io.github.nakulov.standards.fact.PullRequestFacts`, константа под `ROOT`:
 ```kotlin
 const val DEV = "dev"
 ```
@@ -950,8 +951,8 @@ private fun makePullRequest(isMerged: Boolean): PullRequestFacts {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: BranchFacts`
-- [ ] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BranchFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: BranchFacts`
+- [x] 3. Минимальный код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BranchFacts.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -1004,17 +1005,17 @@ data class PullRequestFacts(
         return Decision.Refused(text = "PR #${pullRequest.number} уже слит — task done")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: Порт сбора фактов
 - Создать: `main/fact/FactSource.kt` — порт сбора кусков фактов
 - Изменить: `scripts/ARCHITECTURE.md:10` — пакет `fact/` в строке `:core`
 
-- [ ] 1. Тест: не применим — интерфейс без логики, реализация и её спеки — #186
-- [ ] 2. Не применим
-- [ ] 3. Код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt`:
+- [x] 1. Тест: не применим — интерфейс без логики, реализация и её спеки — #186
+- [x] 2. Не применим
+- [x] 3. Код. `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt`:
 ```kotlin
 package io.github.nakulov.standards.fact
 
@@ -1043,14 +1044,14 @@ interface FactSource {
 ```
 | `:core` | чистое ядро: решения команд, setup, правил, цикла задачи и действий, куски фактов — пакеты `task/`, `setup/`, `rules/`, `lifecycle/`, `action/`, `fact/` | — | — |
 ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] PR даёт общие правила: по одному правилу на незакоммиченные, закрыта, эпик, расходится с origin, нет PR, уже слит; тексты — как в командах (`Контекст`, копии проверок)
-- [ ] Крайние случаи: PR нет — правило «уже слит» молчит; первый отказ останавливает проверку следующих
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] PR даёт общие правила: по одному правилу на незакоммиченные, закрыта, эпик, расходится с origin, нет PR, уже слит; тексты — как в командах (`Контекст`, копии проверок)
+- [x] Крайние случаи: PR нет — правило «уже слит» молчит; первый отказ останавливает проверку следующих
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 3: правило «не ветка задачи» в ядре
 **Объём:** `BranchName` и его спека — из `:scripts` в `:core`; `Rules` — правило; ≈ 6 файлов

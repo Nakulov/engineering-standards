@@ -6,6 +6,7 @@ plugins {
 dependencies {
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
+    testImplementation(libs.mockk)
 }
 
 // Запрет внешнего мира вне адаптеров — поверх конфига стандарта.
