@@ -106,8 +106,8 @@
   - [x] Задача 3: сборщик фактов — `AdapterFactSource`
   - [x] Приёмка
 - PR 2: выполнение действий решения
-  - [ ] Задача 4: исполнитель — `AdapterActionExecutor` с `MoveCard`
-  - [ ] Приёмка
+  - [x] Задача 4: исполнитель — `AdapterActionExecutor` с `MoveCard`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручной проверки нет: реализации не вызываются до #164 — проверка вживую там, при подключении к командам.
@@ -772,7 +772,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt` — `MoveCard`, `--dry-run`, сбой, пустой список
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpecData.kt` — данные
 
-- [ ] 1. Падающий тест: `MoveCard` → `nodeId` → `item` → `move` → `report()`; `isDryRun` — только `describe()` каждого, адаптеры не вызываются; второе действие упало — `report()` первого напечатан, ошибка наружу тем же объектом; пустой список — ничего.
+- [x] 1. Падающий тест: `MoveCard` → `nodeId` → `item` → `move` → `report()`; `isDryRun` — только `describe()` каждого, адаптеры не вызываются; второе действие упало — `report()` первого напечатан, ошибка наружу тем же объектом; пустой список — ничего.
   `AdapterActionExecutorSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -927,8 +927,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference 'AdapterActionExecutor'`
-- [ ] 3. Минимальный код — `AdapterActionExecutor.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference 'AdapterActionExecutor'`
+- [x] 3. Минимальный код — `AdapterActionExecutor.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -972,15 +972,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 99)
-- [ ] 6. Коммит — тест и код вместе: «Исполнитель действий решения»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 99)
+- [x] 6. Коммит — тест и код вместе: «Исполнитель действий решения»
 
 ### Приёмка
-- [ ] Действия решения выполняются: `MoveCard` переводит карточку и печатает `report()` — проверено спекой
-- [ ] Крайние случаи: `--dry-run` без вызовов адаптеров, сбой второго действия, пустой список
-- [ ] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Действия решения выполняются: `MoveCard` переводит карточку и печатает `report()` — проверено спекой
+- [x] Крайние случаи: `--dry-run` без вызовов адаптеров, сбой второго действия, пустой список
+- [x] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - нет
