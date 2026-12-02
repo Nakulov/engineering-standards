@@ -137,7 +137,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 1: квалификатор папки и `@Inject` на адаптерах
   - [x] Приёмка
 - PR 2: прежние команды собирает Dagger
-  - [ ] Задача 2: рабочий граф прежних команд
+  - [x] Задача 2: рабочий граф прежних команд
   - [ ] Задача 3: `setup` и точка входа из графа
   - [ ] Приёмка
 - PR 3: корень `task` на Clikt
@@ -225,7 +225,7 @@ PR 6 — порты ядра в рабочем графе:
 - Изменить: `scripts/app/build.gradle.kts:73-80`, `:87-91`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt`
 
-- [ ] 1. Сборка — тестовые зависимости и JUnit Platform (`scripts/app/build.gradle.kts`, блок `dependencies` и после него):
+- [x] 1. Сборка — тестовые зависимости и JUnit Platform (`scripts/app/build.gradle.kts`, блок `dependencies` и после него):
   ```kotlin
   dependencies {
       implementation(projects.core)
@@ -305,8 +305,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: `Unresolved reference 'DaggerTaskComponent'`.
-- [ ] 3. Минимальный код (`scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/`).
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: `Unresolved reference 'DaggerTaskComponent'`.
+- [x] 3. Минимальный код (`scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/`).
   `TaskComponent.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.graph
@@ -690,9 +690,10 @@ PR 6 — порты ядра в рабочем графе:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный; `[Dagger/MissingBinding]` на `kspKotlin` — адаптер без `@Inject` или интерфейс без `@Binds`.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — граф, сборка и спека вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный; `[Dagger/MissingBinding]` на `kspKotlin` — адаптер без `@Inject` или интерфейс без `@Binds`.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+  Решено в работе: `LongParameterList` на `LegacyGitModule.provideGit` — в бейзлайне detekt `:app`, разбор позже.
+- [x] 6. Коммит — граф, сборка и спека вместе.
 
 ### Задача 3: `setup` и точка входа из графа
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt`
