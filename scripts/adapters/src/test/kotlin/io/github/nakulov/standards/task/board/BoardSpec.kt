@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.pause.Pause
@@ -45,7 +46,7 @@ class BoardSpec : BehaviorSpec({
     given(name = "смена статуса по имени") {
         every { gitHub.write(makeMoveArgs()) } returns ""
         `when` {
-            board.move(item = makeItem(), status = Board.IN_PROGRESS)
+            board.move(item = makeItem(), status = Status.IN_PROGRESS.title)
             then {
                 verifySequence { gitHub.write(makeMoveArgs()) }
             }

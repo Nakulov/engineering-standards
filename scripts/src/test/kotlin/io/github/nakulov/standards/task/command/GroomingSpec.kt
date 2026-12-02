@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.github.Issues
 import io.kotest.core.spec.IsolationMode
@@ -30,7 +31,7 @@ class GroomingSpec :
                 val line = grooming.groom(number = 13)
                 then {
                     line shouldBe "#13 → Groomed"
-                    verify { board.move(item = makeBacklogItem(), status = Board.GROOMED) }
+                    verify { board.move(item = makeBacklogItem(), status = Status.GROOMED.title) }
                 }
             }
         }

@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
@@ -45,8 +46,9 @@ class FinalCommand(
             usage = "task final $usage",
         )
         publisher.publish(draft = draft, console = console)
-        board.move(item = board.item(issue = issue, nodeId = issues.nodeId(number = issue)), status = Board.IN_REVIEW)
-        console.line(text = "#$issue → ${Board.IN_REVIEW}")
+        val item = board.item(issue = issue, nodeId = issues.nodeId(number = issue))
+        board.move(item = item, status = Status.IN_REVIEW.title)
+        console.line(text = "#$issue → ${Status.IN_REVIEW.title}")
     }
 
     /** Long-ветка задачи: текущая или, из ветки final, найденная по номеру задачи. */

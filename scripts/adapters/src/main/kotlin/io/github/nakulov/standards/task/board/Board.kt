@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.board
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.pause.Pause
@@ -33,12 +34,7 @@ class Board(
 
     companion object {
 
-        const val BACKLOG = "Backlog"
-        const val GROOMED = "Groomed"
-        const val IN_PROGRESS = "In progress"
-        const val IN_REVIEW = "In review"
-        const val DONE = "Done"
-        val STATUSES = listOf(BACKLOG, GROOMED, IN_PROGRESS, IN_REVIEW, DONE)
+        val STATUSES = Status.entries.map { status -> status.title }
     }
 
     /** Элемент задачи [issue] с глобальным id [nodeId]; задача должна быть ровно на одной доске. */

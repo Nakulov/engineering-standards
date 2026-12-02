@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
@@ -50,10 +51,10 @@ class NewCommand(
             databaseId = issues.databaseId(number = issue),
             nodeId = issues.nodeId(number = issue),
         )
-        if (item.status != Board.BACKLOG) {
-            board.move(item = item, status = Board.BACKLOG)
+        if (item.status != Status.BACKLOG.title) {
+            board.move(item = item, status = Status.BACKLOG.title)
         }
-        console.line(text = "#$issue → ${Board.BACKLOG}")
+        console.line(text = "#$issue → ${Status.BACKLOG.title}")
     }
 
     private fun readTemplate(type: String): String {
