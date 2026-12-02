@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
@@ -114,10 +115,10 @@ class DoneCommand(
             return
         }
         val item = board.item(issue = issue, nodeId = issues.nodeId(number = issue))
-        if (item.status != Board.DONE) {
-            board.move(item = item, status = Board.DONE)
+        if (item.status != Status.DONE.title) {
+            board.move(item = item, status = Status.DONE.title)
         }
-        console.line(text = "#$issue → ${Board.DONE}")
+        console.line(text = "#$issue → ${Status.DONE.title}")
     }
 
     /**

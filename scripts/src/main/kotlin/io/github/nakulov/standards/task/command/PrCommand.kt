@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.command
 
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
@@ -66,8 +67,8 @@ class PrCommand(
         console.line(text = "PR #${pullRequest.number} готов к ревью")
         if (pullRequests.link(head = name).startsWith(prefix = "Closes")) {
             val item = board.item(issue = issue, nodeId = issues.nodeId(number = issue))
-            board.move(item = item, status = Board.IN_REVIEW)
-            console.line(text = "#$issue → ${Board.IN_REVIEW}")
+            board.move(item = item, status = Status.IN_REVIEW.title)
+            console.line(text = "#$issue → ${Status.IN_REVIEW.title}")
         } else {
             console.line(text = "#$issue — PR не последний (Part of), статус остаётся")
         }

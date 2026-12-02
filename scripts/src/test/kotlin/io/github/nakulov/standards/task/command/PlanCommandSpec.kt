@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.command
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.TaskError
@@ -172,7 +173,7 @@ class PlanCommandSpec :
                 then {
                     verifyOrder {
                         issues.editBody(number = 53, body = merged)
-                        board.move(item = makeBacklogItem(), status = Board.GROOMED)
+                        board.move(item = makeBacklogItem(), status = Status.GROOMED.title)
                         console.line(text = "#53 → Groomed")
                     }
                 }
@@ -201,7 +202,7 @@ class PlanCommandSpec :
             every { git.hasLocalBranch(name = PLAN_BRANCH) } returns false
             every { board.item(issue = 53, nodeId = "I_issue53") } returns makeBacklogItem()
             every {
-                board.move(item = makeBacklogItem(), status = Board.GROOMED)
+                board.move(item = makeBacklogItem(), status = Status.GROOMED.title)
             } throws TaskError.Failure(message = "gh project: сбой")
             `when` {
                 val error = shouldThrow<TaskError.Failure> { command.run(args = makePlanArgs(), console = console) }
