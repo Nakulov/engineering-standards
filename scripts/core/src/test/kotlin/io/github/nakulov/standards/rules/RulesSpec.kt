@@ -109,4 +109,21 @@ class RulesSpec : BehaviorSpec({
             Rules.findMergedPullRequestRefusal(pullRequest)
         }
     }
+
+    withGivens(
+        nameFn = { case -> "текущая ветка: «${case.arg2.currentBranch}»" },
+        case(
+            arg1 = Decision.Refused(text = "dev — не ветка задачи: task pr запускается из task/<N>-…"),
+            arg2 = makeDevWorkspace(),
+        ),
+        case(
+            arg1 = Decision.Refused(text = "HEAD отсоединён — не ветка задачи: task pr запускается из task/<N>-…"),
+            arg2 = makeDetachedWorkspace(),
+        ),
+        case(arg1 = null, arg2 = makeCleanWorkspace()),
+    ) { expected, workspace ->
+        shouldReturnTest(expected) {
+            Rules.findNotTaskBranchRefusal(workspace, hint = PR_HINT)
+        }
+    }
 })

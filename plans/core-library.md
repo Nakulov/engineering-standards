@@ -131,9 +131,9 @@
   - [x] Задача 7: Порт сбора фактов
   - [x] Приёмка
 - PR 3: правило «не ветка задачи» в ядре
-  - [ ] Задача 8: `BranchName` переезжает в `:core`
-  - [ ] Задача 9: Правило «не ветка задачи»
-  - [ ] Приёмка
+  - [x] Задача 8: `BranchName` переезжает в `:core`
+  - [x] Задача 9: Правило «не ветка задачи»
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - комментарий в #164: типы `Action` — в PR перевода команды; текст «не ветка задачи» у `pr` — форма `done`, `pr.md` правится при переводе `pr`; таблица — `TaskLifecycle.decideOn…`, правила — `Rules.find…Refusal`;
@@ -290,7 +290,10 @@ class TaskLifecycleSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "groomed из ${case.arg2.title}" },
         case(arg1 = makeMove(status = Status.GROOMED), arg2 = Status.BACKLOG),
+        case(arg1 = makeNote(text = "#163 уже в «Groomed»"), arg2 = Status.GROOMED),
         case(arg1 = makeNote(text = "#163 уже в «In progress»"), arg2 = Status.IN_PROGRESS),
+        case(arg1 = makeNote(text = "#163 уже в «In review»"), arg2 = Status.IN_REVIEW),
+        case(arg1 = makeNote(text = "#163 уже в «Done»"), arg2 = Status.DONE),
     ) { expected, status ->
         shouldReturnTest(expected) {
             TaskLifecycle.decideOnGroomed(TASK_NUMBER, status)
@@ -301,7 +304,9 @@ class TaskLifecycleSpec : BehaviorSpec({
         nameFn = { case -> "start из ${case.arg2.title}" },
         case(arg1 = makeMove(status = Status.IN_PROGRESS), arg2 = Status.GROOMED),
         case(arg1 = makeNote(text = "#163 уже In progress"), arg2 = Status.IN_PROGRESS),
+        case(arg1 = makeRefusal(text = "#163 в статусе «Backlog» — сначала груминг"), arg2 = Status.BACKLOG),
         case(arg1 = makeRefusal(text = "#163 в статусе «In review» — сначала груминг"), arg2 = Status.IN_REVIEW),
+        case(arg1 = makeRefusal(text = "#163 в статусе «Done» — сначала груминг"), arg2 = Status.DONE),
     ) { expected, status ->
         shouldReturnTest(expected) {
             TaskLifecycle.decideOnStart(TASK_NUMBER, status)
@@ -313,6 +318,16 @@ class TaskLifecycleSpec : BehaviorSpec({
         case(
             arg1 = makeMove(status = Status.IN_REVIEW),
             arg2 = Status.IN_PROGRESS,
+            arg3 = true,
+        ),
+        case(
+            arg1 = makeMove(status = Status.IN_REVIEW),
+            arg2 = Status.BACKLOG,
+            arg3 = true,
+        ),
+        case(
+            arg1 = makeMove(status = Status.IN_REVIEW),
+            arg2 = Status.DONE,
             arg3 = true,
         ),
         case(
@@ -330,8 +345,15 @@ class TaskLifecycleSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(expected = makeMove(status = Status.IN_REVIEW), input = Status.IN_PROGRESS) { status ->
-        TaskLifecycle.decideOnFinal(TASK_NUMBER, status)
+    withGivens(
+        nameFn = { case -> "final из ${case.arg2.title}" },
+        case(arg1 = makeMove(status = Status.IN_REVIEW), arg2 = Status.BACKLOG),
+        case(arg1 = makeMove(status = Status.IN_REVIEW), arg2 = Status.IN_PROGRESS),
+        case(arg1 = makeMove(status = Status.IN_REVIEW), arg2 = Status.DONE),
+    ) { expected, status ->
+        shouldReturnTest(expected) {
+            TaskLifecycle.decideOnFinal(TASK_NUMBER, status)
+        }
     }
 
     withGivens(
@@ -342,6 +364,21 @@ class TaskLifecycleSpec : BehaviorSpec({
             arg3 = true,
         ),
         case(
+            arg1 = makeMove(status = Status.DONE),
+            arg2 = Status.BACKLOG,
+            arg3 = true,
+        ),
+        case(
+            arg1 = makeMove(status = Status.DONE),
+            arg2 = Status.GROOMED,
+            arg3 = true,
+        ),
+        case(
+            arg1 = makeMove(status = Status.DONE),
+            arg2 = Status.IN_PROGRESS,
+            arg3 = true,
+        ),
+        case(
             arg1 = makeNote(text = "#163 → Done"),
             arg2 = Status.DONE,
             arg3 = true,
@@ -349,6 +386,11 @@ class TaskLifecycleSpec : BehaviorSpec({
         case(
             arg1 = makeNote(text = "#163 открыта — не последний PR задачи, статус остаётся"),
             arg2 = Status.IN_REVIEW,
+            arg3 = false,
+        ),
+        case(
+            arg1 = makeNote(text = "#163 открыта — не последний PR задачи, статус остаётся"),
+            arg2 = Status.DONE,
             arg3 = false,
         ),
     ) { expected, status, isLastPart ->
@@ -495,16 +537,36 @@ object TaskLifecycle {
         TransitionRow.Refuse(from = setOf(Status.BACKLOG, Status.IN_REVIEW, Status.DONE), text = NOT_GROOMED),
     )
     private val pullRequestReadyRows = listOf(
-        TransitionRow.Move(from = anyStatus, to = Status.IN_REVIEW, isLastPart = true),
-        TransitionRow.Stay(from = anyStatus, note = NOT_LAST_PULL_REQUEST, isLastPart = false),
+        TransitionRow.Move(
+            from = anyStatus,
+            to = Status.IN_REVIEW,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = anyStatus,
+            note = NOT_LAST_PULL_REQUEST,
+            isLastPart = false,
+        ),
     )
     private val finalRows = listOf(
         TransitionRow.Move(from = anyStatus, to = Status.IN_REVIEW),
     )
     private val doneRows = listOf(
-        TransitionRow.Move(from = anyStatus - Status.DONE, to = Status.DONE, isLastPart = true),
-        TransitionRow.Stay(from = setOf(Status.DONE), note = ALREADY_DONE, isLastPart = true),
-        TransitionRow.Stay(from = anyStatus, note = STILL_OPEN, isLastPart = false),
+        TransitionRow.Move(
+            from = anyStatus - Status.DONE,
+            to = Status.DONE,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = setOf(Status.DONE),
+            note = ALREADY_DONE,
+            isLastPart = true,
+        ),
+        TransitionRow.Stay(
+            from = anyStatus,
+            note = STILL_OPEN,
+            isLastPart = false,
+        ),
     )
 
     fun decideOnGroomed(issue: Int, status: Status): Decision {
@@ -1060,23 +1122,28 @@ interface FactSource {
 - Переместить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/git/BranchName.kt` → `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/git/BranchName.kt`
 - Переместить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/git/BranchNameSpec.kt`, `BranchNameSpecData.kt` → `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/git/`
 
-- [ ] 1. Тест: перенос — прежняя `BranchNameSpec` без правок, теперь в `:core`. До переноса — замер `./gradlew :scripts:koverLog` (строка `application line coverage: N%`): N − доля строк `BranchName` < 97 — ⚠️ стоп до переноса, порог не снижается (KT-TEST-7), обсудить с пользователем
-- [ ] 2. Не применим — поведение не меняется
-- [ ] 3. Перенос, по команде на вызов:
+- Изменить: `scripts/detekt-baseline-test.xml` — удалить записи `FunctionOnlyReturningConstant:BranchNameSpecData.kt:*` и `NamedLiteralArgument:BranchNameSpec.kt:*`
+- Baseline в `:core` нет и не вводится: замечания detekt не подавляются, а исправляются в перенесённых файлах
+
+- [x] 1. Тест: перенос с правкой под detekt — `BranchNameSpec` в `:core`: литералы `shouldReturnTest` с именованным аргументом `expected` (KT-FUN-4). До переноса — замер `./gradlew :scripts:koverLog` (строка `application line coverage: N%`): N − доля строк `BranchName` < 97 — ⚠️ стоп до переноса, порог не снижается (KT-TEST-7), обсудить с пользователем
+- [x] 2. Не применим — поведение не меняется
+- [x] 3. Перенос, по команде на вызов:
   - `mkdir -p scripts/core/src/main/kotlin/io/github/nakulov/standards/task/git`
   - `mkdir -p scripts/core/src/test/kotlin/io/github/nakulov/standards/task/git`
   - `git mv scripts/src/main/kotlin/io/github/nakulov/standards/task/git/BranchName.kt scripts/core/src/main/kotlin/io/github/nakulov/standards/task/git/BranchName.kt`
   - `git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/git/BranchNameSpec.kt scripts/core/src/test/kotlin/io/github/nakulov/standards/task/git/BranchNameSpec.kt`
   - `git mv scripts/src/test/kotlin/io/github/nakulov/standards/task/git/BranchNameSpecData.kt scripts/core/src/test/kotlin/io/github/nakulov/standards/task/git/BranchNameSpecData.kt`
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BranchNameSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Порог `:scripts` (97) упал из-за ухода покрытого класса — ⚠️ стоп: порог не снижается (KT-TEST-7), обсудить с пользователем
-- [ ] 6. Коммит
+  - Правки под detekt `:core`: в `BranchNameSpec` — `shouldReturnTest(expected = "task/13-task-scripts")` и `shouldReturnTest(expected = "long/13-task-scripts")`; в `BranchNameSpecData` — `makeBadSlugMessage()` → `const val BAD_SLUG_MESSAGE`, `makeLongSlug()` → `const val LONG_SLUG` (вызовы в спеке заменить)
+  - Удалить из `scripts/detekt-baseline-test.xml` записи `FunctionOnlyReturningConstant:BranchNameSpecData.kt:*` и `NamedLiteralArgument:BranchNameSpec.kt:*`
+- [x] 4. Запустить `./gradlew :core:test --tests '*BranchNameSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Порог `:scripts` (97) упал из-за ухода покрытого класса — ⚠️ стоп: порог не снижается (KT-TEST-7), обсудить с пользователем
+- [x] 6. Коммит
 
 ### Задача 9: Правило «не ветка задачи»
 - Изменить: `main/rules/Rules.kt` — `findNotTaskBranchRefusal`
 - Изменить: `test/rules/RulesSpec.kt`, `RulesSpecData.kt` — ветка задачи, чужая ветка, отсоединённый HEAD
 
-- [ ] 1. Падающий тест. В `RulesSpecData.kt` — константа под `FIRST_REFUSAL`:
+- [x] 1. Падающий тест. В `RulesSpecData.kt` — константа под `FIRST_REFUSAL`:
 ```kotlin
 const val PR_HINT = "task pr запускается из task/<N>-…"
 ```
@@ -1117,8 +1184,8 @@ fun makeDetachedWorkspace(): Workspace {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotTaskBranchRefusal`
-- [ ] 3. Минимальный код. В `Rules.kt` — импорт `io.github.nakulov.standards.task.git.BranchName`, константа над `UNCOMMITTED`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotTaskBranchRefusal`
+- [x] 3. Минимальный код. В `Rules.kt` — импорт `io.github.nakulov.standards.task.git.BranchName`, константа над `UNCOMMITTED`:
 ```kotlin
 private const val DETACHED = "HEAD отсоединён"
 ```
@@ -1131,16 +1198,16 @@ private const val DETACHED = "HEAD отсоединён"
         return Decision.Refused(text = "$shown — не ветка задачи: $hint")
     }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] PR даёт правило «не ветка задачи» в форме `done`: ветка, чужая ветка, отсоединённый HEAD
-- [ ] Крайние случаи: пустое имя ветки — «HEAD отсоединён»
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `scripts/ARCHITECTURE.md` — пакет `fact/` (задача 7); других документов задача не меняет
+- [x] PR даёт правило «не ветка задачи» в форме `done`: ветка, чужая ветка, отсоединённый HEAD
+- [x] Крайние случаи: пустое имя ветки — «HEAD отсоединён»
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `scripts/ARCHITECTURE.md` — пакет `fact/` (задача 7); других документов задача не меняет
 
 ## Открыто
 - нет

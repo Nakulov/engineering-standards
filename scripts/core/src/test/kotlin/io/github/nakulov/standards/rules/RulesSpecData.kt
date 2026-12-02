@@ -10,6 +10,7 @@ const val BRANCH = "task/163-core-library"
 const val ROOT = "/repo"
 const val DEV = "dev"
 const val FIRST_REFUSAL = "первый"
+const val PR_HINT = "task pr запускается из task/<N>-…"
 private const val CHANGED_FILE = "README.md"
 
 fun makeCleanWorkspace(): Workspace {
@@ -25,6 +26,22 @@ fun makeDirtyWorkspace(): Workspace {
         isClean = false,
         changes = listOf(CHANGED_FILE),
         currentBranch = BRANCH,
+    )
+}
+
+fun makeDevWorkspace(): Workspace {
+    return makeWorkspace(
+        isClean = true,
+        changes = emptyList(),
+        currentBranch = DEV,
+    )
+}
+
+fun makeDetachedWorkspace(): Workspace {
+    return makeWorkspace(
+        isClean = true,
+        changes = emptyList(),
+        currentBranch = "",
     )
 }
 
