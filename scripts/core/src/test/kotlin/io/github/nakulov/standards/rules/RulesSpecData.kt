@@ -2,6 +2,7 @@ package io.github.nakulov.standards.rules
 
 import io.github.nakulov.standards.fact.BranchFacts
 import io.github.nakulov.standards.fact.PullRequestFacts
+import io.github.nakulov.standards.fact.Sync
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 import io.github.nakulov.standards.lifecycle.Status
@@ -57,14 +58,6 @@ fun makeEpic(): TaskFacts {
     return makeTask(isOpen = true, isEpic = true)
 }
 
-fun makeDivergedBranch(): BranchFacts {
-    return makeBranch(isDiverged = true)
-}
-
-fun makeSyncedBranch(): BranchFacts {
-    return makeBranch(isDiverged = false)
-}
-
 fun makeOpenPullRequest(): PullRequestFacts {
     return makePullRequest(isMerged = false)
 }
@@ -73,15 +66,23 @@ fun makeMergedPullRequest(): PullRequestFacts {
     return makePullRequest(isMerged = true)
 }
 
-private fun makeBranch(isDiverged: Boolean): BranchFacts {
+fun makeBranch(sync: Sync): BranchFacts {
     return BranchFacts(
         name = BRANCH,
         hasLocal = true,
         hasRemote = true,
-        isMerged = false,
-        isDiverged = isDiverged,
+        sync = sync,
         base = DEV,
         openedAt = ROOT,
+    )
+}
+
+fun makeRemoteOnlyBranch(): BranchFacts {
+    return BranchFacts(
+        name = BRANCH,
+        hasLocal = false,
+        hasRemote = true,
+        base = DEV,
     )
 }
 

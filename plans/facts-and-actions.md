@@ -101,10 +101,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: факты для решений команд
-  - [ ] Задача 1: положение ветки `Sync` в `:core`
-  - [ ] Задача 2: факты git — `GitFacts`
-  - [ ] Задача 3: сборщик фактов — `AdapterFactSource`
-  - [ ] Приёмка
+  - [x] Задача 1: положение ветки `Sync` в `:core`
+  - [x] Задача 2: факты git — `GitFacts`
+  - [x] Задача 3: сборщик фактов — `AdapterFactSource`
+  - [x] Приёмка
 - PR 2: выполнение действий решения
   - [ ] Задача 4: исполнитель — `AdapterActionExecutor` с `MoveCard`
   - [ ] Приёмка
@@ -121,7 +121,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/rules/Rules.kt:43` — отказ по `DIVERGED`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/rules/RulesSpec.kt:73`, `RulesSpecData.kt:60-86` — случаи по `Sync` и `null`
 
-- [ ] 1. Падающий тест: отказ только при `DIVERGED`; `SAME`, `AHEAD`, `BEHIND` и `null` — не отказ.
+- [x] 1. Падающий тест: отказ только при `DIVERGED`; `SAME`, `AHEAD`, `BEHIND` и `null` — не отказ.
   `RulesSpecData.kt` — добавить импорт `io.github.nakulov.standards.fact.Sync` (по алфавиту, после `PullRequestFacts`), заменить `makeDivergedBranch`, `makeSyncedBranch` и приватный `makeBranch(isDiverged)` (строки 60–66 и 76–86) на:
   ```kotlin
   fun makeBranch(sync: Sync): BranchFacts {
@@ -164,8 +164,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference 'Sync'`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference 'Sync'`
+- [x] 3. Минимальный код.
   `Sync.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -203,16 +203,16 @@
   ```kotlin
           if (branch.sync != Sync.DIVERGED) return null
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
-- [ ] 6. Коммит — тест и код вместе: «Положение ветки относительно origin — перечисление Sync»
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
+- [x] 6. Коммит — тест и код вместе: «Положение ветки относительно origin — перечисление Sync»
 
 ### Задача 2: факты git — `GitFacts`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt` — `Workspace` и `BranchFacts` из адаптеров git
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt` — поля, `Sync`, порядок вызовов
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpecData.kt` — данные
 
-- [ ] 1. Падающий тест: поля `Workspace` из своих адаптеров, чистая и грязная папка; `Sync` — четыре значения по двум `isAncestor`; без локальной или без удалённой — `sync = null` без вызова `isAncestor` (мок без заглушки упадёт на вызове); `fetch` — первым.
+- [x] 1. Падающий тест: поля `Workspace` из своих адаптеров, чистая и грязная папка; `Sync` — четыре значения по двум `isAncestor`; без локальной или без удалённой — `sync = null` без вызова `isAncestor` (мок без заглушки упадёт на вызове); `fetch` — первым.
   `GitFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -400,8 +400,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference 'GitFacts'`
-- [ ] 3. Минимальный код — `GitFacts.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference 'GitFacts'`
+- [x] 3. Минимальный код — `GitFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -473,16 +473,16 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты git для сборщика фактов»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты git для сборщика фактов»
 
 ### Задача 3: сборщик фактов — `AdapterFactSource`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — реализация `FactSource`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — задача, статус, PR, ошибки насквозь
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpecData.kt` — данные; `BRANCH`, `makeCleanWorkspace`, `makeBranch` — из `GitFactsSpecData.kt` (тот же пакет)
 
-- [ ] 1. Падающий тест: рабочая папка и ветка — из `GitFacts`; задача — поля из `Issues.info`, `isEpic` по `type:epic`, статус по `title`; статус не по стандарту или пустой → `Failure` с текстом; `Refusal` из `Board.item` и `Failure` из `gh` — насквозь; PR нет → `null`; `isClosingIssue` по `Closes` / `Part of`.
+- [x] 1. Падающий тест: рабочая папка и ветка — из `GitFacts`; задача — поля из `Issues.info`, `isEpic` по `type:epic`, статус по `title`; статус не по стандарту или пустой → `Failure` с текстом; `Refusal` из `Board.item` и `Failure` из `gh` — насквозь; PR нет → `null`; `isClosingIssue` по `Closes` / `Part of`.
   `AdapterFactSourceSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -684,8 +684,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'AdapterFactSource'`
-- [ ] 3. Минимальный код — `AdapterFactSource.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'AdapterFactSource'`
+- [x] 3. Минимальный код — `AdapterFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -755,14 +755,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 99)
-- [ ] 6. Коммит — тест и код вместе: «Сборщик фактов для решений команд»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 99)
+- [x] 6. Коммит — тест и код вместе: «Сборщик фактов для решений команд»
 
 ### Приёмка
-- [ ] Факты для решений собираются: `FactSource` реализован, `Sync` в `:core` — проверено спеками `RulesSpec`, `GitFactsSpec`, `AdapterFactSourceSpec`
-- [ ] Крайние случаи: нет локальной / удалённой копии, статус пустой и не по стандарту, задачи нет на доске, `gh` упал, PR нет
-- [ ] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] Факты для решений собираются: `FactSource` реализован, `Sync` в `:core` — проверено спеками `RulesSpec`, `GitFactsSpec`, `AdapterFactSourceSpec`
+- [x] Крайние случаи: нет локальной / удалённой копии, статус пустой и не по стандарту, задачи нет на доске, `gh` упал, PR нет
+- [x] Полный набор тестов зелёный: `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
 
 ## PR 2: выполнение действий решения
 **Объём:** `:adapters` — `AdapterActionExecutor.kt`, `AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`; ≈ 3 файла
