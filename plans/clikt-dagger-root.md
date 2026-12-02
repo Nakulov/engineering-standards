@@ -159,7 +159,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 10: порт фактов по областям
   - [x] Приёмка
 - PR 6: порты ядра в рабочем графе
-  - [ ] Задача 11: порты ядра в рабочем графе
+  - [x] Задача 11: порты ядра в рабочем графе
   - [ ] Задача 12: оболочка решения `runDecision`
   - [ ] Задача 13: порог покрытия `:app`
   - [ ] Приёмка
@@ -2611,7 +2611,7 @@ PR 6 — порты ядра в рабочем графе:
 - Изменить: `.../task/graph/WorkspaceComponent.kt`
 - Изменить: `scripts/app/src/test/.../task/graph/WorkspaceComponentSpec.kt`
 
-- [ ] 1. Падающий тест — в `WorkspaceComponentSpec.kt` после `shouldReturnTest` набора:
+- [x] 1. Падающий тест — в `WorkspaceComponentSpec.kt` после `shouldReturnTest` набора:
   ```kotlin
       shouldReturnTest(expected = AdapterFactSource::class) {
           workspace.getFactSource()::class
@@ -2622,8 +2622,8 @@ PR 6 — порты ядра в рабочем графе:
       }
   ```
   импорты `io.github.nakulov.standards.task.action.AdapterActionExecutor`, `io.github.nakulov.standards.task.fact.AdapterFactSource`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: `Unresolved reference 'getFactSource'`.
-- [ ] 3. Код. `PortModule.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: `Unresolved reference 'getFactSource'`.
+- [x] 3. Код. `PortModule.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.graph
 
@@ -2651,9 +2651,9 @@ PR 6 — порты ядра в рабочем графе:
 
       fun getActionExecutor(): ActionExecutor
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — модуль портов, компонент и спека вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — модуль портов, компонент и спека вместе.
 
 ### Задача 12: оболочка решения `runDecision`
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/RunDecision.kt`

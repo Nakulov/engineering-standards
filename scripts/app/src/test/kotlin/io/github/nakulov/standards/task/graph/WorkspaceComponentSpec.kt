@@ -1,6 +1,8 @@
 package io.github.nakulov.standards.task.graph
 
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.standards.task.action.AdapterActionExecutor
+import io.github.nakulov.standards.task.fact.AdapterFactSource
 import io.kotest.core.spec.style.BehaviorSpec
 
 class WorkspaceComponentSpec : BehaviorSpec({
@@ -13,5 +15,13 @@ class WorkspaceComponentSpec : BehaviorSpec({
     shouldReturnTest(expected = makeLegacyCommandNames()) {
         workspace.getCommands()
             .keys
+    }
+
+    shouldReturnTest(expected = AdapterFactSource::class) {
+        workspace.getFactSource()::class
+    }
+
+    shouldReturnTest(expected = AdapterActionExecutor::class) {
+        workspace.getActionExecutor()::class
     }
 })
