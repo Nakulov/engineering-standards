@@ -169,7 +169,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 12: оболочка решения `runDecision`
   - [x] Задача 13: порог покрытия `:app`
   - [x] ➕ Задача 13а: правки по ревью
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка установленного `task` после каждого слияния: `task --help`, `task -C <папка> start …`, `task setup --check`.
@@ -3060,10 +3060,10 @@ PR 6 — порты ядра в рабочем графе:
 ### Приёмка
 - [x] `FactSource` и `ActionExecutor` из рабочего графа — `WorkspaceComponentSpec` зелёный
 - [x] `runDecision`: отказ — код 1 и строка; действия — после заметок
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам (тест справки; код 2 и одна строка; ручная проверка `task`; порог `:app`)
-- [ ] Правки по ревью: справка подкоманды — `TaskCommandSpec`; `LEGACY_USAGES` совпадает с `Command.usage` — `WorkspaceComponentSpec`; бейзлайна detekt у `:app` нет
-- [ ] Документация: `scripts/ARCHITECTURE.md` — Clikt в таблице (PR 3), порог `:app`, `jakarta.inject` у `:scripts` (13а)
+- [x] Правки по ревью: справка подкоманды — `TaskCommandSpec`; `LEGACY_USAGES` совпадает с `Command.usage` — `WorkspaceComponentSpec`; бейзлайна detekt у `:app` нет
+- [x] Документация: `scripts/ARCHITECTURE.md` — Clikt в таблице (PR 3), порог `:app`, `jakarta.inject` у `:scripts` (13а)
 
 ## Открыто
 - нет
