@@ -119,7 +119,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: решение статуса задачи по таблице переходов
-  - [ ] Задача 1: Действие и результат решения
+  - [x] Задача 1: Действие и результат решения
   - [ ] Задача 2: Статусы и таблица переходов
   - [ ] Задача 3: `Board` берёт статусы из `Status`
   - [ ] Приёмка
@@ -149,7 +149,7 @@
 - Создать: `main/action/ActionExecutor.kt` — порт исполнителя
 - Создать: `test/action/ActionSpec.kt` — тексты и признак `MoveCard`
 
-- [ ] 1. Падающий тест: тексты и признак `MoveCard` — `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/ActionSpec.kt`
+- [x] 1. Падающий тест: тексты и признак `MoveCard` — `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/ActionSpec.kt`
 ```kotlin
 package io.github.nakulov.standards.action
 
@@ -174,8 +174,8 @@ class ActionSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — падает: `Unresolved reference: Action` (и `Status`)
-- [ ] 3. Минимальный код. `Status` нужен спеке — создаётся здесь, таблица — в задаче 2.
+- [x] 2. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — падает: `Unresolved reference: Action` (и `Status`)
+- [x] 3. Минимальный код. `Status` нужен спеке — создаётся здесь, таблица — в задаче 2.
 
 `scripts/core/src/main/kotlin/io/github/nakulov/standards/lifecycle/Status.kt`:
 ```kotlin
@@ -208,7 +208,6 @@ sealed interface Action {
 
     /** Удаляющее действие — режимы setup спрашивают подтверждение. */
     val isDestructive: Boolean
-        get() = false
 
     /** Что будет сделано — строка `--dry-run`. */
     fun describe(): String
@@ -220,6 +219,7 @@ sealed interface Action {
     data class MoveCard(
         val issue: Int,
         val status: Status,
+        override val isDestructive: Boolean = false,
     ) : Action {
 
         override fun describe(): String {
@@ -245,9 +245,9 @@ interface ActionExecutor {
     fun execute(actions: List<Action>, isDryRun: Boolean)
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: `Status` и `MoveCard` создаются спекой, у `ActionExecutor` строк нет)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100: `Status` и `MoveCard` создаются спекой, у `ActionExecutor` строк нет)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Статусы и таблица переходов
 - Создать: `main/action/Decision.kt` — отказ или действия с заметками
