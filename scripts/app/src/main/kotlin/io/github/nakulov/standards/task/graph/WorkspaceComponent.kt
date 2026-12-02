@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.graph
 
 import dagger.Subcomponent
+import io.github.nakulov.standards.setup.Setup
 import io.github.nakulov.standards.task.cli.Command
 
 /**
@@ -14,9 +15,12 @@ import io.github.nakulov.standards.task.cli.Command
         LegacyGitModule::class,
         FlowCommandModule::class,
         ToolCommandModule::class,
+        SetupModule::class,
     ],
 )
 interface WorkspaceComponent {
 
     fun getCommands(): Map<String, Command>
+
+    fun getSetup(): Setup
 }

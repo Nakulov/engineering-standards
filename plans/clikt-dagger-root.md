@@ -138,7 +138,7 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Приёмка
 - PR 2: прежние команды собирает Dagger
   - [x] Задача 2: рабочий граф прежних команд
-  - [ ] Задача 3: `setup` и точка входа из графа
+  - [x] Задача 3: `setup` и точка входа из графа
   - [ ] Приёмка
 - PR 3: корень `task` на Clikt
   - [ ] Задача 4: Clikt в сборке
@@ -700,9 +700,9 @@ PR 6 — порты ядра в рабочем графе:
 - Изменить: `.../task/graph/WorkspaceComponent.kt` — `getSetup()`, модуль `SetupModule`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt` — граф вместо `makeCommands`, `runSetup`, `makeSteps`, `makeGit`
 
-- [ ] 1. Тест: не применим — шаги `setup` читают шаблоны плагина с диска при создании (`Labels.parse`, `BoardSetup.parse`), подготовка их в тесте — логика (KT-TEST-6); граф проверяет `kspKotlin`, поведение — ручная проверка `task setup --check` в приёмке. Непокрытые строки `SetupModule` учитывает замер порога (задача 13).
-- [ ] 2. Запуск до кода: не применим — теста нет (шаг 1).
-- [ ] 3. Код. `SetupModule.kt` — перенос `runSetup`/`makeSteps`/`readTemplate` из `Main.kt:115-200`:
+- [x] 1. Тест: не применим — шаги `setup` читают шаблоны плагина с диска при создании (`Labels.parse`, `BoardSetup.parse`), подготовка их в тесте — логика (KT-TEST-6); граф проверяет `kspKotlin`, поведение — ручная проверка `task setup --check` в приёмке. Непокрытые строки `SetupModule` учитывает замер порога (задача 13).
+- [x] 2. Запуск до кода: не применим — теста нет (шаг 1).
+- [x] 3. Код. `SetupModule.kt` — перенос `runSetup`/`makeSteps`/`readTemplate` из `Main.kt:115-200`:
   ```kotlin
   package io.github.nakulov.standards.task.graph
 
@@ -847,9 +847,9 @@ PR 6 — порты ядра в рабочем графе:
   }
   ```
   `readLaunch()` (`Main.kt:95-113`) — без изменений, ниже `main`.
-- [ ] 4. Запустить `./gradlew :app:test` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — модуль `setup` и точка входа вместе.
+- [x] 4. Запустить `./gradlew :app:test` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — модуль `setup` и точка входа вместе.
 
 ### Приёмка
 - [ ] `./gradlew build` — зелёный
