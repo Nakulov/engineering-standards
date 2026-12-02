@@ -143,7 +143,7 @@ PR 6 — порты ядра в рабочем графе:
 - PR 3: корень `task` на Clikt
   - [x] Задача 4: Clikt в сборке
   - [x] Задача 5: обёртки прежних команд
-  - [ ] Задача 6: корень `task` с `-C` и запуск
+  - [x] Задача 6: корень `task` с `-C` и запуск
   - [ ] Задача 7: корень в графе и тест справки
   - [ ] Приёмка
 - PR 4: действия по областям
@@ -1109,7 +1109,7 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/TaskCommand.kt`, `TaskLauncher.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskLauncherSpec.kt`, `TaskLauncherSpecData.kt`
 
-- [ ] 1. Падающий тест. `TaskLauncherSpecData.kt`:
+- [x] 1. Падающий тест. `TaskLauncherSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1292,8 +1292,8 @@ PR 6 — порты ядра в рабочем графе:
   ```
   `ROOT_HELP` — как `TASK_HELP` в задаче 7: отступы от первой колонки файла; расхождение только в раскладке Clikt — поправить константу по фактическому выводу. `task` без аргументов: Clikt бросает `PrintHelpMessage(error = true)` со `statusCode` 0 (`CommandLineParser.kt:165`, `exceptions.kt:46`) — код 0, как у прежнего `Task.kt:28`.
   Подготовка папки `child` — единственная файловая операция теста: `-C` проверяет папку на диске (KT-TEST-6, зависимость от файлов; принято планом).
-- [ ] 2. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*'` — падает: `Unresolved reference 'TaskCommand'`.
-- [ ] 3. Минимальный код. `TaskCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*'` — падает: `Unresolved reference 'TaskCommand'`. (красный прогон не наблюдался: файлы тестов и кода записаны до запуска)
+- [x] 3. Минимальный код. `TaskCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1397,9 +1397,9 @@ PR 6 — порты ядра в рабочем графе:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `ReturnCount` или `LongMethod` у `run` — вынести ветку в приватную функцию с именем по смыслу.
-- [ ] 6. Коммит — корень, запуск и спека вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*TaskLauncherSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`; `ReturnCount` или `LongMethod` у `run` — вынести ветку в приватную функцию с именем по смыслу.
+- [x] 6. Коммит — корень, запуск и спека вместе.
 
 ### Задача 7: корень в графе и тест справки
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt`, `LegacyCliModule.kt`
