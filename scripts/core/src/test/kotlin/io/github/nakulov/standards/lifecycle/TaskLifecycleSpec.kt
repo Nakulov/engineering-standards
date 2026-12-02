@@ -17,16 +17,6 @@ class TaskLifecycleSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "plan из ${case.arg2.title}" },
-        case(arg1 = makeMove(status = Status.GROOMED), arg2 = Status.BACKLOG),
-        case(arg1 = makeNote(text = "#163 уже в «Done»"), arg2 = Status.DONE),
-    ) { expected, status ->
-        shouldReturnTest(expected) {
-            TaskLifecycle.decideOnPlan(TASK_NUMBER, status)
-        }
-    }
-
-    withGivens(
         nameFn = { case -> "start из ${case.arg2.title}" },
         case(arg1 = makeMove(status = Status.IN_PROGRESS), arg2 = Status.GROOMED),
         case(arg1 = makeNote(text = "#163 уже In progress"), arg2 = Status.IN_PROGRESS),

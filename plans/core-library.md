@@ -298,16 +298,6 @@ class TaskLifecycleSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "plan из ${case.arg2.title}" },
-        case(arg1 = makeMove(status = Status.GROOMED), arg2 = Status.BACKLOG),
-        case(arg1 = makeNote(text = "#163 уже в «Done»"), arg2 = Status.DONE),
-    ) { expected, status ->
-        shouldReturnTest(expected) {
-            TaskLifecycle.decideOnPlan(TASK_NUMBER, status)
-        }
-    }
-
-    withGivens(
         nameFn = { case -> "start из ${case.arg2.title}" },
         case(arg1 = makeMove(status = Status.IN_PROGRESS), arg2 = Status.GROOMED),
         case(arg1 = makeNote(text = "#163 уже In progress"), arg2 = Status.IN_PROGRESS),
@@ -406,24 +396,20 @@ import io.github.nakulov.standards.action.Decision
 private const val ISSUE_TOKEN = "<N>"
 private const val STATUS_TOKEN = "<статус>"
 
+private fun fill(
+    template: String,
+    issue: Int,
+    status: Status,
+): String {
+    return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
+        .replace(oldValue = STATUS_TOKEN, newValue = status.title)
+}
+
 /**
  * Строка таблицы переходов: из статусов [from] при условии [isLastPart] (`null` — без условия) — исход. В текстах
  * `<N>` и `<статус>` заменяются номером и текущим статусом задачи.
  */
 internal sealed interface TransitionRow {
-
-    companion object {
-
-        // Не private: вызывают наследники — вложенные классы интерфейса; сам интерфейс internal.
-        fun fill(
-            template: String,
-            issue: Int,
-            status: Status,
-        ): String {
-            return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
-                .replace(oldValue = STATUS_TOKEN, newValue = status.title)
-        }
-    }
 
     val from: Set<Status>
     val isLastPart: Boolean?
@@ -503,8 +489,6 @@ object TaskLifecycle {
         TransitionRow.Stay(from = anyStatus - Status.BACKLOG, note = ALREADY_IN),
     )
 
-    // plan переводит статус так же, как groomed (plan.md: «как task groomed»).
-    private val planRows = groomedRows
     private val startRows = listOf(
         TransitionRow.Move(from = setOf(Status.GROOMED), to = Status.IN_PROGRESS),
         TransitionRow.Stay(from = setOf(Status.IN_PROGRESS), note = ALREADY_IN_PROGRESS),
@@ -526,15 +510,6 @@ object TaskLifecycle {
     fun decideOnGroomed(issue: Int, status: Status): Decision {
         return decide(
             rows = groomedRows,
-            issue = issue,
-            status = status,
-            isLastPart = null,
-        )
-    }
-
-    fun decideOnPlan(issue: Int, status: Status): Decision {
-        return decide(
-            rows = planRows,
             issue = issue,
             status = status,
             isLastPart = null,

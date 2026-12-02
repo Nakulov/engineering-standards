@@ -22,8 +22,6 @@ object TaskLifecycle {
         TransitionRow.Stay(from = anyStatus - Status.BACKLOG, note = ALREADY_IN),
     )
 
-    // plan переводит статус так же, как groomed (plan.md: «как task groomed»).
-    private val planRows = groomedRows
     private val startRows = listOf(
         TransitionRow.Move(from = setOf(Status.GROOMED), to = Status.IN_PROGRESS),
         TransitionRow.Stay(from = setOf(Status.IN_PROGRESS), note = ALREADY_IN_PROGRESS),
@@ -45,15 +43,6 @@ object TaskLifecycle {
     fun decideOnGroomed(issue: Int, status: Status): Decision {
         return decide(
             rows = groomedRows,
-            issue = issue,
-            status = status,
-            isLastPart = null,
-        )
-    }
-
-    fun decideOnPlan(issue: Int, status: Status): Decision {
-        return decide(
-            rows = planRows,
             issue = issue,
             status = status,
             isLastPart = null,

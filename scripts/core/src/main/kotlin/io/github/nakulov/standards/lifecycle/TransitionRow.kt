@@ -6,24 +6,20 @@ import io.github.nakulov.standards.action.Decision
 private const val ISSUE_TOKEN = "<N>"
 private const val STATUS_TOKEN = "<статус>"
 
+private fun fill(
+    template: String,
+    issue: Int,
+    status: Status,
+): String {
+    return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
+        .replace(oldValue = STATUS_TOKEN, newValue = status.title)
+}
+
 /**
  * Строка таблицы переходов: из статусов [from] при условии [isLastPart] (`null` — без условия) — исход. В текстах
  * `<N>` и `<статус>` заменяются номером и текущим статусом задачи.
  */
 internal sealed interface TransitionRow {
-
-    companion object {
-
-        // Не private: вызывают наследники — вложенные классы интерфейса; сам интерфейс internal.
-        fun fill(
-            template: String,
-            issue: Int,
-            status: Status,
-        ): String {
-            return template.replace(oldValue = ISSUE_TOKEN, newValue = "$issue")
-                .replace(oldValue = STATUS_TOKEN, newValue = status.title)
-        }
-    }
 
     val from: Set<Status>
     val isLastPart: Boolean?
