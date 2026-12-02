@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.graph
 
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.standards.task.cli.TaskLauncher
 import io.kotest.core.spec.style.BehaviorSpec
 
 class TaskComponentSpec : BehaviorSpec({
@@ -11,5 +12,9 @@ class TaskComponentSpec : BehaviorSpec({
     shouldReturnTest(expected = TASK_HELP) {
         component.getTaskCommand()
             .getFormattedHelp()
+    }
+
+    shouldReturnTest(expected = TaskLauncher::class) {
+        component.getLauncher()::class
     }
 })

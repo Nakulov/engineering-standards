@@ -34,7 +34,7 @@
   - `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt` — порт фактов, 4 функции.
   - `scripts/adapters/.../task/action/AdapterActionExecutor.kt`, `.../task/fact/AdapterFactSource.kt`, `.../task/fact/GitFacts.kt` — реализации #186.
   - `scripts/app/build.gradle.kts` — Dagger и KSP подключены, тестов нет, `coverageMinBound = 0`.
-- Паттерны: адаптер — `@Inject constructor` + `@Binds` к интерфейсу в `:app`; классы `:core` и `:scripts` — `@Provides`; спеки — `BehaviorSpec`, `mockk`, `verifySequence`, данные в `<Имя>SpecData.kt`; папка на диске в тестах — `createTempDirectory` (как `ProcessShellSpecData.kt`).
+- Паттерны: адаптер — `@Inject constructor` + `@Binds` к интерфейсу в `:app`; классы `:core` и `:scripts` — `@Provides`, кроме фасада `Git` — `@Inject constructor`, как адаптер (задача 13а); спеки — `BehaviorSpec`, `mockk`, `verifySequence`, данные в `<Имя>SpecData.kt`; папка на диске в тестах — `createTempDirectory` (как `ProcessShellSpecData.kt`).
 - Зависимости: Clikt API сверен по исходникам `clikt-core-jvm` 5.2.1: `CoreCliktCommand`, `parse(argv)`, `PrintHelpMessage`, `UsageError`, `ProgramResult`, `getFormattedHelp(error)` («Usage…», пустая строка, «Error: …»), `treatUnknownOptionsAsArgs`, `requireObject`, `context { obj = … }` (`context` и `obj` — расширения: импорт `com.github.ajalt.clikt.core.context`, `…core.obj`). `CoreNoOpCliktCommand(name)` — команда без действий для подкоманд в `TaskCommandSpec`; `getFormattedHelp(error: CliktError? = null): String?` — `final` у `BaseCliktCommand`: закрывает одноимённую функцию интерфейса `RootCommand` без кода в `TaskCommand` (проверено компиляцией 2026-12-02).
 
 ## Структура файлов
@@ -49,7 +49,7 @@ PR 2 — прежние команды собирает Dagger (`scripts/app/src
 - Создать: `WorkspaceComponent.kt` — рабочий граф; вход: `getCommands(): Map<String, Command>`, `getSetup(): Setup`.
 - Создать: `WorkspaceModule.kt` — папка `-C` в графе.
 - Создать: `AdapterModule.kt` — `@Binds` адаптеров к интерфейсам.
-- Создать: `LegacyGitModule.kt` — фасад `Git` из `:scripts`.
+- Создать: `LegacyGitModule.kt` — фасад `Git` из `:scripts` (удалён в задаче 13а: `Git` — `@Inject constructor`).
 - Создать: `FlowCommandModule.kt` — прежние команды цикла задачи `@IntoMap`.
 - Создать: `ToolCommandModule.kt` — прежние служебные команды `@IntoMap`.
 - Создать: `SetupModule.kt` — `Setup` со шагами.
@@ -104,6 +104,11 @@ PR 6 — порты ядра в рабочем графе:
 - Создать: `scripts/app/src/test/.../task/cli/RunDecisionSpec.kt`, `RunDecisionSpecData.kt` — отказ, действия, заметки.
 - Изменить: `scripts/app/build.gradle.kts:87-91` — порог по замеру.
 - Изменить: `scripts/ARCHITECTURE.md` — порог `:app` в «Правилах».
+- Изменить: `scripts/app/src/test/.../task/cli/TaskCommandSpec.kt`, `TaskCommandSpecData.kt` — справка подкоманды (13а).
+- Изменить: `.../task/graph/LegacyCliModule.kt` — `LEGACY_USAGES` `internal`; `scripts/app/src/test/.../task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — сверка с `Command.usage` (13а).
+- Удалить: `scripts/app/detekt-baseline-main.xml`, `.../task/graph/LegacyGitModule.kt`; изменить: `.../task/graph/WorkspaceComponent.kt` — без `LegacyGitModule` (13а).
+- Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` — `@Inject constructor`; `scripts/build.gradle.kts` — `jakarta.inject`; `scripts/ARCHITECTURE.md` — строка `:scripts` (13а).
+- Изменить: `scripts/app/src/test/.../task/graph/TaskComponentSpec.kt` — `getLauncher()` (13а).
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -115,7 +120,8 @@ PR 6 — порты ядра в рабочем графе:
 - Решения:
   - Общий граф получает `Launch` экземпляром модуля `LaunchModule(launch)`, а не `@BindsInstance` — изменено при плане: `@BindsInstance` требует вложенный `@Component.Factory`, это нарушение KT-CLASS-9 (то же, что решение 5 для рабочего графа).
   - Прежние команды в рабочем графе — `@IntoMap @StringKey` (PR 2); обёртки корня — одна `@ElementsIntoSet` по таблице `LEGACY_USAGES` и `@IntoSet` для `setup` (PR 3): справка прежних команд строится без рабочего графа, подзадача перевода убирает строку таблицы и добавляет свою команду `@IntoSet`.
-  - Справка прежних команд — строки `usage` скопированы в `LEGACY_USAGES`: `Command.usage` — свойство экземпляра, экземпляр есть только в рабочем графе; `Command` удаляется последней подзадачей перевода — дубль временный.
+  - Справка прежних команд — строки `usage` скопированы в `LEGACY_USAGES`: `Command.usage` — свойство экземпляра, экземпляр есть только в рабочем графе; `Command` удаляется последней подзадачей перевода — дубль временный; совпадение имён и строк с `Command.usage` рабочего графа сверяет `WorkspaceComponentSpec` (задача 13а, ревью PR 6).
+  - Фасад `Git` из `:scripts` — `@Inject constructor`, а не `@Provides` на шесть параметров (`LongParameterList`): бейзлайн для нового кода не пополняется, новый модуль — без бейзлайна (`scripts/ARCHITECTURE.md`); `:scripts` берёт `jakarta.inject` — изменено после ревью PR 6 (решение пользователя 2026-12-02). Удаление покрытого `LegacyGitModule` опустило замер `:app` до 44,16% — непокрытый `provideLauncher` получил случай в `TaskComponentSpec` (45,35%).
   - Обёртка получает `TaskComponent` (Dagger отдаёт компонент как зависимость) и строит рабочий граф в `run()` от папки из контекста Clikt.
   - Подкоманды в справке — по имени (`sortedBy`): порядок набора Dagger не гарантирован.
   - Ошибка разбора — последняя строка `getFormattedHelp(error)` («Error: …») в stderr, код 2; `PrintHelpMessage` — справка в stdout, его `statusCode` — 0 и для `task --help`, и для `task` без аргументов (как прежний `Task.kt:28`; `TaskCommandSpec`); `ProgramResult` — его код.
@@ -128,7 +134,7 @@ PR 6 — порты ядра в рабочем графе:
 - Как вписывается: `Main.kt` — только `readLaunch()` и запуск `TaskLauncher`; команды и адаптеры — из графа.
 - Обратная совместимость: нужна — `task` рабочий после каждого слияния (эпик #107); прежние команды получают аргументы как есть. Меняется: `task <команда> --help` и `task setup --help` показывают справку Clikt; сообщения разбора корня — на английском (решение 3).
 - Запасной: нет — подходы выбраны на груминге, пп. 1–2.
-- Отклонено: см. «Результаты обсуждения» #164; при плане — «все три области сразу» (пустые типы и обработчики — заглушка, KT-DOC-6); «три блока PR» (каждый 19–28 файлов). Шесть блоков — решение пользователя 2026-12-02; PR 1 (≈ 15, один механический приём), PR 2 (≈ 13), PR 3 (≈ 25), PR 4 (≈ 11) — сверх лимита 10 файлов по его согласию.
+- Отклонено: см. «Результаты обсуждения» #164; при плане — «все три области сразу» (пустые типы и обработчики — заглушка, KT-DOC-6); «три блока PR» (каждый 19–28 файлов); после ревью PR 6 — класс-держатель шести частей `Git` с `@Inject constructor` в `:app` (лишний класс ради порога detekt). Шесть блоков — решение пользователя 2026-12-02; PR 1 (≈ 15, один механический приём), PR 2 (≈ 13), PR 3 (≈ 25), PR 4 (≈ 11) — сверх лимита 10 файлов по его согласию.
 
 ## Технические детали
 - Структуры данных: `WorkspaceModule(directory: Path)`, `LaunchModule(launch: Launch)` — модули с конструктором; `DaggerTaskComponent.builder().launchModule(…).build()`.
@@ -162,7 +168,8 @@ PR 6 — порты ядра в рабочем графе:
   - [x] Задача 11: порты ядра в рабочем графе
   - [x] Задача 12: оболочка решения `runDecision`
   - [x] Задача 13: порог покрытия `:app`
-  - [x] Приёмка
+  - [x] ➕ Задача 13а: правки по ревью
+  - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка установленного `task` после каждого слияния: `task --help`, `task -C <папка> start …`, `task setup --check`.
@@ -697,7 +704,7 @@ PR 6 — порты ядра в рабочем графе:
   ```
 - [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный; `[Dagger/MissingBinding]` на `kspKotlin` — адаптер без `@Inject` или интерфейс без `@Binds`.
 - [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`.
-  Решено в работе: `LongParameterList` на `LegacyGitModule.provideGit` — в бейзлайне detekt `:app`, разбор позже.
+  Решено в работе: `LongParameterList` на `LegacyGitModule.provideGit` — в бейзлайне detekt `:app`, разбор позже. Разобрано в задаче 13а: бейзлайн удалён, `Git` — `@Inject constructor`, модуль удалён.
 - [x] 6. Коммит — граф, сборка и спека вместе.
 
 ### Задача 3: `setup` и точка входа из графа
@@ -2794,12 +2801,269 @@ PR 6 — порты ядра в рабочем графе:
 - [x] 5. Запустить `./gradlew :app:check :repo-checks:test` — `BUILD SUCCESSFUL`.
 - [x] 6. Коммит — порог и документ вместе.
 
+### Задача 13а: правки по ревью
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/TaskCommandSpec.kt`, `TaskCommandSpecData.kt` — справка подкоманды
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyCliModule.kt` — `LEGACY_USAGES` `internal`
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — сверка `LEGACY_USAGES` с `Command.usage`
+- Удалить: `scripts/app/detekt-baseline-main.xml`, `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyGitModule.kt`
+- Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` — `@Inject constructor`
+- Изменить: `scripts/build.gradle.kts` — `implementation(libs.jakarta.inject)`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponent.kt` — без `LegacyGitModule`
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/TaskComponentSpec.kt` — запуск из графа
+- Изменить: `scripts/ARCHITECTURE.md` — `jakarta.inject` у `:scripts`
+- `TaskLauncher.kt`, `RootCommand.kt`, `TaskCommand.kt`, `TaskLauncherSpec` — без изменений: Clikt 5.2.1 строит справку у команды из контекста ошибки (`BaseCliktCommand.getFormattedHelp`: `error.context.command`), справка `task start --help` — справка `start`.
+
+Задача 13 закрыта как есть; 13а — правки по ревью PR 6 (решение пользователя 2026-12-02): справка подкоманды закреплена тестом; копию `LEGACY_USAGES` сверяет тест с `Command.usage` рабочего графа; бейзлайн detekt `:app` удалён — новый модуль без бейзлайна (`scripts/ARCHITECTURE.md`), фасад `Git` собирается своим `@Inject constructor`, как адаптеры, без `@Provides` на шесть параметров.
+
+- [x] 1. Тест справки подкоманды. `TaskCommandSpecData.kt` — константа после `MISSING_DIRECTORY`:
+  ```kotlin
+  const val HELP_OPTION = "--help"
+  ```
+  после `ROOT_HELP`:
+  ```kotlin
+
+  // Справка подкоманды, а не корня: Clikt берёт её у команды из контекста ошибки — `task start --help`.
+  const val START_HELP = """Usage: task start [<options>]
+
+  Options:
+    -h, --help  Show this message and exit"""
+  ```
+  `makeHelpArgs` и новая функция после неё:
+  ```kotlin
+  fun makeHelpArgs(): List<String> {
+      return listOf(element = HELP_OPTION)
+  }
+
+  fun makeStartHelpArgs(): List<String> {
+      return listOf(START, HELP_OPTION)
+  }
+  ```
+  `TaskCommandSpec.kt` — набор «справка» с ожидаемой справкой в случае:
+  ```kotlin
+      withGivens(
+          nameFn = { case -> "справка: ${case.arg1}" },
+          case(arg1 = makeNoArgs(), arg2 = ROOT_HELP),
+          case(arg1 = makeHelpArgs(), arg2 = ROOT_HELP),
+          case(arg1 = makeStartHelpArgs(), arg2 = START_HELP),
+      ) { args, help ->
+          `when` {
+              val error = shouldThrow<PrintHelpMessage> {
+                  root.execute(args)
+              }
+              then {
+                  error.statusCode shouldBe 0
+                  root.getFormattedHelp(error) shouldBe help
+              }
+          }
+      }
+  ```
+- [x] 2. Запустить `./gradlew :app:test --tests '*TaskCommandSpec*'` — зелёный сразу: находка ревью не подтвердилась (Clikt 5.2.1, `BaseCliktCommand.kt:286-287` — справка у `error.context.command`); тест закрепляет поведение, которым пользуется `TaskLauncher` (`root.getFormattedHelp(error)`).
+- [x] 3. Падающий тест сверки справки прежних команд. `WorkspaceComponentSpecData.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.graph
+
+  import io.github.nakulov.standards.task.cli.Launch
+  import java.nio.file.Path
+  import kotlin.io.path.createTempDirectory
+
+  const val WORK_DIRECTORY_PREFIX = "workspace-component-spec"
+  const val COMMIT_COMMAND = "commit"
+  const val DONE_COMMAND = "done"
+  const val FINAL_COMMAND = "final"
+  const val GROOMED_COMMAND = "groomed"
+  const val NEW_COMMAND = "new"
+  const val PLAN_COMMAND = "plan"
+  const val PR_COMMAND = "pr"
+  const val STAGE_COMMAND = "stage"
+  const val START_COMMAND = "start"
+  const val UPDATE_COMMAND = "update"
+
+  // Папка на диске, а не Jimfs: прежние команды переводят пути в File (StageCommand, CommitCommand, PlanCommand).
+  fun makeWorkDirectory(): Path {
+      return createTempDirectory(prefix = WORK_DIRECTORY_PREFIX)
+  }
+
+  fun makeLaunch(directory: Path): Launch {
+      return Launch(
+          directory = directory,
+          debug = false,
+          home = directory,
+          path = "",
+          tempDirectory = directory,
+          pluginRoot = directory,
+      )
+  }
+
+  fun makeLegacyCommandNames(): Set<String> {
+      return setOf(
+          COMMIT_COMMAND,
+          DONE_COMMAND,
+          FINAL_COMMAND,
+          GROOMED_COMMAND,
+          NEW_COMMAND,
+          PLAN_COMMAND,
+          PR_COMMAND,
+          STAGE_COMMAND,
+          START_COMMAND,
+          UPDATE_COMMAND,
+      )
+  }
+  ```
+  `WorkspaceComponentSpec.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.graph
+
+  import io.github.nakulov.kotestkit.TestOptions
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.github.nakulov.standards.task.action.AdapterActionExecutor
+  import io.github.nakulov.standards.task.fact.AdapterFactSource
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class WorkspaceComponentSpec : BehaviorSpec({
+      val directory = makeWorkDirectory()
+      val workspace = DaggerTaskComponent.builder()
+          .launchModule(LaunchModule(makeLaunch(directory)))
+          .build()
+          .createWorkspace(WorkspaceModule(directory))
+
+      shouldReturnTest(expected = makeLegacyCommandNames()) {
+          workspace.getCommands()
+              .keys
+      }
+
+      // Справка обёрток корня (LEGACY_USAGES) — копия Command.usage без рабочего графа: имена и строки сверяются с
+      // командами графа.
+      shouldReturnTest(
+          expected = LEGACY_USAGES.keys,
+          options = TestOptions(name = "справка обёрток — для тех же команд, что в графе"),
+      ) {
+          workspace.getCommands()
+              .keys
+      }
+
+      withGivens(
+          nameFn = { case -> "справка прежней команды: ${case.arg1}" },
+          case(arg1 = COMMIT_COMMAND),
+          case(arg1 = DONE_COMMAND),
+          case(arg1 = FINAL_COMMAND),
+          case(arg1 = GROOMED_COMMAND),
+          case(arg1 = NEW_COMMAND),
+          case(arg1 = PLAN_COMMAND),
+          case(arg1 = PR_COMMAND),
+          case(arg1 = STAGE_COMMAND),
+          case(arg1 = START_COMMAND),
+          case(arg1 = UPDATE_COMMAND),
+      ) { name ->
+          shouldReturnTest(expected = LEGACY_USAGES.getValue(name)) {
+              workspace.getCommands()
+                  .getValue(name)
+                  .usage
+          }
+      }
+
+      shouldReturnTest(expected = AdapterFactSource::class) {
+          workspace.getFactSource()::class
+      }
+
+      shouldReturnTest(expected = AdapterActionExecutor::class) {
+          workspace.getActionExecutor()::class
+      }
+  })
+  ```
+  Ожидаемое — сама копия `LEGACY_USAGES`, а не литерал: тест сверяет две копии кода, третья копия в тесте разошлась бы так же. Подзадача перевода команды убирает имя и из `LEGACY_USAGES`, и из графа — и свой `case`.
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает компиляция: `Cannot access 'val LEGACY_USAGES: Map<String, String>': it is private in file`.
+- [x] 5. Код. `LegacyCliModule.kt` — комментарий и видимость таблицы:
+  ```kotlin
+  // Справка прежних команд без рабочего графа: Command.usage — свойство экземпляра. Подзадача перевода команды убирает
+  // её строку и добавляет свою Clikt-команду @IntoSet. Копию с Command.usage сверяет WorkspaceComponentSpec — отсюда
+  // internal.
+  internal val LEGACY_USAGES = mapOf(
+  ```
+- [x] 6. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — зелёный.
+- [x] 7. Бейзлайн. Удалить `scripts/app/detekt-baseline-main.xml`. Запустить `./gradlew :app:detektMain` — падает: `LegacyGitModule.kt:18:19 The function provideGit(…) has too many parameters. The current maximum allowed parameters are 5. [LongParameterList]`.
+- [x] 8. Код. `scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` — импорт и объявление:
+  ```kotlin
+  package io.github.nakulov.standards.task.git
+
+  import jakarta.inject.Inject
+
+  /**
+   * Операции `git` для команд и setup `:scripts`: фасад частей из `:adapters` с прежними методами — команды не меняются,
+   * пока их не переведут на факты и действия. Уходит вместе с `:scripts`.
+   */
+  class Git
+  @Inject constructor(
+      private val repository: GitRepository,
+      private val branches: GitBranches,
+      private val branchBase: GitBranchBase,
+      private val remote: GitRemote,
+      private val commits: GitCommits,
+      private val worktrees: GitWorktrees,
+  ) {
+  ```
+  `scripts/build.gradle.kts` — после `implementation(projects.adapters)`:
+  ```kotlin
+      // Фасад Git — @Inject constructor, как адаптеры: граф :app собирает его без @Provides на шесть параметров.
+      implementation(libs.jakarta.inject)
+  ```
+  Удалить `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyGitModule.kt`. `WorkspaceComponent.kt` — список модулей:
+  ```kotlin
+  @Subcomponent(
+      modules = [
+          WorkspaceModule::class,
+          AdapterModule::class,
+          PortModule::class,
+          FlowCommandModule::class,
+          ToolCommandModule::class,
+          SetupModule::class,
+      ],
+  )
+  ```
+  `scripts/ARCHITECTURE.md` — строка `:scripts` таблицы «Модули»:
+  ```markdown
+  | `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core`, `:adapters` | `libs.jakarta.inject` |
+  ```
+  и в «Правилах» после строки «…классы `:core` — без аннотаций, через `@Provides`; команды — `@IntoSet`.»:
+  ```markdown
+    Фасад `Git` из `:scripts` — тоже `@Inject constructor`, как адаптер: ради него `:scripts` берёт `jakarta.inject`.
+  ```
+- [x] 9. Запустить `./gradlew :app:check` — падает `koverVerify`: `lines covered percentage is 44.158400, but expected minimum is 45`. Ушли покрытые строки `LegacyGitModule`, пришёл сгенерированный `Git_Factory`, который граф не вызывает. Порог не снижается (KT-TEST-7): непокрытый `CliModule.provideLauncher` получает свой случай.
+- [x] 10. Тест запуска из графа. `TaskComponentSpec.kt` — целиком:
+  ```kotlin
+  package io.github.nakulov.standards.task.graph
+
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.standards.task.cli.TaskLauncher
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class TaskComponentSpec : BehaviorSpec({
+      val component = DaggerTaskComponent.builder()
+          .launchModule(LaunchModule(makeLaunch(makeWorkDirectory())))
+          .build()
+
+      shouldReturnTest(expected = TASK_HELP) {
+          component.getTaskCommand()
+              .getFormattedHelp()
+      }
+
+      shouldReturnTest(expected = TaskLauncher::class) {
+          component.getLauncher()::class
+      }
+  })
+  ```
+- [x] 11. Запустить `./gradlew :app:koverLog` — `application line coverage: 45.3465%` (не ниже 45).
+- [x] 12. Запустить `./gradlew :app:check :scripts:check :repo-checks:test` — `BUILD SUCCESSFUL` (`FindArchitectureErrorsSpec` сверяет новую зависимость `:scripts` с таблицей).
+- [x] 13. Коммит — тесты, фасад `Git`, удалённые бейзлайн и модуль, сборка и документ вместе.
+
 ### Приёмка
 - [x] `FactSource` и `ActionExecutor` из рабочего графа — `WorkspaceComponentSpec` зелёный
 - [x] `runDecision`: отказ — код 1 и строка; действия — после заметок
-- [x] Полный набор тестов зелёный: `./gradlew build`
+- [ ] Полный набор тестов зелёный: `./gradlew build`
 - [x] Последний блок: критерии цели из «Обзора» — по пунктам (тест справки; код 2 и одна строка; ручная проверка `task`; порог `:app`)
-- [x] Документация: `scripts/ARCHITECTURE.md` — Clikt в таблице (PR 3), порог `:app`
+- [ ] Правки по ревью: справка подкоманды — `TaskCommandSpec`; `LEGACY_USAGES` совпадает с `Command.usage` — `WorkspaceComponentSpec`; бейзлайна detekt у `:app` нет
+- [ ] Документация: `scripts/ARCHITECTURE.md` — Clikt в таблице (PR 3), порог `:app`, `jakarta.inject` у `:scripts` (13а)
 
 ## Открыто
 - нет

@@ -15,7 +15,6 @@ import io.github.nakulov.standards.task.cli.Command
         WorkspaceModule::class,
         AdapterModule::class,
         PortModule::class,
-        LegacyGitModule::class,
         FlowCommandModule::class,
         ToolCommandModule::class,
         SetupModule::class,

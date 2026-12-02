@@ -42,16 +42,17 @@ class TaskCommandSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "справка: ${case.arg1}" },
-        case(arg1 = makeNoArgs()),
-        case(arg1 = makeHelpArgs()),
-    ) { args ->
+        case(arg1 = makeNoArgs(), arg2 = ROOT_HELP),
+        case(arg1 = makeHelpArgs(), arg2 = ROOT_HELP),
+        case(arg1 = makeStartHelpArgs(), arg2 = START_HELP),
+    ) { args, help ->
         `when` {
             val error = shouldThrow<PrintHelpMessage> {
                 root.execute(args)
             }
             then {
                 error.statusCode shouldBe 0
-                root.getFormattedHelp(error) shouldBe ROOT_HELP
+                root.getFormattedHelp(error) shouldBe help
             }
         }
     }

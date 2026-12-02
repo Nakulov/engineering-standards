@@ -7,6 +7,7 @@ import java.nio.file.Path
 const val UPDATE = "update"
 const val CHILD_DIRECTORY = "child"
 const val MISSING_DIRECTORY = "missing"
+const val HELP_OPTION = "--help"
 
 // Справка Clikt с ошибкой разбора корня — «Usage: …», пустая строка, «Error: …»; запуск печатает последнюю строку.
 const val NO_DIRECTORY_HELP = """Usage: task [<options>] <command> [<args>]...
@@ -31,6 +32,12 @@ Options:
 Commands:
   start
   update"""
+
+// Справка подкоманды, а не корня: Clikt берёт её у команды из контекста ошибки — `task start --help`.
+const val START_HELP = """Usage: task start [<options>]
+
+Options:
+  -h, --help  Show this message and exit"""
 
 fun makeLaunch(directory: Path): Launch {
     return Launch(
@@ -57,7 +64,11 @@ fun makeNoArgs(): List<String> {
 }
 
 fun makeHelpArgs(): List<String> {
-    return listOf(element = "--help")
+    return listOf(element = HELP_OPTION)
+}
+
+fun makeStartHelpArgs(): List<String> {
+    return listOf(START, HELP_OPTION)
 }
 
 fun makeNoDirectoryArgs(): List<String> {

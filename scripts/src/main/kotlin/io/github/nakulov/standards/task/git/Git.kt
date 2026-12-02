@@ -1,10 +1,13 @@
 package io.github.nakulov.standards.task.git
 
+import jakarta.inject.Inject
+
 /**
  * Операции `git` для команд и setup `:scripts`: фасад частей из `:adapters` с прежними методами — команды не меняются,
  * пока их не переведут на факты и действия. Уходит вместе с `:scripts`.
  */
-class Git(
+class Git
+@Inject constructor(
     private val repository: GitRepository,
     private val branches: GitBranches,
     private val branchBase: GitBranchBase,
