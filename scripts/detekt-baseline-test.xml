@@ -17,8 +17,6 @@
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeRepositoryJq: String</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateError: String</ID>
     <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateRow: String</ID>
-    <ID>FunctionOnlyReturningConstant:BranchNameSpecData.kt:fun makeBadSlugMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:BranchNameSpecData.kt:fun makeLongSlug: String</ID>
     <ID>FunctionOnlyReturningConstant:CheckRunnerSpecData.kt:fun makeFailedCheckMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoFilesText: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoPlanTaskCommitText: String</ID>
@@ -103,8 +101,6 @@
     <ID>NamedLiteralArgument:BoardSetupSpec.kt:BoardSetupSpec$"нет доски: копия шаблона и связь с репозиторием"</ID>
     <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"board"</ID>
     <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:BranchNameSpec.kt:BranchNameSpec$"long/13-task-scripts"</ID>
-    <ID>NamedLiteralArgument:BranchNameSpec.kt:BranchNameSpec$"task/13-task-scripts"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"`scripts/b.kt` не изменён или не существует — уберите из «Файлов»"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"message.txt"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"no-plan-task.txt"</ID>

@@ -9,20 +9,20 @@ import io.kotest.core.spec.style.BehaviorSpec
 
 class BranchNameSpec :
     BehaviorSpec({
-        shouldReturnTest("task/13-task-scripts") {
+        shouldReturnTest(expected = "task/13-task-scripts") {
             BranchName.of(issue = 13, slug = "task-scripts", long = false).toString()
         }
 
-        shouldReturnTest("long/13-task-scripts") {
+        shouldReturnTest(expected = "long/13-task-scripts") {
             BranchName.of(issue = 13, slug = "task-scripts", long = true).toString()
         }
 
-        shouldThrowWithMessageTest<TaskError.Failure>(makeBadSlugMessage()) {
+        shouldThrowWithMessageTest<TaskError.Failure>(BAD_SLUG_MESSAGE) {
             BranchName.of(issue = 13, slug = "Скрипты", long = false)
         }
 
         shouldThrowWithMessageTest<TaskError.Failure>(makeLongSlugMessage()) {
-            BranchName.of(issue = 13, slug = makeLongSlug(), long = false)
+            BranchName.of(issue = 13, slug = LONG_SLUG, long = false)
         }
 
         withGivens(
