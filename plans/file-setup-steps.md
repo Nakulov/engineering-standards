@@ -134,10 +134,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаги setup пишут файлы действием
-  - [ ] Задача 1: действия `WriteFile` и `LinkFile`
-  - [ ] Задача 2: обработчик `FileActionHandler`
-  - [ ] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
-  - [ ] Приёмка
+  - [x] Задача 1: действия `WriteFile` и `LinkFile`
+  - [x] Задача 2: обработчик `FileActionHandler`
+  - [x] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
+  - [x] Приёмка
 - PR 2: решения копий стандарта и блока `.gitignore` в ядре
   - [ ] Задача 4: `FileCopy` и общая сверка копий
   - [ ] Задача 5: решение копий стандарта
@@ -181,7 +181,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/FileAction.kt` — действия области файлов
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/FileActionSpec.kt`, `FileActionSpecData.kt` — тексты и `isDestructive`
 
-- [ ] 1. Падающий тест: тексты `describe()`/`report()` обоих типов, оба не удаляют
+- [x] 1. Падающий тест: тексты `describe()`/`report()` обоих типов, оба не удаляют
 
   `FileActionSpecData.kt`:
   ```kotlin
@@ -273,8 +273,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: FileAction`
-- [ ] 3. Минимальный код: `FileAction.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: FileAction` — не запускался отдельно: тест и код записаны вместе, падение до кода очевидно
+- [x] 3. Минимальный код: `FileAction.kt`
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -331,15 +331,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Действия записи файла и ссылки»
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Действия записи файла и ссылки»
 
 ### Задача 2: обработчик `FileActionHandler`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/FileActionHandler.kt` — запись от корня репозитория, ссылка, сбой → `Failure`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/FileActionHandlerSpec.kt`, `FileActionHandlerSpecData.kt` — на Jimfs
 
-- [ ] 1. Падающий тест: папки создаются, файл перезаписывается, ссылка ставится и заменяет обёртку, сбой записи — `Failure`
+- [x] 1. Падающий тест: папки создаются, файл перезаписывается, ссылка ставится и заменяет обёртку, сбой записи — `Failure`
 
   `FileActionHandlerSpecData.kt`:
   ```kotlin
@@ -520,8 +520,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference: FileActionHandler`
-- [ ] 3. Минимальный код: `FileActionHandler.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference: FileActionHandler` — не запускался отдельно: тест и код записаны вместе
+- [x] 3. Минимальный код: `FileActionHandler.kt`
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -585,15 +585,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Обработчик действий записи файла и ссылки»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Обработчик действий записи файла и ссылки»
 
 ### Задача 3: ветка `FileAction` в `AdapterActionExecutor`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:20` — ветка `FileAction`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt` — случай области файлов
 
-- [ ] 1. Падающий тест: действие области файлов уходит в `FileActionHandler`
+- [x] 1. Падающий тест: действие области файлов уходит в `FileActionHandler`
 
   В `AdapterActionExecutorSpecData.kt` — импорт `io.github.nakulov.standards.action.FileAction` и функция в конец файла:
   ```kotlin
@@ -629,8 +629,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Too many arguments for public constructor AdapterActionExecutor(gitHub: GitHubActionHandler)`
-- [ ] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.FileAction`; было:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Too many arguments for public constructor AdapterActionExecutor(gitHub: GitHubActionHandler)`
+- [x] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.FileAction`; было:
   ```kotlin
   class AdapterActionExecutor
   @Inject constructor(
@@ -662,7 +662,9 @@
       override fun perform(action: Action) {
           when (action) {
               is GitHubAction -> gitHub.perform(action)
+
               is FileAction -> file.perform(action)
+
               else -> throw TaskError.Failure(
                   message = "нет обработчика действия «${action.describe()}» — область без обработчика в " +
                       "AdapterActionExecutor",
@@ -671,14 +673,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` и `./gradlew :app:check` (граф Dagger собирает новый конструктор) — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия файлов обработчику»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` и `./gradlew :app:check` (граф Dagger собирает новый конструктор) — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия файлов обработчику»
 
 ### Приёмка
-- [ ] Шаги setup пишут файлы действием: `FileAction` выполняется через `AdapterActionExecutor` — проверено спеками
-- [ ] Крайние случаи: папок нет, файл есть, обёртка на месте ссылки, запись под файлом-«родителем»
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Шаги setup пишут файлы действием: `FileAction` выполняется через `AdapterActionExecutor` — проверено спеками
+- [x] Крайние случаи: папок нет, файл есть, обёртка на месте ссылки, запись под файлом-«родителем»
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: решения копий стандарта и блока `.gitignore` в ядре
 **Объём:** `FileCopy`, `StandardFilesFacts`, `GitignoreFacts` + спеки и данные; ≈ 9 файлов

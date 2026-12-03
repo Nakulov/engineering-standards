@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
@@ -15,4 +16,12 @@ fun makeMove(): GitHubAction.MoveCard {
 
 fun makeMoveFailure(): TaskError.Failure {
     return TaskError.Failure(message = MOVE_FAILURE_MESSAGE)
+}
+
+fun makeExecutorWrite(): FileAction.WriteFile {
+    return FileAction.WriteFile(
+        path = ".editorconfig",
+        content = "root = true\n",
+        state = "нет",
+    )
 }
