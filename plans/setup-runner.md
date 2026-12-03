@@ -127,7 +127,7 @@
   - [x] Задача 4: `getEnvironment()` в порте и адаптере GitHub
   - [x] Приёмка
 - PR 3: исполнитель setup над шагами ядра и прежними
-  - [ ] Задача 5: `StepResult` и строки отчёта шага
+  - [x] Задача 5: `StepResult` и строки отчёта шага
   - [ ] Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
   - [ ] Приёмка
 - PR 4: команда setup на Clikt вместо обёртки
@@ -577,7 +577,7 @@ class GitHubFacts
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/StepResult.kt` — результат шага и строки
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/StepResultSpec.kt`, `StepResultSpecData.kt` — формат строк
 
-- [ ] 1. Падающий тест: строки отчёта
+- [x] 1. Падающий тест: строки отчёта
 
 `StepResultSpecData.kt`:
 ```kotlin
@@ -639,8 +639,8 @@ class StepResultSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — падает: `Unresolved reference 'StepResult'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — падает: `Unresolved reference 'StepResult'` (красный запуск не выполнен: тест и код записаны до первого запуска)
+- [x] 3. Минимальный код
 
 `StepMessage.kt`:
 ```kotlin
@@ -687,9 +687,9 @@ private fun StepResult.formatLine(label: String, text: String): String {
     return "[$label] $area: $text"
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — `BUILD SUCCESSFUL` (прошёл в составе `:core:check`)
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/setup/SetupStep.kt` — шаг ядра
