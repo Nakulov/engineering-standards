@@ -2895,8 +2895,8 @@
 
 ### Приёмка
 - [ ] Ссылка `task` по схеме ядра: `./gradlew :app:installDist`, `task setup --check` без ссылки `~/.local/bin/task` — `[отклонение] машина: <home>/.local/bin/task: ссылки нет — поставлю ссылку`, код 1; `task setup` — `[исправлено] … ссылка поставлена — …`, повтор — `[ok] машина`
-- [ ] Крайние случаи: чужой `task` — заметка, не трогается (спеки `LinkFactsSpec`, `TaskLinkFactsSpec`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Крайние случаи: чужой `task` — заметка, не трогается (спеки `LinkFactsSpec`, `TaskLinkFactsSpec`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: старые шаги `.gitignore` и ссылки удалены
 **Объём:** `GitignoreBlock`, `TaskLink` + спеки и данные, `SetupSpecData`, бейзлайны detekt; ≈ 9 файлов
