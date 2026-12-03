@@ -144,7 +144,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия области git выполняются
   - [x] Задача 1: Область `GitAction` в ядре
-  - [ ] Задача 2: Обработчик `GitActionHandler`
+  - [x] Задача 2: Обработчик `GitActionHandler`
   - [ ] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
   - [ ] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
@@ -297,7 +297,7 @@ sealed interface GitAction : Action {
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
 
-- [ ] 1. Падающий тест: `CommitFirst` → `GitCommits.firstCommit`, `PushBranch` → `GitRemote.push`
+- [x] 1. Падающий тест: `CommitFirst` → `GitCommits.firstCommit`, `PushBranch` → `GitRemote.push`
 
 `GitActionHandlerSpecData.kt`:
 ```kotlin
@@ -379,8 +379,8 @@ class GitActionHandlerSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference 'GitActionHandler'`
-- [ ] 3. Минимальный код: `GitActionHandler.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference 'GitActionHandler'`
+- [x] 3. Минимальный код: `GitActionHandler.kt`
 ```kotlin
 package io.github.nakulov.standards.task.action
 
@@ -409,9 +409,9 @@ class GitActionHandler
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Обработчик действий git»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Обработчик действий git»
 
 ### Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:14` — параметр `git: GitActionHandler`, ветка `is GitAction`
