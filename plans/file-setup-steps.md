@@ -162,8 +162,8 @@
   - [x] Задача 16: шаг ссылки в списке `setup`
   - [x] Приёмка
 - PR 7: старые шаги `.gitignore` и ссылки удалены
-  - [ ] Задача 17: удалить `GitignoreBlock` и `TaskLink`
-  - [ ] Приёмка
+  - [x] Задача 17: удалить `GitignoreBlock` и `TaskLink`
+  - [x] Приёмка
 - PR 8: старый шаг Python удалён
   - [ ] Задача 18: удалить `PythonConfig`
   - [ ] Приёмка
@@ -2907,9 +2907,9 @@
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt` — сюда переезжает `makeProjectRoot` из `GitignoreBlockSpecData.kt`: её берут `PluginSettingsSpec`, `plugin/FindRuffOutput.kt`, `plugin/FindPytestFailure.kt` и старые спеки Python до PR 8
 - Изменить: `scripts/detekt-baseline-main.xml:79`, `scripts/detekt-baseline-test.xml` — записи удалённых файлов
 
-- [ ] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задачи 10, 16), и перенос функции данных без изменения поведения; проверка — сборка и `grep`
-- [ ] 2. Запустить `grep -rnwE 'GitignoreBlock|TaskLink' scripts/src/main scripts/app/src` — строки только в `scripts/src/main/kotlin/io/github/nakulov/standards/setup/GitignoreBlock.kt` и `TaskLink.kt`: старые шаги больше никто не зовёт (`-w` не ловит `decideGitignoreBlock`, `getTaskLink`, `TaskLinkFacts`)
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задачи 10, 16), и перенос функции данных без изменения поведения; проверка — сборка и `grep`
+- [x] 2. Запустить `grep -rnwE 'GitignoreBlock|TaskLink' scripts/src/main scripts/app/src` — строки только в `scripts/src/main/kotlin/io/github/nakulov/standards/setup/GitignoreBlock.kt` и `TaskLink.kt`: старые шаги больше никто не зовёт (`-w` не ловит `decideGitignoreBlock`, `getTaskLink`, `TaskLinkFacts`)
+- [x] 3. Код:
   - удалить 6 файлов (`git rm`);
   - в `SetupSpecData.kt` — импорты `java.io.File`, `java.nio.file.Files`; комментарий — было:
   ```kotlin
@@ -2949,13 +2949,13 @@
       <ID>SpecDataContent:GitignoreBlockSpecData.kt:fun writeGitignore</ID>
       <ID>StubsInMockBlock:GitignoreBlockSpec.kt:GitignoreBlockSpec$every { git.root() }</ID>
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `SpecDataContent` или `NamedLiteralArgument` в `SetupSpecData.kt` — перенос добавил находку, исправить код функции, бейзлайн не пополнять
-- [ ] 6. Коммит: «Удалены старые шаги .gitignore и ссылки task»
+- [x] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; падение `SpecDataContent` или `NamedLiteralArgument` в `SetupSpecData.kt` — перенос добавил находку, исправить код функции, бейзлайн не пополнять
+- [x] 6. Коммит: «Удалены старые шаги .gitignore и ссылки task»
 
 ### Приёмка
-- [ ] Старых шагов `.gitignore` и ссылки нет, бейзлайн уменьшился на 12 записей; `PluginSettingsSpec`, `FindRuffOutput`, `FindPytestFailure` собираются
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Старых шагов `.gitignore` и ссылки нет, бейзлайн уменьшился на 12 записей; `PluginSettingsSpec`, `FindRuffOutput`, `FindPytestFailure` собираются
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 8: старый шаг Python удалён
 **Объём:** `PythonConfig` + спека и данные; ≈ 3 файла

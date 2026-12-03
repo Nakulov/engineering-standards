@@ -30,9 +30,6 @@
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeBlock: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeBlockOnly: String</ID>
-    <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeProjectLines: String</ID>
     <ID>FunctionOnlyReturningConstant:InitialBranchSpecData.kt:fun makeBranchNotFound: String</ID>
     <ID>FunctionOnlyReturningConstant:InitialBranchSpecData.kt:fun makeFirstCommitMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeNewParts: String</ID>
@@ -69,8 +66,6 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
     <ID>FunctionSignature:BoardSetupSpecData.kt:fun makeBoardFinding: Finding</ID>
-    <ID>FunctionSignature:GitignoreBlockSpecData.kt:fun makeGitignoreFinding: Finding</ID>
-    <ID>FunctionSignature:GitignoreBlockSpecData.kt:fun writeGitignore</ID>
     <ID>FunctionSignature:InitialBranchSpecData.kt:fun makeBranchFinding: Finding</ID>
     <ID>FunctionSignature:PluginSettingsSpecData.kt:fun makeSettingsFinding: Finding</ID>
     <ID>FunctionSignature:PluginSettingsSpecData.kt:fun writeSettings</ID>
@@ -127,9 +122,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из long-ветки, final только в origin"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
-    <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:".gitignore"</ID>
-    <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:"setup"</ID>
-    <ID>NamedLiteralArgument:GitignoreBlockSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"13"</ID>
     <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"x"</ID>
     <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"использование: task groomed ${command.usage}"</ID>
@@ -303,8 +295,6 @@
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"worktree-files"</ID>
     <ID>NoBlankLineBeforeRbrace:StartCommandSpec.kt:StartCommandSpec$ </ID>
-    <ID>SpecDataContent:GitignoreBlockSpecData.kt:fun readGitignore: String</ID>
-    <ID>SpecDataContent:GitignoreBlockSpecData.kt:fun writeGitignore</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:/** Правило плагина → агенты с его копией: правила плагина грузятся только основной сессии. */ private val RULE_COPIES = mapOf( "bash-commands" to listOf("plan-executor", "implementation-reviewer", "test-reviewer", "standards-reviewer"), "bank" to listOf("plan-executor", "standards-reviewer"), )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:// Блок: `&lt;!-- &gt;&gt;&gt; &lt;префикс&gt;:&lt;имя&gt; --&gt;` + перевод строки + текст + `&lt;!-- &lt;&lt;&lt; &lt;префикс&gt;:&lt;имя&gt; --&gt;`; `\1` — то же имя. private val BLOCK = Regex( pattern = "&lt;!-- &gt;&gt;&gt; ([a-z]+:[a-z-]+) --&gt;\\n(.*?)&lt;!-- &lt;&lt;&lt; \\1 --&gt;", option = RegexOption.DOT_MATCHES_ALL, )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findMarkerMismatches: List&lt;String&gt;</ID>
@@ -356,7 +346,6 @@
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:GitignoreBlockSpec.kt:GitignoreBlockSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { issues.nodeId(number = 13) }</ID>
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
