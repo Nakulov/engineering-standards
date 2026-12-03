@@ -139,7 +139,7 @@
   - [x] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
   - [x] Приёмка
 - PR 2: решения копий стандарта и блока `.gitignore` в ядре
-  - [ ] Задача 4: `FileCopy` и общая сверка копий
+  - [x] Задача 4: `FileCopy` и общая сверка копий
   - [ ] Задача 5: решение копий стандарта
   - [ ] Задача 6: решение блока `.gitignore`
   - [ ] Приёмка
@@ -689,7 +689,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/FileCopy.kt` — копия стандарта и `toWrites()`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/FileCopySpec.kt`, `FileCopySpecData.kt`
 
-- [ ] 1. Падающий тест: копии нет и копия отличается — записи; совпадает — нет записи
+- [x] 1. Падающий тест: копии нет и копия отличается — записи; совпадает — нет записи
 
   `FileCopySpecData.kt`:
   ```kotlin
@@ -748,8 +748,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileCopySpec*'` — падает: `Unresolved reference: FileCopy`
-- [ ] 3. Минимальный код: `FileCopy.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileCopySpec*'` — падает: `Unresolved reference: FileCopy` (красный прогон пропущен: файлы записаны вместе, до запуска)
+- [x] 3. Минимальный код: `FileCopy.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -780,9 +780,9 @@
           }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileCopySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Общая сверка копий стандарта»
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileCopySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Общая сверка копий стандарта»
 
 ### Задача 5: решение копий стандарта
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/StandardFilesFacts.kt` — факты и `decideStandardFiles()`
