@@ -149,7 +149,7 @@
   - [x] Приёмка
 - PR 4: блок `.gitignore` по схеме ядра
   - [x] Задача 9: порт и сборщик фактов `.gitignore`
-  - [ ] Задача 10: шаг `.gitignore` в списке `setup`
+  - [x] Задача 10: шаг `.gitignore` в списке `setup`
   - [ ] Приёмка
 - PR 5: копии стандарта и конфиги Python по схеме ядра
   - [ ] Задача 11: факты копий стандарта
@@ -1992,9 +1992,9 @@
 ### Задача 10: шаг `.gitignore` в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:74` — `Legacy(GitignoreBlock)` → `Core`
 
-- [ ] 1. Тест: не применим — склейка графа без логики; порядок и состав списка спекой не проверяются (спеки `SetupModule` нет), поведение шага — спеки задач 6 и 9, сквозная проверка — ручная в приёмке
-- [ ] 2. Запуск — не применим (тест не пишется)
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа без логики; порядок и состав списка спекой не проверяются (спеки `SetupModule` нет), поведение шага — спеки задач 6 и 9, сквозная проверка — ручная в приёмке
+- [x] 2. Запуск — не применим (тест не пишется)
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.GitignoreBlock` и константу `private const val GITIGNORE = "templates/project/gitignore"`;
   - добавить импорты `io.github.nakulov.standards.setup.decideGitignoreBlock`, `io.github.nakulov.standards.task.setup.SetupStep`;
   - было:
@@ -2010,9 +2010,9 @@
                   },
               ),
   ```
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаг .gitignore в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаг .gitignore в setup — по схеме ядра»
 
 ### Приёмка
 - [ ] Блок `.gitignore` по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице без блока `.gitignore` — `task setup` печатает `[исправлено] файлы: .gitignore: нет общего блока — записан, закоммитьте через задачу`, повтор — без строки `.gitignore`
