@@ -122,8 +122,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: settings.json читается и пишется через kotlinx
   - [x] Задача 1: Библиотека kotlinx в `:adapters`
-  - [ ] Задача 2: Файл `PluginSettingsFile`
-  - [ ] Приёмка
+  - [x] Задача 2: Файл `PluginSettingsFile`
+  - [x] Приёмка
 - PR 2: действия подключения выполняются
   - [ ] Задача 3: Действия подключения и их выполнение
   - [ ] Приёмка
@@ -183,7 +183,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFileSpec.kt` — чтение, сбои, форма, запись
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFileSpecData.kt` — тексты и деревья
 
-- [ ] 1. Падающий тест: `PluginSettingsFileSpecData.kt`
+- [x] 1. Падающий тест: `PluginSettingsFileSpecData.kt`
   ```kotlin
   package io.github.nakulov.standards.task.settings
 
@@ -498,8 +498,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — падает: `Unresolved reference: PluginSettingsFile`
-- [ ] 3. Минимальный код: `PluginSettingsFile.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — падает: `Unresolved reference: PluginSettingsFile`
+- [x] 3. Минимальный код: `PluginSettingsFile.kt`
   ```kotlin
   package io.github.nakulov.standards.task.settings
 
@@ -639,14 +639,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Файл настроек Claude через kotlinx» — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Файл настроек Claude через kotlinx» — тест и код вместе
 
 ### Приёмка
-- [ ] `settings.json` читается деревом и пишется с отступом 2, переводом строки, пустыми `{}`/`[]` в одну строку, кириллицей без `\u` — проверено спекой
-- [ ] Крайние случаи: нет файла, пробелы, не JSON, массив сверху, папка на месте файла, `.claude` — файл
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `settings.json` читается деревом и пишется с отступом 2, переводом строки, пустыми `{}`/`[]` в одну строку, кириллицей без `\u` — проверено спекой
+- [x] Крайние случаи: нет файла, пробелы, не JSON, массив сверху, папка на месте файла, `.claude` — файл
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: действия подключения выполняются
 **Объём:** `FileAction.kt` + спека + данные — действия; `FileActionHandler.kt` + спека + данные — их выполнение; ≈ 6 файлов
