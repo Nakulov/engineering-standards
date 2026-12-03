@@ -168,8 +168,8 @@
   - [x] Задача 18: удалить `PythonConfig`
   - [x] Приёмка
 - PR 9: старый шаг копий стандарта удалён
-  - [ ] Задача 19: удалить `StandardFiles` и `StandardCopies`
-  - [ ] Приёмка
+  - [x] Задача 19: удалить `StandardFiles` и `StandardCopies`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup` в репозитории без блока `.gitignore` (раздел «После завершения»).
@@ -2984,9 +2984,9 @@
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/WriteProjectFile.kt` — `writeProjectFile` из `StandardFilesSpecData.kt`: её берут `plugin/FindRuffOutput.kt` и `plugin/FindPytestFailure.kt`; пакет тот же — их импорты не меняются
 - Изменить: `scripts/detekt-baseline-test.xml` — записи `StandardFilesSpec*`
 
-- [ ] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задача 13), и перенос помощника без изменения поведения; проверка — сборка и `grep`
-- [ ] 2. Запустить `grep -rnwE 'StandardFiles|StandardCopies|readProjectFiles|makePluginRoot' scripts/src scripts/app/src` — строки только в 6 удаляемых файлах
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задача 13), и перенос помощника без изменения поведения; проверка — сборка и `grep`
+- [x] 2. Запустить `grep -rnwE 'StandardFiles|StandardCopies|readProjectFiles|makePluginRoot' scripts/src scripts/app/src` — строки только в 6 удаляемых файлах
+- [x] 3. Код:
   - удалить 6 файлов (`git rm`);
   - создать `WriteProjectFile.kt` — тело из `StandardFilesSpecData.kt`, цепочка — по строкам (KT-FMT-2):
   ```kotlin
@@ -3013,14 +3013,14 @@
       <ID>SpecDataContent:StandardFilesSpecData.kt:fun writeProjectFile</ID>
       <ID>StubsInMockBlock:StandardFilesSpec.kt:StandardFilesSpec$every { git.root() }</ID>
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Удалён старый шаг копий стандарта»
+- [x] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Удалён старый шаг копий стандарта»
 
 ### Приёмка
-- [ ] Старых файловых шагов и `StandardCopies` нет; `FindRuffOutput`, `FindPytestFailure` собираются; `grep -rn 'Legacy(' scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — только `PluginSettings`, `InitialBranch`, `RepositorySettings`, `Rulesets`, `Labels`, `BoardSetup`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок, критерии цели из «Обзора»:
+- [x] Старых файловых шагов и `StandardCopies` нет; `FindRuffOutput`, `FindPytestFailure` собираются; `grep -rn 'Legacy(' scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — только `PluginSettings`, `InitialBranch`, `RepositorySettings`, `Rulesets`, `Labels`, `BoardSetup`
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок, критерии цели из «Обзора» — последний пункт (`task setup`) ✋ вручную: проверяет человек (раздел «После завершения»):
   - спеки `decide…` четырёх шагов зелёные, без моков — `FileCopySpec`, `StandardFilesFactsSpec`, `GitignoreFactsSpec`, `PythonConfigFactsSpec`, `TaskLinkFactsSpec`;
   - спека `FileActionHandler` на Jimfs зелёная;
   - старые файлы четырёх шагов и их спеки удалены;
