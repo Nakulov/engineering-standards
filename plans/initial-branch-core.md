@@ -148,7 +148,7 @@
   - [x] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
   - [x] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
-  - [ ] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
+  - [x] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
   - [ ] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
   - [ ] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
   - [ ] Приёмка
@@ -494,7 +494,7 @@ class AdapterActionExecutor
 
 Тест: не применим — настройка сборки; проверка — сборка `:adapters`. Строка в `scripts/ARCHITECTURE.md` не нужна: таблица пишет `implementation`, `api`, `ksp`, а не плагины и `testImplementation`.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[libraries]` после `kotestkit`:
+- [x] 1. `gradle/libs.versions.toml` — в `[libraries]` после `kotestkit`:
 ```toml
 kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
 ```
@@ -502,7 +502,7 @@ kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization"
 ```toml
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ```
-- [ ] 2. `scripts/adapters/build.gradle.kts` — `plugins` и `dependencies`:
+- [x] 2. `scripts/adapters/build.gradle.kts` — `plugins` и `dependencies`:
 ```kotlin
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -521,9 +521,9 @@ dependencies {
     testImplementation(libs.mockk)
 }
 ```
-- [ ] 3. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; упало «Plugin … is already on the classpath with an unknown version» — ⚠️, сообщить пользователю: правка `scripts/build.gradle.kts` (`alias(libs.plugins.kotlin.serialization) apply false`) выходит за объём
-- [ ] 4. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindArchitectureErrorsSpec` не видит новых `implementation`)
-- [ ] 5. Коммит: «Плагин serialization и kotestkit-serialization в адаптерах»
+- [x] 3. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; упало «Plugin … is already on the classpath with an unknown version» — ⚠️, сообщить пользователю: правка `scripts/build.gradle.kts` (`alias(libs.plugins.kotlin.serialization) apply false`) выходит за объём
+- [x] 4. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindArchitectureErrorsSpec` не видит новых `implementation`)
+- [x] 5. Коммит: «Плагин serialization и kotestkit-serialization в адаптерах»
 
 ### Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHubJson.kt`
