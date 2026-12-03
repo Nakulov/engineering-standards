@@ -3,14 +3,13 @@ package io.github.nakulov.standards.task.graph
 import dagger.Module
 import dagger.Provides
 import io.github.nakulov.standards.action.ActionExecutor
-import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.setup.BoardSetup
-import io.github.nakulov.standards.setup.InitialBranch
 import io.github.nakulov.standards.setup.Labels
 import io.github.nakulov.standards.setup.RepositorySettings
 import io.github.nakulov.standards.setup.Rulesets
 import io.github.nakulov.standards.setup.decideGitignoreBlock
+import io.github.nakulov.standards.setup.decideInitialBranch
 import io.github.nakulov.standards.setup.decidePluginSettings
 import io.github.nakulov.standards.setup.decidePythonConfig
 import io.github.nakulov.standards.setup.decideStandardFiles
@@ -18,7 +17,6 @@ import io.github.nakulov.standards.setup.decideTaskLink
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.fact.TaskProgram
-import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.setup.SetupEntry
@@ -55,11 +53,7 @@ object SetupModule {
     }
 
     @Provides
-    fun provideEntries(
-        gitHub: GitHub,
-        git: Git,
-        launch: Launch,
-    ): List<@JvmSuppressWildcards SetupEntry> {
+    fun provideEntries(gitHub: GitHub, launch: Launch): List<@JvmSuppressWildcards SetupEntry> {
         val scratch = launch.getScratchDirectory()
             .toFile()
         val labels = Labels.parse(text = readTemplate(launch, path = LABELS), file = LABELS)
@@ -69,13 +63,7 @@ object SetupModule {
             createPythonConfigEntry(),
             createGitignoreEntry(),
             createPluginSettingsEntry(),
-            SetupEntry.Legacy(
-                InitialBranch(
-                    gitHub,
-                    git,
-                    files = listOf(".github", ".gitignore", ".editorconfig", FileAction.SETTINGS),
-                ),
-            ),
+            createInitialBranchEntry(),
             SetupEntry.Legacy(RepositorySettings(gitHub)),
             SetupEntry.Legacy(Rulesets(gitHub, scratch)),
             SetupEntry.Legacy(Labels(gitHub, standard = labels)),
@@ -136,6 +124,15 @@ object SetupModule {
             step = SetupStep { facts ->
                 facts.getPluginSettings()
                     .decidePluginSettings()
+            },
+        )
+    }
+
+    private fun createInitialBranchEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getInitialBranch()
+                    .decideInitialBranch()
             },
         )
     }

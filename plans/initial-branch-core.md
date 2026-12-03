@@ -165,7 +165,7 @@
 - PR 6: шаг начальной ветки работает по схеме ядра
   - [x] Задача 11: Порт и сборщик `RepositoryBranchFacts`
   - [x] Задача 12: Порт в `FactSource` и `AdapterFactSource`
-  - [ ] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
+  - [x] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1732,7 +1732,7 @@ class AdapterFactSource
 
 Тест: не применим — граф Dagger без логики, спеки `SetupModule` нет; поведение шага проверено спеками задач 10–12, сборка графа — компиляцией `:app`.
 
-- [ ] 1. `SetupModule.kt`: убрать импорты `io.github.nakulov.standards.action.FileAction`, `io.github.nakulov.standards.setup.InitialBranch`, `io.github.nakulov.standards.task.git.Git`; добавить `io.github.nakulov.standards.setup.decideInitialBranch`. `provideEntries`:
+- [x] 1. `SetupModule.kt`: убрать импорты `io.github.nakulov.standards.action.FileAction`, `io.github.nakulov.standards.setup.InitialBranch`, `io.github.nakulov.standards.task.git.Git`; добавить `io.github.nakulov.standards.setup.decideInitialBranch`. `provideEntries`:
 ```kotlin
     @Provides
     fun provideEntries(gitHub: GitHub, launch: Launch): List<@JvmSuppressWildcards SetupEntry> {
@@ -1771,9 +1771,9 @@ class AdapterFactSource
         )
     }
 ```
-- [ ] 2. Удалить три файла `InitialBranch*` командой `git rm`; в `scripts/detekt-baseline-main.xml` удалить строку 8 — `<ID>BlankLineBetweenWhenConditions:InitialBranch.kt:InitialBranch$when { … }</ID>` (Edit): находка удалённого файла, бейзлайн только уменьшается
-- [ ] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; упало `Unresolved reference 'InitialBranch'` — найти оставшуюся ссылку `grep -rn InitialBranch scripts/src`
-- [ ] 4. Коммит: «Шаг начальной ветки на схеме ядра, старый шаг удалён»
+- [x] 2. Удалить три файла `InitialBranch*` командой `git rm`; в `scripts/detekt-baseline-main.xml` удалить строку 8 — `<ID>BlankLineBetweenWhenConditions:InitialBranch.kt:InitialBranch$when { … }</ID>` (Edit): находка удалённого файла, бейзлайн только уменьшается
+- [x] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; упало `Unresolved reference 'InitialBranch'` — найти оставшуюся ссылку `grep -rn InitialBranch scripts/src`
+- [x] 4. Коммит: «Шаг начальной ветки на схеме ядра, старый шаг удалён»
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `SetupModule` собирает шаг из фактов и решения ядра, порядок шагов прежний (после «подключение»)
