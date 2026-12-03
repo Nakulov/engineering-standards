@@ -144,7 +144,7 @@
   - [x] Задача 6: решение блока `.gitignore`
   - [x] Приёмка
 - PR 3: решения конфигов Python и ссылки `task` в ядре
-  - [ ] Задача 7: решение конфигов Python
+  - [x] Задача 7: решение конфигов Python
   - [ ] Задача 8: решение ссылки `task`
   - [ ] Приёмка
 - PR 4: блок `.gitignore` по схеме ядра
@@ -1150,7 +1150,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/PythonConfigFactsSpec.kt`, `PythonConfigFactsSpecData.kt`
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/HasRuffSeedExtend.kt:3` — константа из ядра
 
-- [ ] 1. Падающий тест: Python нет — пусто; всё по стандарту — пусто; копии и заготовка — записи, пять отклонений
+- [x] 1. Падающий тест: Python нет — пусто; всё по стандарту — пусто; копии и заготовка — записи, пять отклонений
 
   `PythonConfigFactsSpecData.kt`:
   ```kotlin
@@ -1301,8 +1301,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PythonConfigFactsSpec*'` — падает: `Unresolved reference: PythonConfigFacts`
-- [ ] 3. Минимальный код: `PythonConfigFacts.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*PythonConfigFactsSpec*'` — падает: `Unresolved reference: PythonConfigFacts`
+- [x] 3. Минимальный код: `PythonConfigFacts.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -1431,9 +1431,9 @@
       return PythonConfigFacts.EXTEND_LINE in lines
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PythonConfigFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` и `./gradlew :scripts:check` (`HasRuffSeedExtend`) — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Решение конфигов Python в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*PythonConfigFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` и `./gradlew :scripts:check` (`HasRuffSeedExtend`) — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Решение конфигов Python в ядре»
 
 ### Задача 8: решение ссылки `task`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/LinkState.kt` — что на месте ссылки
