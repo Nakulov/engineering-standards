@@ -135,7 +135,7 @@
   - [x] Приёмка
 - PR 5: старый разбор setup и проверка окружения удалены
   - [x] Задача 8: `Setup.kt` — только `Step` и `Mode`, `Environment` удалён
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup --check` в настроенном репозитории — вывод тот же, что до перевода
@@ -1560,10 +1560,10 @@ fun makeCrashMessage(): String {
 - [x] 6. Коммит — удаление и бейзлайны вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `LegacySetupCommand.kt` (PR 4) и `Environment.kt` удалены, от `Setup.kt` — `Step` и `Mode`
-- [ ] Крайние случаи обработаны: спеки старых шагов на режимах `SetupSpecData` зелёные
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: спеки `statusOf`, `findRefusal`, `SetupRunner`, `SetupCommand` зелёные; `TaskComponentSpec` — строка `setup` прежняя; `LegacySetupCommand.kt` и `Environment.kt` удалены
+- [x] Что даёт этот PR — проверено: `LegacySetupCommand.kt` (PR 4) и `Environment.kt` удалены, от `Setup.kt` — `Step` и `Mode`
+- [x] Крайние случаи обработаны: спеки старых шагов на режимах `SetupSpecData` зелёные
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: спеки `statusOf`, `findRefusal`, `SetupRunner`, `SetupCommand` зелёные; `TaskComponentSpec` — строка `setup` прежняя; `LegacySetupCommand.kt` и `Environment.kt` удалены
 
 ## Открыто
 - нет
