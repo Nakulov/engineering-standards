@@ -163,7 +163,7 @@
   - [x] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
   - [x] Приёмка
 - PR 6: шаг начальной ветки работает по схеме ядра
-  - [ ] Задача 11: Порт и сборщик `RepositoryBranchFacts`
+  - [x] Задача 11: Порт и сборщик `RepositoryBranchFacts`
   - [ ] Задача 12: Порт в `FactSource` и `AdapterFactSource`
   - [ ] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
   - [ ] Приёмка
@@ -1441,7 +1441,7 @@ private fun InitialBranchFacts.createDeviation(text: String): StepResult {
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositoryBranchFacts.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositoryBranchFactsSpec.kt`, `RepositoryBranchFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: пустой с локальными коммитами и без; `main` — история, `dev` есть, `dev` 404; сбой `gh` дальше; ответ не по DTO → `TaskError.Failure`. Моки без заглушек на лишние вызовы: в `Empty` чтение коммитов и `dev` упало бы — это и проверка «в `Empty` коммиты не читаются». Случая «основная `dev`» у сборщика нет: ветки по `dev` в его коде нет, это решение ядра.
+- [x] 1. Падающий тест: пустой с локальными коммитами и без; `main` — история, `dev` есть, `dev` 404; сбой `gh` дальше; ответ не по DTO → `TaskError.Failure`. Моки без заглушек на лишние вызовы: в `Empty` чтение коммитов и `dev` упало бы — это и проверка «в `Empty` коммиты не читаются». Случая «основная `dev`» у сборщика нет: ветки по `dev` в его коде нет, это решение ядра.
 
 `RepositoryBranchFactsSpecData.kt`:
 ```kotlin
@@ -1595,8 +1595,8 @@ class RepositoryBranchFactsSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — падает: `Unresolved reference 'RepositoryBranchFacts'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — падает: `Unresolved reference 'RepositoryBranchFacts'`
+- [x] 3. Минимальный код:
 
 `InitialBranchFactSource.kt`:
 ```kotlin
@@ -1665,9 +1665,9 @@ class RepositoryBranchFacts
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Сборщик фактов начальной ветки»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Сборщик фактов начальной ветки»
 
 ### Задача 12: Порт в `FactSource` и `AdapterFactSource`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:8`
