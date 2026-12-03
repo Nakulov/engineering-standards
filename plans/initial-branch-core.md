@@ -150,8 +150,8 @@
 - PR 2: ответы `gh api` разбираются DTO
   - [x] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
   - [x] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
-  - [ ] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
-  - [ ] Приёмка
+  - [x] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
+  - [x] Приёмка
 - PR 3: действия веток GitHub выполняются
   - [ ] Задача 7: DTO ссылки ветки `RefResponse`
   - [ ] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
@@ -600,7 +600,7 @@ data class RepositoryResponse(
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHubJson.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubJsonSpec.kt`, `GitHubJsonSpecData.kt`
 
-- [ ] 1. Падающий тест: лишние поля ответа пропускаются; ответ без поля DTO — `TaskError.Failure`
+- [x] 1. Падающий тест: лишние поля ответа пропускаются; ответ без поля DTO — `TaskError.Failure`
 
 `GitHubJsonSpecData.kt`:
 ```kotlin
@@ -638,8 +638,8 @@ class GitHubJsonSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — падает: `Unresolved reference 'decode'`
-- [ ] 3. Минимальный код: `GitHubJson.kt` целиком
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — падает: `Unresolved reference 'decode'`
+- [x] 3. Минимальный код: `GitHubJson.kt` целиком
 ```kotlin
 package io.github.nakulov.standards.task.github
 
@@ -666,14 +666,14 @@ object GitHubJson {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ответ gh не по DTO — понятный сбой»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ответ gh не по DTO — понятный сбой»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: образец ответа репозитория разбирается и записывается обратно, лишние поля пропускаются
-- [ ] Крайние случаи обработаны: ответ без поля DTO — `TaskError.Failure`, не исключение kotlinx
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: образец ответа репозитория разбирается и записывается обратно, лишние поля пропускаются
+- [x] Крайние случаи обработаны: ответ без поля DTO — `TaskError.Failure`, не исключение kotlinx
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: действия веток GitHub выполняются
 **Объём:** `GitHubAction.kt`, `GitHubActionSpec.kt`, `GitHubActionSpecData.kt`, `GitHubActionHandler.kt`, `GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt`, `RefResponse.kt`, `RefObjectDto.kt`, `RefResponseSpec.kt`, `dto/github/ref.json`; ≈ 10 файлов
