@@ -2764,7 +2764,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `@Provides @TaskProgram`
 
-- [ ] 1. Падающий тест: `FileFacts` и `AdapterFactSource` отдают факты ссылки
+- [x] 1. Падающий тест: `FileFacts` и `AdapterFactSource` отдают факты ссылки
 
   `FileFactsSpec.kt` — было:
   ```kotlin
@@ -2780,10 +2780,10 @@
           every { getTaskLink() } returns makeInstalledTaskLinkFacts(LinkState.TO_PROGRAM)
       }
       val facts = FileFacts(
-          repository,
-          fileSystem,
+          repository = repository,
+          fileSystem = fileSystem,
           launch = makeFactsLaunch(fileSystem),
-          links,
+          links = links,
       )
   ```
   (импорт `io.github.nakulov.standards.setup.LinkState`) и тест в конец спеки:
@@ -2799,8 +2799,8 @@
           source.getTaskLink()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getTaskLink`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getTaskLink`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.TaskLinkFacts`; KDoc интерфейса — было:
   ```kotlin
@@ -2858,7 +2858,7 @@
               .resolve(PROGRAM)
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
 - [ ] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
 
