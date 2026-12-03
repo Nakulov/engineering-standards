@@ -149,7 +149,7 @@
   - [x] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
   - [x] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
-  - [ ] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
+  - [x] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
   - [ ] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
   - [ ] Приёмка
 - PR 3: действия веток GitHub выполняются
@@ -530,7 +530,7 @@ dependencies {
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RepositoryResponse.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RepositoryResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/repository.json`
 
-- [ ] 1. Падающий тест: образец ответа репозитория разбирается в `RepositoryResponse` и записывается обратно
+- [x] 1. Падающий тест: образец ответа репозитория разбирается в `RepositoryResponse` и записывается обратно
 
 `scripts/adapters/src/test/resources/dto/github/repository.json`:
 ```json
@@ -559,8 +559,8 @@ class RepositoryResponseSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — падает: `Unresolved reference 'GitHubJson'`, `Unresolved reference 'RepositoryResponse'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — падает: `Unresolved reference 'GitHubJson'`, `Unresolved reference 'RepositoryResponse'`
+- [x] 3. Минимальный код:
 
 `GitHubJson.kt`:
 ```kotlin
@@ -592,9 +592,9 @@ data class RepositoryResponse(
     val defaultBranch: String,
 )
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ответ репозитория GitHub разбирается DTO»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ответ репозитория GitHub разбирается DTO»
 
 ### Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHubJson.kt`
