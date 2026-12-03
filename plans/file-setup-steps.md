@@ -165,8 +165,8 @@
   - [x] Задача 17: удалить `GitignoreBlock` и `TaskLink`
   - [x] Приёмка
 - PR 8: старый шаг Python удалён
-  - [ ] Задача 18: удалить `PythonConfig`
-  - [ ] Приёмка
+  - [x] Задача 18: удалить `PythonConfig`
+  - [x] Приёмка
 - PR 9: старый шаг копий стандарта удалён
   - [ ] Задача 19: удалить `StandardFiles` и `StandardCopies`
   - [ ] Приёмка
@@ -2964,16 +2964,16 @@
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/PythonConfig.kt`
 - Удалить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/PythonConfigSpec.kt`, `PythonConfigSpecData.kt`
 
-- [ ] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задача 13); проверка — сборка и `grep`
-- [ ] 2. Запустить `grep -rnwE 'PythonConfig|EXTEND_LINE' scripts/src scripts/app/src` — строки только в удаляемых `PythonConfig.kt`, `PythonConfigSpec.kt`, `PythonConfigSpecData.kt` (`PythonConfigFacts.EXTEND_LINE` в `HasRuffSeedExtend.kt` `-w` не ловит: слово — `PythonConfigFacts`)
-- [ ] 3. Код: удалить 3 файла (`git rm`)
-- [ ] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Удалён старый шаг конфигов Python»
+- [x] 1. Тест: не применим — удаление кода, который `SetupModule` больше не зовёт (задача 13); проверка — сборка и `grep`
+- [x] 2. Запустить `grep -rnwE 'PythonConfig|EXTEND_LINE' scripts/src scripts/app/src` — строки только в удаляемых `PythonConfig.kt`, `PythonConfigSpec.kt`, `PythonConfigSpecData.kt` (`PythonConfigFacts.EXTEND_LINE` в `HasRuffSeedExtend.kt` `-w` не ловит: слово — `PythonConfigFacts`)
+- [x] 3. Код: удалить 3 файла (`git rm`)
+- [x] 4. Запустить `./gradlew :scripts:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Удалён старый шаг конфигов Python»
 
 ### Приёмка
-- [ ] Старого шага Python нет
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Старого шага Python нет
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 9: старый шаг копий стандарта удалён
 **Объём:** `StandardFiles`, `StandardCopies` + спеки и данные, `WriteProjectFile`, бейзлайн detekt; ≈ 8 файлов
