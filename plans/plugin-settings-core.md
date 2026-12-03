@@ -128,8 +128,8 @@
   - [x] Задача 3: Действия подключения и их выполнение
   - [x] Приёмка
 - PR 3: решение подключения в ядре
-  - [ ] Задача 4: Факты и `decidePluginSettings`
-  - [ ] Приёмка
+  - [x] Задача 4: Факты и `decidePluginSettings`
+  - [x] Приёмка
 - PR 4: факты подключения собираются
   - [ ] Задача 5: Сборщик `SettingsFacts`
   - [ ] Задача 6: Порт `SettingsFactSource` в `FactSource`
@@ -1075,7 +1075,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/PluginSettingsFactsSpec.kt` — таблица решений
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/PluginSettingsFactsSpecData.kt` — факты и результаты
 
-- [ ] 1. Падающий тест: `PluginSettingsFactsSpecData.kt`
+- [x] 1. Падающий тест: `PluginSettingsFactsSpecData.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -1256,8 +1256,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PluginSettingsFactsSpec*'` — падает: `Unresolved reference: PluginSettingsFacts`
-- [ ] 3. Минимальный код: `PluginState.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*PluginSettingsFactsSpec*'` — падает: `Unresolved reference: PluginSettingsFacts`
+- [x] 3. Минимальный код: `PluginState.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -1359,14 +1359,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PluginSettingsFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` 100)
-- [ ] 6. Коммит «Решение подключения плагина в ядре» — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PluginSettingsFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` 100)
+- [x] 6. Коммит «Решение подключения плагина в ядре» — тест и код вместе
 
 ### Приёмка
-- [ ] Решение даёт действия и строки по таблице груминга: стандарт — только разрешения и `[заметка]`, `false` проекта — `[отклонение]` без действия, чужой источник — `ReplaceMarketplace`
-- [ ] Крайние случаи: пустые настройки, одно разрешение из двух, репозиторий стандарта с разрешениями и без
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Решение даёт действия и строки по таблице груминга: стандарт — только разрешения и `[заметка]`, `false` проекта — `[отклонение]` без действия, чужой источник — `ReplaceMarketplace`
+- [x] Крайние случаи: пустые настройки, одно разрешение из двух, репозиторий стандарта с разрешениями и без
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 4: факты подключения собираются
 **Объём:** `SettingsFactSource.kt`, `FactSource.kt` — порт; `SettingsFacts.kt` + спека + данные — сборщик; `AdapterFactSource.kt` + спека — делегирование; ≈ 7 файлов
