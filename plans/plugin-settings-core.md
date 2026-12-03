@@ -121,9 +121,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: settings.json читается и пишется через kotlinx
-  - [ ] Задача 1: Библиотека kotlinx в `:adapters`
-  - [ ] Задача 2: Файл `PluginSettingsFile`
-  - [ ] Приёмка
+  - [x] Задача 1: Библиотека kotlinx в `:adapters`
+  - [x] Задача 2: Файл `PluginSettingsFile`
+  - [x] Приёмка
 - PR 2: действия подключения выполняются
   - [ ] Задача 3: Действия подключения и их выполнение
   - [ ] Приёмка
@@ -152,7 +152,7 @@
 
 Тест: `FindArchitectureErrorsSpec` (`:repo-checks`) — сверка таблицы модулей со сборкой; своего кода нет.
 
-- [ ] 1. «Падающий тест»: тест уже есть — сначала только сборка. В `gradle/libs.versions.toml` в `[versions]` после `clikt = "5.2.1"`:
+- [x] 1. «Падающий тест»: тест уже есть — сначала только сборка. В `gradle/libs.versions.toml` в `[versions]` после `clikt = "5.2.1"`:
   ```toml
   kotlinx-serialization = "1.12.0"
   ```
@@ -164,8 +164,8 @@
   ```kotlin
       implementation(libs.kotlinx.serialization.json)
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: случай сверки репозитория называет `:adapters` и `libs.kotlinx.serialization.json` — зависимости нет в строке таблицы
-- [ ] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка 11 —
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: случай сверки репозитория называет `:adapters` и `libs.kotlinx.serialization.json` — зависимости нет в строке таблицы
+- [x] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка 11 —
   ```markdown
   | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json` |
   ```
@@ -174,16 +174,16 @@
   - `:adapters` зависит только от `:core`, `jakarta.inject` и `kotlinx.serialization.json`: JSON-файлы проекта
     разбираются деревом kotlinx, без своего парсера.
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Библиотека kotlinx.serialization в :adapters»
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Библиотека kotlinx.serialization в :adapters»
 
 ### Задача 2: Файл `PluginSettingsFile`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFile.kt` — `settings.json` деревом kotlinx
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFileSpec.kt` — чтение, сбои, форма, запись
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFileSpecData.kt` — тексты и деревья
 
-- [ ] 1. Падающий тест: `PluginSettingsFileSpecData.kt`
+- [x] 1. Падающий тест: `PluginSettingsFileSpecData.kt`
   ```kotlin
   package io.github.nakulov.standards.task.settings
 
@@ -498,8 +498,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — падает: `Unresolved reference: PluginSettingsFile`
-- [ ] 3. Минимальный код: `PluginSettingsFile.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — падает: `Unresolved reference: PluginSettingsFile`
+- [x] 3. Минимальный код: `PluginSettingsFile.kt`
   ```kotlin
   package io.github.nakulov.standards.task.settings
 
@@ -639,14 +639,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Файл настроек Claude через kotlinx» — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PluginSettingsFileSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Файл настроек Claude через kotlinx» — тест и код вместе
 
 ### Приёмка
-- [ ] `settings.json` читается деревом и пишется с отступом 2, переводом строки, пустыми `{}`/`[]` в одну строку, кириллицей без `\u` — проверено спекой
-- [ ] Крайние случаи: нет файла, пробелы, не JSON, массив сверху, папка на месте файла, `.claude` — файл
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] `settings.json` читается деревом и пишется с отступом 2, переводом строки, пустыми `{}`/`[]` в одну строку, кириллицей без `\u` — проверено спекой
+- [x] Крайние случаи: нет файла, пробелы, не JSON, массив сверху, папка на месте файла, `.claude` — файл
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: действия подключения выполняются
 **Объём:** `FileAction.kt` + спека + данные — действия; `FileActionHandler.kt` + спека + данные — их выполнение; ≈ 6 файлов
