@@ -160,8 +160,8 @@
   - [x] Задача 9: `GitHub.findOrNull`
   - [x] Приёмка
 - PR 5: решение начальной ветки в ядре
-  - [ ] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
-  - [ ] Приёмка
+  - [x] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
+  - [x] Приёмка
 - PR 6: шаг начальной ветки работает по схеме ядра
   - [ ] Задача 11: Порт и сборщик `RepositoryBranchFacts`
   - [ ] Задача 12: Порт в `FactSource` и `AdapterFactSource`
@@ -1155,7 +1155,7 @@ private const val NOT_FOUND = "HTTP 404"
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/InitialBranchFacts.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/InitialBranchFactsSpec.kt`, `InitialBranchFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: шесть строк таблицы «Технических деталей», списки действий целиком (типы, порядок, `isDestructive`), сообщения точным текстом
+- [x] 1. Падающий тест: шесть строк таблицы «Технических деталей», списки действий целиком (типы, порядок, `isDestructive`), сообщения точным текстом
 
 `InitialBranchFactsSpecData.kt`:
 ```kotlin
@@ -1307,8 +1307,8 @@ class InitialBranchFactsSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*InitialBranchFactsSpec*'` — падает: `Unresolved reference 'InitialBranchFacts'`
-- [ ] 3. Минимальный код: `InitialBranchFacts.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*InitialBranchFactsSpec*'` — падает: `Unresolved reference 'InitialBranchFacts'`
+- [x] 3. Минимальный код: `InitialBranchFacts.kt`
 ```kotlin
 package io.github.nakulov.standards.setup
 
@@ -1424,14 +1424,14 @@ private fun InitialBranchFacts.createDeviation(text: String): StepResult {
     )
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*InitialBranchFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
-- [ ] 6. Коммит — тест и код вместе: «Решение начальной ветки в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*InitialBranchFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие 100)
+- [x] 6. Коммит — тест и код вместе: «Решение начальной ветки в ядре»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: шесть случаев таблицы — списки действий и сообщения точно
-- [ ] Крайние случаи обработаны: `Empty` с локальными коммитами — отклонение во всех режимах; `dev` уже есть — свой текст
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: шесть случаев таблицы — списки действий и сообщения точно
+- [x] Крайние случаи обработаны: `Empty` с локальными коммитами — отклонение во всех режимах; `dev` уже есть — свой текст
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: шаг начальной ветки работает по схеме ядра
 **Объём:** `InitialBranchFactSource.kt`, `FactSource.kt`, `RepositoryBranchFacts.kt`, `RepositoryBranchFactsSpec.kt`, `RepositoryBranchFactsSpecData.kt`, `AdapterFactSource.kt`, `AdapterFactSourceSpec.kt`, `SetupModule.kt`, `scripts/detekt-baseline-main.xml`; ≈ 9 файлов (+ 3 удалённых, не считаются)
