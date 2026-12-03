@@ -16,7 +16,7 @@ class FileActionSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "ссылка, на месте обёртка: ${case.arg1.replacesWrapper}" },
+        nameFn = { case -> "ссылка, на месте обёртка: ${case.arg1.isReplacingWrapper}" },
         case(arg1 = makeNewLink(), arg2 = NEW_LINK_DESCRIPTION),
         case(arg1 = makeWrapperLink(), arg2 = WRAPPER_LINK_DESCRIPTION),
     ) { link, expected ->
@@ -26,7 +26,7 @@ class FileActionSpec : BehaviorSpec({
     }
 
     withGivens(
-        nameFn = { case -> "ссылка поставлена, на месте была обёртка: ${case.arg1.replacesWrapper}" },
+        nameFn = { case -> "ссылка поставлена, на месте была обёртка: ${case.arg1.isReplacingWrapper}" },
         case(arg1 = makeNewLink(), arg2 = NEW_LINK_REPORT),
         case(arg1 = makeWrapperLink(), arg2 = WRAPPER_LINK_REPORT),
     ) { link, expected ->

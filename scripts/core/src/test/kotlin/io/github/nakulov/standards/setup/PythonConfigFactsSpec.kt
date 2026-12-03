@@ -12,6 +12,11 @@ class PythonConfigFactsSpec : BehaviorSpec({
         case(arg1 = "файлов *.py нет", arg2 = makeNoPythonFacts(), arg3 = makeEmptyPythonResult()),
         case(arg1 = "конфиги по стандарту", arg2 = makeCleanPythonFacts(), arg3 = makeEmptyPythonResult()),
         case(
+            arg1 = "ruff.toml и pyproject.toml нет",
+            arg2 = makeNoConfigsPythonFacts(),
+            arg3 = makeNoConfigsPythonResult(),
+        ),
+        case(
             arg1 = "копии, заготовка, отклонения",
             arg2 = makeBrokenPythonFacts(),
             arg3 = makeBrokenPythonResult(),

@@ -79,6 +79,40 @@ fun makeBrokenPythonFacts(): PythonConfigFacts {
     )
 }
 
+// Проект на Python без ruff.toml и pyproject.toml: заготовки без current.
+fun makeNoConfigsPythonFacts(): PythonConfigFacts {
+    return PythonConfigFacts(
+        hasPythonFiles = true,
+        copies = emptyList(),
+        seeds = listOf(
+            FileCopy(target = PYTHON_RUFF_CONFIG, standard = PYTHON_STANDARD),
+            FileCopy(target = PYTHON_COVERAGE, standard = PYTHON_STANDARD),
+        ),
+        hasRuffDotfile = false,
+        ruffConfig = null,
+        pyproject = null,
+    )
+}
+
+fun makeNoConfigsPythonResult(): StepResult {
+    return StepResult(
+        area = PYTHON_AREA,
+        actions = listOf(
+            FileAction.WriteFile(
+                path = PYTHON_RUFF_CONFIG,
+                content = PYTHON_STANDARD,
+                state = PYTHON_SEED_STATE,
+            ),
+            FileAction.WriteFile(
+                path = PYTHON_COVERAGE,
+                content = PYTHON_STANDARD,
+                state = PYTHON_SEED_STATE,
+            ),
+        ),
+        messages = emptyList(),
+    )
+}
+
 fun makeEmptyPythonResult(): StepResult {
     return StepResult(
         area = PYTHON_AREA,
