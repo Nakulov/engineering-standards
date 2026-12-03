@@ -24,6 +24,32 @@ const val TEMPLATE_NOT_WRITTEN_MESSAGE = "/repo/.github/ISSUE_TEMPLATE/bug.md: �
     "/repo/.github/ISSUE_TEMPLATE"
 const val LINK_NOT_WRITTEN_MESSAGE = "/home/u/.local/bin/task: не записан — проверьте права на /home/u/.local/bin"
 
+const val HANDLER_SETTINGS_PATH = "/repo/.claude/settings.json"
+const val HANDLER_FOREIGN_SOURCE = "{\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}}"
+const val HANDLER_MARKETPLACE_TEXT = "{\n  \"extraKnownMarketplaces\": {\n    \"engineering-standards\": {\n" +
+    "      \"source\": {\n        \"source\": \"github\",\n        \"repo\": \"Nakulov/engineering-standards\"\n" +
+    "      }\n    }\n  }\n}\n"
+const val HANDLER_FOREIGN_TEXT = "{\"model\": \"opus\", \"extraKnownMarketplaces\": {\"engineering-standards\": " +
+    "{\"source\": {\"source\": \"directory\", \"path\": \"/tmp/standards\"}}, \"other\": {}}, \"hooks\": {}}"
+const val HANDLER_REPLACED_TEXT = "{\n  \"model\": \"opus\",\n  \"extraKnownMarketplaces\": {\n" +
+    "    \"engineering-standards\": {\n      \"source\": {\n        \"source\": \"github\",\n" +
+    "        \"repo\": \"Nakulov/engineering-standards\"\n      }\n    },\n    \"other\": {}\n  },\n" +
+    "  \"hooks\": {}\n}\n"
+const val HANDLER_PLUGINS_TEXT = "{\"enabledPlugins\": {\"other@market\": false}, \"model\": \"opus\"}"
+const val HANDLER_ENABLED_TEXT = "{\n  \"enabledPlugins\": {\n    \"other@market\": false,\n" +
+    "    \"engineering-standards@engineering-standards\": true\n  },\n  \"model\": \"opus\"\n}\n"
+const val HANDLER_ALLOW_TEXT = "{\"permissions\": {\"allow\": [\"Read\"], \"deny\": []}, \"язык\": \"русский\"}"
+const val HANDLER_ALLOWED_TEXT = "{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n" +
+    "      \"Bash(task:*)\"\n    ],\n    \"deny\": []\n  },\n  \"язык\": \"русский\"\n}\n"
+
+fun makeHandlerMarketplaceReplace(): FileAction.ReplaceMarketplace {
+    return FileAction.ReplaceMarketplace(was = HANDLER_FOREIGN_SOURCE)
+}
+
+fun makeHandlerTaskAllow(): FileAction.AddAllow {
+    return FileAction.AddAllow(rule = "Bash(task:*)")
+}
+
 fun makeHandlerFileSystem(): FileSystem {
     return Jimfs.newFileSystem(Configuration.unix())
 }

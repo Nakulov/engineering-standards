@@ -3,7 +3,11 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.settings.PluginSettingsFile
 import jakarta.inject.Inject
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
 import java.io.IOException
 import java.nio.file.FileSystem
 import java.nio.file.Path
@@ -13,19 +17,24 @@ import kotlin.io.path.deleteIfExists
 import kotlin.io.path.writeText
 
 /**
- * Выполнение действий области файлов: запись от корня репозитория папки `-C` и ссылка на машине. Сбой записи —
- * [TaskError.Failure] (код 2): шаг останавливается, отката нет, повторный `setup` перечитывает факты.
+ * Выполнение действий области файлов: запись от корня репозитория папки `-C`, поле `.claude/settings.json` и ссылка на
+ * машине. Сбой записи — [TaskError.Failure] (код 2): шаг останавливается, отката нет, повторный `setup` перечитывает
+ * факты.
  */
 class FileActionHandler
 @Inject constructor(
     private val repository: GitRepository,
     private val fileSystem: FileSystem,
+    private val settingsFile: PluginSettingsFile,
 ) {
 
     fun perform(action: FileAction) {
         when (action) {
             is FileAction.WriteFile -> writeFile(action)
             is FileAction.LinkFile -> linkFile(action)
+            FileAction.AddMarketplace, is FileAction.ReplaceMarketplace -> setMarketplace()
+            FileAction.EnablePlugin -> enablePlugin()
+            is FileAction.AddAllow -> addAllow(action.rule)
         }
     }
 
@@ -52,6 +61,48 @@ class FileActionHandler
         } catch (error: IOException) {
             throw createFailure(link, error)
         }
+    }
+
+    // Источник — целиком эталон: и новый маркетплейс, и замена чужого.
+    private fun setMarketplace() {
+        setSettingsValue(
+            parentKey = PluginSettingsFile.MARKETPLACES,
+            key = PluginSettingsFile.MARKETPLACE_NAME,
+            value = PluginSettingsFile.STANDARD_MARKETPLACE,
+        )
+    }
+
+    private fun enablePlugin() {
+        setSettingsValue(
+            parentKey = PluginSettingsFile.ENABLED_PLUGINS,
+            key = PluginSettingsFile.PLUGIN,
+            value = JsonPrimitive(value = true),
+        )
+    }
+
+    // Правило — в конец allow: правила проекта остаются на своих местах.
+    private fun addAllow(rule: String) {
+        val allow = settingsFile.getAllow(settingsFile.read())
+        setSettingsValue(
+            parentKey = PluginSettingsFile.PERMISSIONS,
+            key = PluginSettingsFile.ALLOW,
+            value = JsonArray(content = allow + JsonPrimitive(value = rule)),
+        )
+    }
+
+    // Файл перечитывается на каждое действие: предыдущее действие прохода уже записало своё поле.
+    private fun setSettingsValue(
+        parentKey: String,
+        key: String,
+        value: JsonElement,
+    ) {
+        val settings = settingsFile.setValue(
+            settings = settingsFile.read(),
+            parentKey = parentKey,
+            key = key,
+            value = value,
+        )
+        settingsFile.write(settings)
     }
 
     // IOException — не RuntimeException: без перевода в TaskError она прошла бы мимо TaskLauncher со стектрейсом.

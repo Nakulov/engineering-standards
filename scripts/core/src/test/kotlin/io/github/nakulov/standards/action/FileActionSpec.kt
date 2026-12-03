@@ -42,4 +42,40 @@ class FileActionSpec : BehaviorSpec({
     shouldReturnTest(expected = false, options = TestOptions(name = "ссылка не удаляет")) {
         makeWrapperLink().isDestructive
     }
+
+    withGivens(
+        nameFn = { case -> "строка вместо выполнения: ${case.arg1}" },
+        case(arg1 = FileAction.AddMarketplace, arg2 = ADD_MARKETPLACE_DESCRIPTION),
+        case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = REPLACE_MARKETPLACE_DESCRIPTION),
+        case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_DESCRIPTION),
+        case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_DESCRIPTION),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.describe()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "строка после выполнения: ${case.arg1}" },
+        case(arg1 = FileAction.AddMarketplace, arg2 = ADD_MARKETPLACE_REPORT),
+        case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = REPLACE_MARKETPLACE_REPORT),
+        case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_REPORT),
+        case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_REPORT),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.report()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "удаляющее: ${case.arg1}" },
+        case(arg1 = FileAction.AddMarketplace, arg2 = false),
+        case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = true),
+        case(arg1 = FileAction.EnablePlugin, arg2 = false),
+        case(arg1 = makeTaskAllow(), arg2 = false),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.isDestructive
+        }
+    }
 })
