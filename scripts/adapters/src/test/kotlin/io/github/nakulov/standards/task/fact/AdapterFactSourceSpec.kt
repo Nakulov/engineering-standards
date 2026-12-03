@@ -17,6 +17,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
     val gitHub = mockk<GitHubFacts> {
         every { getTask(ISSUE) } returns makeOpenTaskFacts()
         every { findPullRequest(BRANCH) } returns makeOpenClosingPullRequestFacts()
+        every { getEnvironment() } returns makeTokenEnvironment()
     }
     val source = AdapterFactSource(git, gitHub)
 
@@ -34,5 +35,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeOpenClosingPullRequestFacts(), input = BRANCH) { branch ->
         source.findPullRequest(branch)
+    }
+
+    shouldReturnTest(expected = makeTokenEnvironment()) {
+        source.getEnvironment()
     }
 })
