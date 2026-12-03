@@ -143,7 +143,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия области git выполняются
-  - [ ] Задача 1: Область `GitAction` в ядре
+  - [x] Задача 1: Область `GitAction` в ядре
   - [ ] Задача 2: Обработчик `GitActionHandler`
   - [ ] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
   - [ ] Приёмка
@@ -179,7 +179,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitActionSpec.kt`, `GitActionSpecData.kt`
 
-- [ ] 1. Падающий тест: строки `describe()`/`report()` и `isDestructive = false` у `CommitFirst` и `PushBranch`
+- [x] 1. Падающий тест: строки `describe()`/`report()` и `isDestructive = false` у `CommitFirst` и `PushBranch`
 
 `GitActionSpecData.kt`:
 ```kotlin
@@ -246,8 +246,8 @@ class GitActionSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference 'GitAction'`
-- [ ] 3. Минимальный код: `GitAction.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference 'GitAction'`
+- [x] 3. Минимальный код: `GitAction.kt`
 ```kotlin
 package io.github.nakulov.standards.action
 
@@ -289,9 +289,9 @@ sealed interface GitAction : Action {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Область действий git в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Область действий git в ядре»
 
 ### Задача 2: Обработчик `GitActionHandler`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`
