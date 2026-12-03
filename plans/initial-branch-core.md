@@ -154,7 +154,7 @@
   - [x] Приёмка
 - PR 3: действия веток GitHub выполняются
   - [x] Задача 7: DTO ссылки ветки `RefResponse`
-  - [ ] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
+  - [x] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
   - [ ] Приёмка
 - PR 4: адаптер `GitHub` отличает ожидаемый 404 от сбоя
   - [ ] Задача 9: `GitHub.findOrNull`
@@ -755,7 +755,7 @@ data class RefResponse(
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt` — три ветки, зависимость от `GitHub`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt`
 
-- [ ] 1. Падающие тесты: строки и `isDestructive` трёх типов; вызовы `gh api` обработчика
+- [x] 1. Падающие тесты: строки и `isDestructive` трёх типов; вызовы `gh api` обработчика
 
 `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitHubActionSpecData.kt`:
 ```kotlin
@@ -931,8 +931,8 @@ fun makeMainDeleteArgs(): List<String> {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'CreateBranch'`; запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает компиляция: `Unresolved reference 'CreateBranch'` и `Too many arguments for 'constructor(issues: Issues, board: Board)'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'CreateBranch'`; запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает компиляция: `Unresolved reference 'CreateBranch'` и `Too many arguments for 'constructor(issues: Issues, board: Board)'`
+- [x] 3. Минимальный код:
 
 `GitHubAction.kt` — после `MoveCard`, внутри sealed-интерфейса:
 ```kotlin
@@ -1021,11 +1021,8 @@ class GitHubActionHandler
     fun perform(action: GitHubAction) {
         when (action) {
             is GitHubAction.MoveCard -> moveCard(action)
-
             is GitHubAction.CreateBranch -> createBranch(action)
-
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
-
             is GitHubAction.DeleteBranch -> deleteBranch(action)
         }
     }
@@ -1080,9 +1077,9 @@ class GitHubActionHandler
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Действия веток GitHub и их выполнение»
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Действия веток GitHub и их выполнение»
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: создание, ветка по умолчанию и удаление ветки дают точные вызовы `gh api`

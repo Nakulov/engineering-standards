@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -20,7 +21,12 @@ class GitHubActionHandlerSpec : BehaviorSpec({
     val board = mockk<Board> {
         every { item(issue = ISSUE, nodeId = NODE_ID) } returns makeItem()
     }
-    val handler = GitHubActionHandler(issues, board)
+    val gitHub = mockk<GitHub>()
+    val handler = GitHubActionHandler(
+        issues,
+        board,
+        gitHub,
+    )
 
     given(name = "перевод карточки") {
         justRun { board.move(makeItem(), status = IN_PROGRESS) }
@@ -32,6 +38,40 @@ class GitHubActionHandlerSpec : BehaviorSpec({
                     board.item(issue = ISSUE, nodeId = NODE_ID)
                     board.move(makeItem(), status = IN_PROGRESS)
                 }
+            }
+        }
+    }
+
+    given(name = "создание ветки") {
+        every { gitHub.read(makeMainRefArgs()) } returns BRANCH_HANDLER_REF_TEXT
+        every { gitHub.write(makeDevRefCreateArgs()) } returns ""
+        `when` {
+            handler.perform(makeHandlerDevCreate())
+            then {
+                verifySequence {
+                    gitHub.read(makeMainRefArgs())
+                    gitHub.write(makeDevRefCreateArgs())
+                }
+            }
+        }
+    }
+
+    given(name = "ветка по умолчанию") {
+        every { gitHub.write(makeDevDefaultArgs()) } returns ""
+        `when` {
+            handler.perform(makeHandlerDevDefault())
+            then {
+                verifySequence { gitHub.write(makeDevDefaultArgs()) }
+            }
+        }
+    }
+
+    given(name = "удаление ветки") {
+        every { gitHub.write(makeMainDeleteArgs()) } returns ""
+        `when` {
+            handler.perform(makeHandlerMainDelete())
+            then {
+                verifySequence { gitHub.write(makeMainDeleteArgs()) }
             }
         }
     }
