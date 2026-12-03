@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.fact.SettingsFactSource
 import io.github.nakulov.standards.setup.MarketplaceState
 import io.github.nakulov.standards.setup.PluginSettingsFacts
@@ -21,7 +22,6 @@ import kotlin.io.path.readText
 
 private const val MANIFEST = ".claude-plugin/plugin.json"
 private const val NAME = "name"
-private const val STANDARD_NAME = "engineering-standards"
 
 /**
  * Факты подключения плагина: `.claude/settings.json` — через [PluginSettingsFile], признак репозитория самого
@@ -55,7 +55,7 @@ class SettingsFacts
             .resolve(MANIFEST)
         if (manifest.notExists()) return false
         val name = (parseManifest(manifest) as? JsonObject)?.get(NAME)
-        return name == JsonPrimitive(value = STANDARD_NAME)
+        return name == JsonPrimitive(value = FileAction.STANDARD_NAME)
     }
 
     // Сообщение kotlinx — как есть, как в PluginSettingsFile: в нём смещение до места ошибки.
@@ -74,7 +74,7 @@ class SettingsFacts
 
     private fun findMarketplaceState(settings: JsonObject): MarketplaceState {
         val marketplaces = settingsFile.getObject(settings, PluginSettingsFile.MARKETPLACES)
-        val current = marketplaces[PluginSettingsFile.MARKETPLACE_NAME]
+        val current = marketplaces[FileAction.STANDARD_NAME]
         return when (current) {
             null -> MarketplaceState.Missing
             PluginSettingsFile.STANDARD_MARKETPLACE -> MarketplaceState.Standard
@@ -85,7 +85,7 @@ class SettingsFacts
     // Значение не true/false — как нет ключа: стандарт перезапишет его на true.
     private fun findPluginState(settings: JsonObject): PluginState {
         val plugins = settingsFile.getObject(settings, PluginSettingsFile.ENABLED_PLUGINS)
-        return when (plugins[PluginSettingsFile.PLUGIN]) {
+        return when (plugins[FileAction.PLUGIN]) {
             JsonPrimitive(value = true) -> PluginState.ENABLED
             JsonPrimitive(value = false) -> PluginState.DISABLED_BY_PROJECT
             else -> PluginState.MISSING

@@ -3,12 +3,10 @@ package io.github.nakulov.standards.setup
 import io.github.nakulov.standards.action.FileAction
 
 private const val AREA = "подключение"
-private const val SETTINGS = ".claude/settings.json"
-private const val PLUGIN = "engineering-standards@engineering-standards"
-private const val STANDARD_REPOSITORY = "$SETTINGS: репозиторий стандарта — маркетплейс и enabledPlugins не " +
-    "пишутся: подключение через claude --plugin-dir ."
-private const val DISABLED = "$SETTINGS: плагин $PLUGIN выключен проектом (false) — стандарт не переписывает " +
-    "решение проекта"
+private const val STANDARD_REPOSITORY = "${FileAction.SETTINGS}: репозиторий стандарта — маркетплейс и " +
+    "enabledPlugins не пишутся: подключение через claude --plugin-dir ."
+private const val DISABLED = "${FileAction.SETTINGS}: плагин ${FileAction.PLUGIN} выключен проектом (false) — " +
+    "стандарт не переписывает решение проекта"
 
 // Журналы и сообщение коммита — без запроса доступа.
 private val RULES = listOf("Bash(task:*)", "Edit(/plans/journal/**)")

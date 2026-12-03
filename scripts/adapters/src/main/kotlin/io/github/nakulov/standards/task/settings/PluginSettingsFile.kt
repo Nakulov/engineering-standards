@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.settings
 
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
 import jakarta.inject.Inject
@@ -47,11 +48,8 @@ class PluginSettingsFile
 
     companion object {
 
-        const val PATH = ".claude/settings.json"
         const val MARKETPLACES = "extraKnownMarketplaces"
-        const val MARKETPLACE_NAME = "engineering-standards"
         const val ENABLED_PLUGINS = "enabledPlugins"
-        const val PLUGIN = "engineering-standards@engineering-standards"
         const val PERMISSIONS = "permissions"
         const val ALLOW = "allow"
         val STANDARD_MARKETPLACE = JsonObject(
@@ -59,7 +57,7 @@ class PluginSettingsFile
                 SOURCE to JsonObject(
                     content = mapOf(
                         SOURCE to JsonPrimitive(value = "github"),
-                        "repo" to JsonPrimitive(value = "Nakulov/engineering-standards"),
+                        "repo" to JsonPrimitive(value = FileAction.REPOSITORY),
                     ),
                 ),
             ),
@@ -70,7 +68,8 @@ class PluginSettingsFile
         val file = getFile()
         val text = if (file.notExists()) "" else readText(file)
         if (text.isBlank()) return EMPTY_OBJECT
-        return parse(text) as? JsonObject ?: throw TaskError.Failure(message = "$PATH: $NOT_OBJECT на верхнем уровне")
+        return parse(text) as? JsonObject
+            ?: throw TaskError.Failure(message = "${FileAction.SETTINGS}: $NOT_OBJECT на верхнем уровне")
     }
 
     fun write(settings: JsonObject) {
@@ -88,14 +87,14 @@ class PluginSettingsFile
     /** Объект под [key] в [parent]: ключа нет — пустой объект, не объект — сбой. */
     fun getObject(parent: JsonObject, key: String): JsonObject {
         val value = parent[key] ?: return EMPTY_OBJECT
-        return value as? JsonObject ?: throw TaskError.Failure(message = "$PATH: $key — $NOT_OBJECT")
+        return value as? JsonObject ?: throw TaskError.Failure(message = "${FileAction.SETTINGS}: $key — $NOT_OBJECT")
     }
 
     /** `permissions.allow`: нет — пустой массив, не массив — сбой. */
     fun getAllow(settings: JsonObject): JsonArray {
         val value = getObject(settings, PERMISSIONS)[ALLOW] ?: return EMPTY_ARRAY
         return value as? JsonArray
-            ?: throw TaskError.Failure(message = "$PATH: $PERMISSIONS.$ALLOW — ожидается массив […]")
+            ?: throw TaskError.Failure(message = "${FileAction.SETTINGS}: $PERMISSIONS.$ALLOW — ожидается массив […]")
     }
 
     /**
@@ -114,7 +113,7 @@ class PluginSettingsFile
 
     private fun getFile(): Path {
         return fileSystem.getPath(repository.root())
-            .resolve(PATH)
+            .resolve(FileAction.SETTINGS)
     }
 
     // IOException — не RuntimeException: без перевода в TaskError она прошла бы мимо TaskLauncher со стектрейсом.
@@ -131,7 +130,7 @@ class PluginSettingsFile
         return try {
             SETTINGS_JSON.parseToJsonElement(text)
         } catch (error: SerializationException) {
-            throw TaskError.Failure(message = "$PATH: $NOT_JSON: ${error.message}", cause = error)
+            throw TaskError.Failure(message = "${FileAction.SETTINGS}: $NOT_JSON: ${error.message}", cause = error)
         }
     }
 }
