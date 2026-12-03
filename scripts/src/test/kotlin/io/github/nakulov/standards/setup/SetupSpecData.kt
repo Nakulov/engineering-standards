@@ -4,7 +4,7 @@ import java.io.File
 import java.nio.file.Files
 
 // Общие данные спек старых шагов setup и проверок плагина: режимы, папку проекта и строку сбоя берут их спеки
-// (LabelsSpec, PluginSettingsSpec, FindRuffOutput и другие); своей спеки у Setup больше нет.
+// (LabelsSpec, FindRuffOutput и другие); своей спеки у Setup больше нет.
 fun makeCheckMode(): Setup.Mode {
     return Setup.Mode(apply = false, confirmed = false)
 }

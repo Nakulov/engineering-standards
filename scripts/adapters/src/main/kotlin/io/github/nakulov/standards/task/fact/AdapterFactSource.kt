@@ -4,6 +4,7 @@ import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.fact.FileFactSource
 import io.github.nakulov.standards.fact.GitFactSource
 import io.github.nakulov.standards.fact.GitHubFactSource
+import io.github.nakulov.standards.fact.SettingsFactSource
 import jakarta.inject.Inject
 
 /** Сбор фактов для решений команд: каждая область — своим адаптером, здесь только делегирование. */
@@ -12,7 +13,9 @@ class AdapterFactSource
     git: GitFacts,
     gitHub: GitHubFacts,
     file: FileFacts,
+    settings: SettingsFacts,
 ) : FactSource,
     GitFactSource by git,
     GitHubFactSource by gitHub,
-    FileFactSource by file
+    FileFactSource by file,
+    SettingsFactSource by settings
