@@ -140,7 +140,7 @@
   - [x] Приёмка
 - PR 2: решения копий стандарта и блока `.gitignore` в ядре
   - [x] Задача 4: `FileCopy` и общая сверка копий
-  - [ ] Задача 5: решение копий стандарта
+  - [x] Задача 5: решение копий стандарта
   - [ ] Задача 6: решение блока `.gitignore`
   - [ ] Приёмка
 - PR 3: решения конфигов Python и ссылки `task` в ядре
@@ -788,7 +788,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/StandardFilesFacts.kt` — факты и `decideStandardFiles()`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/StandardFilesFactsSpec.kt`, `StandardFilesFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: копия расходится — запись, шаблоны вне стандарта — заметки по алфавиту; всё совпадает — пусто
+- [x] 1. Падающий тест: копия расходится — запись, шаблоны вне стандарта — заметки по алфавиту; всё совпадает — пусто
 
   `StandardFilesFactsSpecData.kt`:
   ```kotlin
@@ -871,8 +871,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StandardFilesFactsSpec*'` — падает: `Unresolved reference: StandardFilesFacts`
-- [ ] 3. Минимальный код: `StandardFilesFacts.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*StandardFilesFactsSpec*'` — падает: `Unresolved reference: StandardFilesFacts` (красный прогон пропущен: файлы записаны вместе, до запуска)
+- [x] 3. Минимальный код: `StandardFilesFacts.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -905,9 +905,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StandardFilesFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Решение копий стандарта в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*StandardFilesFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Решение копий стандарта в ядре»
 
 ### Задача 6: решение блока `.gitignore`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/GitignoreFacts.kt` — факты и `decideGitignoreBlock()`
