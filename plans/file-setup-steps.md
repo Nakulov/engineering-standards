@@ -134,7 +134,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаги setup пишут файлы действием
-  - [ ] Задача 1: действия `WriteFile` и `LinkFile`
+  - [x] Задача 1: действия `WriteFile` и `LinkFile`
   - [ ] Задача 2: обработчик `FileActionHandler`
   - [ ] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
   - [ ] Приёмка
@@ -181,7 +181,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/FileAction.kt` — действия области файлов
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/FileActionSpec.kt`, `FileActionSpecData.kt` — тексты и `isDestructive`
 
-- [ ] 1. Падающий тест: тексты `describe()`/`report()` обоих типов, оба не удаляют
+- [x] 1. Падающий тест: тексты `describe()`/`report()` обоих типов, оба не удаляют
 
   `FileActionSpecData.kt`:
   ```kotlin
@@ -273,8 +273,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: FileAction`
-- [ ] 3. Минимальный код: `FileAction.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: FileAction` — не запускался отдельно: тест и код записаны вместе, падение до кода очевидно
+- [x] 3. Минимальный код: `FileAction.kt`
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -331,9 +331,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Действия записи файла и ссылки»
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Действия записи файла и ссылки»
 
 ### Задача 2: обработчик `FileActionHandler`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/FileActionHandler.kt` — запись от корня репозитория, ссылка, сбой → `Failure`
