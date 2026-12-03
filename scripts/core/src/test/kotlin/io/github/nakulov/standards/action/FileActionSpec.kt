@@ -1,0 +1,45 @@
+package io.github.nakulov.standards.action
+
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.kotest.core.spec.style.BehaviorSpec
+
+class FileActionSpec : BehaviorSpec({
+    shouldReturnTest(expected = WRITE_DESCRIPTION) {
+        makeEditorconfigWrite().describe()
+    }
+
+    shouldReturnTest(expected = WRITE_REPORT) {
+        makeEditorconfigWrite().report()
+    }
+
+    withGivens(
+        nameFn = { case -> "ссылка, на месте обёртка: ${case.arg1.isReplacingWrapper}" },
+        case(arg1 = makeNewLink(), arg2 = NEW_LINK_DESCRIPTION),
+        case(arg1 = makeWrapperLink(), arg2 = WRAPPER_LINK_DESCRIPTION),
+    ) { link, expected ->
+        shouldReturnTest(expected) {
+            link.describe()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "ссылка поставлена, на месте была обёртка: ${case.arg1.isReplacingWrapper}" },
+        case(arg1 = makeNewLink(), arg2 = NEW_LINK_REPORT),
+        case(arg1 = makeWrapperLink(), arg2 = WRAPPER_LINK_REPORT),
+    ) { link, expected ->
+        shouldReturnTest(expected) {
+            link.report()
+        }
+    }
+
+    shouldReturnTest(expected = false, options = TestOptions(name = "запись файла не удаляет")) {
+        makeEditorconfigWrite().isDestructive
+    }
+
+    shouldReturnTest(expected = false, options = TestOptions(name = "ссылка не удаляет")) {
+        makeWrapperLink().isDestructive
+    }
+})

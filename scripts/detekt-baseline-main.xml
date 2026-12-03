@@ -76,7 +76,6 @@
     <ID>MaximumLineLength:JsonParser.kt:JsonParser.Companion$)</ID>
     <ID>MaximumLineLength:PluginSettings.kt:PluginSettings$)</ID>
     <ID>NamedLiteralArgument:BoardSetup.kt:BoardSetup$"board-statuses.json"</ID>
-    <ID>NamedLiteralArgument:GitignoreBlock.kt:GitignoreBlock$""</ID>
     <ID>NamedLiteralArgument:IssueParts.kt:IssueParts$""</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
     <ID>NamedLiteralArgument:JsonValue.kt:"\""</ID>

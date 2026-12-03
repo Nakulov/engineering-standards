@@ -19,7 +19,17 @@ class AdapterFactSourceSpec : BehaviorSpec({
         every { findPullRequest(BRANCH) } returns makeOpenClosingPullRequestFacts()
         every { getEnvironment() } returns makeTokenEnvironment()
     }
-    val source = AdapterFactSource(git, gitHub)
+    val file = mockk<FileFacts> {
+        every { getGitignore() } returns makeProjectGitignoreFacts()
+        every { getStandardFiles() } returns makeBareStandardFilesFacts()
+        every { getPythonConfig() } returns makeNoPythonConfigFacts()
+        every { getTaskLink() } returns makeNoBinTaskLinkFacts()
+    }
+    val source = AdapterFactSource(
+        git,
+        gitHub,
+        file,
+    )
 
     shouldReturnTest(expected = makeCleanWorkspace()) {
         source.getWorkspace()
@@ -39,5 +49,21 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeTokenEnvironment()) {
         source.getEnvironment()
+    }
+
+    shouldReturnTest(expected = makeProjectGitignoreFacts()) {
+        source.getGitignore()
+    }
+
+    shouldReturnTest(expected = makeBareStandardFilesFacts()) {
+        source.getStandardFiles()
+    }
+
+    shouldReturnTest(expected = makeNoPythonConfigFacts()) {
+        source.getPythonConfig()
+    }
+
+    shouldReturnTest(expected = makeNoBinTaskLinkFacts()) {
+        source.getTaskLink()
     }
 })
