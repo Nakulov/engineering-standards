@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.fact
 import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.lifecycle.Status
+import io.github.nakulov.standards.setup.EnvironmentFacts
 import io.github.nakulov.standards.task.board.BoardItem
 import io.github.nakulov.standards.task.github.IssueInfo
 import io.github.nakulov.standards.task.github.PullRequest
@@ -100,4 +101,32 @@ private fun makePullRequestFacts(isMerged: Boolean, isClosingIssue: Boolean): Pu
         isMerged = isMerged,
         isClosingIssue = isClosingIssue,
     )
+}
+
+const val ADMIN = "true"
+const val NOT_ADMIN = "false"
+
+// Ответы gh api user --include: заголовки, пустая строка, тело. Имя заголовка gh пишет в разном регистре.
+const val USER_HEADERS = "HTTP/2.0 200 OK\nX-Oauth-Scopes: gist, project, read:org, repo\n\n{}"
+const val COMPACT_HEADERS = "HTTP/2.0 200 OK\nX-OAuth-Scopes:repo,project\n\n{}"
+const val NO_SCOPES_HEADERS = "HTTP/2.0 200 OK\n\n{}"
+
+fun makeUserArgs(): List<String> {
+    return listOf("api", "user", "--include")
+}
+
+fun makeAdminArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}", "--jq", ".permissions.admin")
+}
+
+fun makeTokenEnvironment(): EnvironmentFacts {
+    return EnvironmentFacts(scopes = listOf("gist", "project", "read:org", "repo"), isAdmin = true)
+}
+
+fun makeCompactEnvironment(): EnvironmentFacts {
+    return EnvironmentFacts(scopes = listOf("repo", "project"), isAdmin = true)
+}
+
+fun makeNoScopesEnvironment(): EnvironmentFacts {
+    return EnvironmentFacts(scopes = emptyList(), isAdmin = false)
 }

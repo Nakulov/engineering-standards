@@ -7,6 +7,7 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.TaskError
+import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.kotest.core.spec.IsolationMode
@@ -22,10 +23,12 @@ class GitHubFactsSpec : BehaviorSpec({
     }
     val pullRequests = mockk<PullRequests>()
     val board = mockk<Board>()
+    val gitHub = mockk<GitHub>()
     val facts = GitHubFacts(
-        issues,
-        pullRequests,
-        board,
+        issues = issues,
+        pullRequests = pullRequests,
+        board = board,
+        gitHub = gitHub,
     )
 
     withGivens(
@@ -99,6 +102,19 @@ class GitHubFactsSpec : BehaviorSpec({
         every { pullRequests.link(head = BRANCH) } returns link
         shouldReturnTest(expected) {
             facts.findPullRequest(BRANCH)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "права токена: ${case.arg1.scopes}, администратор: ${case.arg3}" },
+        case(arg1 = makeTokenEnvironment(), arg2 = USER_HEADERS, arg3 = ADMIN),
+        case(arg1 = makeCompactEnvironment(), arg2 = COMPACT_HEADERS, arg3 = ADMIN),
+        case(arg1 = makeNoScopesEnvironment(), arg2 = NO_SCOPES_HEADERS, arg3 = NOT_ADMIN),
+    ) { expected, headers, admin ->
+        every { gitHub.read(makeUserArgs()) } returns headers
+        every { gitHub.read(makeAdminArgs()) } returns admin
+        shouldReturnTest(expected) {
+            facts.getEnvironment()
         }
     }
 })

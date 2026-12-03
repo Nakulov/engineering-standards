@@ -123,9 +123,9 @@
   - [x] Задача 2: виды сообщений шага и какие роняют код
   - [x] Приёмка
 - PR 2: отказ окружения в ядре на фактах GitHub
-  - [ ] Задача 3: `EnvironmentFacts.findRefusal` — отказы окружения
-  - [ ] Задача 4: `getEnvironment()` в порте и адаптере GitHub
-  - [ ] Приёмка
+  - [x] Задача 3: `EnvironmentFacts.findRefusal` — отказы окружения
+  - [x] Задача 4: `getEnvironment()` в порте и адаптере GitHub
+  - [x] Приёмка
 - PR 3: исполнитель setup над шагами ядра и прежними
   - [ ] Задача 5: `StepResult` и строки отчёта шага
   - [ ] Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
@@ -341,7 +341,7 @@ enum class MessageKind(
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/EnvironmentFacts.kt` — права и отказ по ним
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/EnvironmentFactsSpec.kt`, `EnvironmentFactsSpecData.kt` — всё есть / нет `repo` / нет `project` / нет обоих / не админ
 
-- [ ] 1. Падающий тест: отказы окружения
+- [x] 1. Падающий тест: отказы окружения
 
 `EnvironmentFactsSpecData.kt`:
 ```kotlin
@@ -357,7 +357,7 @@ fun makeReadyEnvironment(): EnvironmentFacts {
 }
 
 fun makeNoRepoEnvironment(): EnvironmentFacts {
-    return EnvironmentFacts(scopes = listOf("project"), isAdmin = true)
+    return EnvironmentFacts(scopes = listOf(element = "project"), isAdmin = true)
 }
 
 fun makeNoProjectEnvironment(): EnvironmentFacts {
@@ -398,8 +398,8 @@ class EnvironmentFactsSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*EnvironmentFactsSpec*'` — падает: `Unresolved reference 'EnvironmentFacts'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*EnvironmentFactsSpec*'` — падает: `Unresolved reference 'EnvironmentFacts'`
+- [x] 3. Минимальный код
 
 `EnvironmentFacts.kt`:
 ```kotlin
@@ -433,9 +433,9 @@ private fun createScopeRefusal(missing: List<String>): Decision.Refused {
     return Decision.Refused(text = "у токена gh нет прав $names — выполните: gh auth refresh $flags")
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*EnvironmentFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*EnvironmentFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: `getEnvironment()` в порте и адаптере GitHub
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt:10` — `getEnvironment()`
@@ -443,12 +443,13 @@ private fun createScopeRefusal(missing: List<String>): Decision.Refused {
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt` — заголовок прав: регистр, пробелы, нет заголовка; admin `true` / `false`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — делегирование
 
-- [ ] 1. Падающий тест: факты окружения из `gh api`
+- [x] 1. Падающий тест: факты окружения из `gh api`
 
 `GitHubFactsSpecData.kt` — дописать в конец, импорт `io.github.nakulov.standards.setup.EnvironmentFacts`:
 ```kotlin
 const val ADMIN = "true"
 const val NOT_ADMIN = "false"
+
 // Ответы gh api user --include: заголовки, пустая строка, тело. Имя заголовка gh пишет в разном регистре.
 const val USER_HEADERS = "HTTP/2.0 200 OK\nX-Oauth-Scopes: gist, project, read:org, repo\n\n{}"
 const val COMPACT_HEADERS = "HTTP/2.0 200 OK\nX-OAuth-Scopes:repo,project\n\n{}"
@@ -515,8 +516,8 @@ fun makeNoScopesEnvironment(): EnvironmentFacts {
         source.getEnvironment()
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'gitHub' found` / `Unresolved reference 'getEnvironment'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'gitHub' found` / `Unresolved reference 'getEnvironment'`
+- [x] 3. Минимальный код
 
 `GitHubFactSource.kt` — метод в конец интерфейса, импорт `io.github.nakulov.standards.setup.EnvironmentFacts`:
 ```kotlin
@@ -559,14 +560,14 @@ class GitHubFacts
             .orEmpty()
     }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`:app` — граф Dagger собирает `GitHubFacts` с новым параметром)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`:app` — граф Dagger собирает `GitHubFacts` с новым параметром)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: отказ окружения — чистая спека ядра, факты — из `gh api` в адаптере
-- [ ] Крайние случаи обработаны: нет заголовка прав, заголовок без пробелов и в другом регистре, не админ при всех правах
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: отказ окружения — чистая спека ядра, факты — из `gh api` в адаптере
+- [x] Крайние случаи обработаны: нет заголовка прав, заголовок без пробелов и в другом регистре, не админ при всех правах
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 3: исполнитель setup над шагами ядра и прежними
 **Объём:** `scripts/core/.../setup/StepMessage.kt`, `StepResult.kt` + спека, `scripts/app/.../task/setup/` — `SetupStep`, `SetupEntry`, `SetupRunner` + спека; ≈ 9 файлов
@@ -1201,11 +1202,11 @@ fun makeNoSetupArgs(): List<String> {
 }
 
 fun makeCheckArgs(): List<String> {
-    return listOf("--check")
+    return listOf(element = "--check")
 }
 
 fun makeConfirmArgs(): List<String> {
-    return listOf("--confirm")
+    return listOf(element = "--confirm")
 }
 
 fun makeBothFlagsArgs(): List<String> {
