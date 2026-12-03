@@ -121,7 +121,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: settings.json читается и пишется через kotlinx
-  - [ ] Задача 1: Библиотека kotlinx в `:adapters`
+  - [x] Задача 1: Библиотека kotlinx в `:adapters`
   - [ ] Задача 2: Файл `PluginSettingsFile`
   - [ ] Приёмка
 - PR 2: действия подключения выполняются
@@ -152,7 +152,7 @@
 
 Тест: `FindArchitectureErrorsSpec` (`:repo-checks`) — сверка таблицы модулей со сборкой; своего кода нет.
 
-- [ ] 1. «Падающий тест»: тест уже есть — сначала только сборка. В `gradle/libs.versions.toml` в `[versions]` после `clikt = "5.2.1"`:
+- [x] 1. «Падающий тест»: тест уже есть — сначала только сборка. В `gradle/libs.versions.toml` в `[versions]` после `clikt = "5.2.1"`:
   ```toml
   kotlinx-serialization = "1.12.0"
   ```
@@ -164,8 +164,8 @@
   ```kotlin
       implementation(libs.kotlinx.serialization.json)
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: случай сверки репозитория называет `:adapters` и `libs.kotlinx.serialization.json` — зависимости нет в строке таблицы
-- [ ] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка 11 —
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: случай сверки репозитория называет `:adapters` и `libs.kotlinx.serialization.json` — зависимости нет в строке таблицы
+- [x] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка 11 —
   ```markdown
   | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json` |
   ```
@@ -174,9 +174,9 @@
   - `:adapters` зависит только от `:core`, `jakarta.inject` и `kotlinx.serialization.json`: JSON-файлы проекта
     разбираются деревом kotlinx, без своего парсера.
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Библиотека kotlinx.serialization в :adapters»
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Библиотека kotlinx.serialization в :adapters»
 
 ### Задача 2: Файл `PluginSettingsFile`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFile.kt` — `settings.json` деревом kotlinx
