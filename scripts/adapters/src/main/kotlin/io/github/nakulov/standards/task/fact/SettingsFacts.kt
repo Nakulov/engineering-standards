@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.fact.SettingsFactSource
 import io.github.nakulov.standards.setup.MarketplaceState
 import io.github.nakulov.standards.setup.PluginSettingsFacts
 import io.github.nakulov.standards.setup.PluginState
@@ -32,10 +33,10 @@ class SettingsFacts
     private val repository: GitRepository,
     private val fileSystem: FileSystem,
     private val settingsFile: PluginSettingsFile,
-) {
+) : SettingsFactSource {
 
     // Нестроковые элементы allow в факты не попадают и в файле остаются: их не пишет стандарт.
-    fun getPluginSettings(): PluginSettingsFacts {
+    override fun getPluginSettings(): PluginSettingsFacts {
         val settings = settingsFile.read()
         return PluginSettingsFacts(
             isStandardRepository = isStandardRepository(),

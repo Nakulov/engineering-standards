@@ -25,10 +25,14 @@ class AdapterFactSourceSpec : BehaviorSpec({
         every { getPythonConfig() } returns makeNoPythonConfigFacts()
         every { getTaskLink() } returns makeNoBinTaskLinkFacts()
     }
+    val settings = mockk<SettingsFacts> {
+        every { getPluginSettings() } returns makeConnectedPluginSettingsFacts()
+    }
     val source = AdapterFactSource(
-        git,
-        gitHub,
-        file,
+        git = git,
+        gitHub = gitHub,
+        file = file,
+        settings = settings,
     )
 
     shouldReturnTest(expected = makeCleanWorkspace()) {
@@ -65,5 +69,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeNoBinTaskLinkFacts()) {
         source.getTaskLink()
+    }
+
+    shouldReturnTest(expected = makeConnectedPluginSettingsFacts()) {
+        source.getPluginSettings()
     }
 })
