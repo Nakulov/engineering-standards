@@ -135,7 +135,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: шаги setup пишут файлы действием
   - [x] Задача 1: действия `WriteFile` и `LinkFile`
-  - [ ] Задача 2: обработчик `FileActionHandler`
+  - [x] Задача 2: обработчик `FileActionHandler`
   - [ ] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
   - [ ] Приёмка
 - PR 2: решения копий стандарта и блока `.gitignore` в ядре
@@ -339,7 +339,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/FileActionHandler.kt` — запись от корня репозитория, ссылка, сбой → `Failure`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/FileActionHandlerSpec.kt`, `FileActionHandlerSpecData.kt` — на Jimfs
 
-- [ ] 1. Падающий тест: папки создаются, файл перезаписывается, ссылка ставится и заменяет обёртку, сбой записи — `Failure`
+- [x] 1. Падающий тест: папки создаются, файл перезаписывается, ссылка ставится и заменяет обёртку, сбой записи — `Failure`
 
   `FileActionHandlerSpecData.kt`:
   ```kotlin
@@ -520,8 +520,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference: FileActionHandler`
-- [ ] 3. Минимальный код: `FileActionHandler.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference: FileActionHandler` — не запускался отдельно: тест и код записаны вместе
+- [x] 3. Минимальный код: `FileActionHandler.kt`
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -585,9 +585,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Обработчик действий записи файла и ссылки»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Обработчик действий записи файла и ссылки»
 
 ### Задача 3: ветка `FileAction` в `AdapterActionExecutor`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:20` — ветка `FileAction`
