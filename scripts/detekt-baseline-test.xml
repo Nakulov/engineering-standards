@@ -2,9 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:PluginSettingsSpec.kt:PluginSettingsSpec$(".claude/settings.json: permissions.allow — ожидается массив […]")</ID>
-    <ID>ArgumentListWrapping:PluginSettingsSpecData.kt:("\"source\": \"directory\"", "\"path\": \"/tmp/standards\"")</ID>
-    <ID>ArgumentListWrapping:PluginSettingsSpecData.kt:(enabled = "true", source = listOf("\"source\": \"directory\"", "\"path\": \"/tmp/standards\""))</ID>
     <ID>ArgumentListWrapping:StartCommandSpec.kt:StartCommandSpec$(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big")</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(emptyMap&lt;String, List&lt;String&gt;&gt;(), options = TestOptions(name = "нет дат и #N вне комментариев"))</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(name = "нет дат и #N вне комментариев")</ID>
@@ -43,7 +40,6 @@
     <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeUnquotedText: String</ID>
     <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PlanCommandSpecData.kt:fun makePlanIssueBody: String</ID>
-    <ID>FunctionOnlyReturningConstant:PluginSettingsSpecData.kt:fun makeBrokenSettings: String</ID>
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeNotProtected: String</ID>
@@ -67,25 +63,17 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
     <ID>FunctionSignature:BoardSetupSpecData.kt:fun makeBoardFinding: Finding</ID>
     <ID>FunctionSignature:InitialBranchSpecData.kt:fun makeBranchFinding: Finding</ID>
-    <ID>FunctionSignature:PluginSettingsSpecData.kt:fun makeSettingsFinding: Finding</ID>
-    <ID>FunctionSignature:PluginSettingsSpecData.kt:fun writeSettings</ID>
-    <ID>FunctionSignature:PluginSettingsSpecData.kt:private fun makeStandardKeys: String</ID>
     <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
     <ID>LargeClass:StartCommandSpec.kt:StartCommandSpec : BehaviorSpec</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$13</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$40</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$8</ID>
-    <ID>MagicNumber:PluginSettingsSpecData.kt:3</ID>
     <ID>MagicNumber:StartCommandSpecData.kt:3</ID>
     <ID>MagicNumber:StartCommandSpecData.kt:8</ID>
-    <ID>MaxLineLength:PluginSettingsSpec.kt:PluginSettingsSpec$shouldThrowWithMessageTest</ID>
-    <ID>MaxLineLength:PluginSettingsSpecData.kt:return makeStandardKeys(enabled = "true", source = listOf("\"source\": \"directory\"", "\"path\": \"/tmp/standards\""))</ID>
     <ID>MaxLineLength:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
     <ID>MaxLineLength:TemplatesSpec.kt:TemplatesSpec$shouldReturnTest</ID>
     <ID>MaxLineLength:WorktreeFilesSpecData.kt:/** Основная папка с `local.properties` и `.idea/x.xml`; [include] — содержимое `.worktreeinclude`, `null` — файла нет. */</ID>
-    <ID>MaximumLineLength:PluginSettingsSpec.kt:PluginSettingsSpec${</ID>
-    <ID>MaximumLineLength:PluginSettingsSpecData.kt:)</ID>
     <ID>MaximumLineLength:StartCommandSpec.kt:StartCommandSpec$true</ID>
     <ID>MaximumLineLength:TemplatesSpec.kt:TemplatesSpec${</ID>
     <ID>NamedLiteralArgument:BoardSetupSpec.kt:BoardSetupSpec$"доска без статуса, с лишним статусом и выключенным workflow"</ID>
@@ -135,14 +123,6 @@
     <ID>NamedLiteralArgument:IssueTemplateSpec.kt:IssueTemplateSpec$"type:task"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:".github/ISSUE_TEMPLATE/$type.md"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"\"\\u0001 \\\" \\\\ \\n\""</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: комментарии JSON не поддерживает — уберите их"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: ожидается «,» или «]»"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: ожидается «:» после ключа a"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:1: строка без закрывающей кавычки"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:2: ожидается конец файла"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"a.json:3: ожидается ключ в кавычках"</ID>
-    <ID>NamedLiteralArgument:JsonSpec.kt:JsonSpec$"{\n \"a\": {},\n \"b\": []\n}"</ID>
     <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"labels.yml: у метки type:task нужны name, color и description"</ID>
     <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"применение без --confirm"</ID>
     <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"применение с --confirm: метка с задачами удаляется"</ID>
@@ -197,12 +177,6 @@
     <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"plans/commit-commands.md"</ID>
     <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"task-plan/commit-commands"</ID>
     <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$".claude/settings.json"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$".claude/settings.json: enabledPlugins — ожидается объект {…}"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$".claude/settings.json: permissions.allow — ожидается массив […]"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$".claude/settings.json: ожидается объект {…} на верхнем уровне"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$".claude/settings.json:3: ожидается ключ в кавычках"</ID>
-    <ID>NamedLiteralArgument:PluginSettingsSpec.kt:PluginSettingsSpec$false</ID>
     <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"./gradlew :scripts:test"</ID>
     <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"Closes #13"</ID>
     <ID>NamedLiteralArgument:PrBodySpecData.kt:"./gradlew test"</ID>
@@ -301,8 +275,6 @@
     <ID>SpecDataContent:MarkersSpecData.kt:fun findSourceMarkers: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:private fun blocks: Map&lt;String, String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:private val COPIES = listOf( Copies(source = "skills/decompose/SKILL.md", copy = "agents/plan-reviewer.md", prefix = "plan"), Copies(source = "skills/execute/SKILL.md", copy = "agents/plan-executor.md", prefix = "execute"), ) + RULE_COPIES.flatMap { (rule, agents) -&gt; agents.map { agent -&gt; Copies(source = "rules/$rule.md", copy = "agents/$agent.md", prefix = "rules:$rule") } } + listOf("implementation-reviewer", "test-reviewer", "standards-reviewer").map { reviewer -&gt; Copies(source = "agents/plan-executor.md", copy = "agents/$reviewer.md", prefix = "agents") }</ID>
-    <ID>SpecDataContent:PluginSettingsSpecData.kt:fun readSettings: String</ID>
-    <ID>SpecDataContent:PluginSettingsSpecData.kt:fun writeSettings</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateChecks: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
@@ -387,7 +359,6 @@
     <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.pushHead(path = any(), branch = any()) }</ID>
     <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.removeWorktree(path = any()) }</ID>
     <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { issues.editBody(number = any(), body = any()) }</ID>
-    <ID>StubsInMockBlock:PluginSettingsSpec.kt:PluginSettingsSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { git.currentBranch() }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { issues.nodeId(number = 13) }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>

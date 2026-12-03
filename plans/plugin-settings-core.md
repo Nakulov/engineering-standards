@@ -136,7 +136,7 @@
   - [x] Приёмка
 - PR 5: шаг подключения работает по схеме ядра
   - [x] Задача 7: Шаг в `SetupModule`
-  - [ ] Задача 8: Старый шаг и свой парсер удалены
+  - [x] Задача 8: Старый шаг и свой парсер удалены
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1829,15 +1829,15 @@
 
 Тест: не применим — удаление кода без пользователей после задачи 7; проверка — сборка и `grep`.
 
-- [ ] 1. Тест: не применим — см. выше
-- [ ] 2. —
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — см. выше
+- [x] 2. —
+- [x] 3. Код:
   - удалить 10 файлов выше: `git rm <путь>` по одному файлу за вызов;
   - `SetupSpecData.kt:7` — `// (LabelsSpec, FindRuffOutput и другие); своей спеки у Setup больше нет.`;
   - в обоих бейзлайнах удалить (Edit) строки `<ID>…</ID>`, где после правила стоит имя удалённого файла: `JsonParser.kt`, `JsonValue.kt`, `PluginSettings.kt`, `PluginSettingsSpec.kt`, `PluginSettingsSpecData.kt`, `JsonSpec.kt`, `JsonSpecData.kt`, `StandardRepository.kt`, `StandardRepositorySpec.kt`, `StandardRepositorySpecData.kt`.
-- [ ] 4. Запустить `grep -c -e JsonParser -e JsonValue -e PluginSettings -e JsonSpec -e StandardRepository scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` у обоих; `grep -rln -e findStandardRepository -e JsonParser -e 'setup\.PluginSettings\b' scripts --include='*.kt'` — пусто (`\b` отсекает `PluginSettingsFacts`)
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Удалены старый шаг подключения и свой JSON-парсер»
+- [x] 4. Запустить `grep -c -e JsonParser -e JsonValue -e PluginSettings -e JsonSpec -e StandardRepository scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` у обоих; `grep -rln -e findStandardRepository -e JsonParser -e 'setup\.PluginSettings\b' scripts --include='*.kt'` — пусто (`\b` отсекает `PluginSettingsFacts`)
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Удалены старый шаг подключения и свой JSON-парсер»
 
 ### Приёмка
 - [ ] `task setup` подключает плагин по схеме ядра; `JsonParser.kt` и `JsonValue.kt` удалены
