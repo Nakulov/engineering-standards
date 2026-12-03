@@ -48,7 +48,6 @@
     <ID>FunctionSignature:PrCommand.kt:PrCommand$override fun run</ID>
     <ID>FunctionSignature:Publisher.kt:Publisher$fun publish</ID>
     <ID>FunctionSignature:Rulesets.kt:Rulesets$private fun countOrZero: Int</ID>
-    <ID>FunctionSignature:Setup.kt:Setup$private fun report</ID>
     <ID>FunctionSignature:StageBody.kt:StageBody$fun emptySections: List&lt;String&gt;</ID>
     <ID>FunctionSignature:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>FunctionSignature:StartCommand.kt:StartCommand$override fun run</ID>
@@ -94,8 +93,6 @@
     <ID>NamedLiteralArgument:PrBody.kt:PrBody$"$AUTOMATIC нет"</ID>
     <ID>NamedLiteralArgument:Rulesets.kt:Rulesets$"ruleset-${ruleset.name.substringAfter(delimiter = "/")}.json"</ID>
     <ID>NamedLiteralArgument:Rulesets.kt:Rulesets.Ruleset$"$RULE$type"</ID>
-    <ID>NamedLiteralArgument:Setup.kt:Setup.Companion$"--check"</ID>
-    <ID>NamedLiteralArgument:Setup.kt:Setup.Companion$"--confirm"</ID>
     <ID>OneClassPerFile:JsonValue.kt:JsonArray : JsonValue</ID>
     <ID>OneClassPerFile:JsonValue.kt:JsonBoolean : JsonValue</ID>
     <ID>OneClassPerFile:JsonValue.kt:JsonNull : JsonValue</ID>
