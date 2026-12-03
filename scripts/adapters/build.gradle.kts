@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
     `java-test-fixtures`
     alias(libs.plugins.standards.kotlin)
 }
@@ -10,6 +11,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
+    testImplementation(libs.kotestkit.serialization)
     testImplementation(libs.mockk)
 }
 

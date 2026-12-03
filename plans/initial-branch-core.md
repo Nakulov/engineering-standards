@@ -148,10 +148,10 @@
   - [x] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
   - [x] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
-  - [ ] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
-  - [ ] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
-  - [ ] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
-  - [ ] Приёмка
+  - [x] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
+  - [x] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
+  - [x] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
+  - [x] Приёмка
 - PR 3: действия веток GitHub выполняются
   - [ ] Задача 7: DTO ссылки ветки `RefResponse`
   - [ ] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
@@ -494,7 +494,7 @@ class AdapterActionExecutor
 
 Тест: не применим — настройка сборки; проверка — сборка `:adapters`. Строка в `scripts/ARCHITECTURE.md` не нужна: таблица пишет `implementation`, `api`, `ksp`, а не плагины и `testImplementation`.
 
-- [ ] 1. `gradle/libs.versions.toml` — в `[libraries]` после `kotestkit`:
+- [x] 1. `gradle/libs.versions.toml` — в `[libraries]` после `kotestkit`:
 ```toml
 kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization", version.ref = "kotestkit" }
 ```
@@ -502,7 +502,7 @@ kotestkit-serialization = { module = "io.github.nakulov:kotestkit-serialization"
 ```toml
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ```
-- [ ] 2. `scripts/adapters/build.gradle.kts` — `plugins` и `dependencies`:
+- [x] 2. `scripts/adapters/build.gradle.kts` — `plugins` и `dependencies`:
 ```kotlin
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -521,16 +521,16 @@ dependencies {
     testImplementation(libs.mockk)
 }
 ```
-- [ ] 3. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; упало «Plugin … is already on the classpath with an unknown version» — ⚠️, сообщить пользователю: правка `scripts/build.gradle.kts` (`alias(libs.plugins.kotlin.serialization) apply false`) выходит за объём
-- [ ] 4. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindArchitectureErrorsSpec` не видит новых `implementation`)
-- [ ] 5. Коммит: «Плагин serialization и kotestkit-serialization в адаптерах»
+- [x] 3. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; упало «Plugin … is already on the classpath with an unknown version» — ⚠️, сообщить пользователю: правка `scripts/build.gradle.kts` (`alias(libs.plugins.kotlin.serialization) apply false`) выходит за объём
+- [x] 4. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindArchitectureErrorsSpec` не видит новых `implementation`)
+- [x] 5. Коммит: «Плагин serialization и kotestkit-serialization в адаптерах»
 
 ### Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHubJson.kt`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RepositoryResponse.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RepositoryResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/repository.json`
 
-- [ ] 1. Падающий тест: образец ответа репозитория разбирается в `RepositoryResponse` и записывается обратно
+- [x] 1. Падающий тест: образец ответа репозитория разбирается в `RepositoryResponse` и записывается обратно
 
 `scripts/adapters/src/test/resources/dto/github/repository.json`:
 ```json
@@ -559,8 +559,8 @@ class RepositoryResponseSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — падает: `Unresolved reference 'GitHubJson'`, `Unresolved reference 'RepositoryResponse'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — падает: `Unresolved reference 'GitHubJson'`, `Unresolved reference 'RepositoryResponse'`
+- [x] 3. Минимальный код:
 
 `GitHubJson.kt`:
 ```kotlin
@@ -592,15 +592,15 @@ data class RepositoryResponse(
     val defaultBranch: String,
 )
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ответ репозитория GitHub разбирается DTO»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ответ репозитория GitHub разбирается DTO»
 
 ### Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHubJson.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubJsonSpec.kt`, `GitHubJsonSpecData.kt`
 
-- [ ] 1. Падающий тест: лишние поля ответа пропускаются; ответ без поля DTO — `TaskError.Failure`
+- [x] 1. Падающий тест: лишние поля ответа пропускаются; ответ без поля DTO — `TaskError.Failure`
 
 `GitHubJsonSpecData.kt`:
 ```kotlin
@@ -638,8 +638,8 @@ class GitHubJsonSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — падает: `Unresolved reference 'decode'`
-- [ ] 3. Минимальный код: `GitHubJson.kt` целиком
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — падает: `Unresolved reference 'decode'`
+- [x] 3. Минимальный код: `GitHubJson.kt` целиком
 ```kotlin
 package io.github.nakulov.standards.task.github
 
@@ -666,14 +666,14 @@ object GitHubJson {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ответ gh не по DTO — понятный сбой»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ответ gh не по DTO — понятный сбой»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: образец ответа репозитория разбирается и записывается обратно, лишние поля пропускаются
-- [ ] Крайние случаи обработаны: ответ без поля DTO — `TaskError.Failure`, не исключение kotlinx
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: образец ответа репозитория разбирается и записывается обратно, лишние поля пропускаются
+- [x] Крайние случаи обработаны: ответ без поля DTO — `TaskError.Failure`, не исключение kotlinx
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: действия веток GitHub выполняются
 **Объём:** `GitHubAction.kt`, `GitHubActionSpec.kt`, `GitHubActionSpecData.kt`, `GitHubActionHandler.kt`, `GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt`, `RefResponse.kt`, `RefObjectDto.kt`, `RefResponseSpec.kt`, `dto/github/ref.json`; ≈ 10 файлов
