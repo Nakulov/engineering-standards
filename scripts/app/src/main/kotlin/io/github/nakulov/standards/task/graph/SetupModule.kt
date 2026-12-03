@@ -8,12 +8,12 @@ import io.github.nakulov.standards.setup.BoardSetup
 import io.github.nakulov.standards.setup.InitialBranch
 import io.github.nakulov.standards.setup.Labels
 import io.github.nakulov.standards.setup.PluginSettings
-import io.github.nakulov.standards.setup.PythonConfig
 import io.github.nakulov.standards.setup.RepositorySettings
 import io.github.nakulov.standards.setup.Rulesets
-import io.github.nakulov.standards.setup.StandardFiles
 import io.github.nakulov.standards.setup.TaskLink
 import io.github.nakulov.standards.setup.decideGitignoreBlock
+import io.github.nakulov.standards.setup.decidePythonConfig
+import io.github.nakulov.standards.setup.decideStandardFiles
 import io.github.nakulov.standards.setup.findStandardRepository
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
@@ -31,7 +31,8 @@ private const val BOARD = "templates/github/board.yml"
 
 /**
  * Исполнитель `setup` и шаги стандарта в рабочем графе: шаблоны — от папки установки, репозиторий — папка `-C`.
- * Порядок списка — порядок шагов; перевод шага на схему ядра — замена `Legacy(…)` на `Core(…)` на том же месте.
+ * Порядок списка — порядок шагов.
+ * Перевод шага на схему ядра — замена `Legacy(…)` на вызов `create…Entry()` на том же месте.
  */
 @Module
 object SetupModule {
@@ -68,14 +69,9 @@ object SetupModule {
         // по совпадению корня плагина с корнем репозитория, а шаблоны установленного task лежат в папке установки.
         val sessionPlugin = findStandardRepository(directory)?.toFile() ?: pluginRoot
         return listOf(
-            SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
-            SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
-            SetupEntry.Core(
-                step = SetupStep { facts ->
-                    facts.getGitignore()
-                        .decideGitignoreBlock()
-                },
-            ),
+            createStandardFilesEntry(),
+            createPythonConfigEntry(),
+            createGitignoreEntry(),
             SetupEntry.Legacy(PluginSettings(git, pluginRoot = sessionPlugin)),
             SetupEntry.Legacy(
                 InitialBranch(
@@ -102,5 +98,32 @@ object SetupModule {
         return launch.pluginRoot
             .resolve(path)
             .readText()
+    }
+
+    private fun createStandardFilesEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getStandardFiles()
+                    .decideStandardFiles()
+            },
+        )
+    }
+
+    private fun createPythonConfigEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getPythonConfig()
+                    .decidePythonConfig()
+            },
+        )
+    }
+
+    private fun createGitignoreEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getGitignore()
+                    .decideGitignoreBlock()
+            },
+        )
     }
 }

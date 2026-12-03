@@ -150,12 +150,12 @@
 - PR 4: блок `.gitignore` по схеме ядра
   - [x] Задача 9: порт и сборщик фактов `.gitignore`
   - [x] Задача 10: шаг `.gitignore` в списке `setup`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: копии стандарта и конфиги Python по схеме ядра
-  - [ ] Задача 11: факты копий стандарта
-  - [ ] Задача 12: факты конфигов Python
-  - [ ] Задача 13: шаги копий и Python в списке `setup`
-  - [ ] Приёмка
+  - [x] Задача 11: факты копий стандарта
+  - [x] Задача 12: факты конфигов Python
+  - [x] Задача 13: шаги копий и Python в списке `setup`
+  - [x] Приёмка
 - PR 6: ссылка `task` по схеме ядра
   - [ ] Задача 14: факты ссылки `LinkFacts`
   - [ ] Задача 15: ссылка в порте фактов файлов
@@ -2015,7 +2015,7 @@
 - [x] 6. Коммит: «Шаг .gitignore в setup — по схеме ядра»
 
 ### Приёмка
-- [ ] Блок `.gitignore` по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице без блока `.gitignore` — `task setup` печатает `[исправлено] файлы: .gitignore: нет общего блока — записан, закоммитьте через задачу`, повтор — без строки `.gitignore`
+- [x] Блок `.gitignore` по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице без блока `.gitignore` — `task setup` печатает `[исправлено] файлы: .gitignore: нет общего блока — записан, закоммитьте через задачу`, повтор — без строки `.gitignore` — проверено вручную пользователем
 - [x] Крайние случаи: нет шаблона в установке — сбой с кодом 2 (спека)
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
@@ -2028,7 +2028,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: копии с текстом проекта, шаблоны задач проекта; в проекте нет `.github/ISSUE_TEMPLATE/`; в установке нет папки шаблонов — `Failure`
+- [x] 1. Падающий тест: копии с текстом проекта, шаблоны задач проекта; в проекте нет `.github/ISSUE_TEMPLATE/`; в установке нет папки шаблонов — `Failure`
 
   В `FileFactsSpecData.kt` — импорты `io.github.nakulov.standards.setup.FileCopy`, `io.github.nakulov.standards.setup.StandardFilesFacts`, и в конец файла:
   ```kotlin
@@ -2139,8 +2139,8 @@
           source.getStandardFiles()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getStandardFiles`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getStandardFiles`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.StandardFilesFacts`, функция после `getGitignore()`:
   ```kotlin
@@ -2200,9 +2200,9 @@
               .sorted()
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты копий стандарта»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты копий стандарта»
 
 ### Задача 12: факты конфигов Python
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FileFactSource.kt` — `getPythonConfig()`
@@ -2210,7 +2210,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: файлов `*.py` нет — факты без чтения; есть — копии, заготовки, `.ruff.toml`, `ruff.toml`, `pyproject.toml`
+- [x] 1. Падающий тест: файлов `*.py` нет — факты без чтения; есть — копии, заготовки, `.ruff.toml`, `ruff.toml`, `pyproject.toml`
 
   В `FileFactsSpecData.kt` — импорт `io.github.nakulov.standards.setup.PythonConfigFacts`, и в конец файла:
   ```kotlin
@@ -2315,8 +2315,8 @@
           source.getPythonConfig()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getPythonConfig`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getPythonConfig`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.PythonConfigFacts`, функция после `getStandardFiles()`:
   ```kotlin
@@ -2365,47 +2365,82 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты конфигов Python»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты конфигов Python»
 
 ### Задача 13: шаги копий и Python в списке `setup`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:72,73` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → `Core`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → вызовы функций шагов ядра; шаг `.gitignore` — тоже в функцию: `provideEntries` держится в 40 строк (KT-FUN-7)
 
-- [ ] 1. Тест: не применим — склейка графа, как в задаче 10
-- [ ] 2. Запуск — не применим
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа, как в задаче 10
+- [x] 2. Запуск — не применим
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорты `io.github.nakulov.standards.setup.PythonConfig`, `io.github.nakulov.standards.setup.StandardFiles`;
   - добавить импорты `io.github.nakulov.standards.setup.decidePythonConfig`, `io.github.nakulov.standards.setup.decideStandardFiles`;
-  - было:
+  - KDoc объекта, было:
   ```kotlin
-              SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
-              SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
+   * Порядок списка — порядок шагов; перевод шага на схему ядра — замена `Legacy(…)` на `Core(…)` на том же месте.
   ```
   стало:
   ```kotlin
+   * Порядок списка — порядок шагов.
+   * Перевод шага на схему ядра — замена `Legacy(…)` на вызов `create…Entry()` на том же месте.
+  ```
+  - в списке `provideEntries`, было:
+  ```kotlin
+              SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
+              SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
               SetupEntry.Core(
                   step = SetupStep { facts ->
-                      facts.getStandardFiles()
-                          .decideStandardFiles()
-                  },
-              ),
-              SetupEntry.Core(
-                  step = SetupStep { facts ->
-                      facts.getPythonConfig()
-                          .decidePythonConfig()
+                      facts.getGitignore()
+                          .decideGitignoreBlock()
                   },
               ),
   ```
+  стало:
+  ```kotlin
+              createStandardFilesEntry(),
+              createPythonConfigEntry(),
+              createGitignoreEntry(),
+  ```
+  - после `readTemplate` — функции в порядке списка:
+  ```kotlin
+      private fun createStandardFilesEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getStandardFiles()
+                      .decideStandardFiles()
+              },
+          )
+      }
+
+      private fun createPythonConfigEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getPythonConfig()
+                      .decidePythonConfig()
+              },
+          )
+      }
+
+      private fun createGitignoreEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getGitignore()
+                      .decideGitignoreBlock()
+              },
+          )
+      }
+  ```
   (`pluginRoot` остаётся: его берёт `PluginSettings`.)
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаги копий стандарта и Python в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаги копий стандарта и Python в setup — по схеме ядра»
 
 ### Приёмка
-- [ ] Копии стандарта и конфиги Python по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице с изменённым `.editorconfig` — `task setup` печатает `[исправлено] файлы: .editorconfig: отличается от стандарта — записан, закоммитьте через задачу`, повтор — `[ok] файлы`; без `*.py` — `[ok] python`
-- [ ] Крайние случаи: нет папки шаблонов задач в установке — сбой с кодом 2 (спека); Python нет — файлы не читаются
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Копии стандарта и конфиги Python по схеме ядра (проверено вручную пользователем): `./gradlew :app:installDist`, в репозитории-песочнице с изменённым `.editorconfig` — `task setup` печатает `[исправлено] файлы: .editorconfig: отличается от стандарта — записан, закоммитьте через задачу`, повтор — `[ok] файлы`; без `*.py` — `[ok] python`
+- [x] Крайние случаи: нет папки шаблонов задач в установке — сбой с кодом 2 (спека); Python нет — файлы не читаются
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: ссылка `task` по схеме ядра
 **Объём:** `LinkFacts` + спека и данные, `TaskProgram`, `FileFactSource`, `FileFacts`, `FileFactsSpec`, `AdapterFactSourceSpec`, `SetupModule`; ≈ 9 файлов
@@ -2828,25 +2863,31 @@
 - [ ] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
 
 ### Задача 16: шаг ссылки в списке `setup`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:91` — `Legacy(TaskLink)` → `Core`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — строка `Legacy(TaskLink…)` в списке `provideEntries` → вызов функции шага ядра, как в задаче 13
 
 - [ ] 1. Тест: не применим — склейка графа, как в задаче 10
 - [ ] 2. Запуск — не применим
 - [ ] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.TaskLink`;
   - добавить импорт `io.github.nakulov.standards.setup.decideTaskLink`;
-  - было:
+  - в списке `provideEntries`, было:
   ```kotlin
               SetupEntry.Legacy(TaskLink(home = launch.home, path = launch.path)),
   ```
   стало:
   ```kotlin
-              SetupEntry.Core(
-                  step = SetupStep { facts ->
-                      facts.getTaskLink()
-                          .decideTaskLink()
-                  },
-              ),
+              createTaskLinkEntry(),
+  ```
+  - в конец объекта, после `createGitignoreEntry`:
+  ```kotlin
+      private fun createTaskLinkEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getTaskLink()
+                      .decideTaskLink()
+              },
+          )
+      }
   ```
 - [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
