@@ -131,7 +131,7 @@
   - [x] Задача 4: Факты и `decidePluginSettings`
   - [x] Приёмка
 - PR 4: факты подключения собираются
-  - [ ] Задача 5: Сборщик `SettingsFacts`
+  - [x] Задача 5: Сборщик `SettingsFacts`
   - [ ] Задача 6: Порт `SettingsFactSource` в `FactSource`
   - [ ] Приёмка
 - PR 5: шаг подключения работает по схеме ядра
@@ -1376,7 +1376,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SettingsFactsSpec.kt` — сборщик на Jimfs
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SettingsFactsSpecData.kt` — тексты и факты
 
-- [ ] 1. Падающий тест: `SettingsFactsSpecData.kt` (`ROOT = "/repo"` — `GitFactsSpecData.kt:7`, `makeFactsFile` — `FileFactsSpecData.kt`, тот же пакет)
+- [x] 1. Падающий тест: `SettingsFactsSpecData.kt` (`ROOT = "/repo"` — `GitFactsSpecData.kt:7`, `makeFactsFile` — `FileFactsSpecData.kt`, тот же пакет)
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -1560,8 +1560,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — падает: `Unresolved reference: SettingsFacts`
-- [ ] 3. Минимальный код: `SettingsFacts.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — падает: `Unresolved reference: SettingsFacts`
+- [x] 3. Минимальный код: `SettingsFacts.kt`
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -1657,9 +1657,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Сборщик фактов подключения плагина» — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Сборщик фактов подключения плагина» — тест и код вместе
 
 ### Задача 6: Порт `SettingsFactSource` в `FactSource`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/SettingsFactSource.kt` — порт
