@@ -145,8 +145,8 @@
   - [x] Приёмка
 - PR 3: решения конфигов Python и ссылки `task` в ядре
   - [x] Задача 7: решение конфигов Python
-  - [ ] Задача 8: решение ссылки `task`
-  - [ ] Приёмка
+  - [x] Задача 8: решение ссылки `task`
+  - [x] Приёмка
 - PR 4: блок `.gitignore` по схеме ядра
   - [ ] Задача 9: порт и сборщик фактов `.gitignore`
   - [ ] Задача 10: шаг `.gitignore` в списке `setup`
@@ -1440,7 +1440,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/TaskLinkFacts.kt` — факты и `decideTaskLink()`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/TaskLinkFactsSpec.kt`, `TaskLinkFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: 4 состояния ссылки × установлен / нет, `PATH` с папкой ссылки / без
+- [x] 1. Падающий тест: 4 состояния ссылки × установлен / нет, `PATH` с папкой ссылки / без
 
   `TaskLinkFactsSpecData.kt`:
   ```kotlin
@@ -1598,8 +1598,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskLinkFactsSpec*'` — падает: `Unresolved reference: TaskLinkFacts`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskLinkFactsSpec*'` — падает: `Unresolved reference: TaskLinkFacts`
+- [x] 3. Минимальный код:
 
   `LinkState.kt`:
   ```kotlin
@@ -1690,14 +1690,14 @@
       return StepMessage(kind = MessageKind.NOTE, text = text)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskLinkFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Решение ссылки task в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskLinkFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Решение ссылки task в ядре»
 
 ### Приёмка
-- [ ] Решения конфигов Python и ссылки `task` — чистые функции ядра со спеками без моков
-- [ ] Крайние случаи: Python нет; заготовка есть и отличается — не трогается; строка `extend` с отступами; 4 состояния ссылки; `PATH` без папки ссылки
-- [ ] Полный набор тестов зелёный: `./gradlew build`; покрытие `:core` — 100
+- [x] Решения конфигов Python и ссылки `task` — чистые функции ядра со спеками без моков
+- [x] Крайние случаи: Python нет; заготовка есть и отличается — не трогается; строка `extend` с отступами; 4 состояния ссылки; `PATH` без папки ссылки
+- [x] Полный набор тестов зелёный: `./gradlew build`; покрытие `:core` — 100
 
 ## PR 4: блок `.gitignore` по схеме ядра
 **Объём:** `FileFactSource`, `FactSource`, `FileFacts` + спека и данные, `AdapterFactSource` + спека, `SetupModule`; ≈ 8 файлов
