@@ -161,7 +161,7 @@
   - [x] Приёмка
 - PR 5: решение начальной ветки в ядре
   - [x] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: шаг начальной ветки работает по схеме ядра
   - [ ] Задача 11: Порт и сборщик `RepositoryBranchFacts`
   - [ ] Задача 12: Порт в `FactSource` и `AdapterFactSource`
@@ -1429,9 +1429,9 @@ private fun InitialBranchFacts.createDeviation(text: String): StepResult {
 - [x] 6. Коммит — тест и код вместе: «Решение начальной ветки в ядре»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: шесть случаев таблицы — списки действий и сообщения точно
-- [ ] Крайние случаи обработаны: `Empty` с локальными коммитами — отклонение во всех режимах; `dev` уже есть — свой текст
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: шесть случаев таблицы — списки действий и сообщения точно
+- [x] Крайние случаи обработаны: `Empty` с локальными коммитами — отклонение во всех режимах; `dev` уже есть — свой текст
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: шаг начальной ветки работает по схеме ядра
 **Объём:** `InitialBranchFactSource.kt`, `FactSource.kt`, `RepositoryBranchFacts.kt`, `RepositoryBranchFactsSpec.kt`, `RepositoryBranchFactsSpecData.kt`, `AdapterFactSource.kt`, `AdapterFactSourceSpec.kt`, `SetupModule.kt`, `scripts/detekt-baseline-main.xml`; ≈ 9 файлов (+ 3 удалённых, не считаются)
