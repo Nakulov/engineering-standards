@@ -7,4 +7,5 @@ package io.github.nakulov.standards.fact
  */
 interface FactSource :
     GitFactSource,
-    GitHubFactSource
+    GitHubFactSource,
+    FileFactSource

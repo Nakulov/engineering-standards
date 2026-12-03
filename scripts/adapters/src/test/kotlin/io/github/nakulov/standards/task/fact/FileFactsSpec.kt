@@ -1,0 +1,67 @@
+package io.github.nakulov.standards.task.fact
+
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.standards.task.cli.TaskError
+import io.github.nakulov.standards.task.git.GitRepository
+import io.kotest.core.spec.IsolationMode
+import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.every
+import io.mockk.mockk
+
+class FileFactsSpec : BehaviorSpec({
+    isolationMode = IsolationMode.InstancePerRoot
+
+    val fileSystem = makeFactsFileSystem()
+    val repository = mockk<GitRepository> {
+        every { root() } returns ROOT
+    }
+    val facts = FileFacts(
+        repository,
+        fileSystem,
+        launch = makeFactsLaunch(fileSystem),
+    )
+
+    given(name = "в проекте нет .gitignore") {
+        makeFactsFile(
+            fileSystem,
+            path = FACTS_GITIGNORE_TEMPLATE,
+            text = FACTS_BLOCK,
+        )
+        shouldReturnTest(expected = makeMissingGitignoreFacts()) {
+            facts.getGitignore()
+        }
+    }
+
+    given(name = ".gitignore в проекте") {
+        makeFactsFile(
+            fileSystem,
+            path = FACTS_GITIGNORE_TEMPLATE,
+            text = FACTS_BLOCK,
+        )
+        makeFactsFile(
+            fileSystem,
+            path = FACTS_PROJECT_GITIGNORE,
+            text = FACTS_GITIGNORE,
+        )
+        shouldReturnTest(expected = makeProjectGitignoreFacts()) {
+            facts.getGitignore()
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(message = NO_GITIGNORE_TEMPLATE_MESSAGE) {
+        facts.getGitignore()
+    }
+
+    given(name = ".gitignore — папка") {
+        makeFactsFile(
+            fileSystem,
+            path = FACTS_GITIGNORE_TEMPLATE,
+            text = FACTS_BLOCK,
+        )
+        makeFactsFolder(fileSystem, path = FACTS_PROJECT_GITIGNORE)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = UNREADABLE_GITIGNORE_MESSAGE) {
+            facts.getGitignore()
+        }
+    }
+})
