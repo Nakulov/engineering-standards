@@ -136,7 +136,7 @@
 - PR 1: шаги setup пишут файлы действием
   - [x] Задача 1: действия `WriteFile` и `LinkFile`
   - [x] Задача 2: обработчик `FileActionHandler`
-  - [ ] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
+  - [x] Задача 3: ветка `FileAction` в `AdapterActionExecutor`
   - [ ] Приёмка
 - PR 2: решения копий стандарта и блока `.gitignore` в ядре
   - [ ] Задача 4: `FileCopy` и общая сверка копий
@@ -593,7 +593,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:20` — ветка `FileAction`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt` — случай области файлов
 
-- [ ] 1. Падающий тест: действие области файлов уходит в `FileActionHandler`
+- [x] 1. Падающий тест: действие области файлов уходит в `FileActionHandler`
 
   В `AdapterActionExecutorSpecData.kt` — импорт `io.github.nakulov.standards.action.FileAction` и функция в конец файла:
   ```kotlin
@@ -629,8 +629,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Too many arguments for public constructor AdapterActionExecutor(gitHub: GitHubActionHandler)`
-- [ ] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.FileAction`; было:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает: `Too many arguments for public constructor AdapterActionExecutor(gitHub: GitHubActionHandler)`
+- [x] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.FileAction`; было:
   ```kotlin
   class AdapterActionExecutor
   @Inject constructor(
@@ -662,7 +662,9 @@
       override fun perform(action: Action) {
           when (action) {
               is GitHubAction -> gitHub.perform(action)
+
               is FileAction -> file.perform(action)
+
               else -> throw TaskError.Failure(
                   message = "нет обработчика действия «${action.describe()}» — область без обработчика в " +
                       "AdapterActionExecutor",
@@ -671,9 +673,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` и `./gradlew :app:check` (граф Dagger собирает новый конструктор) — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия файлов обработчику»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` и `./gradlew :app:check` (граф Dagger собирает новый конструктор) — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия файлов обработчику»
 
 ### Приёмка
 - [ ] Шаги setup пишут файлы действием: `FileAction` выполняется через `AdapterActionExecutor` — проверено спеками

@@ -2,6 +2,7 @@ package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.ActionExecutor
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.task.cli.TaskError
 import jakarta.inject.Inject
@@ -13,14 +14,17 @@ import jakarta.inject.Inject
 class AdapterActionExecutor
 @Inject constructor(
     private val gitHub: GitHubActionHandler,
+    private val file: FileActionHandler,
 ) : ActionExecutor {
 
     // Action — не sealed (области в своих файлах, KT-NAME-3): тип без обработчика ловится здесь, а не компилятором.
     override fun perform(action: Action) {
-        if (action is GitHubAction) {
-            gitHub.perform(action)
-        } else {
-            throw TaskError.Failure(
+        when (action) {
+            is GitHubAction -> gitHub.perform(action)
+
+            is FileAction -> file.perform(action)
+
+            else -> throw TaskError.Failure(
                 message = "нет обработчика действия «${action.describe()}» — область без обработчика в " +
                     "AdapterActionExecutor",
             )
