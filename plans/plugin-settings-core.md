@@ -131,9 +131,9 @@
   - [x] Задача 4: Факты и `decidePluginSettings`
   - [x] Приёмка
 - PR 4: факты подключения собираются
-  - [ ] Задача 5: Сборщик `SettingsFacts`
-  - [ ] Задача 6: Порт `SettingsFactSource` в `FactSource`
-  - [ ] Приёмка
+  - [x] Задача 5: Сборщик `SettingsFacts`
+  - [x] Задача 6: Порт `SettingsFactSource` в `FactSource`
+  - [x] Приёмка
 - PR 5: шаг подключения работает по схеме ядра
   - [ ] Задача 7: Шаг в `SetupModule`
   - [ ] Задача 8: Старый шаг и свой парсер удалены
@@ -1376,7 +1376,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SettingsFactsSpec.kt` — сборщик на Jimfs
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SettingsFactsSpecData.kt` — тексты и факты
 
-- [ ] 1. Падающий тест: `SettingsFactsSpecData.kt` (`ROOT = "/repo"` — `GitFactsSpecData.kt:7`, `makeFactsFile` — `FileFactsSpecData.kt`, тот же пакет)
+- [x] 1. Падающий тест: `SettingsFactsSpecData.kt` (`ROOT = "/repo"` — `GitFactsSpecData.kt:7`, `makeFactsFile` — `FileFactsSpecData.kt`, тот же пакет)
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -1560,8 +1560,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — падает: `Unresolved reference: SettingsFacts`
-- [ ] 3. Минимальный код: `SettingsFacts.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — падает: `Unresolved reference: SettingsFacts`
+- [x] 3. Минимальный код: `SettingsFacts.kt`
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -1657,9 +1657,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Сборщик фактов подключения плагина» — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*SettingsFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Сборщик фактов подключения плагина» — тест и код вместе
 
 ### Задача 6: Порт `SettingsFactSource` в `FactSource`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/SettingsFactSource.kt` — порт
@@ -1668,7 +1668,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/SettingsFacts.kt` — реализует порт
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — делегирование
 
-- [ ] 1. Падающий тест: в `AdapterFactSourceSpec.kt` после мока `file`
+- [x] 1. Падающий тест: в `AdapterFactSourceSpec.kt` после мока `file`
   ```kotlin
       val settings = mockk<SettingsFacts> {
           every { getPluginSettings() } returns makeConnectedPluginSettingsFacts()
@@ -1689,8 +1689,8 @@
           source.getPluginSettings()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'settings'` / `Unresolved reference: getPluginSettings`
-- [ ] 3. Минимальный код: `SettingsFactSource.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'settings'` / `Unresolved reference: getPluginSettings`
+- [x] 3. Минимальный код: `SettingsFactSource.kt`
   ```kotlin
   package io.github.nakulov.standards.fact
 
@@ -1747,14 +1747,14 @@
       // Нестроковые элементы allow в факты не попадают и в файле остаются: их не пишет стандарт.
       override fun getPluginSettings(): PluginSettingsFacts {
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*' --tests '*SettingsFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `AdapterFactSource` с `SettingsFacts` по `@Inject`; моки `FactSource` в спеках `:app` — `mockk`, новый метод их не ломает)
-- [ ] 6. Коммит «Порт фактов подключения плагина» — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*' --tests '*SettingsFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `AdapterFactSource` с `SettingsFacts` по `@Inject`; моки `FactSource` в спеках `:app` — `mockk`, новый метод их не ломает)
+- [x] 6. Коммит «Порт фактов подключения плагина» — тест и код вместе
 
 ### Приёмка
-- [ ] Факты подключения собираются из `settings.json` и манифеста — спекой сборщика
-- [ ] Крайние случаи: файлов нет, ключи эталона в другом порядке, плагин `false`/строкой, нестроковые `allow`, манифест другой/битый/папка
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Факты подключения собираются из `settings.json` и манифеста — спекой сборщика
+- [x] Крайние случаи: файлов нет, ключи эталона в другом порядке, плагин `false`/строкой, нестроковые `allow`, манифест другой/битый/папка
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: шаг подключения работает по схеме ядра
 **Объём:** `SetupModule.kt` — шаг; `SetupSpecData.kt`, `detekt-baseline-main.xml`, `detekt-baseline-test.xml` — уборка; удаляются 4 файла кода и 6 спек; ≈ 4 файла + удалённые
