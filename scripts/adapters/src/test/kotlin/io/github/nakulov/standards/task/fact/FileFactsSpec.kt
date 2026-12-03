@@ -64,4 +64,23 @@ class FileFactsSpec : BehaviorSpec({
             facts.getGitignore()
         }
     }
+
+    given(name = "копии стандарта в проекте") {
+        makeStandardInstallation(fileSystem)
+        makeStandardProject(fileSystem)
+        shouldReturnTest(expected = makeProjectStandardFilesFacts()) {
+            facts.getStandardFiles()
+        }
+    }
+
+    given(name = "в проекте нет копий") {
+        makeStandardInstallation(fileSystem)
+        shouldReturnTest(expected = makeBareStandardFilesFacts()) {
+            facts.getStandardFiles()
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(message = NO_ISSUE_TEMPLATES_MESSAGE) {
+        facts.getStandardFiles()
+    }
 })

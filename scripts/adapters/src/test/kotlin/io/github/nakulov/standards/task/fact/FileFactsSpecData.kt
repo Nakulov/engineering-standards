@@ -2,7 +2,9 @@ package io.github.nakulov.standards.task.fact
 
 import com.google.common.jimfs.Configuration
 import com.google.common.jimfs.Jimfs
+import io.github.nakulov.standards.setup.FileCopy
 import io.github.nakulov.standards.setup.GitignoreFacts
+import io.github.nakulov.standards.setup.StandardFilesFacts
 import io.github.nakulov.standards.task.cli.Launch
 import java.nio.file.FileSystem
 import java.nio.file.Path
@@ -60,4 +62,82 @@ fun makeMissingGitignoreFacts(): GitignoreFacts {
 
 fun makeProjectGitignoreFacts(): GitignoreFacts {
     return GitignoreFacts(block = FACTS_BLOCK, current = FACTS_GITIGNORE)
+}
+
+const val FACTS_TEMPLATE = "# Баг\n"
+const val FACTS_PR_TEMPLATE = "## Что сделано\n"
+const val FACTS_EDITORCONFIG = "root = true\n"
+const val FACTS_OLD_EDITORCONFIG = "root = false\n"
+const val FACTS_ISSUE_TEMPLATE = ".github/ISSUE_TEMPLATE/bug.md"
+const val FACTS_FOREIGN_TEMPLATE = ".github/ISSUE_TEMPLATE/custom.md"
+const val FACTS_PULL_REQUEST_TEMPLATE = ".github/pull_request_template.md"
+const val FACTS_EDITORCONFIG_FILE = ".editorconfig"
+const val NO_ISSUE_TEMPLATES_MESSAGE = "templates/github/ISSUE_TEMPLATE: нет в установке task — переустановите"
+
+// Шаблоны копий стандарта в папке установки.
+fun makeStandardInstallation(fileSystem: FileSystem): Path {
+    makeFactsFile(
+        fileSystem,
+        path = "/install/templates/github/ISSUE_TEMPLATE/bug.md",
+        text = FACTS_TEMPLATE,
+    )
+    makeFactsFile(
+        fileSystem,
+        path = "/install/templates/github/pull_request_template.md",
+        text = FACTS_PR_TEMPLATE,
+    )
+    return makeFactsFile(
+        fileSystem,
+        path = "/install/templates/project/editorconfig",
+        text = FACTS_EDITORCONFIG,
+    )
+}
+
+// Проект: шаблон задачи совпадает, свой шаблон задачи, .editorconfig отличается, шаблона PR нет.
+fun makeStandardProject(fileSystem: FileSystem): Path {
+    makeFactsFile(
+        fileSystem,
+        path = "/repo/.github/ISSUE_TEMPLATE/bug.md",
+        text = FACTS_TEMPLATE,
+    )
+    makeFactsFile(
+        fileSystem,
+        path = "/repo/.github/ISSUE_TEMPLATE/custom.md",
+        text = FACTS_TEMPLATE,
+    )
+    return makeFactsFile(
+        fileSystem,
+        path = "/repo/.editorconfig",
+        text = FACTS_OLD_EDITORCONFIG,
+    )
+}
+
+fun makeProjectStandardFilesFacts(): StandardFilesFacts {
+    return StandardFilesFacts(
+        copies = listOf(
+            FileCopy(
+                target = FACTS_ISSUE_TEMPLATE,
+                standard = FACTS_TEMPLATE,
+                current = FACTS_TEMPLATE,
+            ),
+            FileCopy(target = FACTS_PULL_REQUEST_TEMPLATE, standard = FACTS_PR_TEMPLATE),
+            FileCopy(
+                target = FACTS_EDITORCONFIG_FILE,
+                standard = FACTS_EDITORCONFIG,
+                current = FACTS_OLD_EDITORCONFIG,
+            ),
+        ),
+        issueTemplates = listOf(FACTS_ISSUE_TEMPLATE, FACTS_FOREIGN_TEMPLATE),
+    )
+}
+
+fun makeBareStandardFilesFacts(): StandardFilesFacts {
+    return StandardFilesFacts(
+        copies = listOf(
+            FileCopy(target = FACTS_ISSUE_TEMPLATE, standard = FACTS_TEMPLATE),
+            FileCopy(target = FACTS_PULL_REQUEST_TEMPLATE, standard = FACTS_PR_TEMPLATE),
+            FileCopy(target = FACTS_EDITORCONFIG_FILE, standard = FACTS_EDITORCONFIG),
+        ),
+        issueTemplates = emptyList(),
+    )
 }

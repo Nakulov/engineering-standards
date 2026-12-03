@@ -21,6 +21,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
     }
     val file = mockk<FileFacts> {
         every { getGitignore() } returns makeProjectGitignoreFacts()
+        every { getStandardFiles() } returns makeBareStandardFilesFacts()
     }
     val source = AdapterFactSource(
         git,
@@ -50,5 +51,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeProjectGitignoreFacts()) {
         source.getGitignore()
+    }
+
+    shouldReturnTest(expected = makeBareStandardFilesFacts()) {
+        source.getStandardFiles()
     }
 })

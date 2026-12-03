@@ -152,7 +152,7 @@
   - [x] Задача 10: шаг `.gitignore` в списке `setup`
   - [x] Приёмка
 - PR 5: копии стандарта и конфиги Python по схеме ядра
-  - [ ] Задача 11: факты копий стандарта
+  - [x] Задача 11: факты копий стандарта
   - [ ] Задача 12: факты конфигов Python
   - [ ] Задача 13: шаги копий и Python в списке `setup`
   - [ ] Приёмка
@@ -2028,7 +2028,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: копии с текстом проекта, шаблоны задач проекта; в проекте нет `.github/ISSUE_TEMPLATE/`; в установке нет папки шаблонов — `Failure`
+- [x] 1. Падающий тест: копии с текстом проекта, шаблоны задач проекта; в проекте нет `.github/ISSUE_TEMPLATE/`; в установке нет папки шаблонов — `Failure`
 
   В `FileFactsSpecData.kt` — импорты `io.github.nakulov.standards.setup.FileCopy`, `io.github.nakulov.standards.setup.StandardFilesFacts`, и в конец файла:
   ```kotlin
@@ -2139,8 +2139,8 @@
           source.getStandardFiles()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getStandardFiles`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getStandardFiles`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.StandardFilesFacts`, функция после `getGitignore()`:
   ```kotlin
@@ -2200,9 +2200,9 @@
               .sorted()
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты копий стандарта»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты копий стандарта»
 
 ### Задача 12: факты конфигов Python
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FileFactSource.kt` — `getPythonConfig()`
