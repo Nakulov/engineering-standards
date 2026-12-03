@@ -157,7 +157,7 @@
   - [x] Задача 13: шаги копий и Python в списке `setup`
   - [x] Приёмка
 - PR 6: ссылка `task` по схеме ядра
-  - [ ] Задача 14: факты ссылки `LinkFacts`
+  - [x] Задача 14: факты ссылки `LinkFacts`
   - [ ] Задача 15: ссылка в порте фактов файлов
   - [ ] Задача 16: шаг ссылки в списке `setup`
   - [ ] Приёмка
@@ -2450,7 +2450,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/LinkFacts.kt` — факты ссылки
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/LinkFactsSpec.kt`, `LinkFactsSpecData.kt` — на Jimfs
 
-- [ ] 1. Падающий тест: не установлен, ссылки нет, ссылка на программу, обёртка, чужой файл, чужая ссылка; `PATH` без папки ссылки и с `/` в конце
+- [x] 1. Падающий тест: не установлен, ссылки нет, ссылка на программу, обёртка, чужой файл, чужая ссылка; `PATH` без папки ссылки и с `/` в конце
 
   `LinkFactsSpecData.kt`:
   ```kotlin
@@ -2653,8 +2653,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — падает: `Unresolved reference: LinkFacts`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — падает: `Unresolved reference: LinkFacts`
+- [x] 3. Минимальный код:
 
   `TaskProgram.kt`:
   ```kotlin
@@ -2753,9 +2753,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение порога покрытия `:adapters` (99) из-за непокрытого `catch` в `readLink` — остановиться и спросить пользователя, порог не снижать
-- [ ] 6. Коммит — тест и код вместе: «Факты ссылки task на машине»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение порога покрытия `:adapters` (99) из-за непокрытого `catch` в `readLink` — остановиться и спросить пользователя, порог не снижать
+- [x] 6. Коммит — тест и код вместе: «Факты ссылки task на машине»
 
 ### Задача 15: ссылка в порте фактов файлов
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FileFactSource.kt` — `getTaskLink()`
