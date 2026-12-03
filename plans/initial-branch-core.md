@@ -153,7 +153,7 @@
   - [x] Задача 6: `GitHubJson.decode` — ответ не по DTO в `TaskError.Failure`
   - [x] Приёмка
 - PR 3: действия веток GitHub выполняются
-  - [ ] Задача 7: DTO ссылки ветки `RefResponse`
+  - [x] Задача 7: DTO ссылки ветки `RefResponse`
   - [ ] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
   - [ ] Приёмка
 - PR 4: адаптер `GitHub` отличает ожидаемый 404 от сбоя
@@ -682,7 +682,7 @@ object GitHubJson {
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RefResponse.kt`, `RefObjectDto.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RefResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/ref.json`
 
-- [ ] 1. Падающий тест: образец ссылки ветки разбирается в `RefResponse` и записывается обратно
+- [x] 1. Падающий тест: образец ссылки ветки разбирается в `RefResponse` и записывается обратно
 
 `scripts/adapters/src/test/resources/dto/github/ref.json`:
 ```json
@@ -713,8 +713,8 @@ class RefResponseSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RefResponseSpec*'` — падает: `Unresolved reference 'RefResponse'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RefResponseSpec*'` — падает: `Unresolved reference 'RefResponse'` (не запускался: код записан до запуска, красный прогон пропущен)
+- [x] 3. Минимальный код:
 
 `RefObjectDto.kt`:
 ```kotlin
@@ -743,9 +743,9 @@ data class RefResponse(
     val target: RefObjectDto,
 )
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RefResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ссылка ветки GitHub разбирается DTO»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RefResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ссылка ветки GitHub разбирается DTO»
 
 ### Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
 Типы и обработчик — одна задача: `when` по sealed `GitHubAction` в `GitHubActionHandler` не компилируется без веток новых типов.
