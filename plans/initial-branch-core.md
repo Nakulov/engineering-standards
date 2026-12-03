@@ -157,8 +157,8 @@
   - [x] Задача 8: `CreateBranch`, `SetDefaultBranch`, `DeleteBranch` и их выполнение
   - [x] Приёмка
 - PR 4: адаптер `GitHub` отличает ожидаемый 404 от сбоя
-  - [ ] Задача 9: `GitHub.findOrNull`
-  - [ ] Приёмка
+  - [x] Задача 9: `GitHub.findOrNull`
+  - [x] Приёмка
 - PR 5: решение начальной ветки в ядре
   - [ ] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
   - [ ] Приёмка
@@ -1093,7 +1093,7 @@ class GitHubActionHandler
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:36` — метод после `read`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt`
 
-- [ ] 1. Падающий тест: ответ есть — строка; 404 — `null`; иная ошибка — сбой
+- [x] 1. Падающий тест: ответ есть — строка; 404 — `null`; иная ошибка — сбой
 
 В `GitHubSpecData.kt` — функция в конец файла:
 ```kotlin
@@ -1120,8 +1120,8 @@ fun makeHttpNotFound(): ShellResult {
         gitHub.findOrNull(makeViewArgs())
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference 'findOrNull'`
-- [ ] 3. Минимальный код: `GitHub.kt` — константа к остальным и метод после `read`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference 'findOrNull'`
+- [x] 3. Минимальный код: `GitHub.kt` — константа к остальным и метод после `read`
 ```kotlin
 private const val NOT_FOUND = "HTTP 404"
 ```
@@ -1139,14 +1139,14 @@ private const val NOT_FOUND = "HTTP 404"
         }
     }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ожидаемый 404 от gh — null, а не сбой»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ожидаемый 404 от gh — null, а не сбой»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: 404 → `null`
-- [ ] Крайние случаи обработаны: ошибка без `HTTP 404` (GraphQL «Could not resolve») — сбой с текстом `gh`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: 404 → `null`
+- [x] Крайние случаи обработаны: ошибка без `HTTP 404` (GraphQL «Could not resolve») — сбой с текстом `gh`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: решение начальной ветки в ядре
 **Объём:** `InitialBranchFacts.kt`, `InitialBranchFactsSpec.kt`, `InitialBranchFactsSpecData.kt`; ≈ 3 файла

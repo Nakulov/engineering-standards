@@ -8,6 +8,7 @@ import jakarta.inject.Inject
 private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
 private const val PAGE = "per_page=100"
+private const val NOT_FOUND = "HTTP 404"
 private val TRANSIENT = Regex(
     pattern = "HTTP 5\\d\\d|timeout|timed out|connection reset|unexpected EOF|TLS handshake",
     option = RegexOption.IGNORE_CASE,
@@ -33,6 +34,19 @@ class GitHub
             first
         }
         return output(code = result.code, out = result.out, err = result.err)
+    }
+
+    /**
+     * Чтение, где «нет» — ответ, а не сбой: 404 → `null`, прочие ошибки — как у [read]. Текст ошибки `gh` на 404
+     * разбирается только здесь.
+     */
+    fun findOrNull(args: List<String>): String? {
+        return try {
+            read(args)
+        } catch (error: TaskError.Failure) {
+            if (NOT_FOUND !in error.message.orEmpty()) throw error
+            null
+        }
     }
 
     fun write(args: List<String>): String {
