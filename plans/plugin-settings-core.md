@@ -135,7 +135,7 @@
   - [x] Задача 6: Порт `SettingsFactSource` в `FactSource`
   - [x] Приёмка
 - PR 5: шаг подключения работает по схеме ядра
-  - [ ] Задача 7: Шаг в `SetupModule`
+  - [x] Задача 7: Шаг в `SetupModule`
   - [ ] Задача 8: Старый шаг и свой парсер удалены
   - [ ] Приёмка
 
@@ -1764,9 +1764,9 @@
 
 Тест: не применим — сборка списка шагов графа Dagger без логики, своей спеки у `SetupModule` нет (как у шагов `createGitignoreEntry` и др.); решение проверено `PluginSettingsFactsSpec`, проводка — `./gradlew :app:check` и ручной `task setup`.
 
-- [ ] 1. Тест: не применим — см. выше
-- [ ] 2. —
-- [ ] 3. Код: в `SetupModule.kt`
+- [x] 1. Тест: не применим — см. выше
+- [x] 2. —
+- [x] 3. Код: в `SetupModule.kt`
   - импорты: убрать `io.github.nakulov.standards.setup.PluginSettings`, `io.github.nakulov.standards.setup.findStandardRepository`, `io.github.nakulov.standards.task.shell.TaskDirectory`; добавить `io.github.nakulov.standards.setup.decidePluginSettings`;
   - `provideEntries` — без параметра `directory`, без `val pluginRoot` и `val sessionPlugin` с комментарием над ним:
   ```kotlin
@@ -1817,9 +1817,9 @@
           )
       }
   ```
-- [ ] 4. —
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит «Шаг подключения плагина по схеме ядра»
+- [x] 4. —
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит «Шаг подключения плагина по схеме ядра»
 
 ### Задача 8: Старый шаг и свой парсер удалены
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/PluginSettings.kt`, `JsonParser.kt`, `JsonValue.kt`, `StandardRepository.kt`
