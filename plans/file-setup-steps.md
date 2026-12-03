@@ -157,10 +157,10 @@
   - [x] Задача 13: шаги копий и Python в списке `setup`
   - [x] Приёмка
 - PR 6: ссылка `task` по схеме ядра
-  - [ ] Задача 14: факты ссылки `LinkFacts`
-  - [ ] Задача 15: ссылка в порте фактов файлов
-  - [ ] Задача 16: шаг ссылки в списке `setup`
-  - [ ] Приёмка
+  - [x] Задача 14: факты ссылки `LinkFacts`
+  - [x] Задача 15: ссылка в порте фактов файлов
+  - [x] Задача 16: шаг ссылки в списке `setup`
+  - [x] Приёмка
 - PR 7: старые шаги `.gitignore` и ссылки удалены
   - [ ] Задача 17: удалить `GitignoreBlock` и `TaskLink`
   - [ ] Приёмка
@@ -2450,7 +2450,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/LinkFacts.kt` — факты ссылки
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/LinkFactsSpec.kt`, `LinkFactsSpecData.kt` — на Jimfs
 
-- [ ] 1. Падающий тест: не установлен, ссылки нет, ссылка на программу, обёртка, чужой файл, чужая ссылка; `PATH` без папки ссылки и с `/` в конце
+- [x] 1. Падающий тест: не установлен, ссылки нет, ссылка на программу, обёртка, чужой файл, чужая ссылка; `PATH` без папки ссылки и с `/` в конце
 
   `LinkFactsSpecData.kt`:
   ```kotlin
@@ -2653,8 +2653,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — падает: `Unresolved reference: LinkFacts`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — падает: `Unresolved reference: LinkFacts`
+- [x] 3. Минимальный код:
 
   `TaskProgram.kt`:
   ```kotlin
@@ -2753,9 +2753,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение порога покрытия `:adapters` (99) из-за непокрытого `catch` в `readLink` — остановиться и спросить пользователя, порог не снижать
-- [ ] 6. Коммит — тест и код вместе: «Факты ссылки task на машине»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*LinkFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`; падение порога покрытия `:adapters` (99) из-за непокрытого `catch` в `readLink` — остановиться и спросить пользователя, порог не снижать
+- [x] 6. Коммит — тест и код вместе: «Факты ссылки task на машине»
 
 ### Задача 15: ссылка в порте фактов файлов
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FileFactSource.kt` — `getTaskLink()`
@@ -2764,7 +2764,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `@Provides @TaskProgram`
 
-- [ ] 1. Падающий тест: `FileFacts` и `AdapterFactSource` отдают факты ссылки
+- [x] 1. Падающий тест: `FileFacts` и `AdapterFactSource` отдают факты ссылки
 
   `FileFactsSpec.kt` — было:
   ```kotlin
@@ -2780,10 +2780,10 @@
           every { getTaskLink() } returns makeInstalledTaskLinkFacts(LinkState.TO_PROGRAM)
       }
       val facts = FileFacts(
-          repository,
-          fileSystem,
+          repository = repository,
+          fileSystem = fileSystem,
           launch = makeFactsLaunch(fileSystem),
-          links,
+          links = links,
       )
   ```
   (импорт `io.github.nakulov.standards.setup.LinkState`) и тест в конец спеки:
@@ -2799,8 +2799,8 @@
           source.getTaskLink()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getTaskLink`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getTaskLink`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.TaskLinkFacts`; KDoc интерфейса — было:
   ```kotlin
@@ -2858,16 +2858,16 @@
               .resolve(PROGRAM)
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
 
 ### Задача 16: шаг ссылки в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — строка `Legacy(TaskLink…)` в списке `provideEntries` → вызов функции шага ядра, как в задаче 13
 
-- [ ] 1. Тест: не применим — склейка графа, как в задаче 10
-- [ ] 2. Запуск — не применим
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа, как в задаче 10
+- [x] 2. Запуск — не применим
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.TaskLink`;
   - добавить импорт `io.github.nakulov.standards.setup.decideTaskLink`;
   - в списке `provideEntries`, было:
@@ -2889,14 +2889,14 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаг ссылки task в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаг ссылки task в setup — по схеме ядра»
 
 ### Приёмка
-- [ ] Ссылка `task` по схеме ядра: `./gradlew :app:installDist`, `task setup --check` без ссылки `~/.local/bin/task` — `[отклонение] машина: <home>/.local/bin/task: ссылки нет — поставлю ссылку`, код 1; `task setup` — `[исправлено] … ссылка поставлена — …`, повтор — `[ok] машина`
-- [ ] Крайние случаи: чужой `task` — заметка, не трогается (спеки `LinkFactsSpec`, `TaskLinkFactsSpec`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Ссылка `task` по схеме ядра (✋ вручную: проверено пользователем): `./gradlew :app:installDist`, `task setup --check` без ссылки `~/.local/bin/task` — `[отклонение] машина: <home>/.local/bin/task: ссылки нет — поставлю ссылку`, код 1; `task setup` — `[исправлено] … ссылка поставлена — …`, повтор — `[ok] машина`
+- [x] Крайние случаи: чужой `task` — заметка, не трогается (спеки `LinkFactsSpec`, `TaskLinkFactsSpec`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: старые шаги `.gitignore` и ссылки удалены
 **Объём:** `GitignoreBlock`, `TaskLink` + спеки и данные, `SetupSpecData`, бейзлайны detekt; ≈ 9 файлов
