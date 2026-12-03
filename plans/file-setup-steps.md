@@ -154,7 +154,7 @@
 - PR 5: копии стандарта и конфиги Python по схеме ядра
   - [x] Задача 11: факты копий стандарта
   - [x] Задача 12: факты конфигов Python
-  - [ ] Задача 13: шаги копий и Python в списке `setup`
+  - [x] Задача 13: шаги копий и Python в списке `setup`
   - [ ] Приёмка
 - PR 6: ссылка `task` по схеме ядра
   - [ ] Задача 14: факты ссылки `LinkFacts`
@@ -2372,9 +2372,9 @@
 ### Задача 13: шаги копий и Python в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → вызовы функций шагов ядра; шаг `.gitignore` — тоже в функцию: `provideEntries` держится в 40 строк (KT-FUN-7)
 
-- [ ] 1. Тест: не применим — склейка графа, как в задаче 10
-- [ ] 2. Запуск — не применим
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа, как в задаче 10
+- [x] 2. Запуск — не применим
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорты `io.github.nakulov.standards.setup.PythonConfig`, `io.github.nakulov.standards.setup.StandardFiles`;
   - добавить импорты `io.github.nakulov.standards.setup.decidePythonConfig`, `io.github.nakulov.standards.setup.decideStandardFiles`;
   - KDoc объекта, было:
@@ -2433,9 +2433,9 @@
       }
   ```
   (`pluginRoot` остаётся: его берёт `PluginSettings`.)
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаги копий стандарта и Python в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаги копий стандарта и Python в setup — по схеме ядра»
 
 ### Приёмка
 - [ ] Копии стандарта и конфиги Python по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице с изменённым `.editorconfig` — `task setup` печатает `[исправлено] файлы: .editorconfig: отличается от стандарта — записан, закоммитьте через задачу`, повтор — `[ok] файлы`; без `*.py` — `[ok] python`
