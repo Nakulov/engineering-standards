@@ -119,9 +119,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: статусы setup в ядре
-  - [ ] Задача 1: `SetupMode` и `statusOf` — таблица режимов, статусы действий
-  - [ ] Задача 2: виды сообщений шага и какие роняют код
-  - [ ] Приёмка
+  - [x] Задача 1: `SetupMode` и `statusOf` — таблица режимов, статусы действий
+  - [x] Задача 2: виды сообщений шага и какие роняют код
+  - [x] Приёмка
 - PR 2: отказ окружения в ядре на фактах GitHub
   - [ ] Задача 3: `EnvironmentFacts.findRefusal` — отказы окружения
   - [ ] Задача 4: `getEnvironment()` в порте и адаптере GitHub
@@ -150,7 +150,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/SetupModeSpec.kt`, `SetupModeSpecData.kt` — 3 режима × удаляющее / нет
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/ActionStatusSpec.kt` — какой статус роняет код
 
-- [ ] 1. Падающий тест: таблица `statusOf` и правило кода 1 для статусов
+- [x] 1. Падающий тест: таблица `statusOf` и правило кода 1 для статусов
 
 `ActionStatusSpec.kt`:
 ```kotlin
@@ -227,8 +227,8 @@ class SetupModeSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*SetupModeSpec*' --tests '*ActionStatusSpec*'` — падает: `Unresolved reference 'ActionStatus'` / `'SetupMode'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*SetupModeSpec*' --tests '*ActionStatusSpec*'` — падает: `Unresolved reference 'ActionStatus'` / `'SetupMode'`
+- [x] 3. Минимальный код
 
 `ActionStatus.kt`:
 ```kotlin
@@ -270,15 +270,15 @@ fun SetupMode.statusOf(action: Action): ActionStatus {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*SetupModeSpec*' --tests '*ActionStatusSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*SetupModeSpec*' --tests '*ActionStatusSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: виды сообщений шага и какие роняют код
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/MessageKind.kt` — вид сообщения шага
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/MessageKindSpec.kt` — код 1 по виду
 
-- [ ] 1. Падающий тест: правило кода 1 для видов сообщений
+- [x] 1. Падающий тест: правило кода 1 для видов сообщений
 
 `MessageKindSpec.kt`:
 ```kotlin
@@ -303,8 +303,8 @@ class MessageKindSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*MessageKindSpec*'` — падает: `Unresolved reference 'MessageKind'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*MessageKindSpec*'` — падает: `Unresolved reference 'MessageKind'`
+- [x] 3. Минимальный код
 
 `MessageKind.kt`:
 ```kotlin
@@ -325,14 +325,14 @@ enum class MessageKind(
     DEVIATION(label = "отклонение", isFailing = true),
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*MessageKindSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*MessageKindSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: таблица режимов и правило кода 1 — зелёные спеки ядра
-- [ ] Крайние случаи обработаны: `CHECK` с удаляющим — отклонение, `CONFIRM` с удаляющим — исправлено
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: таблица режимов и правило кода 1 — зелёные спеки ядра
+- [x] Крайние случаи обработаны: `CHECK` с удаляющим — отклонение, `CONFIRM` с удаляющим — исправлено
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: отказ окружения в ядре на фактах GitHub
 **Объём:** `scripts/core/.../setup/EnvironmentFacts.kt` + спека, `scripts/core/.../fact/GitHubFactSource.kt`, `scripts/adapters/.../fact/GitHubFacts.kt` + спеки; ≈ 8 файлов
