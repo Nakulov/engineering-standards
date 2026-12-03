@@ -148,8 +148,8 @@
   - [x] Задача 8: решение ссылки `task`
   - [x] Приёмка
 - PR 4: блок `.gitignore` по схеме ядра
-  - [ ] Задача 9: порт и сборщик фактов `.gitignore`
-  - [ ] Задача 10: шаг `.gitignore` в списке `setup`
+  - [x] Задача 9: порт и сборщик фактов `.gitignore`
+  - [x] Задача 10: шаг `.gitignore` в списке `setup`
   - [ ] Приёмка
 - PR 5: копии стандарта и конфиги Python по схеме ядра
   - [ ] Задача 11: факты копий стандарта
@@ -1710,7 +1710,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:10` — `FileFactSource by file`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — делегирование
 
-- [ ] 1. Падающий тест: файла нет — `null`; файл есть — текст; нет шаблона в установке — `Failure`; файл не читается — `Failure`; `AdapterFactSource` отдаёт факты файлов
+- [x] 1. Падающий тест: файла нет — `null`; файл есть — текст; нет шаблона в установке — `Failure`; файл не читается — `Failure`; `AdapterFactSource` отдаёт факты файлов
 
   `FileFactsSpecData.kt` (`ROOT = "/repo"` — из `GitFactsSpecData.kt` того же пакета):
   ```kotlin
@@ -1871,8 +1871,8 @@
           source.getGitignore()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: FileFacts`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: FileFacts`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt`:
   ```kotlin
@@ -1880,7 +1880,10 @@
 
   import io.github.nakulov.standards.setup.GitignoreFacts
 
-  /** Факты файлов для шагов `setup`: файлы проекта и эталоны папки установки — только чтение; реализация — `:adapters`. */
+  /**
+   * Факты файлов для шагов `setup`: файлы проекта и эталоны папки установки — только чтение;
+   * реализация — `:adapters`.
+   */
   interface FileFactSource {
 
       /** `.gitignore` проекта и общий блок стандарта. */
@@ -1982,16 +1985,16 @@
       GitHubFactSource by gitHub,
       FileFactSource by file
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты .gitignore из проекта и папки установки»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты .gitignore из проекта и папки установки»
 
 ### Задача 10: шаг `.gitignore` в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:74` — `Legacy(GitignoreBlock)` → `Core`
 
-- [ ] 1. Тест: не применим — склейка графа без логики; порядок и состав списка спекой не проверяются (спеки `SetupModule` нет), поведение шага — спеки задач 6 и 9, сквозная проверка — ручная в приёмке
-- [ ] 2. Запуск — не применим (тест не пишется)
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа без логики; порядок и состав списка спекой не проверяются (спеки `SetupModule` нет), поведение шага — спеки задач 6 и 9, сквозная проверка — ручная в приёмке
+- [x] 2. Запуск — не применим (тест не пишется)
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.GitignoreBlock` и константу `private const val GITIGNORE = "templates/project/gitignore"`;
   - добавить импорты `io.github.nakulov.standards.setup.decideGitignoreBlock`, `io.github.nakulov.standards.task.setup.SetupStep`;
   - было:
@@ -2007,14 +2010,14 @@
                   },
               ),
   ```
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаг .gitignore в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаг .gitignore в setup — по схеме ядра»
 
 ### Приёмка
 - [ ] Блок `.gitignore` по схеме ядра: `./gradlew :app:installDist`, в репозитории-песочнице без блока `.gitignore` — `task setup` печатает `[исправлено] файлы: .gitignore: нет общего блока — записан, закоммитьте через задачу`, повтор — без строки `.gitignore`
-- [ ] Крайние случаи: нет шаблона в установке — сбой с кодом 2 (спека)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Крайние случаи: нет шаблона в установке — сбой с кодом 2 (спека)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: копии стандарта и конфиги Python по схеме ядра
 **Объём:** `FileFactSource`, `FileFacts` + спека и данные, `AdapterFactSourceSpec`, `SetupModule`; ≈ 6 файлов
@@ -2766,7 +2769,10 @@
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.TaskLinkFacts`; KDoc интерфейса — было:
   ```kotlin
-  /** Факты файлов для шагов `setup`: файлы проекта и эталоны папки установки — только чтение; реализация — `:adapters`. */
+  /**
+   * Факты файлов для шагов `setup`: файлы проекта и эталоны папки установки — только чтение;
+   * реализация — `:adapters`.
+   */
   ```
   стало:
   ```kotlin

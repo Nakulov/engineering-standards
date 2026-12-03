@@ -5,7 +5,6 @@ import dagger.Provides
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.setup.BoardSetup
-import io.github.nakulov.standards.setup.GitignoreBlock
 import io.github.nakulov.standards.setup.InitialBranch
 import io.github.nakulov.standards.setup.Labels
 import io.github.nakulov.standards.setup.PluginSettings
@@ -14,6 +13,7 @@ import io.github.nakulov.standards.setup.RepositorySettings
 import io.github.nakulov.standards.setup.Rulesets
 import io.github.nakulov.standards.setup.StandardFiles
 import io.github.nakulov.standards.setup.TaskLink
+import io.github.nakulov.standards.setup.decideGitignoreBlock
 import io.github.nakulov.standards.setup.findStandardRepository
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
@@ -21,13 +21,13 @@ import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.setup.SetupEntry
 import io.github.nakulov.standards.task.setup.SetupRunner
+import io.github.nakulov.standards.task.setup.SetupStep
 import io.github.nakulov.standards.task.shell.TaskDirectory
 import java.nio.file.Path
 import kotlin.io.path.readText
 
 private const val LABELS = "templates/github/labels.yml"
 private const val BOARD = "templates/github/board.yml"
-private const val GITIGNORE = "templates/project/gitignore"
 
 /**
  * Исполнитель `setup` и шаги стандарта в рабочем графе: шаблоны — от папки установки, репозиторий — папка `-C`.
@@ -70,7 +70,12 @@ object SetupModule {
         return listOf(
             SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
             SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
-            SetupEntry.Legacy(GitignoreBlock(git, block = readTemplate(launch, path = GITIGNORE))),
+            SetupEntry.Core(
+                step = SetupStep { facts ->
+                    facts.getGitignore()
+                        .decideGitignoreBlock()
+                },
+            ),
             SetupEntry.Legacy(PluginSettings(git, pluginRoot = sessionPlugin)),
             SetupEntry.Legacy(
                 InitialBranch(
