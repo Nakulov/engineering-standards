@@ -132,7 +132,7 @@
   - [x] Приёмка
 - PR 4: команда setup на Clikt вместо обёртки
   - [x] Задача 7: `SetupCommand` и сборка исполнителя в графе
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: старый разбор setup и проверка окружения удалены
   - [ ] Задача 8: `Setup.kt` — только `Step` и `Mode`, `Environment` удалён
   - [ ] Приёмка
@@ -1481,9 +1481,9 @@ object SetupModule {
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task setup` идёт через `SetupCommand` и `SetupRunner`; `./gradlew :app:installDist`, затем `task setup --check --confirm` — одна строка ошибки Clikt в stderr, код 2
-- [ ] Крайние случаи обработаны: без флагов — `APPLY`, код 1 исполнителя — `ProgramResult(1)`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `task setup` идёт через `SetupCommand` и `SetupRunner`; `./gradlew :app:installDist`, затем `task setup --check --confirm` — одна строка ошибки Clikt в stderr, код 2
+- [x] Крайние случаи обработаны: без флагов — `APPLY`, код 1 исполнителя — `ProgramResult(1)`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 5: старый разбор setup и проверка окружения удалены
 **Объём:** `scripts/src/main/kotlin/io/github/nakulov/standards/setup/Setup.kt`, `Environment.kt`, их спеки и данные, бейзлайны `:scripts`; ≈ 8 файлов
