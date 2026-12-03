@@ -3,8 +3,10 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.settings.PluginSettingsFile
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
@@ -20,7 +22,11 @@ class FileActionHandlerSpec : BehaviorSpec({
     val repository = mockk<GitRepository> {
         every { root() } returns HANDLER_ROOT
     }
-    val handler = FileActionHandler(repository, fileSystem)
+    val handler = FileActionHandler(
+        repository,
+        fileSystem,
+        settingsFile = PluginSettingsFile(repository, fileSystem),
+    )
 
     given(name = "файла и папок над ним нет") {
         `when` {
@@ -89,6 +95,57 @@ class FileActionHandlerSpec : BehaviorSpec({
         )
         shouldThrowWithMessageTest<TaskError.Failure>(message = LINK_NOT_WRITTEN_MESSAGE) {
             handler.perform(makeHandlerNewLink())
+        }
+    }
+
+    given(name = "settings.json нет — маркетплейс") {
+        `when` {
+            handler.perform(FileAction.AddMarketplace)
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_SETTINGS_PATH).readText() shouldBe HANDLER_MARKETPLACE_TEXT
+            }
+        }
+    }
+
+    given(name = "чужой источник маркетплейса, чужие ключи") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_SETTINGS_PATH,
+            text = HANDLER_FOREIGN_TEXT,
+        )
+        `when` {
+            handler.perform(makeHandlerMarketplaceReplace())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_SETTINGS_PATH).readText() shouldBe HANDLER_REPLACED_TEXT
+            }
+        }
+    }
+
+    given(name = "в enabledPlugins чужой плагин") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_SETTINGS_PATH,
+            text = HANDLER_PLUGINS_TEXT,
+        )
+        `when` {
+            handler.perform(FileAction.EnablePlugin)
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_SETTINGS_PATH).readText() shouldBe HANDLER_ENABLED_TEXT
+            }
+        }
+    }
+
+    given(name = "в allow чужое разрешение, кириллица в ключе") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_SETTINGS_PATH,
+            text = HANDLER_ALLOW_TEXT,
+        )
+        `when` {
+            handler.perform(makeHandlerTaskAllow())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_SETTINGS_PATH).readText() shouldBe HANDLER_ALLOWED_TEXT
+            }
         }
     }
 })

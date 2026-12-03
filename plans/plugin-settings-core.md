@@ -125,8 +125,8 @@
   - [x] Задача 2: Файл `PluginSettingsFile`
   - [x] Приёмка
 - PR 2: действия подключения выполняются
-  - [ ] Задача 3: Действия подключения и их выполнение
-  - [ ] Приёмка
+  - [x] Задача 3: Действия подключения и их выполнение
+  - [x] Приёмка
 - PR 3: решение подключения в ядре
   - [ ] Задача 4: Факты и `decidePluginSettings`
   - [ ] Приёмка
@@ -661,7 +661,7 @@
 
 Одна задача, один коммит: новые действия `sealed`-интерфейса без веток `when` в `FileActionHandler` не собирают `:adapters`. Два цикла «тест → код» — действия (шаги 1–4), затем обработчик (шаги 5–8).
 
-- [ ] 1. Падающий тест: в конец `FileActionSpecData.kt`
+- [x] 1. Падающий тест: в конец `FileActionSpecData.kt`
   ```kotlin
   const val SETTINGS_WAS = "{\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}}"
   const val SETTINGS_RULE = "Bash(task:*)"
@@ -726,8 +726,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: AddMarketplace`
-- [ ] 3. Минимальный код: `FileAction.kt` целиком
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference: AddMarketplace`
+- [x] 3. Минимальный код: `FileAction.kt` целиком
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -850,8 +850,8 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — зелёный
-- [ ] 5. Падающий тест обработчика: в конец `FileActionHandlerSpecData.kt` (импорт `io.github.nakulov.standards.action.FileAction` уже есть)
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — зелёный
+- [x] 5. Падающий тест обработчика: в конец `FileActionHandlerSpecData.kt` (импорт `io.github.nakulov.standards.action.FileAction` уже есть)
   ```kotlin
   const val HANDLER_SETTINGS_PATH = "/repo/.claude/settings.json"
   const val HANDLER_FOREIGN_SOURCE = "{\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}}"
@@ -940,8 +940,8 @@
           }
       }
   ```
-- [ ] 6. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `'when' expression must be exhaustive` в `FileActionHandler.kt` (и `No parameter with name 'settingsFile'` в спеке)
-- [ ] 7. Минимальный код: `FileActionHandler.kt` целиком
+- [x] 6. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `'when' expression must be exhaustive` в `FileActionHandler.kt` (и `No parameter with name 'settingsFile'` в спеке)
+- [x] 7. Минимальный код: `FileActionHandler.kt` целиком
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -1056,14 +1056,14 @@
       }
   }
   ```
-- [ ] 8. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — зелёный
-- [ ] 9. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `FileActionHandler` с новым `PluginSettingsFile` по `@Inject`)
-- [ ] 10. Коммит «Действия подключения плагина и их выполнение» — тесты и код вместе
+- [x] 8. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — зелёный
+- [x] 9. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `FileActionHandler` с новым `PluginSettingsFile` по `@Inject`)
+- [x] 10. Коммит «Действия подключения плагина и их выполнение» — тесты и код вместе
 
 ### Приёмка
-- [ ] Действия подключения выполняются: чужие ключи и порядок сохраняются, новый ключ — в конце, недостающие объекты создаются — спекой обработчика
-- [ ] Крайние случаи: файла нет, чужой источник, чужой плагин, чужие разрешения, кириллица
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Действия подключения выполняются: чужие ключи и порядок сохраняются, новый ключ — в конце, недостающие объекты создаются — спекой обработчика
+- [x] Крайние случаи: файла нет, чужой источник, чужой плагин, чужие разрешения, кириллица
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: решение подключения в ядре
 **Объём:** `PluginState.kt`, `MarketplaceState.kt`, `PluginSettingsFacts.kt` + спека + данные — факты и решение; ≈ 5 файлов
