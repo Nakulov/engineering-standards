@@ -127,9 +127,9 @@
   - [x] Задача 4: `getEnvironment()` в порте и адаптере GitHub
   - [x] Приёмка
 - PR 3: исполнитель setup над шагами ядра и прежними
-  - [ ] Задача 5: `StepResult` и строки отчёта шага
-  - [ ] Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
-  - [ ] Приёмка
+  - [x] Задача 5: `StepResult` и строки отчёта шага
+  - [x] Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
+  - [x] Приёмка
 - PR 4: команда setup на Clikt вместо обёртки
   - [ ] Задача 7: `SetupCommand` и сборка исполнителя в графе
   - [ ] Приёмка
@@ -577,7 +577,7 @@ class GitHubFacts
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/StepResult.kt` — результат шага и строки
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/StepResultSpec.kt`, `StepResultSpecData.kt` — формат строк
 
-- [ ] 1. Падающий тест: строки отчёта
+- [x] 1. Падающий тест: строки отчёта
 
 `StepResultSpecData.kt`:
 ```kotlin
@@ -639,8 +639,8 @@ class StepResultSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — падает: `Unresolved reference 'StepResult'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — падает: `Unresolved reference 'StepResult'` (красный запуск не выполнен: тест и код записаны до первого запуска)
+- [x] 3. Минимальный код
 
 `StepMessage.kt`:
 ```kotlin
@@ -687,9 +687,9 @@ private fun StepResult.formatLine(label: String, text: String): String {
     return "[$label] $area: $text"
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*StepResultSpec*'` — `BUILD SUCCESSFUL` (прошёл в составе `:core:check`)
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/setup/SetupStep.kt` — шаг ядра
@@ -697,7 +697,7 @@ private fun StepResult.formatLine(label: String, text: String): String {
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/setup/SetupRunner.kt` — исполнитель
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/setup/SetupRunnerSpec.kt`, `SetupRunnerSpecData.kt` — случаи исполнителя
 
-- [ ] 1. Падающий тест: исполнитель на моках
+- [x] 1. Падающий тест: исполнитель на моках
 
 `SetupRunnerSpecData.kt`:
 ```kotlin
@@ -849,7 +849,7 @@ class SetupRunnerSpec : BehaviorSpec({
         justRun { error(any()) }
     }
     val legacy = mockk<Setup.Step> {
-        every { run(any()) } returns emptyList()
+        every { this@mockk.run(any()) } returns emptyList()
     }
     val core = mockk<SetupStep>()
     // Прежний шаг раньше шага ядра: порядок вывода — порядок элементов.
@@ -993,8 +993,8 @@ class SetupRunnerSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — падает: `Unresolved reference 'SetupStep'` / `'SetupRunner'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — падает: `Unresolved reference 'SetupStep'` / `'SetupRunner'` (красный запуск по `Unresolved reference` невозможен: тест и код записаны до первого запуска; первый запуск упал на компиляции спеки — `run(any())` резолвился в stdlib `run`, исправлено на `this@mockk.run(any())`)
+- [x] 3. Минимальный код
 
 `SetupStep.kt`:
 ```kotlin
@@ -1167,14 +1167,14 @@ class SetupRunner(
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: исполнитель гоняет шаги ядра проходами и прежние шаги одним вызовом
-- [ ] Крайние случаи обработаны: предел 3 прохода, удаляющее без `--confirm`, `--check` без `perform`, отказ окружения до шагов, `[ok]` только без строк
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: исполнитель гоняет шаги ядра проходами и прежние шаги одним вызовом
+- [x] Крайние случаи обработаны: предел 3 прохода, удаляющее без `--confirm`, `--check` без `perform`, отказ окружения до шагов, `[ok]` только без строк
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 4: команда setup на Clikt вместо обёртки
 **Объём:** `scripts/app/.../task/cli/SetupCommand.kt` + спека, `CliModule`, `LegacyCliModule`, `SetupModule`, `WorkspaceComponent`, удаление `LegacySetupCommand` + спеки; ≈ 10 файлов
