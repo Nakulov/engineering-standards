@@ -159,7 +159,7 @@
 - PR 6: ссылка `task` по схеме ядра
   - [x] Задача 14: факты ссылки `LinkFacts`
   - [x] Задача 15: ссылка в порте фактов файлов
-  - [ ] Задача 16: шаг ссылки в списке `setup`
+  - [x] Задача 16: шаг ссылки в списке `setup`
   - [ ] Приёмка
 - PR 7: старые шаги `.gitignore` и ссылки удалены
   - [ ] Задача 17: удалить `GitignoreBlock` и `TaskLink`
@@ -2865,9 +2865,9 @@
 ### Задача 16: шаг ссылки в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — строка `Legacy(TaskLink…)` в списке `provideEntries` → вызов функции шага ядра, как в задаче 13
 
-- [ ] 1. Тест: не применим — склейка графа, как в задаче 10
-- [ ] 2. Запуск — не применим
-- [ ] 3. Код: `SetupModule.kt`
+- [x] 1. Тест: не применим — склейка графа, как в задаче 10
+- [x] 2. Запуск — не применим
+- [x] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.TaskLink`;
   - добавить импорт `io.github.nakulov.standards.setup.decideTaskLink`;
   - в списке `provideEntries`, было:
@@ -2889,9 +2889,9 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит: «Шаг ссылки task в setup — по схеме ядра»
+- [x] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит: «Шаг ссылки task в setup — по схеме ядра»
 
 ### Приёмка
 - [ ] Ссылка `task` по схеме ядра: `./gradlew :app:installDist`, `task setup --check` без ссылки `~/.local/bin/task` — `[отклонение] машина: <home>/.local/bin/task: ссылки нет — поставлю ссылку`, код 1; `task setup` — `[исправлено] … ссылка поставлена — …`, повтор — `[ok] машина`

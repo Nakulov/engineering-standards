@@ -10,10 +10,10 @@ import io.github.nakulov.standards.setup.Labels
 import io.github.nakulov.standards.setup.PluginSettings
 import io.github.nakulov.standards.setup.RepositorySettings
 import io.github.nakulov.standards.setup.Rulesets
-import io.github.nakulov.standards.setup.TaskLink
 import io.github.nakulov.standards.setup.decideGitignoreBlock
 import io.github.nakulov.standards.setup.decidePythonConfig
 import io.github.nakulov.standards.setup.decideStandardFiles
+import io.github.nakulov.standards.setup.decideTaskLink
 import io.github.nakulov.standards.setup.findStandardRepository
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
@@ -93,7 +93,7 @@ object SetupModule {
                     scratch,
                 ),
             ),
-            SetupEntry.Legacy(TaskLink(home = launch.home, path = launch.path)),
+            createTaskLinkEntry(),
         )
     }
 
@@ -134,6 +134,15 @@ object SetupModule {
             step = SetupStep { facts ->
                 facts.getGitignore()
                     .decideGitignoreBlock()
+            },
+        )
+    }
+
+    private fun createTaskLinkEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getTaskLink()
+                    .decideTaskLink()
             },
         )
     }
