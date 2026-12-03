@@ -131,7 +131,7 @@
   - [x] Задача 6: `SetupRunner` с `SetupStep` и `SetupEntry`
   - [x] Приёмка
 - PR 4: команда setup на Clikt вместо обёртки
-  - [ ] Задача 7: `SetupCommand` и сборка исполнителя в графе
+  - [x] Задача 7: `SetupCommand` и сборка исполнителя в графе
   - [ ] Приёмка
 - PR 5: старый разбор setup и проверка окружения удалены
   - [ ] Задача 8: `Setup.kt` — только `Step` и `Mode`, `Environment` удалён
@@ -1189,7 +1189,7 @@ class SetupRunner(
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/LegacyCommandSpecData.kt:6` — комментарий
 - Удалить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/LegacySetupCommand.kt`, `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/LegacySetupCommandSpec.kt`
 
-- [ ] 1. Падающий тест: команда `setup`
+- [x] 1. Падающий тест: команда `setup`
 
 `SetupCommandSpecData.kt`:
 ```kotlin
@@ -1218,11 +1218,11 @@ fun makeBothFlagsArgs(): List<String> {
 ```kotlin
 package io.github.nakulov.standards.task.cli
 
+import com.github.ajalt.clikt.core.MutuallyExclusiveGroupException
 import com.github.ajalt.clikt.core.ProgramResult
 import com.github.ajalt.clikt.core.context
 import com.github.ajalt.clikt.core.obj
 import com.github.ajalt.clikt.core.parse
-import com.github.ajalt.clikt.parameters.groups.MutuallyExclusiveGroupException
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldThrowExactlyTest
 import io.github.nakulov.kotestkit.then
@@ -1291,8 +1291,8 @@ class SetupCommandSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*SetupCommandSpec*'` — падает: `Unresolved reference 'SetupCommand'` / `'getSetupRunner'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :app:test --tests '*SetupCommandSpec*'` — падает: `Unresolved reference 'SetupCommand'` / `'getSetupRunner'` (красный запуск не выполнен: тест и код записаны до первого запуска; первый запуск упал на неверном импорте `MutuallyExclusiveGroupException`, исправлен на `com.github.ajalt.clikt.core`)
+- [x] 3. Минимальный код
 
 `SetupCommand.kt`:
 ```kotlin
@@ -1476,9 +1476,9 @@ object SetupModule {
 ```
 
 Удалить `LegacySetupCommand.kt` и `LegacySetupCommandSpec.kt` (`git rm`).
-- [ ] 4. Запустить `./gradlew :app:test --tests '*SetupCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL` (`TaskComponentSpec` — строка `setup` в `TASK_HELP` прежняя: справка команды — тот же `SETUP_HELP`)
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*SetupCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL` (`TaskComponentSpec` — строка `setup` в `TASK_HELP` прежняя: справка команды — тот же `SETUP_HELP`)
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `task setup` идёт через `SetupCommand` и `SetupRunner`; `./gradlew :app:installDist`, затем `task setup --check --confirm` — одна строка ошибки Clikt в stderr, код 2

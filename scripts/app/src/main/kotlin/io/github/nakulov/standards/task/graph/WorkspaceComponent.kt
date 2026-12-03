@@ -3,8 +3,8 @@ package io.github.nakulov.standards.task.graph
 import dagger.Subcomponent
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.fact.FactSource
-import io.github.nakulov.standards.setup.Setup
 import io.github.nakulov.standards.task.cli.Command
+import io.github.nakulov.standards.task.setup.SetupRunner
 
 /**
  * Рабочий граф папки `-C`: адаптеры с этой папкой, порты ядра и команды над ними. Прежние команды — по имени, пока
@@ -24,7 +24,7 @@ interface WorkspaceComponent {
 
     fun getCommands(): Map<String, Command>
 
-    fun getSetup(): Setup
+    fun getSetupRunner(): SetupRunner
 
     fun getFactSource(): FactSource
 

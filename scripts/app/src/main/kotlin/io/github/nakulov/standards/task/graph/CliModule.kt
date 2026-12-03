@@ -3,8 +3,10 @@ package io.github.nakulov.standards.task.graph
 import com.github.ajalt.clikt.core.CoreCliktCommand
 import dagger.Module
 import dagger.Provides
+import dagger.multibindings.IntoSet
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.cli.SetupCommand
 import io.github.nakulov.standards.task.cli.TaskCommand
 import io.github.nakulov.standards.task.cli.TaskLauncher
 
@@ -15,6 +17,12 @@ object CliModule {
     @Provides
     fun provideTaskCommand(launch: Launch, commands: Set<@JvmSuppressWildcards CoreCliktCommand>): TaskCommand {
         return TaskCommand(launch, commands)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideSetup(component: TaskComponent): CoreCliktCommand {
+        return SetupCommand(component)
     }
 
     @Provides
