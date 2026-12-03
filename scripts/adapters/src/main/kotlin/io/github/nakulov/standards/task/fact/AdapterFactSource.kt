@@ -4,6 +4,7 @@ import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.fact.FileFactSource
 import io.github.nakulov.standards.fact.GitFactSource
 import io.github.nakulov.standards.fact.GitHubFactSource
+import io.github.nakulov.standards.fact.InitialBranchFactSource
 import io.github.nakulov.standards.fact.SettingsFactSource
 import jakarta.inject.Inject
 
@@ -14,8 +15,10 @@ class AdapterFactSource
     gitHub: GitHubFacts,
     file: FileFacts,
     settings: SettingsFacts,
+    initialBranch: RepositoryBranchFacts,
 ) : FactSource,
     GitFactSource by git,
     GitHubFactSource by gitHub,
     FileFactSource by file,
-    SettingsFactSource by settings
+    SettingsFactSource by settings,
+    InitialBranchFactSource by initialBranch

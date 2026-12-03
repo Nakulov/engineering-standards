@@ -164,7 +164,7 @@
   - [x] Приёмка
 - PR 6: шаг начальной ветки работает по схеме ядра
   - [x] Задача 11: Порт и сборщик `RepositoryBranchFacts`
-  - [ ] Задача 12: Порт в `FactSource` и `AdapterFactSource`
+  - [x] Задача 12: Порт в `FactSource` и `AdapterFactSource`
   - [ ] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
   - [ ] Приёмка
 
@@ -1674,7 +1674,7 @@ class RepositoryBranchFacts
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:11`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: `AdapterFactSourceSpec.kt` — мок после `settings`, параметр конструктора и случай в конец спеки
+- [x] 1. Падающий тест: `AdapterFactSourceSpec.kt` — мок после `settings`, параметр конструктора и случай в конец спеки
 ```kotlin
     val initialBranch = mockk<RepositoryBranchFacts> {
         every { getInitialBranch() } returns makeBareMainFacts()
@@ -1692,8 +1692,8 @@ class RepositoryBranchFacts
         source.getInitialBranch()
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'initialBranch' found`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'initialBranch' found`
+- [x] 3. Минимальный код:
 
 `FactSource.kt`:
 ```kotlin
@@ -1721,9 +1721,9 @@ class AdapterFactSource
     SettingsFactSource by settings,
     InitialBranchFactSource by initialBranch
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты начальной ветки в источнике фактов»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты начальной ветки в источнике фактов»
 
 ### Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:57` — `provideEntries` без `git`, `createInitialBranchEntry()` на месте `Legacy(InitialBranch(…))`
