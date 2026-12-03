@@ -143,10 +143,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия области git выполняются
-  - [ ] Задача 1: Область `GitAction` в ядре
-  - [ ] Задача 2: Обработчик `GitActionHandler`
-  - [ ] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
-  - [ ] Приёмка
+  - [x] Задача 1: Область `GitAction` в ядре
+  - [x] Задача 2: Обработчик `GitActionHandler`
+  - [x] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
+  - [x] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
   - [ ] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
   - [ ] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
@@ -179,7 +179,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitActionSpec.kt`, `GitActionSpecData.kt`
 
-- [ ] 1. Падающий тест: строки `describe()`/`report()` и `isDestructive = false` у `CommitFirst` и `PushBranch`
+- [x] 1. Падающий тест: строки `describe()`/`report()` и `isDestructive = false` у `CommitFirst` и `PushBranch`
 
 `GitActionSpecData.kt`:
 ```kotlin
@@ -246,8 +246,8 @@ class GitActionSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference 'GitAction'`
-- [ ] 3. Минимальный код: `GitAction.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference 'GitAction'`
+- [x] 3. Минимальный код: `GitAction.kt`
 ```kotlin
 package io.github.nakulov.standards.action
 
@@ -289,15 +289,15 @@ sealed interface GitAction : Action {
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Область действий git в ядре»
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Область действий git в ядре»
 
 ### Задача 2: Обработчик `GitActionHandler`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
 
-- [ ] 1. Падающий тест: `CommitFirst` → `GitCommits.firstCommit`, `PushBranch` → `GitRemote.push`
+- [x] 1. Падающий тест: `CommitFirst` → `GitCommits.firstCommit`, `PushBranch` → `GitRemote.push`
 
 `GitActionHandlerSpecData.kt`:
 ```kotlin
@@ -379,8 +379,8 @@ class GitActionHandlerSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference 'GitActionHandler'`
-- [ ] 3. Минимальный код: `GitActionHandler.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference 'GitActionHandler'`
+- [x] 3. Минимальный код: `GitActionHandler.kt`
 ```kotlin
 package io.github.nakulov.standards.task.action
 
@@ -409,15 +409,15 @@ class GitActionHandler
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Обработчик действий git»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Обработчик действий git»
 
 ### Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:14` — параметр `git: GitActionHandler`, ветка `is GitAction`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`
 
-- [ ] 1. Падающий тест: действие области git уходит в `GitActionHandler`
+- [x] 1. Падающий тест: действие области git уходит в `GitActionHandler`
 
 В `AdapterActionExecutorSpecData.kt` — импорт `io.github.nakulov.standards.action.GitAction` и функция в конец файла:
 ```kotlin
@@ -449,8 +449,8 @@ fun makeExecutorPush(): GitAction.PushBranch {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает компиляция: `Too many arguments for 'constructor(gitHub: GitHubActionHandler, file: FileActionHandler)'`
-- [ ] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.GitAction`, конструктор и `when`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает компиляция: `Too many arguments for 'constructor(gitHub: GitHubActionHandler, file: FileActionHandler)'`
+- [x] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.GitAction`, конструктор и `when`:
 ```kotlin
 class AdapterActionExecutor
 @Inject constructor(
@@ -476,14 +476,14 @@ class AdapterActionExecutor
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `GitActionHandler` по `@Inject`)
-- [ ] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия git обработчику»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `GitActionHandler` по `@Inject`)
+- [x] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия git обработчику»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `CommitFirst` и `PushBranch` доходят до `GitCommits` и `GitRemote` через исполнитель
-- [ ] Крайние случаи обработаны: действия git не удаляющие
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `CommitFirst` и `PushBranch` доходят до `GitCommits` и `GitRemote` через исполнитель
+- [x] Крайние случаи обработаны: действия git не удаляющие
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: ответы `gh api` разбираются DTO
 **Объём:** `gradle/libs.versions.toml`, `scripts/adapters/build.gradle.kts`, `GitHubJson.kt`, `GitHubJsonSpec.kt`, `GitHubJsonSpecData.kt`, `RepositoryResponse.kt`, `RepositoryResponseSpec.kt`, `dto/github/repository.json`; ≈ 8 файлов
