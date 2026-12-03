@@ -2370,32 +2370,66 @@
 - [x] 6. Коммит — тест и код вместе: «Факты конфигов Python»
 
 ### Задача 13: шаги копий и Python в списке `setup`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:72,73` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → `Core`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → вызовы функций шагов ядра; шаг `.gitignore` — тоже в функцию: `provideEntries` держится в 40 строк (KT-FUN-7)
 
 - [ ] 1. Тест: не применим — склейка графа, как в задаче 10
 - [ ] 2. Запуск — не применим
 - [ ] 3. Код: `SetupModule.kt`
   - убрать импорты `io.github.nakulov.standards.setup.PythonConfig`, `io.github.nakulov.standards.setup.StandardFiles`;
   - добавить импорты `io.github.nakulov.standards.setup.decidePythonConfig`, `io.github.nakulov.standards.setup.decideStandardFiles`;
-  - было:
+  - KDoc объекта, было:
   ```kotlin
-              SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
-              SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
+   * Порядок списка — порядок шагов; перевод шага на схему ядра — замена `Legacy(…)` на `Core(…)` на том же месте.
   ```
   стало:
   ```kotlin
+   * Порядок списка — порядок шагов; перевод шага на схему ядра — замена `Legacy(…)` на вызов `create…Entry()` на том же месте.
+  ```
+  - в списке `provideEntries`, было:
+  ```kotlin
+              SetupEntry.Legacy(StandardFiles(git, pluginRoot)),
+              SetupEntry.Legacy(PythonConfig(git, pluginRoot)),
               SetupEntry.Core(
                   step = SetupStep { facts ->
-                      facts.getStandardFiles()
-                          .decideStandardFiles()
+                      facts.getGitignore()
+                          .decideGitignoreBlock()
                   },
               ),
-              SetupEntry.Core(
-                  step = SetupStep { facts ->
-                      facts.getPythonConfig()
-                          .decidePythonConfig()
-                  },
-              ),
+  ```
+  стало:
+  ```kotlin
+              createStandardFilesEntry(),
+              createPythonConfigEntry(),
+              createGitignoreEntry(),
+  ```
+  - после `readTemplate` — функции в порядке списка:
+  ```kotlin
+      private fun createStandardFilesEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getStandardFiles()
+                      .decideStandardFiles()
+              },
+          )
+      }
+
+      private fun createPythonConfigEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getPythonConfig()
+                      .decidePythonConfig()
+              },
+          )
+      }
+
+      private fun createGitignoreEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getGitignore()
+                      .decideGitignoreBlock()
+              },
+          )
+      }
   ```
   (`pluginRoot` остаётся: его берёт `PluginSettings`.)
 - [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
@@ -2828,25 +2862,31 @@
 - [ ] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
 
 ### Задача 16: шаг ссылки в списке `setup`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:91` — `Legacy(TaskLink)` → `Core`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — строка `Legacy(TaskLink…)` в списке `provideEntries` → вызов функции шага ядра, как в задаче 13
 
 - [ ] 1. Тест: не применим — склейка графа, как в задаче 10
 - [ ] 2. Запуск — не применим
 - [ ] 3. Код: `SetupModule.kt`
   - убрать импорт `io.github.nakulov.standards.setup.TaskLink`;
   - добавить импорт `io.github.nakulov.standards.setup.decideTaskLink`;
-  - было:
+  - в списке `provideEntries`, было:
   ```kotlin
               SetupEntry.Legacy(TaskLink(home = launch.home, path = launch.path)),
   ```
   стало:
   ```kotlin
-              SetupEntry.Core(
-                  step = SetupStep { facts ->
-                      facts.getTaskLink()
-                          .decideTaskLink()
-                  },
-              ),
+              createTaskLinkEntry(),
+  ```
+  - в конец объекта, после `createGitignoreEntry`:
+  ```kotlin
+      private fun createTaskLinkEntry(): SetupEntry {
+          return SetupEntry.Core(
+              step = SetupStep { facts ->
+                  facts.getTaskLink()
+                      .decideTaskLink()
+              },
+          )
+      }
   ```
 - [ ] 4. Запустить `./gradlew :app:test` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
