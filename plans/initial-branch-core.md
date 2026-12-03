@@ -145,7 +145,7 @@
 - PR 1: действия области git выполняются
   - [x] Задача 1: Область `GitAction` в ядре
   - [x] Задача 2: Обработчик `GitActionHandler`
-  - [ ] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
+  - [x] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
   - [ ] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
   - [ ] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
@@ -417,7 +417,7 @@ class GitActionHandler
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt:14` — параметр `git: GitActionHandler`, ветка `is GitAction`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`
 
-- [ ] 1. Падающий тест: действие области git уходит в `GitActionHandler`
+- [x] 1. Падающий тест: действие области git уходит в `GitActionHandler`
 
 В `AdapterActionExecutorSpecData.kt` — импорт `io.github.nakulov.standards.action.GitAction` и функция в конец файла:
 ```kotlin
@@ -449,8 +449,8 @@ fun makeExecutorPush(): GitAction.PushBranch {
         }
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает компиляция: `Too many arguments for 'constructor(gitHub: GitHubActionHandler, file: FileActionHandler)'`
-- [ ] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.GitAction`, конструктор и `when`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — падает компиляция: `Too many arguments for 'constructor(gitHub: GitHubActionHandler, file: FileActionHandler)'`
+- [x] 3. Минимальный код: `AdapterActionExecutor.kt` — импорт `io.github.nakulov.standards.action.GitAction`, конструктор и `when`:
 ```kotlin
 class AdapterActionExecutor
 @Inject constructor(
@@ -476,9 +476,9 @@ class AdapterActionExecutor
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `GitActionHandler` по `@Inject`)
-- [ ] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия git обработчику»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger собирает `GitActionHandler` по `@Inject`)
+- [x] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия git обработчику»
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `CommitFirst` и `PushBranch` доходят до `GitCommits` и `GitRemote` через исполнитель

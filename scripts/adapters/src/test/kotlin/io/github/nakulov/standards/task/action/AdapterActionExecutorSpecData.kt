@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.FileAction
+import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
@@ -24,4 +25,8 @@ fun makeExecutorWrite(): FileAction.WriteFile {
         content = "root = true\n",
         state = "нет",
     )
+}
+
+fun makeExecutorPush(): GitAction.PushBranch {
+    return GitAction.PushBranch(branch = "dev")
 }

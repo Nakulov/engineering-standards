@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.action.FileAction
+import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.task.cli.TaskError
 import jakarta.inject.Inject
@@ -14,6 +15,7 @@ import jakarta.inject.Inject
 class AdapterActionExecutor
 @Inject constructor(
     private val gitHub: GitHubActionHandler,
+    private val git: GitActionHandler,
     private val file: FileActionHandler,
 ) : ActionExecutor {
 
@@ -21,6 +23,8 @@ class AdapterActionExecutor
     override fun perform(action: Action) {
         when (action) {
             is GitHubAction -> gitHub.perform(action)
+
+            is GitAction -> git.perform(action)
 
             is FileAction -> file.perform(action)
 
