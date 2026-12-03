@@ -4,10 +4,8 @@ import com.github.ajalt.clikt.core.CoreCliktCommand
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.ElementsIntoSet
-import dagger.multibindings.IntoSet
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.LegacyCommand
-import io.github.nakulov.standards.task.cli.LegacySetupCommand
 
 // Справка прежних команд без рабочего графа: Command.usage — свойство экземпляра. Подзадача перевода команды убирает
 // её строку и добавляет свою Clikt-команду @IntoSet. Копию с Command.usage сверяет WorkspaceComponentSpec — отсюда
@@ -30,7 +28,7 @@ internal val LEGACY_USAGES = mapOf(
     "update" to "— поставить последнюю версию task из GitHub Packages",
 )
 
-/** Прежние команды и `setup` в наборе подкоманд корня — обёртками, пока их не перевели подзадачи эпика #107. */
+/** Прежние команды в наборе подкоманд корня — обёртками, пока их не перевели подзадачи эпика #107. */
 @Module
 object LegacyCliModule {
 
@@ -46,11 +44,5 @@ object LegacyCliModule {
             )
         }
             .toSet()
-    }
-
-    @Provides
-    @IntoSet
-    fun provideSetup(component: TaskComponent): CoreCliktCommand {
-        return LegacySetupCommand(component)
     }
 }
