@@ -45,17 +45,17 @@ fun TaskLinkFacts.decideTaskLink(): StepResult {
 
 private fun TaskLinkFacts.findLinkActions(): List<FileAction.LinkFile> {
     return when (link) {
-        LinkState.MISSING -> listOf(makeLink(replacesWrapper = false))
-        LinkState.OLD_WRAPPER -> listOf(makeLink(replacesWrapper = true))
+        LinkState.MISSING -> listOf(makeLink(isReplacingWrapper = false))
+        LinkState.OLD_WRAPPER -> listOf(makeLink(isReplacingWrapper = true))
         LinkState.TO_PROGRAM, LinkState.FOREIGN -> emptyList()
     }
 }
 
-private fun TaskLinkFacts.makeLink(replacesWrapper: Boolean): FileAction.LinkFile {
+private fun TaskLinkFacts.makeLink(isReplacingWrapper: Boolean): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = linkPath,
         target = program,
-        replacesWrapper = replacesWrapper,
+        isReplacingWrapper = isReplacingWrapper,
     )
 }
 

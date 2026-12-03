@@ -25,7 +25,7 @@ fun makeNewLink(): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = LINK_PATH,
         target = LINK_TARGET,
-        replacesWrapper = false,
+        isReplacingWrapper = false,
     )
 }
 
@@ -33,6 +33,6 @@ fun makeWrapperLink(): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = LINK_PATH,
         target = LINK_TARGET,
-        replacesWrapper = true,
+        isReplacingWrapper = true,
     )
 }

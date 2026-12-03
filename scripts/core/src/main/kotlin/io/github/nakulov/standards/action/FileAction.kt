@@ -31,23 +31,23 @@ sealed interface FileAction : Action {
     }
 
     /**
-     * Поставить символьную ссылку [link] на [target] — абсолютные пути; [replacesWrapper] — на месте ссылки обёртка
+     * Поставить символьную ссылку [link] на [target] — абсолютные пути; [isReplacingWrapper] — на месте ссылки обёртка
      * прошлой версии, она заменяется.
      */
     data class LinkFile(
         val link: String,
         val target: String,
-        val replacesWrapper: Boolean,
+        val isReplacingWrapper: Boolean,
         override val isDestructive: Boolean = false,
     ) : FileAction {
 
         override fun describe(): String {
-            val state = if (replacesWrapper) OLD_WRAPPER else NO_LINK
+            val state = if (isReplacingWrapper) OLD_WRAPPER else NO_LINK
             return "$link: $state"
         }
 
         override fun report(): String {
-            val done = if (replacesWrapper) WRAPPER_REPLACED else LINKED
+            val done = if (isReplacingWrapper) WRAPPER_REPLACED else LINKED
             return "$link: $done — $MACHINE_RECORD"
         }
     }

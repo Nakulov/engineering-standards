@@ -65,7 +65,7 @@ fun makeHandlerNewLink(): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = HANDLER_LINK,
         target = HANDLER_TARGET,
-        replacesWrapper = false,
+        isReplacingWrapper = false,
     )
 }
 
@@ -73,6 +73,6 @@ fun makeHandlerWrapperLink(): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = HANDLER_LINK,
         target = HANDLER_TARGET,
-        replacesWrapper = true,
+        isReplacingWrapper = true,
     )
 }

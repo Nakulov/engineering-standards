@@ -47,11 +47,11 @@ fun makeNotInstalledNoBinResult(): StepResult {
 }
 
 fun makeNewLinkResult(): StepResult {
-    return makeTaskLinkResult(actions = listOf(makeTaskLinkAction(replacesWrapper = false)), messages = emptyList())
+    return makeTaskLinkResult(actions = listOf(makeTaskLinkAction(isReplacingWrapper = false)), messages = emptyList())
 }
 
 fun makeWrapperLinkResult(): StepResult {
-    return makeTaskLinkResult(actions = listOf(makeTaskLinkAction(replacesWrapper = true)), messages = emptyList())
+    return makeTaskLinkResult(actions = listOf(makeTaskLinkAction(isReplacingWrapper = true)), messages = emptyList())
 }
 
 fun makeEmptyLinkResult(): StepResult {
@@ -88,11 +88,11 @@ private fun makeTaskLinkResult(actions: List<FileAction>, messages: List<StepMes
     )
 }
 
-private fun makeTaskLinkAction(replacesWrapper: Boolean): FileAction.LinkFile {
+private fun makeTaskLinkAction(isReplacingWrapper: Boolean): FileAction.LinkFile {
     return FileAction.LinkFile(
         link = TASK_LINK_PATH,
         target = TASK_LINK_PROGRAM,
-        replacesWrapper = replacesWrapper,
+        isReplacingWrapper = isReplacingWrapper,
     )
 }
 

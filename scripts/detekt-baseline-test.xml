@@ -306,8 +306,6 @@
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateChecks: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
-    <ID>SpecDataContent:StandardFilesSpecData.kt:fun readProjectFiles: Map&lt;String, String&gt;</ID>
-    <ID>SpecDataContent:StandardFilesSpecData.kt:fun writeProjectFile</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findConcreteContent: Map&lt;String, List&lt;String&gt;&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findTemplatesWithoutLabel: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val COMMENT = Regex(pattern = "&lt;!--.*?--&gt;", option = RegexOption.DOT_MATCHES_ALL)</ID>
@@ -406,7 +404,6 @@
     <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeClassicArgs()) }</ID>
     <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeWorkflowsArgs()) }</ID>
     <ID>StubsInMockBlock:StageCommandSpec.kt:StageCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:StandardFilesSpec.kt:StandardFilesSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.copyPath(slug = "task-scripts") }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.isClean() }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.openedAt(branch = any()) }</ID>
