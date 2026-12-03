@@ -17,8 +17,10 @@ import io.github.nakulov.standards.setup.decideStandardFiles
 import io.github.nakulov.standards.setup.findStandardRepository
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.fact.TaskProgram
 import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.setup.SetupEntry
 import io.github.nakulov.standards.task.setup.SetupRunner
 import io.github.nakulov.standards.task.setup.SetupStep
@@ -28,6 +30,7 @@ import kotlin.io.path.readText
 
 private const val LABELS = "templates/github/labels.yml"
 private const val BOARD = "templates/github/board.yml"
+private const val PROGRAM = "bin/task"
 
 /**
  * Исполнитель `setup` и шаги стандарта в рабочем графе: шаблоны — от папки установки, репозиторий — папка `-C`.
@@ -92,6 +95,14 @@ object SetupModule {
             ),
             SetupEntry.Legacy(TaskLink(home = launch.home, path = launch.path)),
         )
+    }
+
+    @Provides
+    @TaskProgram
+    fun provideTaskProgram(launch: Launch): Path {
+        return launch.home
+            .resolve(TaskInstallation.DIRECTORY)
+            .resolve(PROGRAM)
     }
 
     private fun readTemplate(launch: Launch, path: String): String {

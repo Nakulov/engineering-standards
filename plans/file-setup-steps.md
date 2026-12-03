@@ -158,7 +158,7 @@
   - [x] Приёмка
 - PR 6: ссылка `task` по схеме ядра
   - [x] Задача 14: факты ссылки `LinkFacts`
-  - [ ] Задача 15: ссылка в порте фактов файлов
+  - [x] Задача 15: ссылка в порте фактов файлов
   - [ ] Задача 16: шаг ссылки в списке `setup`
   - [ ] Приёмка
 - PR 7: старые шаги `.gitignore` и ссылки удалены
@@ -2859,8 +2859,8 @@
       }
   ```
 - [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Ссылка task в фактах файлов»
 
 ### Задача 16: шаг ссылки в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — строка `Legacy(TaskLink…)` в списке `provideEntries` → вызов функции шага ядра, как в задаче 13

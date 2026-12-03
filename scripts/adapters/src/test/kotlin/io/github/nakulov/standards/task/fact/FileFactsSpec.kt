@@ -2,6 +2,7 @@ package io.github.nakulov.standards.task.fact
 
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.standards.setup.LinkState
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
 import io.kotest.core.spec.IsolationMode
@@ -16,10 +17,14 @@ class FileFactsSpec : BehaviorSpec({
     val repository = mockk<GitRepository> {
         every { root() } returns ROOT
     }
+    val links = mockk<LinkFacts> {
+        every { getTaskLink() } returns makeInstalledTaskLinkFacts(LinkState.TO_PROGRAM)
+    }
     val facts = FileFacts(
-        repository,
-        fileSystem,
+        repository = repository,
+        fileSystem = fileSystem,
         launch = makeFactsLaunch(fileSystem),
+        links = links,
     )
 
     given(name = "в проекте нет .gitignore") {
@@ -98,5 +103,9 @@ class FileFactsSpec : BehaviorSpec({
         shouldReturnTest(expected = makeProjectPythonConfigFacts()) {
             facts.getPythonConfig()
         }
+    }
+
+    shouldReturnTest(expected = makeInstalledTaskLinkFacts(LinkState.TO_PROGRAM)) {
+        facts.getTaskLink()
     }
 })

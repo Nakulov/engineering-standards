@@ -5,6 +5,7 @@ import io.github.nakulov.standards.setup.FileCopy
 import io.github.nakulov.standards.setup.GitignoreFacts
 import io.github.nakulov.standards.setup.PythonConfigFacts
 import io.github.nakulov.standards.setup.StandardFilesFacts
+import io.github.nakulov.standards.setup.TaskLinkFacts
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
@@ -50,11 +51,13 @@ private val PYTHON_SEEDS = listOf(
  * установки. Нет файла проекта — `null`; нет шаблона в установке или файл не читается — сбой: решать по неполным
  * фактам нельзя. Эталон читается на каждом проходе шага: файлы маленькие, кеш — лишнее состояние.
  */
+// Ссылку собирает LinkFacts: порт файлов один, а без неё в классе уже 10 функций — порог TooManyFunctions.
 class FileFacts
 @Inject constructor(
     private val repository: GitRepository,
     private val fileSystem: FileSystem,
     private val launch: Launch,
+    private val links: LinkFacts,
 ) : FileFactSource {
 
     override fun getGitignore(): GitignoreFacts {
@@ -94,6 +97,10 @@ class FileFacts
             ruffConfig = readOrNull(root.resolve(RUFF_CONFIG)),
             pyproject = readOrNull(root.resolve(PYPROJECT)),
         )
+    }
+
+    override fun getTaskLink(): TaskLinkFacts {
+        return links.getTaskLink()
     }
 
     private fun getRoot(): Path {

@@ -23,6 +23,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
         every { getGitignore() } returns makeProjectGitignoreFacts()
         every { getStandardFiles() } returns makeBareStandardFilesFacts()
         every { getPythonConfig() } returns makeNoPythonConfigFacts()
+        every { getTaskLink() } returns makeNoBinTaskLinkFacts()
     }
     val source = AdapterFactSource(
         git,
@@ -60,5 +61,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeNoPythonConfigFacts()) {
         source.getPythonConfig()
+    }
+
+    shouldReturnTest(expected = makeNoBinTaskLinkFacts()) {
+        source.getTaskLink()
     }
 })
