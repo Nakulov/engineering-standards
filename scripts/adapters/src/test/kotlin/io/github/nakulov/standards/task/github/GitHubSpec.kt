@@ -1,9 +1,12 @@
 package io.github.nakulov.standards.task.github
 
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.pause.Pause
 import io.github.nakulov.standards.task.shell.Shell
@@ -121,5 +124,21 @@ class GitHubSpec : BehaviorSpec({
     shouldReturnTest(emptyList<String>()) {
         every { shell.run(command = makeRestListCommand()) } returns makeEmptyResult()
         gitHub.listRest(path = OPEN_ISSUES_PATH, jq = NUMBERS_JQ)
+    }
+
+    withGivens(
+        nameFn = { case -> "найти: ${case.arg1}" },
+        case(arg1 = "есть", arg2 = makeTitleResult(), arg3 = TITLE),
+        case(arg1 = "404", arg2 = makeHttpNotFound(), arg3 = null),
+    ) { name, result, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { shell.run(command = makeViewCommand()) } returns result
+            gitHub.findOrNull(makeViewArgs())
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(message = NOT_FOUND_MESSAGE) {
+        every { shell.run(command = makeViewCommand()) } returns makeNotFound()
+        gitHub.findOrNull(makeViewArgs())
     }
 })

@@ -39,6 +39,10 @@ fun makeNotFound(): ShellResult {
     return ShellResult(code = 1, out = "", err = "GraphQL: Could not resolve to an issue with the number of 13.\n")
 }
 
+fun makeHttpNotFound(): ShellResult {
+    return ShellResult(code = 1, out = "", err = "gh: Not Found (HTTP 404)\n")
+}
+
 fun makeRestListCommand(): List<String> {
     return listOf("gh", "api", "--paginate", "repos/owner/repo/issues?state=open&per_page=100", "--jq", ".[].number")
 }
