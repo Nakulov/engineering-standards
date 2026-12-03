@@ -2,7 +2,7 @@ package io.github.nakulov.standards.action
 
 import io.github.nakulov.standards.lifecycle.Status
 
-/** Действия области GitHub и доски проекта: задачи, PR, карточки. */
+/** Действия области GitHub и доски проекта: задачи, PR, карточки, ветки. */
 sealed interface GitHubAction : Action {
 
     /** Перевести карточку задачи [issue] в [status]. */
@@ -18,6 +18,60 @@ sealed interface GitHubAction : Action {
 
         override fun report(): String {
             return "#$issue → ${status.title}"
+        }
+    }
+
+    /**
+     * Создать ветку [name] от ветки [from] на GitHub. При замене основной ветки — удаляющее: `statusOf` смотрит на
+     * действие отдельно, и без `--confirm` неудаляющее создание прошло бы, `dev` стала бы основной, шаг сошёлся бы, а
+     * старая ветка не удалилась бы никогда.
+     */
+    data class CreateBranch(
+        val name: String,
+        val from: String,
+        override val isDestructive: Boolean,
+    ) : GitHubAction {
+
+        override fun describe(): String {
+            return "создаст ветку $name от $from"
+        }
+
+        override fun report(): String {
+            return "ветка $name создана от $from"
+        }
+    }
+
+    /**
+     * Сделать [name] веткой по умолчанию. При замене основной ветки — удаляющее, по той же причине, что
+     * [CreateBranch].
+     */
+    data class SetDefaultBranch(
+        val name: String,
+        override val isDestructive: Boolean,
+    ) : GitHubAction {
+
+        override fun describe(): String {
+            return "основная ветка станет $name"
+        }
+
+        override fun report(): String {
+            return "основная ветка — $name, локально: git switch $name"
+        }
+    }
+
+    /** Удалить ветку [name] на GitHub — всегда удаляющее. */
+    data class DeleteBranch(
+        val name: String,
+    ) : GitHubAction {
+
+        override val isDestructive: Boolean = true
+
+        override fun describe(): String {
+            return "удалит ветку $name"
+        }
+
+        override fun report(): String {
+            return "ветка $name удалена — локально: git fetch --prune"
         }
     }
 }

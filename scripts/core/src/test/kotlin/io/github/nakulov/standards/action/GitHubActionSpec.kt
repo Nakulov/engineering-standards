@@ -1,7 +1,9 @@
 package io.github.nakulov.standards.action
 
 import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.lifecycle.Status
 import io.kotest.core.spec.style.BehaviorSpec
 
@@ -18,5 +20,39 @@ class GitHubActionSpec : BehaviorSpec({
 
     shouldReturnTest(expected = false, options = TestOptions(name = "перевод карточки не удаляет")) {
         moveCard.isDestructive
+    }
+
+    withGivens(
+        nameFn = { case -> "строка вместо выполнения: ${case.arg1}" },
+        case(arg1 = makeReplacingDevCreate(), arg2 = BRANCH_ACTION_CREATE_DESCRIPTION),
+        case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_DESCRIPTION),
+        case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_DESCRIPTION),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.describe()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "строка после выполнения: ${case.arg1}" },
+        case(arg1 = makeReplacingDevCreate(), arg2 = BRANCH_ACTION_CREATE_REPORT),
+        case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_REPORT),
+        case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_REPORT),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.report()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "удаляющее: ${case.arg1}" },
+        case(arg1 = makeReplacingDevCreate(), arg2 = true),
+        case(arg1 = makeEmptyRepositoryDevDefault(), arg2 = false),
+        case(arg1 = makeReplacingDevDefault(), arg2 = true),
+        case(arg1 = makeMainDelete(), arg2 = true),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.isDestructive
+        }
     }
 })
