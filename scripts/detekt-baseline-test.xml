@@ -28,9 +28,6 @@
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeLongRemovedMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNoLongMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:EnvironmentSpecData.kt:fun makeNoProjectMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:EnvironmentSpecData.kt:fun makeNoScopesMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:EnvironmentSpecData.kt:fun makeNotAdminMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:GitignoreBlockSpecData.kt:fun makeBlock: String</ID>
@@ -56,7 +53,6 @@
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsJq: String</ID>
     <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsPath: String</ID>
     <ID>FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeCrashMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeUsageError: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeCopyPath: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeDirtyMessage: String</ID>
@@ -242,18 +238,6 @@
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение: прогон check есть, ruleset'ов нет, классическая защита есть"</ID>
     <ID>NamedLiteralArgument:RulesetsSpecData.kt:"rulesets"</ID>
     <ID>NamedLiteralArgument:RulesetsSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--check"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--confirm"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--force"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"--help"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"неизвестный аргумент"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"непредвиденная ошибка шага"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"нет ответа"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"окружение не готово"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"применение с --confirm"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"применение: остался шаг, которому нужен --confirm"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"проверка: всё соответствует или не исправляется запуском"</ID>
-    <ID>NamedLiteralArgument:SetupSpec.kt:SetupSpec$"справка"</ID>
     <ID>NamedLiteralArgument:StageBodySpecData.kt:"task.repoRoot"</ID>
     <ID>NamedLiteralArgument:StageBodySpecData.kt:"templates/github/stage.md"</ID>
     <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"list"</ID>
@@ -358,7 +342,6 @@
     <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.removeWorktree(path = any()) }</ID>
     <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.updateDev() }</ID>
-    <ID>StubsInMockBlock:EnvironmentSpec.kt:EnvironmentSpec$every { gitHub.read(args = makeAdminArgs()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { git.currentBranch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { git.hasLocalBranch(name = "task/13-final") }</ID>
@@ -433,9 +416,6 @@
     <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeCheckRunsArgs()) }</ID>
     <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeClassicArgs()) }</ID>
     <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeWorkflowsArgs()) }</ID>
-    <ID>StubsInMockBlock:SetupSpec.kt:SetupSpec$justRun { console.error(text = any()) }</ID>
-    <ID>StubsInMockBlock:SetupSpec.kt:SetupSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:SetupSpec.kt:SetupSpec$justRun { environment.verify() }</ID>
     <ID>StubsInMockBlock:StageCommandSpec.kt:StageCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:StandardFilesSpec.kt:StandardFilesSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.copyPath(slug = "task-scripts") }</ID>

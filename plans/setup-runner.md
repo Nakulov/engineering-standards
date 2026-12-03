@@ -134,8 +134,8 @@
   - [x] Задача 7: `SetupCommand` и сборка исполнителя в графе
   - [x] Приёмка
 - PR 5: старый разбор setup и проверка окружения удалены
-  - [ ] Задача 8: `Setup.kt` — только `Step` и `Mode`, `Environment` удалён
-  - [ ] Приёмка
+  - [x] Задача 8: `Setup.kt` — только `Step` и `Mode`, `Environment` удалён
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup --check` в настроенном репозитории — вывод тот же, что до перевода
@@ -1495,9 +1495,9 @@ object SetupModule {
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/Environment.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/EnvironmentSpec.kt`, `EnvironmentSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — записи удалённого
 
-- [ ] 1. Тест: не применим — удаляется код вместе с его спеками; поведение `setup` покрывают `SetupRunnerSpec` и `SetupCommandSpec`, режимы старых шагов — их спеки на `makeCheckMode()` и других (`PythonConfigSpec.kt:28` и ещё 9 спек)
-- [ ] 2. Запустить `./gradlew :scripts:test` до правки — `BUILD SUCCESSFUL` (исходная точка)
-- [ ] 3. Код
+- [x] 1. Тест: не применим — удаляется код вместе с его спеками; поведение `setup` покрывают `SetupRunnerSpec` и `SetupCommandSpec`, режимы старых шагов — их спеки на `makeCheckMode()` и других (`PythonConfigSpec.kt:28` и ещё 9 спек)
+- [x] 2. Запустить `./gradlew :scripts:test` до правки — `BUILD SUCCESSFUL` (исходная точка)
+- [x] 3. Код
 
 `Setup.kt` — целиком:
 ```kotlin
@@ -1555,15 +1555,15 @@ fun makeCrashMessage(): String {
     <ID>NamedLiteralArgument:Setup.kt:Setup.Companion$"--confirm"</ID>
 ```
 `scripts/detekt-baseline-test.xml` — удалить строки с `EnvironmentSpecData.kt`, `EnvironmentSpec.kt`, `SetupSpec.kt` и `SetupSpecData.kt:fun makeUsageError` — найти `grep -n -e 'EnvironmentSpec' -e 'SetupSpec.kt' -e 'makeUsageError' scripts/detekt-baseline-test.xml`; ожидается 20 строк: 3 `FunctionOnlyReturningConstant:EnvironmentSpecData.kt`, 1 `FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeUsageError`, 12 `NamedLiteralArgument:SetupSpec.kt`, 1 `StubsInMockBlock:EnvironmentSpec.kt`, 3 `StubsInMockBlock:SetupSpec.kt`. Строку `FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeCrashMessage` — оставить.
-- [ ] 4. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`; `grep -rnE '(^|[^A-Za-z])(Environment|Setup)\(' scripts --include='*.kt'` — пусто: конструкторов `Environment` и `Setup` никто не вызывает
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — удаление и бейзлайны вместе
+- [x] 4. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`; `grep -rnE '(^|[^A-Za-z])(Environment|Setup)\(' scripts --include='*.kt'` — пусто: конструкторов `Environment` и `Setup` никто не вызывает
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — удаление и бейзлайны вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `LegacySetupCommand.kt` (PR 4) и `Environment.kt` удалены, от `Setup.kt` — `Step` и `Mode`
-- [ ] Крайние случаи обработаны: спеки старых шагов на режимах `SetupSpecData` зелёные
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: спеки `statusOf`, `findRefusal`, `SetupRunner`, `SetupCommand` зелёные; `TaskComponentSpec` — строка `setup` прежняя; `LegacySetupCommand.kt` и `Environment.kt` удалены
+- [x] Что даёт этот PR — проверено: `LegacySetupCommand.kt` (PR 4) и `Environment.kt` удалены, от `Setup.kt` — `Step` и `Mode`
+- [x] Крайние случаи обработаны: спеки старых шагов на режимах `SetupSpecData` зелёные
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: спеки `statusOf`, `findRefusal`, `SetupRunner`, `SetupCommand` зелёные; `TaskComponentSpec` — строка `setup` прежняя; `LegacySetupCommand.kt` и `Environment.kt` удалены
 
 ## Открыто
 - нет

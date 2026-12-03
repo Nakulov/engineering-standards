@@ -45,18 +45,18 @@ class SetupRunner(
             )
         }
         // Все элементы — до конца, а не до первого отклонения: отчёт полный.
-        val failing = entries.map { entry -> runEntry(entry, mode) }
+        val failing = entries.map { entry -> hasFailingAfterEntry(entry, mode) }
         return if (true in failing) 1 else 0
     }
 
-    private fun runEntry(entry: SetupEntry, mode: SetupMode): Boolean {
+    private fun hasFailingAfterEntry(entry: SetupEntry, mode: SetupMode): Boolean {
         return when (entry) {
-            is SetupEntry.Core -> runCore(entry.step, mode)
-            is SetupEntry.Legacy -> runLegacy(entry.step, mode)
+            is SetupEntry.Core -> hasFailingAfterCore(entry.step, mode)
+            is SetupEntry.Legacy -> hasFailingAfterLegacy(entry.step, mode)
         }
     }
 
-    private fun runCore(step: SetupStep, mode: SetupMode): Boolean {
+    private fun hasFailingAfterCore(step: SetupStep, mode: SetupMode): Boolean {
         // Строка → роняет ли она код; повтор строки в следующем проходе не печатается.
         val printed = mutableMapOf<String, Boolean>()
         var result = step.decide(facts)
@@ -116,7 +116,7 @@ class SetupRunner(
     }
 
     // Прежний шаг — один вызов без проходов, снятия повторов и [ok]: вывод не меняется, пока шаг не переведён.
-    private fun runLegacy(step: Setup.Step, mode: SetupMode): Boolean {
+    private fun hasFailingAfterLegacy(step: Setup.Step, mode: SetupMode): Boolean {
         val findings = step.run(toLegacyMode(mode))
         findings.forEach { finding -> console.line(finding.line()) }
         return findings.any { finding -> finding.status.failing }
