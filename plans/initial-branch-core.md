@@ -146,7 +146,7 @@
   - [x] Задача 1: Область `GitAction` в ядре
   - [x] Задача 2: Обработчик `GitActionHandler`
   - [x] Задача 3: Ветка `GitAction` в `AdapterActionExecutor`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: ответы `gh api` разбираются DTO
   - [ ] Задача 4: Плагин serialization и `kotestkit-serialization` в `:adapters`
   - [ ] Задача 5: `GitHubJson.format` и DTO `RepositoryResponse`
@@ -481,9 +481,9 @@ class AdapterActionExecutor
 - [x] 6. Коммит — тест и код вместе: «Исполнитель передаёт действия git обработчику»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `CommitFirst` и `PushBranch` доходят до `GitCommits` и `GitRemote` через исполнитель
-- [ ] Крайние случаи обработаны: действия git не удаляющие
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `CommitFirst` и `PushBranch` доходят до `GitCommits` и `GitRemote` через исполнитель
+- [x] Крайние случаи обработаны: действия git не удаляющие
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: ответы `gh api` разбираются DTO
 **Объём:** `gradle/libs.versions.toml`, `scripts/adapters/build.gradle.kts`, `GitHubJson.kt`, `GitHubJsonSpec.kt`, `GitHubJsonSpecData.kt`, `RepositoryResponse.kt`, `RepositoryResponseSpec.kt`, `dto/github/repository.json`; ≈ 8 файлов
