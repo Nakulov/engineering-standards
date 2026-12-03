@@ -67,7 +67,7 @@ class FileActionHandler
     private fun setMarketplace() {
         setSettingsValue(
             parentKey = PluginSettingsFile.MARKETPLACES,
-            key = PluginSettingsFile.MARKETPLACE_NAME,
+            key = FileAction.STANDARD_NAME,
             value = PluginSettingsFile.STANDARD_MARKETPLACE,
         )
     }
@@ -75,7 +75,7 @@ class FileActionHandler
     private fun enablePlugin() {
         setSettingsValue(
             parentKey = PluginSettingsFile.ENABLED_PLUGINS,
-            key = PluginSettingsFile.PLUGIN,
+            key = FileAction.PLUGIN,
             value = JsonPrimitive(value = true),
         )
     }

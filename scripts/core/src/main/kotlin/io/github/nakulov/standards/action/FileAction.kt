@@ -6,10 +6,6 @@ private const val OLD_WRAPPER = "обёртка прошлой версии — 
 private const val LINKED = "ссылка поставлена"
 private const val WRAPPER_REPLACED = "обёртка заменена ссылкой"
 private const val MACHINE_RECORD = "запись вне репозитория, одна на машину"
-private const val SETTINGS = ".claude/settings.json"
-private const val MARKETPLACE = "engineering-standards"
-private const val PLUGIN = "engineering-standards@engineering-standards"
-private const val REPOSITORY = "Nakulov/engineering-standards"
 private const val COMMIT = "закоммитьте через задачу"
 
 /**
@@ -17,6 +13,16 @@ private const val COMMIT = "закоммитьте через задачу"
  * `FileActionHandler` в `:adapters`.
  */
 sealed interface FileAction : Action {
+
+    companion object {
+
+        const val SETTINGS = ".claude/settings.json"
+
+        // Имя плагина и его маркетплейса совпадают: и в манифесте, и в ключе enabledPlugins.
+        const val STANDARD_NAME = "engineering-standards"
+        const val PLUGIN = "$STANDARD_NAME@$STANDARD_NAME"
+        const val REPOSITORY = "Nakulov/$STANDARD_NAME"
+    }
 
     /**
      * Записать [content] в [path] от корня репозитория. [state] — что с файлом сейчас («нет», «отличается от
@@ -66,11 +72,11 @@ sealed interface FileAction : Action {
         override val isDestructive: Boolean = false
 
         override fun describe(): String {
-            return "$SETTINGS: нет маркетплейса $MARKETPLACE"
+            return "$SETTINGS: нет маркетплейса $STANDARD_NAME"
         }
 
         override fun report(): String {
-            return "$SETTINGS: маркетплейс $MARKETPLACE добавлен — $COMMIT"
+            return "$SETTINGS: маркетплейс $STANDARD_NAME добавлен — $COMMIT"
         }
     }
 
@@ -81,11 +87,11 @@ sealed interface FileAction : Action {
     ) : FileAction {
 
         override fun describe(): String {
-            return "$SETTINGS: источник маркетплейса $MARKETPLACE отличается: $was — заменит на github $REPOSITORY"
+            return "$SETTINGS: источник маркетплейса $STANDARD_NAME отличается: $was — заменит на github $REPOSITORY"
         }
 
         override fun report(): String {
-            return "$SETTINGS: источник маркетплейса $MARKETPLACE заменён, было: $was — $COMMIT"
+            return "$SETTINGS: источник маркетплейса $STANDARD_NAME заменён, было: $was — $COMMIT"
         }
     }
 

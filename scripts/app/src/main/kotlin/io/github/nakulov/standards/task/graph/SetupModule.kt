@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.graph
 import dagger.Module
 import dagger.Provides
 import io.github.nakulov.standards.action.ActionExecutor
+import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.setup.BoardSetup
 import io.github.nakulov.standards.setup.InitialBranch
@@ -72,7 +73,7 @@ object SetupModule {
                 InitialBranch(
                     gitHub,
                     git,
-                    files = listOf(".github", ".gitignore", ".editorconfig", ".claude/settings.json"),
+                    files = listOf(".github", ".gitignore", ".editorconfig", FileAction.SETTINGS),
                 ),
             ),
             SetupEntry.Legacy(RepositorySettings(gitHub)),
