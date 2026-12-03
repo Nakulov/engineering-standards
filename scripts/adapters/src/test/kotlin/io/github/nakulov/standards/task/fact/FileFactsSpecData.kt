@@ -4,6 +4,7 @@ import com.google.common.jimfs.Configuration
 import com.google.common.jimfs.Jimfs
 import io.github.nakulov.standards.setup.FileCopy
 import io.github.nakulov.standards.setup.GitignoreFacts
+import io.github.nakulov.standards.setup.PythonConfigFacts
 import io.github.nakulov.standards.setup.StandardFilesFacts
 import io.github.nakulov.standards.task.cli.Launch
 import java.nio.file.FileSystem
@@ -139,5 +140,80 @@ fun makeBareStandardFilesFacts(): StandardFilesFacts {
             FileCopy(target = FACTS_EDITORCONFIG_FILE, standard = FACTS_EDITORCONFIG),
         ),
         issueTemplates = emptyList(),
+    )
+}
+
+const val FACTS_PYTHON_PATTERN = "*.py"
+const val FACTS_PYTHON_STANDARD = "line-length = 120\n"
+const val FACTS_RUFF_CONFIG = "extend = \"ruff-standard.toml\"\n"
+
+fun makePythonPaths(): List<String> {
+    return listOf(element = "app/main.py")
+}
+
+// Шаблоны Python в папке установки.
+fun makePythonInstallation(fileSystem: FileSystem): Path {
+    makeFactsFile(
+        fileSystem,
+        path = "/install/templates/project/ruff-standard.toml",
+        text = FACTS_PYTHON_STANDARD,
+    )
+    makeFactsFile(
+        fileSystem,
+        path = "/install/templates/project/pytest.ini",
+        text = FACTS_PYTHON_STANDARD,
+    )
+    makeFactsFile(
+        fileSystem,
+        path = "/install/templates/project/ruff.toml",
+        text = FACTS_PYTHON_STANDARD,
+    )
+    return makeFactsFile(
+        fileSystem,
+        path = "/install/templates/project/coveragerc",
+        text = FACTS_PYTHON_STANDARD,
+    )
+}
+
+// Проект: свой ruff.toml и рядом .ruff.toml; копий, .coveragerc и pyproject.toml нет.
+fun makePythonProject(fileSystem: FileSystem): Path {
+    makeFactsFile(
+        fileSystem,
+        path = "/repo/ruff.toml",
+        text = FACTS_RUFF_CONFIG,
+    )
+    return makeFactsFile(
+        fileSystem,
+        path = "/repo/.ruff.toml",
+        text = FACTS_RUFF_CONFIG,
+    )
+}
+
+fun makeNoPythonConfigFacts(): PythonConfigFacts {
+    return PythonConfigFacts(
+        hasPythonFiles = false,
+        copies = emptyList(),
+        seeds = emptyList(),
+        hasRuffDotfile = false,
+    )
+}
+
+fun makeProjectPythonConfigFacts(): PythonConfigFacts {
+    return PythonConfigFacts(
+        hasPythonFiles = true,
+        copies = listOf(
+            FileCopy(target = "ruff-standard.toml", standard = FACTS_PYTHON_STANDARD),
+            FileCopy(target = "pytest.ini", standard = FACTS_PYTHON_STANDARD),
+        ),
+        seeds = listOf(
+            FileCopy(
+                target = "ruff.toml",
+                standard = FACTS_PYTHON_STANDARD,
+                current = FACTS_RUFF_CONFIG,
+            ),
+            FileCopy(target = ".coveragerc", standard = FACTS_PYTHON_STANDARD),
+        ),
+        hasRuffDotfile = true,
+        ruffConfig = FACTS_RUFF_CONFIG,
     )
 }

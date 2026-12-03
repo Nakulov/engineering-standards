@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.fact
 
 import io.github.nakulov.standards.setup.GitignoreFacts
+import io.github.nakulov.standards.setup.PythonConfigFacts
 import io.github.nakulov.standards.setup.StandardFilesFacts
 
 /**
@@ -14,4 +15,7 @@ interface FileFactSource {
 
     /** Копии стандарта — шаблоны задач и PR, `.editorconfig` — и шаблоны задач проекта. */
     fun getStandardFiles(): StandardFilesFacts
+
+    /** Конфиги Python проекта и их эталоны; файлов `*.py` в git нет — остальное не читается. */
+    fun getPythonConfig(): PythonConfigFacts
 }

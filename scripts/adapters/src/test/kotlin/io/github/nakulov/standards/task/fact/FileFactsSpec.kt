@@ -83,4 +83,20 @@ class FileFactsSpec : BehaviorSpec({
     shouldThrowWithMessageTest<TaskError.Failure>(message = NO_ISSUE_TEMPLATES_MESSAGE) {
         facts.getStandardFiles()
     }
+
+    given(name = "файлов Python нет") {
+        every { repository.trackedPaths(FACTS_PYTHON_PATTERN) } returns emptyList()
+        shouldReturnTest(expected = makeNoPythonConfigFacts()) {
+            facts.getPythonConfig()
+        }
+    }
+
+    given(name = "проект на Python") {
+        every { repository.trackedPaths(FACTS_PYTHON_PATTERN) } returns makePythonPaths()
+        makePythonInstallation(fileSystem)
+        makePythonProject(fileSystem)
+        shouldReturnTest(expected = makeProjectPythonConfigFacts()) {
+            facts.getPythonConfig()
+        }
+    }
 })

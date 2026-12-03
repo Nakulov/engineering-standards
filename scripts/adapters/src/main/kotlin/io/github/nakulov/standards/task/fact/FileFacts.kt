@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.fact
 import io.github.nakulov.standards.fact.FileFactSource
 import io.github.nakulov.standards.setup.FileCopy
 import io.github.nakulov.standards.setup.GitignoreFacts
+import io.github.nakulov.standards.setup.PythonConfigFacts
 import io.github.nakulov.standards.setup.StandardFilesFacts
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
@@ -28,6 +29,20 @@ private const val ISSUE_TEMPLATES_SOURCE = "templates/github/ISSUE_TEMPLATE"
 private val STANDARD_COPIES = listOf(
     "templates/github/pull_request_template.md" to ".github/pull_request_template.md",
     "templates/project/editorconfig" to ".editorconfig",
+)
+private const val PYTHON_FILES = "*.py"
+private const val RUFF_CONFIG = "ruff.toml"
+private const val RUFF_DOTFILE = ".ruff.toml"
+private const val PYPROJECT = "pyproject.toml"
+
+// Копии стандарта Python — проект их не правит; заготовки — его: в них настройки и порог покрытия проекта.
+private val PYTHON_COPIES = listOf(
+    "templates/project/ruff-standard.toml" to "ruff-standard.toml",
+    "templates/project/pytest.ini" to "pytest.ini",
+)
+private val PYTHON_SEEDS = listOf(
+    "templates/project/ruff.toml" to RUFF_CONFIG,
+    "templates/project/coveragerc" to ".coveragerc",
 )
 
 /**
@@ -56,6 +71,28 @@ class FileFacts
         return StandardFilesFacts(
             copies = (templates + STANDARD_COPIES).map { pair -> makeCopy(root, pair) },
             issueTemplates = issueTemplates,
+        )
+    }
+
+    // Python не в проекте — файлы не читаются: решение их не смотрит.
+    override fun getPythonConfig(): PythonConfigFacts {
+        if (repository.trackedPaths(PYTHON_FILES).isEmpty()) {
+            return PythonConfigFacts(
+                hasPythonFiles = false,
+                copies = emptyList(),
+                seeds = emptyList(),
+                hasRuffDotfile = false,
+            )
+        }
+        val root = getRoot()
+        return PythonConfigFacts(
+            hasPythonFiles = true,
+            copies = PYTHON_COPIES.map { pair -> makeCopy(root, pair) },
+            seeds = PYTHON_SEEDS.map { pair -> makeCopy(root, pair) },
+            hasRuffDotfile = root.resolve(RUFF_DOTFILE)
+                .isRegularFile(),
+            ruffConfig = readOrNull(root.resolve(RUFF_CONFIG)),
+            pyproject = readOrNull(root.resolve(PYPROJECT)),
         )
     }
 

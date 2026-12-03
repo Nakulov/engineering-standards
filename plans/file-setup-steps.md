@@ -153,7 +153,7 @@
   - [x] Приёмка
 - PR 5: копии стандарта и конфиги Python по схеме ядра
   - [x] Задача 11: факты копий стандарта
-  - [ ] Задача 12: факты конфигов Python
+  - [x] Задача 12: факты конфигов Python
   - [ ] Задача 13: шаги копий и Python в списке `setup`
   - [ ] Приёмка
 - PR 6: ссылка `task` по схеме ядра
@@ -2210,7 +2210,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: файлов `*.py` нет — факты без чтения; есть — копии, заготовки, `.ruff.toml`, `ruff.toml`, `pyproject.toml`
+- [x] 1. Падающий тест: файлов `*.py` нет — факты без чтения; есть — копии, заготовки, `.ruff.toml`, `ruff.toml`, `pyproject.toml`
 
   В `FileFactsSpecData.kt` — импорт `io.github.nakulov.standards.setup.PythonConfigFacts`, и в конец файла:
   ```kotlin
@@ -2315,8 +2315,8 @@
           source.getPythonConfig()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getPythonConfig`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getPythonConfig`
+- [x] 3. Минимальный код:
 
   `FileFactSource.kt` — импорт `io.github.nakulov.standards.setup.PythonConfigFacts`, функция после `getStandardFiles()`:
   ```kotlin
@@ -2365,9 +2365,9 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты конфигов Python»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты конфигов Python»
 
 ### Задача 13: шаги копий и Python в списке `setup`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:72,73` — `Legacy(StandardFiles)`, `Legacy(PythonConfig)` → `Core`
