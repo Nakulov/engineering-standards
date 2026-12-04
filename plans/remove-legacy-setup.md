@@ -93,7 +93,7 @@
   - [x] Задача 1: исполнитель setup принимает только шаги ядра
   - [x] Задача 2: помощники проверок плагина в пакете `plugin`
   - [x] Задача 3: прежний setup и его записи в бейзлайнах удалены
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - `task setup --check` в настроенном репозитории — все шаги `[ok]`.
@@ -654,8 +654,8 @@
 ### Приёмка
 - [x] Что даёт этот PR — у setup одна схема: `grep -rnE "SetupEntry|Setup\.Step|Legacy" scripts/app/src --include='*.kt'` находит только `LegacyCommand`/`LegacyCliModule` (#211)
 - [x] Крайние случаи: каждый режим — случаем `SetupRunnerSpec`, где режим меняет вывод (`CHECK` — «сверка…», `APPLY` — «удаляющее действие без --confirm…», `CONFIRM` — «подтверждение: удаляющее действие выполняется»); следующий шаг после отклонения — случаем «отклонение в первом шаге»
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Критерии цели из «Обзора»:
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Критерии цели из «Обзора»:
   - `ls scripts/src/main/kotlin/io/github/nakulov/standards/setup scripts/src/test/kotlin/io/github/nakulov/standards/setup` — `No such file or directory` у обеих;
   - `SetupEntry.kt` нет, `SetupModule.provideSteps(): List<SetupStep>`;
   - записи бейзлайнов `:scripts` сверены с файлами на диске — отсутствующих нет;
