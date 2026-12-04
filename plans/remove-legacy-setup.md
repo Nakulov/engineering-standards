@@ -652,8 +652,8 @@
 - [x] 6. Коммит — удаление и бейзлайны вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — у setup одна схема: `grep -rnE "SetupEntry|Setup\.Step|Legacy" scripts/app/src --include='*.kt'` находит только `LegacyCommand`/`LegacyCliModule` (#211)
-- [ ] Крайние случаи: каждый режим — случаем `SetupRunnerSpec`, где режим меняет вывод (`CHECK` — «сверка…», `APPLY` — «удаляющее действие без --confirm…», `CONFIRM` — «подтверждение: удаляющее действие выполняется»); следующий шаг после отклонения — случаем «отклонение в первом шаге»
+- [x] Что даёт этот PR — у setup одна схема: `grep -rnE "SetupEntry|Setup\.Step|Legacy" scripts/app/src --include='*.kt'` находит только `LegacyCommand`/`LegacyCliModule` (#211)
+- [x] Крайние случаи: каждый режим — случаем `SetupRunnerSpec`, где режим меняет вывод (`CHECK` — «сверка…», `APPLY` — «удаляющее действие без --confirm…», `CONFIRM` — «подтверждение: удаляющее действие выполняется»); следующий шаг после отклонения — случаем «отклонение в первом шаге»
 - [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 - [ ] Критерии цели из «Обзора»:
   - `ls scripts/src/main/kotlin/io/github/nakulov/standards/setup scripts/src/test/kotlin/io/github/nakulov/standards/setup` — `No such file or directory` у обеих;
