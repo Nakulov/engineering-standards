@@ -11,4 +11,5 @@ interface FactSource :
     FileFactSource,
     SettingsFactSource,
     InitialBranchFactSource,
-    RepositorySetupFactSource
+    RepositorySetupFactSource,
+    BoardSetupFactSource

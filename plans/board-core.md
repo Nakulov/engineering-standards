@@ -94,8 +94,10 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:14` — строка порта
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — сборщик фактов доски
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpec.kt`, `BoardSetupFactsSpecData.kt` — запросы, страницы, сбои
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — делегирование порта
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — новый параметр конструктора и случай `getBoard()`
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/SetupFacts.kt` — композит шагов `setup`: делегирует порты `RepositorySetupFactSource` и `BoardSetupFactSource`; новые шаги добавляются сюда, конструктор `AdapterFactSource` не растёт
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SetupFactsSpec.kt` — делегирование обоих портов
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — параметр `setup: SetupFacts` вместо `repositorySetup`, делегаты `by setup`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр `setup` и случай `getBoard()`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:56–92` — `createBoardEntry()`; уходят `BoardSetup.parse`, `scratch`, `readTemplate`, `BOARD`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — удаляются строки удалённых файлов
@@ -172,7 +174,7 @@
   - [x] Задача 7: DTO шаблона и досок владельца
   - [x] Приёмка
 - PR 7: шаг «доска» работает по схеме ядра
-  - [ ] Задача 8: порт и сборщик фактов доски
+  - [x] Задача 8: порт и сборщик фактов доски
   - [ ] Задача 9: шаг в графе, `BoardSetup` удалён
   - [ ] Приёмка
 
@@ -2268,17 +2270,19 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: шаг «доска» работает по схеме ядра
-**Объём:** порт, сборщик и спеки, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt; удаление `BoardSetup` со спеками; ≈ 10 файлов (удалённые файлы не считаются)
+**Объём:** порт, сборщик и спеки, `SetupFacts` со спекой, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt; удаление `BoardSetup` со спеками; ≈ 12 файлов (удалённые файлы не считаются)
 
 ### Задача 8: порт и сборщик фактов доски
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BoardSetupFactSource.kt` — порт
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:14` — строка порта
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — сборщик
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpec.kt`, `BoardSetupFactsSpecData.kt`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — делегирование
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр и случай
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/SetupFacts.kt` — композит шагов `setup`: делегирует порты `RepositorySetupFactSource` и `BoardSetupFactSource`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SetupFactsSpec.kt` — делегирование обоих портов
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — параметр `setup: SetupFacts` вместо `repositorySetup`, делегаты `by setup`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр `setup` и случай `getBoard()`
 
-- [ ] 1. Падающий тест: запросы сборщика, страницы, «доски владельца — только при 0 связанных», сбои
+- [x] 1. Падающий тест: запросы сборщика, страницы, «доски владельца — только при 0 связанных», сбои, делегирование `SetupFacts`
   `BoardSetupFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2538,21 +2542,58 @@
       }
   })
   ```
-  В `AdapterFactSourceSpec.kt`: после блока `val repositorySetup = mockk<RepositorySetupFacts> { … }` —
+  `SetupFactsSpec.kt`:
   ```kotlin
-      val boardSetup = mockk<BoardSetupFacts> {
+  package io.github.nakulov.standards.task.fact
+
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.every
+  import io.mockk.mockk
+
+  class SetupFactsSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val repository = mockk<RepositorySetupFacts> {
+          every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+          every { getRulesets() } returns makeNoDevRulesetFacts()
+      }
+      val board = mockk<BoardSetupFacts> {
+          every { getBoard() } returns makeLinkedBoardsFacts()
+      }
+      val facts = SetupFacts(repository = repository, board = board)
+
+      shouldReturnTest(expected = makeCommitMessagesSettingsFacts()) {
+          facts.getRepositorySettings()
+      }
+
+      shouldReturnTest(expected = makeNoDevRulesetFacts()) {
+          facts.getRulesets()
+      }
+
+      shouldReturnTest(expected = makeLinkedBoardsFacts()) {
+          facts.getBoard()
+      }
+  })
+  ```
+  В `AdapterFactSourceSpec.kt`: блок `val repositorySetup = mockk<RepositorySetupFacts> { … }` заменить блоком
+  ```kotlin
+      val setup = mockk<SetupFacts> {
+          every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+          every { getRulesets() } returns makeNoDevRulesetFacts()
           every { getBoard() } returns makeLinkedBoardsFacts()
       }
   ```
-  в вызов `AdapterFactSource(` после `repositorySetup = repositorySetup,` — `boardSetup = boardSetup,`; в конец спеки, перед `})`:
+  в вызове `AdapterFactSource(` строку `repositorySetup = repositorySetup,` заменить на `setup = setup,`; в конец спеки, перед `})`:
   ```kotlin
 
       shouldReturnTest(expected = makeLinkedBoardsFacts()) {
           source.getBoard()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'BoardSetupFacts'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*SetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'BoardSetupFacts'`
+- [x] 3. Минимальный код
   `BoardSetupFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -2772,10 +2813,41 @@
       }
   }
   ```
-  В `AdapterFactSource.kt`: импорт `io.github.nakulov.standards.fact.BoardSetupFactSource`; в конструктор после `repositorySetup: RepositorySetupFacts,` — `boardSetup: BoardSetupFacts,`; в список делегатов после `RepositorySetupFactSource by repositorySetup` — `,` и строка `BoardSetupFactSource by boardSetup`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger создаёт `BoardSetupFacts` по `@Inject constructor`)
-- [ ] 6. Коммит — тест и код вместе
+  `SetupFacts.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.fact
+
+  import io.github.nakulov.standards.fact.BoardSetupFactSource
+  import io.github.nakulov.standards.fact.RepositorySetupFactSource
+  import jakarta.inject.Inject
+
+  /**
+   * Факты шагов `setup`: каждый шаг — своим сборщиком, здесь только делегирование портов.
+   * Новые шаги `setup` добавляются сюда, конструктор [AdapterFactSource] от них не растёт.
+   */
+  class SetupFacts
+  @Inject constructor(
+      repository: RepositorySetupFacts,
+      board: BoardSetupFacts,
+  ) : RepositorySetupFactSource by repository,
+      BoardSetupFactSource by board
+  ```
+  В `AdapterFactSource.kt`: импорты `BoardSetupFactSource` и `RepositorySetupFactSource` остаются; в конструкторе параметры `repositorySetup: RepositorySetupFacts,` и `boardSetup: BoardSetupFacts,` заменить одним `setup: SetupFacts,`; в списке делегатов — `RepositorySetupFactSource by setup,` и `BoardSetupFactSource by setup` (последняя без запятой):
+  ```kotlin
+      initialBranch: RepositoryBranchFacts,
+      setup: SetupFacts,
+  ) : FactSource,
+      GitFactSource by git,
+      GitHubFactSource by gitHub,
+      FileFactSource by file,
+      SettingsFactSource by settings,
+      InitialBranchFactSource by initialBranch,
+      RepositorySetupFactSource by setup,
+      BoardSetupFactSource by setup
+  ```
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*SetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger создаёт `BoardSetupFacts` и `SetupFacts` по `@Inject constructor`)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: шаг в графе, `BoardSetup` удалён
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:7,20,26,28,55–92` — `createBoardEntry()`; уходят `BoardSetup`, `GitHub`, `readText`, `BOARD`, `readTemplate`, параметры `provideEntries`
