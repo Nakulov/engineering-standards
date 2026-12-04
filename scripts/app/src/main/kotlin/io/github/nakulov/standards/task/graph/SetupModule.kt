@@ -6,12 +6,12 @@ import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.setup.BoardSetup
 import io.github.nakulov.standards.setup.Labels
-import io.github.nakulov.standards.setup.RepositorySettings
 import io.github.nakulov.standards.setup.Rulesets
 import io.github.nakulov.standards.setup.decideGitignoreBlock
 import io.github.nakulov.standards.setup.decideInitialBranch
 import io.github.nakulov.standards.setup.decidePluginSettings
 import io.github.nakulov.standards.setup.decidePythonConfig
+import io.github.nakulov.standards.setup.decideRepositorySettings
 import io.github.nakulov.standards.setup.decideStandardFiles
 import io.github.nakulov.standards.setup.decideTaskLink
 import io.github.nakulov.standards.task.cli.Console
@@ -64,7 +64,7 @@ object SetupModule {
             createGitignoreEntry(),
             createPluginSettingsEntry(),
             createInitialBranchEntry(),
-            SetupEntry.Legacy(RepositorySettings(gitHub)),
+            createRepositorySettingsEntry(),
             SetupEntry.Legacy(Rulesets(gitHub, scratch)),
             SetupEntry.Legacy(Labels(gitHub, standard = labels)),
             SetupEntry.Legacy(
@@ -133,6 +133,15 @@ object SetupModule {
             step = SetupStep { facts ->
                 facts.getInitialBranch()
                     .decideInitialBranch()
+            },
+        )
+    }
+
+    private fun createRepositorySettingsEntry(): SetupEntry {
+        return SetupEntry.Core(
+            step = SetupStep { facts ->
+                facts.getRepositorySettings()
+                    .decideRepositorySettings()
             },
         )
     }

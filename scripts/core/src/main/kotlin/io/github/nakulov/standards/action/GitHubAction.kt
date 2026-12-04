@@ -74,4 +74,35 @@ sealed interface GitHubAction : Action {
             return "ветка $name удалена — локально: git fetch --prune"
         }
     }
+
+    /**
+     * Действия шагов `setup` над репозиторием GitHub — свой обработчик: обработчик области GitHub не перерастает
+     * порог `TooManyFunctions`.
+     */
+    sealed interface RepositorySetupAction : GitHubAction {
+
+        /**
+         * Изменить настройки репозитория одним запросом. В [changes] бывают поля с `from == to` — партнёр
+         * squash-пары: GitHub меняет заголовок и тело только вместе; в строку отчёта они не попадают.
+         */
+        data class UpdateRepositorySettings(
+            val changes: List<SettingChange>,
+        ) : RepositorySetupAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return formatChanges()
+            }
+
+            override fun report(): String {
+                return formatChanges()
+            }
+
+            private fun formatChanges(): String {
+                return changes.filter { change -> change.from != change.to }
+                    .joinToString(separator = ", ") { change -> "${change.name}: ${change.from} → ${change.to}" }
+            }
+        }
+    }
 }

@@ -26,3 +26,27 @@ fun makeReplacingDevDefault(): GitHubAction.SetDefaultBranch {
 fun makeMainDelete(): GitHubAction.DeleteBranch {
     return GitHubAction.DeleteBranch(name = "main")
 }
+
+const val SETTINGS_ACTION_TEXT = "squash_merge_commit_message: COMMIT_MESSAGES → PR_BODY, has_wiki: true → false"
+
+fun makeSquashWikiSettingsUpdate(): GitHubAction.RepositorySetupAction.UpdateRepositorySettings {
+    return GitHubAction.RepositorySetupAction.UpdateRepositorySettings(
+        changes = listOf(
+            SettingChange(
+                name = "squash_merge_commit_title",
+                from = "PR_TITLE",
+                to = "PR_TITLE",
+            ),
+            SettingChange(
+                name = "squash_merge_commit_message",
+                from = "COMMIT_MESSAGES",
+                to = "PR_BODY",
+            ),
+            SettingChange(
+                name = "has_wiki",
+                from = "true",
+                to = "false",
+            ),
+        ),
+    )
+}

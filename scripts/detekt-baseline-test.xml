@@ -199,7 +199,6 @@
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"использование: task pr …"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"нет файла no-such.md — сначала запишите текст PR по шаблону"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpecData.kt:"pr/body.md"</ID>
-    <ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение с --confirm: классическая защита удаляется"</ID>
     <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение: прогон check есть, ruleset'ов нет, классическая защита есть"</ID>
     <ID>NamedLiteralArgument:RulesetsSpecData.kt:"rulesets"</ID>
