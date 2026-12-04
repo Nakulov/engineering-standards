@@ -1,13 +1,31 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.Ruleset
+import io.github.nakulov.standards.action.RulesetRule
 import io.github.nakulov.standards.fact.RepositorySetupFactSource
+import io.github.nakulov.standards.setup.ExistingRuleset
+import io.github.nakulov.standards.setup.InitialBranchFacts
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
+import io.github.nakulov.standards.setup.RulesetFacts
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.RepositorySettingsResponse
+import io.github.nakulov.standards.task.github.RulesetResponse
+import io.github.nakulov.standards.task.github.RulesetRuleDto
+import io.github.nakulov.standards.task.github.RulesetSummaryDto
+import io.github.nakulov.standards.task.github.TotalCountResponse
 import jakarta.inject.Inject
+import kotlinx.serialization.builtins.ListSerializer
+
+private const val RULESETS = "$REPOSITORY/rulesets"
+private const val DEV_BRANCH = "$REPOSITORY/branches/${InitialBranchFacts.DEV}"
+private const val CHECK_RUNS = "$REPOSITORY/commits/${InitialBranchFacts.DEV}/check-runs?check_name=" +
+    RulesetFacts.REQUIRED_CHECK
+private const val WORKFLOWS = "$REPOSITORY/actions/workflows"
+private const val ACTIVE = "active"
+private val SUMMARY_PAGES = ListSerializer(ListSerializer(RulesetSummaryDto.serializer()))
 
 /**
  * Факты шагов `setup` над репозиторием GitHub: `gh api` с разбором по DTO. Ошибки `gh` и ответ не по DTO идут дальше
@@ -34,5 +52,83 @@ class RepositorySetupFacts
             hasWiki = response.hasWiki,
             hasDiscussions = response.hasDiscussions,
         )
+    }
+
+    override fun getRulesets(): RulesetFacts {
+        val pages = gitHub.readPagesUnlessPlanLimited(RULESETS) ?: return RulesetFacts.Unavailable
+        val (standard, foreign) = GitHubJson.decode(SUMMARY_PAGES, pages)
+            .flatten()
+            .partition { summary -> summary.name in RulesetFacts.STANDARD_NAMES }
+        val rulesets = standard.map { summary -> readRuleset(summary.id) }
+        val hasCheckRun = hasDevCheckRun()
+        val hasWorkflows = !hasCheckRun && countTotal(WORKFLOWS) > 0
+        val protection = gitHub.findOrNull(listOf(API, "$DEV_BRANCH/protection"))
+        return RulesetFacts.Available(
+            rulesets = rulesets,
+            foreignNames = foreign.map { summary -> summary.name },
+            hasCheckRun = hasCheckRun,
+            hasWorkflows = hasWorkflows,
+            isDevProtected = protection != null,
+        )
+    }
+
+    // Любой enforcement, кроме active (evaluate, disabled), — ruleset не действует.
+    private fun readRuleset(id: Long): ExistingRuleset {
+        val response = GitHubJson.decode(RulesetResponse.serializer(), gitHub.read(listOf(API, "$RULESETS/$id")))
+        return ExistingRuleset(
+            id = response.id,
+            ruleset = Ruleset(
+                name = response.name,
+                target = response.target,
+                include = response.conditions
+                    .refName
+                    .include,
+                isActive = response.enforcement == ACTIVE,
+                bypassCount = response.bypassActors
+                    .size,
+                rules = response.rules
+                    .map { rule -> toRule(rule) },
+            ),
+        )
+    }
+
+    // Тип, которого стандарт не знает, — Other: он отличается от эталона, и ruleset перезаписывается.
+    private fun toRule(rule: RulesetRuleDto): RulesetRule {
+        val parameters = rule.parameters
+        return when (rule.type) {
+            RulesetRule.DELETION -> RulesetRule.Deletion
+
+            RulesetRule.NON_FAST_FORWARD -> RulesetRule.NonFastForward
+
+            RulesetRule.UPDATE -> RulesetRule.Update
+
+            RulesetRule.PULL_REQUEST -> RulesetRule.PullRequest(
+                requiredApprovals = parameters?.requiredApprovals,
+                shouldDismissStaleReviews = parameters?.shouldDismissStaleReviews,
+                isCodeOwnerReviewRequired = parameters?.isCodeOwnerReviewRequired,
+                isLastPushApprovalRequired = parameters?.isLastPushApprovalRequired,
+                isThreadResolutionRequired = parameters?.isThreadResolutionRequired,
+                mergeMethods = parameters?.mergeMethods,
+            )
+
+            RulesetRule.REQUIRED_STATUS_CHECKS -> RulesetRule.RequiredChecks(
+                isStrict = parameters?.isStrict,
+                contexts = parameters?.statusChecks
+                    ?.map { check -> check.context },
+            )
+
+            else -> RulesetRule.Other(type = rule.type)
+        }
+    }
+
+    // Нет ветки dev — прогонов нет: check-runs по несуществующей ветке GitHub отвечает 422.
+    private fun hasDevCheckRun(): Boolean {
+        if (gitHub.findOrNull(listOf(API, DEV_BRANCH)) == null) return false
+        return countTotal(CHECK_RUNS) > 0
+    }
+
+    private fun countTotal(path: String): Int {
+        return GitHubJson.decode(TotalCountResponse.serializer(), gitHub.read(listOf(API, path)))
+            .totalCount
     }
 }

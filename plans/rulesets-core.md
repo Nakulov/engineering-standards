@@ -136,7 +136,7 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 7: все страницы списка с 403 плана
   - [x] Приёмка
 - PR 5: шаг «защита» на схеме ядра
-  - [ ] Задача 8: факты ruleset'ов из `gh api`
+  - [x] Задача 8: факты ruleset'ов из `gh api`
   - [ ] Задача 9: шаг ядра вместо старого `Rulesets`
   - [ ] Приёмка
 
@@ -1902,7 +1902,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpec.kt`, `RepositorySetupFactsSpecData.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: случаи сборщика
+- [x] 1. Падающий тест: случаи сборщика
 
   `RepositorySetupFactsSpecData.kt` — импорты `io.github.nakulov.standards.action.Ruleset`, `io.github.nakulov.standards.action.RulesetRule`, `io.github.nakulov.standards.setup.ExistingRuleset`, `io.github.nakulov.standards.setup.RulesetFacts`; дописать в конец:
   ```kotlin
@@ -2086,12 +2086,15 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   ```
 - [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getRulesets`
-- [ ] 3. Минимальный код
+- [x] 3. Минимальный код
 
   `RepositorySetupFactSource.kt` — импорт `io.github.nakulov.standards.setup.RulesetFacts`; в интерфейс:
   ```kotlin
 
-      /** Ruleset'ы и классическая защита `dev`; приватный репозиторий на бесплатном плане — [RulesetFacts.Unavailable]. */
+      /**
+       * Ruleset'ы и классическая защита `dev`;
+       * приватный репозиторий на бесплатном плане — [RulesetFacts.Unavailable].
+       */
       fun getRulesets(): RulesetFacts
   ```
 
@@ -2210,8 +2213,11 @@ PR 5 — шаг «защита» на схеме ядра:
           val parameters = rule.parameters
           return when (rule.type) {
               RulesetRule.DELETION -> RulesetRule.Deletion
+
               RulesetRule.NON_FAST_FORWARD -> RulesetRule.NonFastForward
+
               RulesetRule.UPDATE -> RulesetRule.Update
+
               RulesetRule.PULL_REQUEST -> RulesetRule.PullRequest(
                   requiredApprovals = parameters?.requiredApprovals,
                   shouldDismissStaleReviews = parameters?.shouldDismissStaleReviews,
@@ -2243,9 +2249,9 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: шаг ядра вместо старого `Rulesets`
 Тест: не применим — в `SetupModule` нет логики, только список шагов; поведение шага проверено задачами 4 и 8, сборка графа — `./gradlew build`.
