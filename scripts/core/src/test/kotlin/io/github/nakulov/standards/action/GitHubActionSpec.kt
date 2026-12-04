@@ -27,6 +27,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeReplacingDevCreate(), arg2 = BRANCH_ACTION_CREATE_DESCRIPTION),
         case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_DESCRIPTION),
         case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_DESCRIPTION),
+        case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = SETTINGS_ACTION_TEXT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -38,6 +39,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeReplacingDevCreate(), arg2 = BRANCH_ACTION_CREATE_REPORT),
         case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_REPORT),
         case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_REPORT),
+        case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = SETTINGS_ACTION_TEXT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -50,6 +52,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeEmptyRepositoryDevDefault(), arg2 = false),
         case(arg1 = makeReplacingDevDefault(), arg2 = true),
         case(arg1 = makeMainDelete(), arg2 = true),
+        case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive
