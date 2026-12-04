@@ -8,7 +8,7 @@
 
 ## Ограничения
 - Не трогать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt` — доска команд `task` и её `--jq` переводит #219.
-- Не трогать: `SetupEntry.Legacy`, `Setup`, `Finding`, `Launch.getScratchDirectory()`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt` — старый `setup` удаляет #227; после этой задачи у `getScratchDirectory()` не остаётся вызовов в рабочем коде, а комментарий `SetupSpecData.kt:6–7` называет удалённую `BoardSetupSpec` — файл уходит в #227, а правка вывела бы PR 7 за лимит в 10 файлов.
+- Не трогать: `SetupEntry.Legacy`, `Setup`, `Finding`, `Launch.getScratchDirectory()`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt` — старый `setup` удаляет #227; после этой задачи у `getScratchDirectory()` не остаётся вызовов в рабочем коде, а комментарий `SetupSpecData.kt:6–7` называет удалённую `BoardSetupSpec` — файл уходит в #227, а правка вывела бы PR 7 за лимит в 10 файлов. Исключение — `FindingSpec` и `FindingSpecData.kt` (задача 9): новые файлы, `Finding` не меняется; решение пользователя после падения `koverVerify` — порог `:scripts` не снижается, покрытие добирается тестами.
 - `@Suppress` — только с согласия пользователя (KT-DOC-7): нарушение detekt исправляется в коде.
 - Ответы `gh api` разбирает `GitHubJson`; объект `Json` файла `.claude/settings.json` (#223) не используется.
 - Порог `:core` — 100 %, `:adapters` — 99 % (`scripts/ARCHITECTURE.md`): не снижается.
@@ -101,6 +101,8 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:56–92` — `createBoardEntry()`; уходят `BoardSetup.parse`, `scratch`, `readTemplate`, `BOARD`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — удаляются строки удалённых файлов
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — граф не читает шаблон
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/FindingSpec.kt`, `FindingSpecData.kt` — `line()` и `failing` семи статусов `Finding`; `Finding` не меняется, спеку вместе с ним удалит #227
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -175,7 +177,7 @@
   - [x] Приёмка
 - PR 7: шаг «доска» работает по схеме ядра
   - [x] Задача 8: порт и сборщик фактов доски
-  - [ ] Задача 9: шаг в графе, `BoardSetup` удалён
+  - [x] Задача 9: шаг в графе, `BoardSetup` удалён
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2270,7 +2272,7 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: шаг «доска» работает по схеме ядра
-**Объём:** порт, сборщик и спеки, `SetupFacts` со спекой, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt; удаление `BoardSetup` со спеками; ≈ 12 файлов (удалённые файлы не считаются)
+**Объём:** порт, сборщик и спеки, `SetupFacts` со спекой, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt, `WorkspaceComponentSpec` с данными, `FindingSpec` с данными (покрытие `:scripts`); удаление `BoardSetup` со спеками; ≈ 16 файлов (удалённые файлы не считаются)
 
 ### Задача 8: порт и сборщик фактов доски
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BoardSetupFactSource.kt` — порт
@@ -2854,10 +2856,11 @@
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml:7,10–13,55`, `scripts/detekt-baseline-test.xml:10–16,61,76–79,277–279` — удалить строки `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — `makePluginDirectory()` в спеке → `makeWorkDirectory()`; удалить функцию `makePluginDirectory`, константы `BOARD_TEMPLATE`, `BOARD_TEMPLATE_TEXT`, импорты `createDirectories`, `writeText`: `provideEntries()` больше не читает шаблон
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/FindingSpec.kt`, `FindingSpecData.kt` — `line()` и `failing` семи статусов `Finding`. Причина: строки `Finding` и `Finding.Status` в `:scripts` покрывали только спеки старых шагов; после удаления `BoardSetupSpec` покрытие модуля 96,67 % (843 из 872 строк) при пороге 97 %, порог не снижается (KT-TEST-7). 15 строк `Finding` — после спеки 858 из 872 (98,4 %). `Finding.kt` не меняется (ограничения)
 
-- [ ] 1. Тест: не применим — замена записи в списке графа без логики; поведение шага проверено спеками задач 4 и 8, порядок шагов — сборкой графа Dagger (`:app:check`)
-- [ ] 2. Запуск до изменений: не применим (тест не пишется)
-- [ ] 3. Изменения
+- [x] 1. Тест: не применим — замена записи в списке графа без логики; поведение шага проверено спеками задач 4 и 8, порядок шагов — сборкой графа Dagger (`:app:check`)
+- [x] 2. Запуск до изменений: не применим (тест не пишется)
+- [x] 3. Изменения
   `SetupModule.kt`: импорты — удалить `io.github.nakulov.standards.setup.BoardSetup`, `io.github.nakulov.standards.task.github.GitHub`, `kotlin.io.path.readText`; добавить `io.github.nakulov.standards.setup.decideBoardSetup` (по алфавиту — перед `decideGitignoreBlock`); удалить `private const val BOARD = "templates/github/board.yml"`; `provideEntries` —
   ```kotlin
       @Provides
@@ -2889,9 +2892,63 @@
   }
   ```
   Удалить три файла `BoardSetup*`. В `WorkspaceComponentSpec*` вернуть `makeWorkDirectory()`, удалить `makePluginDirectory` и её константы и импорты — шаблон граф больше не читает. В бейзлайнах удалить все строки `<ID>…</ID>` с `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt` — только их, другие не трогать.
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `grep -rn "BoardSetup\b\|BoardSetup\.\|BoardSetupSpec" scripts` — пусто (кроме `BoardSetupFact…`)
-- [ ] 6. Коммит — изменения и удаления вместе
+- [x] 4. Тесты на `Finding` для порога покрытия `:scripts`. Падающий тест не применим: спеки проверяют существующее поведение `Finding`, код не меняется; порог до них не проходит (`:scripts:koverVerify` — 96,67 % при 97 %), после — проходит
+  `FindingSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.setup
+
+  const val FINDING_AREA = "доска"
+  const val FINDING_TEXT = "нужна доска"
+
+  fun makeFinding(status: Finding.Status): Finding {
+      return Finding(status = status, area = FINDING_AREA, text = FINDING_TEXT)
+  }
+  ```
+  `FindingSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.setup
+
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class FindingSpec : BehaviorSpec({
+      withGivens(
+          nameFn = { case -> "строка отчёта: ${case.arg1}" },
+          case(arg1 = Finding.Status.OK, arg2 = "[ok] доска: нужна доска"),
+          case(arg1 = Finding.Status.FIXED, arg2 = "[исправлено] доска: нужна доска"),
+          case(arg1 = Finding.Status.DEVIATION, arg2 = "[отклонение] доска: нужна доска"),
+          case(arg1 = Finding.Status.NEEDS_CONFIRM, arg2 = "[нужен --confirm] доска: нужна доска"),
+          case(arg1 = Finding.Status.UNAVAILABLE, arg2 = "[недоступно] доска: нужна доска"),
+          case(arg1 = Finding.Status.WAITING_CI, arg2 = "[ждёт CI] доска: нужна доска"),
+          case(arg1 = Finding.Status.NOTE, arg2 = "[заметка] доска: нужна доска"),
+      ) { status, expected ->
+          shouldReturnTest(expected) {
+              makeFinding(status).line()
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "роняет проверку: ${case.arg1}" },
+          case(arg1 = Finding.Status.OK, arg2 = false),
+          case(arg1 = Finding.Status.FIXED, arg2 = false),
+          case(arg1 = Finding.Status.DEVIATION, arg2 = true),
+          case(arg1 = Finding.Status.NEEDS_CONFIRM, arg2 = true),
+          case(arg1 = Finding.Status.UNAVAILABLE, arg2 = false),
+          case(arg1 = Finding.Status.WAITING_CI, arg2 = false),
+          case(arg1 = Finding.Status.NOTE, arg2 = false),
+      ) { status, expected ->
+          shouldReturnTest(expected) {
+              status.failing
+          }
+      }
+  })
+  ```
+- [x] 5. Запустить `./gradlew :scripts:test --tests '*FindingSpec*'` — `BUILD SUCCESSFUL`, 14 случаев зелёные
+- [x] 6. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (`:scripts:koverVerify` — покрытие строк не ниже 97 %)
+- [x] 7. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `grep -rn "BoardSetup\b\|BoardSetup\.\|BoardSetupSpec" scripts` — пусто (кроме `BoardSetupFact…`)
+- [x] 8. Коммит — изменения, удаления и спека `Finding` вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `task setup --check` из сборки ветки в настроенном репозитории — строка `[ok] доска`

@@ -2,9 +2,7 @@ package io.github.nakulov.standards.task.graph
 
 import io.github.nakulov.standards.task.cli.Launch
 import java.nio.file.Path
-import kotlin.io.path.createDirectories
 import kotlin.io.path.createTempDirectory
-import kotlin.io.path.writeText
 
 const val WORK_DIRECTORY_PREFIX = "workspace-component-spec"
 const val COMMIT_COMMAND = "commit"
@@ -17,8 +15,6 @@ const val PR_COMMAND = "pr"
 const val STAGE_COMMAND = "stage"
 const val START_COMMAND = "start"
 const val UPDATE_COMMAND = "update"
-const val BOARD_TEMPLATE = "templates/github/board.yml"
-const val BOARD_TEMPLATE_TEXT = "owner: owner\nnumber: 1\n"
 
 // Папка на диске, а не Jimfs: прежние команды переводят пути в File (StageCommand, CommitCommand, PlanCommand).
 fun makeWorkDirectory(): Path {
@@ -49,14 +45,4 @@ fun makeLegacyCommandNames(): Set<String> {
         START_COMMAND,
         UPDATE_COMMAND,
     )
-}
-
-// Папка плагина с шаблоном доски: граф читает его, когда собирает шаги setup.
-fun makePluginDirectory(): Path {
-    val directory = makeWorkDirectory()
-    val file = directory.resolve(BOARD_TEMPLATE)
-    file.parent
-        .createDirectories()
-    file.writeText(text = BOARD_TEMPLATE_TEXT)
-    return directory
 }
