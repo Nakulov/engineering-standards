@@ -124,7 +124,7 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 1: DTO тела ruleset'а
   - [x] Приёмка
 - PR 2: действия ruleset'ов выполняются
-  - [ ] Задача 2: правила ruleset'а с типами API
+  - [x] Задача 2: правила ruleset'а с типами API
   - [ ] Задача 3: ruleset, три действия и их выполнение
   - [ ] Приёмка
 - PR 3: решение шага «защита»
@@ -376,7 +376,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/RulesetRule.kt` — правило ruleset'а
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/RulesetRuleSpec.kt` — тип каждого правила
 
-- [ ] 1. Падающий тест: тип правила в API
+- [x] 1. Падающий тест: тип правила в API
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -401,8 +401,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — падает: `Unresolved reference: RulesetRule`
-- [ ] 3. Минимальный код: `RulesetRule.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — падает: `Unresolved reference: RulesetRule`
+- [x] 3. Минимальный код: `RulesetRule.kt`
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -469,9 +469,9 @@ PR 5 — шаг «защита» на схеме ядра:
       ) : RulesetRule
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: ruleset, три действия и их выполнение
 Действия и ветки обработчика — одна задача: `when (action)` обработчика (`RepositorySetupActionHandler.kt:19`) по sealed-типу без ветки нового действия не компилируется.
