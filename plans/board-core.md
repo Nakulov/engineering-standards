@@ -152,7 +152,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тело вариантов поля Status кодируется в формат GitHub
-  - [ ] Задача 1: DTO тела `updateProjectV2Field`
+  - [x] Задача 1: DTO тела `updateProjectV2Field`
   - [ ] Приёмка
 - PR 2: действия доски выполняются
   - [ ] Задача 2: действия `BoardAction` и их обработчик
@@ -187,7 +187,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/StatusOptionsRequest.kt` — тело
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/StatusOptionsRequestSpec.kt`, `scripts/adapters/src/test/resources/dto/github/status_options_request.json` — кодирование и разбор
 
-- [ ] 1. Падающий тест: тело кодируется по образцу, у нового варианта нет ключа `id`
+- [x] 1. Падающий тест: тело кодируется по образцу, у нового варианта нет ключа `id`
   `scripts/adapters/src/test/resources/dto/github/status_options_request.json`:
   ```json
   {
@@ -244,8 +244,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*StatusOptionsRequestSpec*'` — падает: `Unresolved reference 'StatusOptionsRequest'`
-- [ ] 3. Минимальный код: три DTO
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*StatusOptionsRequestSpec*'` — падает: `Unresolved reference 'StatusOptionsRequest'`
+- [x] 3. Минимальный код: три DTO
   `StatusOptionDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -290,9 +290,9 @@
       val variables: StatusOptionsVariablesDto,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*StatusOptionsRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*StatusOptionsRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: тело кодируется по образцу, ключа `id` у нового варианта нет
