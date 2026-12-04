@@ -3,15 +3,15 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.github.GitHub.Companion.API
+import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.RefResponse
 import jakarta.inject.Inject
 
-private const val API = "api"
 private const val METHOD = "--method"
 private const val FIELD = "-f"
-private const val REPOSITORY = "repos/{owner}/{repo}"
 private const val REFS = "$REPOSITORY/git/refs"
 
 /** Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке. */

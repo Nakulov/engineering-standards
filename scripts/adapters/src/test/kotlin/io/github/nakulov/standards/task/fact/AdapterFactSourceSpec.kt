@@ -28,11 +28,15 @@ class AdapterFactSourceSpec : BehaviorSpec({
     val settings = mockk<SettingsFacts> {
         every { getPluginSettings() } returns makeConnectedPluginSettingsFacts()
     }
+    val initialBranch = mockk<RepositoryBranchFacts> {
+        every { getInitialBranch() } returns makeBareMainFacts()
+    }
     val source = AdapterFactSource(
         git = git,
         gitHub = gitHub,
         file = file,
         settings = settings,
+        initialBranch = initialBranch,
     )
 
     shouldReturnTest(expected = makeCleanWorkspace()) {
@@ -73,5 +77,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeConnectedPluginSettingsFacts()) {
         source.getPluginSettings()
+    }
+
+    shouldReturnTest(expected = makeBareMainFacts()) {
+        source.getInitialBranch()
     }
 })

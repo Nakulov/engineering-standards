@@ -163,10 +163,10 @@
   - [x] Задача 10: `InitialBranchFacts` и `decideInitialBranch`
   - [x] Приёмка
 - PR 6: шаг начальной ветки работает по схеме ядра
-  - [ ] Задача 11: Порт и сборщик `RepositoryBranchFacts`
-  - [ ] Задача 12: Порт в `FactSource` и `AdapterFactSource`
-  - [ ] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
-  - [ ] Приёмка
+  - [x] Задача 11: Порт и сборщик `RepositoryBranchFacts`
+  - [x] Задача 12: Порт в `FactSource` и `AdapterFactSource`
+  - [x] Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup` на двух тестовых репозиториях — сценарии в «После завершения»;
@@ -1441,7 +1441,7 @@ private fun InitialBranchFacts.createDeviation(text: String): StepResult {
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositoryBranchFacts.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositoryBranchFactsSpec.kt`, `RepositoryBranchFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: пустой с локальными коммитами и без; `main` — история, `dev` есть, `dev` 404; сбой `gh` дальше; ответ не по DTO → `TaskError.Failure`. Моки без заглушек на лишние вызовы: в `Empty` чтение коммитов и `dev` упало бы — это и проверка «в `Empty` коммиты не читаются». Случая «основная `dev`» у сборщика нет: ветки по `dev` в его коде нет, это решение ядра.
+- [x] 1. Падающий тест: пустой с локальными коммитами и без; `main` — история, `dev` есть, `dev` 404; сбой `gh` дальше; ответ не по DTO → `TaskError.Failure`. Моки без заглушек на лишние вызовы: в `Empty` чтение коммитов и `dev` упало бы — это и проверка «в `Empty` коммиты не читаются». Случая «основная `dev`» у сборщика нет: ветки по `dev` в его коде нет, это решение ядра.
 
 `RepositoryBranchFactsSpecData.kt`:
 ```kotlin
@@ -1595,8 +1595,8 @@ class RepositoryBranchFactsSpec : BehaviorSpec({
     }
 })
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — падает: `Unresolved reference 'RepositoryBranchFacts'`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — падает: `Unresolved reference 'RepositoryBranchFacts'`
+- [x] 3. Минимальный код:
 
 `InitialBranchFactSource.kt`:
 ```kotlin
@@ -1665,16 +1665,16 @@ class RepositoryBranchFacts
     }
 }
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Сборщик фактов начальной ветки»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryBranchFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Сборщик фактов начальной ветки»
 
 ### Задача 12: Порт в `FactSource` и `AdapterFactSource`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:8`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:11`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: `AdapterFactSourceSpec.kt` — мок после `settings`, параметр конструктора и случай в конец спеки
+- [x] 1. Падающий тест: `AdapterFactSourceSpec.kt` — мок после `settings`, параметр конструктора и случай в конец спеки
 ```kotlin
     val initialBranch = mockk<RepositoryBranchFacts> {
         every { getInitialBranch() } returns makeBareMainFacts()
@@ -1692,8 +1692,8 @@ class RepositoryBranchFacts
         source.getInitialBranch()
     }
 ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'initialBranch' found`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — падает: `No parameter with name 'initialBranch' found`
+- [x] 3. Минимальный код:
 
 `FactSource.kt`:
 ```kotlin
@@ -1721,9 +1721,9 @@ class AdapterFactSource
     SettingsFactSource by settings,
     InitialBranchFactSource by initialBranch
 ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Факты начальной ветки в источнике фактов»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Факты начальной ветки в источнике фактов»
 
 ### Задача 13: Шаг в `SetupModule`, удаление `InitialBranch`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:57` — `provideEntries` без `git`, `createInitialBranchEntry()` на месте `Legacy(InitialBranch(…))`
@@ -1732,7 +1732,7 @@ class AdapterFactSource
 
 Тест: не применим — граф Dagger без логики, спеки `SetupModule` нет; поведение шага проверено спеками задач 10–12, сборка графа — компиляцией `:app`.
 
-- [ ] 1. `SetupModule.kt`: убрать импорты `io.github.nakulov.standards.action.FileAction`, `io.github.nakulov.standards.setup.InitialBranch`, `io.github.nakulov.standards.task.git.Git`; добавить `io.github.nakulov.standards.setup.decideInitialBranch`. `provideEntries`:
+- [x] 1. `SetupModule.kt`: убрать импорты `io.github.nakulov.standards.action.FileAction`, `io.github.nakulov.standards.setup.InitialBranch`, `io.github.nakulov.standards.task.git.Git`; добавить `io.github.nakulov.standards.setup.decideInitialBranch`. `provideEntries`:
 ```kotlin
     @Provides
     fun provideEntries(gitHub: GitHub, launch: Launch): List<@JvmSuppressWildcards SetupEntry> {
@@ -1771,15 +1771,15 @@ class AdapterFactSource
         )
     }
 ```
-- [ ] 2. Удалить три файла `InitialBranch*` командой `git rm`; в `scripts/detekt-baseline-main.xml` удалить строку 8 — `<ID>BlankLineBetweenWhenConditions:InitialBranch.kt:InitialBranch$when { … }</ID>` (Edit): находка удалённого файла, бейзлайн только уменьшается
-- [ ] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; упало `Unresolved reference 'InitialBranch'` — найти оставшуюся ссылку `grep -rn InitialBranch scripts/src`
-- [ ] 4. Коммит: «Шаг начальной ветки на схеме ядра, старый шаг удалён»
+- [x] 2. Удалить три файла `InitialBranch*` командой `git rm`; в `scripts/detekt-baseline-main.xml` удалить строку 8 — `<ID>BlankLineBetweenWhenConditions:InitialBranch.kt:InitialBranch$when { … }</ID>` (Edit): находка удалённого файла, бейзлайн только уменьшается
+- [x] 3. Запустить `./gradlew build` — `BUILD SUCCESSFUL`; упало `Unresolved reference 'InitialBranch'` — найти оставшуюся ссылку `grep -rn InitialBranch scripts/src`
+- [x] 4. Коммит: «Шаг начальной ветки на схеме ядра, старый шаг удалён»
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `SetupModule` собирает шаг из фактов и решения ядра, порядок шагов прежний (после «подключение»)
-- [ ] Крайние случаи обработаны: 404 на `dev`, сбой `gh`, ответ не по DTO
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (ручные — «После завершения»)
+- [x] Что даёт этот PR — проверено: `SetupModule` собирает шаг из фактов и решения ядра, порядок шагов прежний (после «подключение»)
+- [x] Крайние случаи обработаны: 404 на `dev`, сбой `gh`, ответ не по DTO
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (ручные — «После завершения») — ✋ вручную: `task setup` на двух тестовых репозиториях проверяет человек
 
 ## Открыто
 - Нет.

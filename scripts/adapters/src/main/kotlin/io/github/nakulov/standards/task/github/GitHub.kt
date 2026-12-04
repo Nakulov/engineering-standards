@@ -25,6 +25,15 @@ class GitHub
     private val pause: Pause,
 ) {
 
+    companion object {
+
+        /** Подкоманда `gh api`. */
+        const val API = "api"
+
+        /** Путь текущего репозитория в `gh api`: владельца и имя подставляет `gh`. */
+        const val REPOSITORY = "repos/{owner}/{repo}"
+    }
+
     fun read(args: List<String>): String {
         val first = shell.run(command = listOf(GH) + args)
         val result = if (first.code != 0 && isTransient(err = first.err)) {
