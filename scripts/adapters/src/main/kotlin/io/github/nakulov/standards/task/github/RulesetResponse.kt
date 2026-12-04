@@ -10,11 +10,17 @@ import kotlinx.serialization.json.JsonObject
  */
 @Serializable
 data class RulesetResponse(
+    @SerialName("id")
     val id: Long,
+    @SerialName("name")
     val name: String,
+    @SerialName("target")
     val target: String,
+    @SerialName("enforcement")
     val enforcement: String,
+    @SerialName("conditions")
     val conditions: RulesetConditionsDto,
+    @SerialName("rules")
     val rules: List<RulesetRuleDto>,
     @SerialName("bypass_actors")
     val bypassActors: List<JsonObject> = emptyList(),
