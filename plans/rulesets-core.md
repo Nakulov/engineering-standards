@@ -131,7 +131,7 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 4: факты ruleset'ов и `decideRulesets()`
   - [x] Приёмка
 - PR 4: слой `gh` читает ruleset'ы
-  - [ ] Задача 5: DTO числа элементов
+  - [x] Задача 5: DTO числа элементов
   - [ ] Задача 6: DTO ruleset'а из ответа
   - [ ] Задача 7: все страницы списка с 403 плана
   - [ ] Приёмка
@@ -1646,7 +1646,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/TotalCountResponseSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/check_runs.json`
 
-- [ ] 1. Падающий тест: ответ `check-runs` → число прогонов
+- [x] 1. Падающий тест: ответ `check-runs` → число прогонов
 
   `check_runs.json`:
   ```json
@@ -1676,8 +1676,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — падает: `Unresolved reference: TotalCountResponse`
-- [ ] 3. Минимальный код: `TotalCountResponse.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — падает: `Unresolved reference: TotalCountResponse`
+- [x] 3. Минимальный код: `TotalCountResponse.kt`
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1691,9 +1691,9 @@ PR 5 — шаг «защита» на схеме ядра:
       val totalCount: Int,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: DTO ruleset'а из ответа
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RulesetResponse.kt`
