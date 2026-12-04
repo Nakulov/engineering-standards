@@ -169,8 +169,8 @@
   - [x] Задача 6.1: тестовые данные задачи по KT-TEST
   - [x] Приёмка
 - PR 6: ответы «шаблон» и «доски владельца» разбираются по DTO
-  - [ ] Задача 7: DTO шаблона и досок владельца
-  - [ ] Приёмка
+  - [x] Задача 7: DTO шаблона и досок владельца
+  - [x] Приёмка
 - PR 7: шаг «доска» работает по схеме ядра
   - [ ] Задача 8: порт и сборщик фактов доски
   - [ ] Задача 9: шаг в графе, `BoardSetup` удалён
@@ -2077,7 +2077,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt`, `GraphqlResponseSpecData.kt` — два ответа
 - Создать: `scripts/adapters/src/test/resources/dto/github/template_board.json`, `owner_boards.json`
 
-- [ ] 1. Падающий тест: ответ «шаблон» и страница «доски владельца»
+- [x] 1. Падающий тест: ответ «шаблон» и страница «доски владельца»
   `template_board.json`:
   ```json
   {
@@ -2175,8 +2175,8 @@
           shouldDecodeTest(resource = "dto/github/template_board.json", expected = makeTemplateBoardResponse())
           shouldDecodeTest(resource = "dto/github/owner_boards.json", expected = makeOwnerBoardsResponse())
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'OwnerDataDto'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'OwnerDataDto'`
+- [x] 3. Минимальный код
   `OwnerDataDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -2258,14 +2258,14 @@
       val totalCount: Int,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: ответ шаблона и страница досок владельца разбираются в DTO
-- [ ] Крайние случаи обработаны: `pageInfo` пропускается, выключенный workflow шаблона
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: ответ шаблона и страница досок владельца разбираются в DTO
+- [x] Крайние случаи обработаны: `pageInfo` пропускается, выключенный workflow шаблона
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: шаг «доска» работает по схеме ядра
 **Объём:** порт, сборщик и спеки, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt; удаление `BoardSetup` со спеками; ≈ 10 файлов (удалённые файлы не считаются)

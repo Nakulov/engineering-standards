@@ -1,11 +1,15 @@
 package io.github.nakulov.standards.task.github
 
+const val GRAPHQL_BOARD_ID = "PVT_7"
+const val GRAPHQL_REPOSITORY_NAME = "my-service"
+const val GRAPHQL_BOARD_URL = "https://github.com/users/owner/projects/7"
+
 fun makeRepositoryBoardsResponse(): GraphqlResponse<RepositoryBoardsDto> {
     return GraphqlResponse(
         data = RepositoryBoardsDto(
             repository = BoardRepositoryDto(
                 id = "R_1",
-                name = "my-service",
+                name = GRAPHQL_REPOSITORY_NAME,
                 owner = NodeIdDto(id = "U_1"),
                 boards = NodesDto(
                     nodes = listOf(
@@ -21,8 +25,8 @@ fun makeRepositoryBoardsResponse(): GraphqlResponse<RepositoryBoardsDto> {
 
 private fun makeStatusFieldBoard(): LinkedBoardDto {
     return LinkedBoardDto(
-        id = "PVT_7",
-        url = "https://github.com/users/owner/projects/7",
+        id = GRAPHQL_BOARD_ID,
+        url = GRAPHQL_BOARD_URL,
         workflows = makeBoardWorkflows(),
         field = StatusFieldDto(
             options = listOf(
@@ -61,6 +65,39 @@ private fun makeBoardWorkflows(): NodesDto<WorkflowDto> {
         nodes = listOf(
             WorkflowDto(name = "Item closed", isEnabled = true),
             WorkflowDto(name = "Auto-archive items", isEnabled = false),
+        ),
+    )
+}
+
+fun makeTemplateBoardResponse(): GraphqlResponse<OwnerDataDto<TemplateOwnerDto>> {
+    return GraphqlResponse(
+        data = OwnerDataDto(
+            repositoryOwner = TemplateOwnerDto(
+                board = TemplateBoardDto(
+                    id = "PVT_template",
+                    workflows = makeBoardWorkflows(),
+                ),
+            ),
+        ),
+    )
+}
+
+fun makeOwnerBoardsResponse(): GraphqlResponse<OwnerDataDto<BoardOwnerDto>> {
+    return GraphqlResponse(
+        data = OwnerDataDto(
+            repositoryOwner = BoardOwnerDto(
+                boards = NodesDto(
+                    nodes = listOf(
+                        OwnerBoardDto(
+                            id = GRAPHQL_BOARD_ID,
+                            title = GRAPHQL_REPOSITORY_NAME,
+                            url = GRAPHQL_BOARD_URL,
+                            items = TotalCountDto(totalCount = 0),
+                            repositories = TotalCountDto(totalCount = 1),
+                        ),
+                    ),
+                ),
+            ),
         ),
     )
 }

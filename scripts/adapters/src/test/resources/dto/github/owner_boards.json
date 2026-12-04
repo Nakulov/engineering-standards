@@ -1,0 +1,25 @@
+{
+  "data": {
+    "repositoryOwner": {
+      "projectsV2": {
+        "nodes": [
+          {
+            "id": "PVT_7",
+            "title": "my-service",
+            "url": "https://github.com/users/owner/projects/7",
+            "items": {
+              "totalCount": 0
+            },
+            "repositories": {
+              "totalCount": 1
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "MQ"
+        }
+      }
+    }
+  }
+}
