@@ -4,8 +4,6 @@ import io.github.nakulov.kotestkit.serialization.withJson
 import io.kotest.core.spec.style.BehaviorSpec
 
 class RulesetRequestSpec : BehaviorSpec({
-    val devBranch = "refs/heads/dev"
-    val squashMerge = "squash"
     val request = RulesetRequest(
         name = "standards/dev",
         target = "branch",
@@ -13,7 +11,7 @@ class RulesetRequestSpec : BehaviorSpec({
         bypassActors = emptyList(),
         conditions = RulesetConditionsDto(
             refName = RefNameConditionDto(
-                include = listOf(devBranch),
+                include = listOf(element = "refs/heads/dev"),
                 exclude = emptyList(),
             ),
         ),
@@ -28,7 +26,7 @@ class RulesetRequestSpec : BehaviorSpec({
                     isCodeOwnerReviewRequired = false,
                     isLastPushApprovalRequired = false,
                     isThreadResolutionRequired = true,
-                    mergeMethods = listOf(squashMerge),
+                    mergeMethods = listOf(element = "squash"),
                 ),
             ),
             RulesetRuleDto(
