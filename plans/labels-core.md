@@ -104,9 +104,9 @@ PR 3 — setup сверяет метки по схеме ядра:
   - [x] Задача 2: Обработчик действий над метками
   - [x] Приёмка
 - PR 2: ядро решает, что делать с метками
-  - [ ] Задача 3: Решение о метках
-  - [ ] Задача 4: Разбор `labels.yml` в ядре
-  - [ ] Приёмка
+  - [x] Задача 3: Решение о метках
+  - [x] Задача 4: Разбор `labels.yml` в ядре
+  - [x] Приёмка
 - PR 3: setup сверяет метки по схеме ядра
   - [ ] Задача 5: DTO метки
   - [ ] Задача 6: Сборщик фактов меток
@@ -515,7 +515,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/LabelFacts.kt` — факты меток и `decideLabels()`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/LabelFactsSpec.kt`, `LabelFactsSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `LabelFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
@@ -743,8 +743,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: LabelFacts`
-- [ ] 3. Минимальный код — `LabelFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: LabelFacts`
+- [x] 3. Минимальный код — `LabelFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -826,16 +826,16 @@ PR 3 — setup сверяет метки по схеме ядра:
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: Разбор `labels.yml` в ядре
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/LabelFacts.kt` — `parseLabels` в `companion object`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/LabelFactsSpec.kt`, `LabelFactsSpecData.kt` — случаи разбора (перенесены из `LabelsSpec`, плюс метка без имени и `\"` в кавычках)
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/TemplatesSpecData.kt:3,24` — `LabelFacts.parseLabels`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В `LabelFactsSpecData.kt` — константы:
   ```kotlin
   const val LABELS_FILE = "labels.yml"
@@ -881,8 +881,8 @@ PR 3 — setup сверяет метки по схеме ядра:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: parseLabels`
-- [ ] 3. Минимальный код в `LabelFacts.kt`: импорт `io.github.nakulov.standards.task.cli.TaskError`; константы под `FOREIGN_HINT`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: parseLabels`
+- [x] 3. Минимальный код в `LabelFacts.kt`: импорт `io.github.nakulov.standards.task.cli.TaskError`; константы под `FOREIGN_HINT`:
   ```kotlin
   private const val ITEM = "- "
   private const val SEPARATOR = ": "
@@ -966,14 +966,14 @@ PR 3 — setup сверяет метки по схеме ядра:
   ```kotlin
       val labels = LabelFacts.parseLabels(text = File(github, "labels.yml").readText(), file = "labels.yml")
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` и `./gradlew :scripts:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` и `./gradlew :scripts:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `decideLabels` и `parseLabels` покрыты чистыми спеками без моков
-- [ ] Крайние случаи обработаны: цвет в другом регистре — без действия; стандартная метка используется / нет; чужие — одна заметка по алфавиту; сломанный эталон — точный текст сбоя
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: `decideLabels` и `parseLabels` покрыты чистыми спеками без моков
+- [x] Крайние случаи обработаны: цвет в другом регистре — без действия; стандартная метка используется / нет; чужие — одна заметка по алфавиту; сломанный эталон — точный текст сбоя
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 3: setup сверяет метки по схеме ядра
 **Объём:** `LabelDto.kt`, спека и образец — разбор ответа; порт и `RepositorySetupFacts.kt` со спекой и данными — факты; `SetupModule.kt` — подключение; `SetupSpecData.kt` — комментарий; удаление `Labels.kt`, `LabelsSpec.kt`, `LabelsSpecData.kt` в лимит не считается; ≈ 9 файлов
