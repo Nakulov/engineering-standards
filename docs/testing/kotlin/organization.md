@@ -95,6 +95,11 @@ fun makeOrder(
 Проверка: detekt `SpecDataContent`
 Константа — любое значение-литерал тестовых данных: повторяющийся примитив, образец кода или текста, ожидаемая строка; как в KT-CLASS-1 и KT-CLASS-3 кодстайла. Исключение из KT-CLASS-2: константа файла данных нужна спеке, поэтому не приватная, но лежит на верхнем уровне файла — класса в файле данных нет.
 
+Данные из чисел — по порядку:
+1. Есть читаемая форма — она: байты текста — `"sample\n".toByteArray()`, а не коды символов.
+2. Число — значение поля — именованным аргументом: `IssueInfo(number = 13)`.
+3. Иначе — константой: `const val BLOCKER_ID = 3`, `listOf(BLOCKER_ID, OTHER_BLOCKER_ID)`.
+
 ```kotlin
 // Разрешено — файл OrderServiceSpecData.kt
 const val ORDER_ID = 1000L
@@ -103,6 +108,7 @@ const val ORDER_TOTAL = 20
 // Запрещено
 val orderId = 1000L
 val paidOrder = makePaidOrder()
+val bytes = byteArrayOf(0x73, 0x61, 0x6D, 0x70, 0x6C, 0x65, 0x0A)
 ```
 
 ### KT-TEST-6. В тестах и тестовых данных нет логики
