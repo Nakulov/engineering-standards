@@ -253,3 +253,34 @@ sealed interface DrawingState {
 Проверка: detekt `LargeClass`
 
 Класс больше — признак нескольких ответственностей: делите по ним, а не по строкам.
+
+### KT-CLASS-11. Поле и константа `enum` сериализуемого класса — с `@SerialName`
+Почему: без аннотации ключ JSON — имя свойства в Kotlin, и переименование свойства молча меняет формат обмена; тесты формата (KT-KIT-10) ловят это, только если у модели есть образец.
+Проверка: detekt `RequiredSerialName` (своё правило)
+
+Правило — по аннотации `@Serializable`, а не по суффиксу (KT-NAME-4): `Response`, `Request`, `Dto` и модели без суффикса. `@SerialName` нужна параметру основного конструктора, свойству тела с полем хранения, свойству со своим сериализатором `@Serializable(with = …)` и константе `enum`. Не нужна свойству с `@Transient`, свойству без поля хранения (`get() = …`, делегат `by …`), абстрактному свойству (`abstract val` в `sealed class`, свойство `interface`: `@SerialName` ставится у переопределения) и классу со своим сериализатором `@Serializable(with = …)` на классе. Ключ пишется, даже если совпадает с именем свойства.
+
+```kotlin
+// Разрешено
+@Serializable
+data class UserDto(
+    @SerialName("id")
+    val id: Long,
+    @SerialName("full_name")
+    val name: String,
+)
+
+@Serializable
+enum class Role {
+    @SerialName("admin")
+    ADMIN,
+}
+
+// Запрещено
+@Serializable
+data class UserDto(
+    val id: Long, // переименование в userId молча меняет ключ JSON
+    @SerialName("full_name")
+    val name: String,
+)
+```

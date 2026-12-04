@@ -6,15 +6,15 @@ import java.io.File
 private class Copies(val source: String, val copy: String, val prefix: String)
 
 /** Правило плагина → агенты с его копией: правила плагина грузятся только основной сессии. */
-private val RULE_COPIES = mapOf(
+private fun makeRuleCopies(): Map<String, List<String>> = mapOf(
     "bash-commands" to listOf("plan-executor", "implementation-reviewer", "test-reviewer", "standards-reviewer"),
-    "bank" to listOf("plan-executor", "standards-reviewer"),
+    "bank" to listOf("plan-executor", "plan-reviewer", "standards-reviewer"),
 )
 
-private val COPIES = listOf(
+private fun makeCopies(): List<Copies> = listOf(
     Copies(source = "skills/decompose/SKILL.md", copy = "agents/plan-reviewer.md", prefix = "plan"),
     Copies(source = "skills/execute/SKILL.md", copy = "agents/plan-executor.md", prefix = "execute"),
-) + RULE_COPIES.flatMap { (rule, agents) ->
+) + makeRuleCopies().flatMap { (rule, agents) ->
     agents.map { agent -> Copies(source = "rules/$rule.md", copy = "agents/$agent.md", prefix = "rules:$rule") }
 } + listOf("implementation-reviewer", "test-reviewer", "standards-reviewer").map { reviewer ->
     Copies(source = "agents/plan-executor.md", copy = "agents/$reviewer.md", prefix = "agents")
@@ -27,7 +27,7 @@ private val BLOCK = Regex(
 )
 
 /** Имена блоков, чей текст в источнике и копии расходится или есть только в одном файле. */
-fun findMarkerMismatches(): List<String> = COPIES.flatMap { copies ->
+fun findMarkerMismatches(): List<String> = makeCopies().flatMap { copies ->
     val source = blocks(path = copies.source, prefix = copies.prefix)
     val copy = blocks(path = copies.copy, prefix = copies.prefix)
     (source.keys + copy.keys).sorted().filter { name -> source[name] != copy[name] }
@@ -35,7 +35,7 @@ fun findMarkerMismatches(): List<String> = COPIES.flatMap { copies ->
 
 /** Имена блоков всех источников по алфавиту, без повторов — пустой источник не даёт ложно-зелёного сравнения. */
 fun findSourceMarkers(): List<String> =
-    COPIES.flatMap { copies -> blocks(path = copies.source, prefix = copies.prefix).keys }.distinct().sorted()
+    makeCopies().flatMap { copies -> blocks(path = copies.source, prefix = copies.prefix).keys }.distinct().sorted()
 
 private fun blocks(path: String, prefix: String): Map<String, String> {
     val text = File(System.getProperty("task.repoRoot"), path).readText()

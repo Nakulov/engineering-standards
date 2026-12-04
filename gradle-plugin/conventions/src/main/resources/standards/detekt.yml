@@ -86,6 +86,8 @@ standards:
     active: true
   OneClassPerFile: # KT-NAME-3
     active: true
+  RequiredSerialName: # KT-CLASS-11
+    active: true
   BehaviorSpecOnly: # KT-KIT-1, только тесты
     active: true
     includes: ['**/test/**']

@@ -396,8 +396,11 @@ then {
 ```kotlin
 @Serializable
 data class UserDto(
+    @SerialName("id")
     val id: Long,
+    @SerialName("name")
     val name: String,
+    @SerialName("nickname")
     val nickname: String? = null,
 )
 
@@ -488,6 +491,7 @@ class UserSamplesSpec : BehaviorSpec({
 // Запрещено — DTO со своим сериализатором проверен только round trip
 @Serializable
 data class PriceDto(
+    @SerialName("price")
     @Serializable(with = KopecksSerializer::class)
     val price: BigDecimal,
 )
