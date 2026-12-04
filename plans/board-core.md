@@ -155,8 +155,8 @@
   - [x] Задача 1: DTO тела `updateProjectV2Field`
   - [x] Приёмка
 - PR 2: действия доски выполняются
-  - [ ] Задача 2: действия `BoardAction` и их обработчик
-  - [ ] Приёмка
+  - [x] Задача 2: действия `BoardAction` и их обработчик
+  - [x] Приёмка
 - PR 3: решение доски в ядре
   - [ ] Задача 3: модели фактов доски и разбор `board.yml`
   - [ ] Задача 4: `decideBoardSetup`
@@ -300,7 +300,7 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: действия доски выполняются
-**Объём:** `StatusOption`, `BoardAction`, `BoardActionHandler`, ветка `GitHubActionHandler` и их спеки; ≈ 10 файлов
+**Объём:** `StatusOption`, `BoardAction`, `BoardActionHandler`, ветка `GitHubActionHandler` и их спеки, случай графа `getSetupRunner()`; ≈ 12 файлов
 
 ### Задача 2: действия `BoardAction` и их обработчик
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/StatusOption.kt` — вариант поля Status
@@ -310,10 +310,13 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/BoardActionHandlerSpec.kt`, `BoardActionHandlerSpecData.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt:17–36` — параметр `boardSetup`, ветка `is GitHubAction.BoardAction`, KDoc
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt` — случай ветки
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — случай `getSetupRunner()` и шаблон доски в папке плагина
 
 Действия и обработчик — одна задача и один коммит: новый тип `GitHubAction` без ветки в `GitHubActionHandler.kt:30` не даёт собрать `:adapters` — `when` по sealed-типу исчерпывающий.
 
-- [ ] 1. Падающий тест: строки и `isDestructive` трёх действий; аргументы трёх мутаций, тело `UpdateStatusOptions` точной строкой, маршрут `BoardAction`
+Порог покрытия `:app` (45 %): новый `@Inject`-класс даёт в `:app` фабрику Dagger, которую граф не вызывает (он пишет `new` сам), — 5–7 непокрытых строк, и порог нарушен (44.84 %). Фабрику тестом не покрыть; покрывается непокрытый код `:app` — `SetupModule` и функции `create…Entry()` через `getSetupRunner()` (KT-TEST-7).
+
+- [x] 1. Падающий тест: строки и `isDestructive` трёх действий; аргументы трёх мутаций, тело `UpdateStatusOptions` точной строкой, маршрут `BoardAction`
   В `GitHubActionSpecData.kt` — в конец файла:
   ```kotlin
   const val BOARD_ACTION_COPY_DESCRIPTION = "нет доски — будет создана копия шаблона «my-service»"
@@ -554,8 +557,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'BoardAction'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference 'BoardAction'`
+- [x] 3. Минимальный код
   `StatusOption.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
@@ -768,14 +771,41 @@
    */
   ```
   в конструктор после `private val repositorySetup: RepositorySetupActionHandler,` — `private val boardSetup: BoardActionHandler,`; в `when` после `is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)` — `is GitHubAction.BoardAction -> boardSetup.perform(action)`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*BoardActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger в `:app` создаёт `BoardActionHandler` по `@Inject constructor`)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*BoardActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Случай графа `getSetupRunner()` — покрывает `SetupModule` в `:app`
+  `WorkspaceComponentSpecData.kt` — импорты `kotlin.io.path.createDirectories`, `kotlin.io.path.writeText` (по алфавиту); после `const val UPDATE_COMMAND = "update"`:
+  ```kotlin
+  const val BOARD_TEMPLATE = "templates/github/board.yml"
+  const val BOARD_TEMPLATE_TEXT = "owner: owner\nnumber: 1\n"
+  ```
+  в конец файла:
+  ```kotlin
+
+  // Папка плагина с шаблоном доски: граф читает его, когда собирает шаги setup.
+  fun makePluginDirectory(): Path {
+      val directory = makeWorkDirectory()
+      val file = directory.resolve(BOARD_TEMPLATE)
+      file.parent
+          .createDirectories()
+      file.writeText(text = BOARD_TEMPLATE_TEXT)
+      return directory
+  }
+  ```
+  `WorkspaceComponentSpec.kt` — импорт `io.github.nakulov.standards.task.setup.SetupRunner` (перед `io.kotest…`); `val directory = makeWorkDirectory()` → `val directory = makePluginDirectory()`; в конец спеки, после случая `AdapterActionExecutor::class`:
+  ```kotlin
+
+      shouldReturnTest(expected = SetupRunner::class) {
+          workspace.getSetupRunner()::class
+      }
+  ```
+  Запустить `./gradlew :app:clean :app:test --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger в `:app` создаёт `BoardActionHandler` по `@Inject constructor`; покрытие `:app` — не ниже 45 %)
+- [x] 7. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: три действия описываются строками и выполняются своими мутациями
-- [ ] Крайние случаи обработаны: новый вариант без `id`, кавычка и перевод строки в описании
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: три действия описываются строками и выполняются своими мутациями
+- [x] Крайние случаи обработаны: новый вариант без `id`, кавычка и перевод строки в описании
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: решение доски в ядре
 **Объём:** модели фактов доски, `parseBoardTemplate`, `decideBoardSetup` и их спека; ≈ 8 файлов
@@ -2604,6 +2634,7 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:7,20,26,28,55–92` — `createBoardEntry()`; уходят `BoardSetup`, `GitHub`, `readText`, `BOARD`, `readTemplate`, параметры `provideEntries`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml:7,10–13,55`, `scripts/detekt-baseline-test.xml:10–16,61,76–79,277–279` — удалить строки `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — `makePluginDirectory()` в спеке → `makeWorkDirectory()`; удалить функцию `makePluginDirectory`, константы `BOARD_TEMPLATE`, `BOARD_TEMPLATE_TEXT`, импорты `createDirectories`, `writeText`: `provideEntries()` больше не читает шаблон
 
 - [ ] 1. Тест: не применим — замена записи в списке графа без логики; поведение шага проверено спеками задач 4 и 8, порядок шагов — сборкой графа Dagger (`:app:check`)
 - [ ] 2. Запуск до изменений: не применим (тест не пишется)
@@ -2638,7 +2669,7 @@
       )
   }
   ```
-  Удалить три файла `BoardSetup*`. В бейзлайнах удалить все строки `<ID>…</ID>` с `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt` — только их, другие не трогать.
+  Удалить три файла `BoardSetup*`. В `WorkspaceComponentSpec*` вернуть `makeWorkDirectory()`, удалить `makePluginDirectory` и её константы и импорты — шаблон граф больше не читает. В бейзлайнах удалить все строки `<ID>…</ID>` с `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt` — только их, другие не трогать.
 - [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `grep -rn "BoardSetup\b\|BoardSetup\.\|BoardSetupSpec" scripts` — пусто (кроме `BoardSetupFact…`)
 - [ ] 6. Коммит — изменения и удаления вместе
