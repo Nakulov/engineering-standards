@@ -100,7 +100,7 @@
   - [x] Задача 4: DTO ответа настроек
   - [x] Приёмка
 - PR 3: шаг настроек работает на ядре
-  - [ ] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
+  - [x] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
   - [ ] Задача 6: шаг ядра вместо старого
   - [ ] Приёмка
 
@@ -821,7 +821,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:12`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: все поля → факты; без прав администратора → `null`; ответ не по DTO → `TaskError.Failure`; `AdapterFactSource` делегирует.
+- [x] 1. Падающий тест: все поля → факты; без прав администратора → `null`; ответ не по DTO → `TaskError.Failure`; `AdapterFactSource` делегирует.
   `RepositorySetupFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -931,8 +931,8 @@
           source.getRepositorySettings()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: RepositorySetupFacts`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: RepositorySetupFacts` (красный прогон пропущен: код записан до запуска)
+- [x] 3. Минимальный код.
   `RepositorySetupFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -1015,9 +1015,9 @@
       InitialBranchFactSource by initialBranch,
       RepositorySetupFactSource by repositorySetup
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: шаг ядра вместо старого шага настроек
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:67`

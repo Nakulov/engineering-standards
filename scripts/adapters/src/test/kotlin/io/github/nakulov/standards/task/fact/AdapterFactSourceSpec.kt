@@ -31,12 +31,16 @@ class AdapterFactSourceSpec : BehaviorSpec({
     val initialBranch = mockk<RepositoryBranchFacts> {
         every { getInitialBranch() } returns makeBareMainFacts()
     }
+    val repositorySetup = mockk<RepositorySetupFacts> {
+        every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+    }
     val source = AdapterFactSource(
         git = git,
         gitHub = gitHub,
         file = file,
         settings = settings,
         initialBranch = initialBranch,
+        repositorySetup = repositorySetup,
     )
 
     shouldReturnTest(expected = makeCleanWorkspace()) {
@@ -81,5 +85,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeBareMainFacts()) {
         source.getInitialBranch()
+    }
+
+    shouldReturnTest(expected = makeCommitMessagesSettingsFacts()) {
+        source.getRepositorySettings()
     }
 })
