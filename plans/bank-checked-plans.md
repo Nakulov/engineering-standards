@@ -108,10 +108,10 @@
   - [x] Задача 3: `@SerialName` у каждого поля 8 моделей
   - [x] Приёмка
 - PR 3: detekt требует `@SerialName` у полей сериализуемых классов
-  - [ ] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
-  - [ ] Задача 5: правило detekt `RequiredSerialName`
-  - [ ] Задача 6: `RequiredSerialName` включено в набор `standards`
-  - [ ] Приёмка
+  - [x] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
+  - [x] Задача 5: правило detekt `RequiredSerialName`
+  - [x] Задача 6: `RequiredSerialName` включено в набор `standards`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `plan-reviewer` на плане с нарушением KT-TEST-2 — «После завершения» ниже.
@@ -401,9 +401,9 @@
 
 Тест: не применим — текст банка. Новый раздел банк не добавляет — `BankIndexSpec` не затронут.
 
-- [ ] 1. Тест не применим — текст банка
-- [ ] 2. Запуск «падает» не применим
-- [ ] 3. Текст:
+- [x] 1. Тест не применим — текст банка
+- [x] 2. Запуск «падает» не применим
+- [x] 3. Текст:
   - `docs/code-style/kotlin/classes.md` — после KT-CLASS-10 (конец файла) пустая строка и:
     ````markdown
     ### KT-CLASS-11. Поле и константа `enum` сериализуемого класса — с `@SerialName`
@@ -474,16 +474,16 @@
         val price: BigDecimal,
     )
     ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL` (оглавление банка не затронуто)
-- [ ] 5. Проверки языка: не применимы — Markdown
-- [ ] 6. Коммит — `classes.md`, `kotest-kit.md`
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL` (оглавление банка не затронуто)
+- [x] 5. Проверки языка: не применимы — Markdown
+- [x] 6. Коммит — `classes.md`, `kotest-kit.md`
 
 ### Задача 5: правило detekt `RequiredSerialName`
 - Создать: `gradle-plugin/detekt-rules/src/main/kotlin/io/github/nakulov/standards/detekt/RequiredSerialName.kt` — находит поле и константу `enum` без `@SerialName`
 - Создать: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/RequiredSerialNameSpec.kt` — случаи с находкой и без
 - Создать: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/RequiredSerialNameSpecData.kt` — код примеров и ожидаемые находки
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
 
   `RequiredSerialNameSpecData.kt`
   ```kotlin
@@ -616,8 +616,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — падает: `Unresolved reference 'RequiredSerialName'`
-- [ ] 3. Минимальный код — `RequiredSerialName.kt`:
+- [x] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — падает: `Unresolved reference 'RequiredSerialName'`
+- [x] 3. Минимальный код — `RequiredSerialName.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
 
@@ -700,21 +700,21 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — `BUILD SUCCESSFUL`, 4 случая. Строка или столбец находки разошлись с ожидаемым — сверить счёт строк примера, не менять правило
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — правило, спека, данные вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — `BUILD SUCCESSFUL`, 4 случая. Строка или столбец находки разошлись с ожидаемым — сверить счёт строк примера, не менять правило
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — правило, спека, данные вместе
 
 ### Задача 6: `RequiredSerialName` включено в набор `standards`
 - Изменить: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/StandardsProviderSpecData.kt:15` — имя правила
 - Изменить: `gradle-plugin/detekt-rules/src/main/kotlin/io/github/nakulov/standards/detekt/StandardsProvider.kt:19` — регистрация
 - Изменить: `gradle-plugin/conventions/src/main/resources/standards/detekt.yml:88` — правило включено
 
-- [ ] 1. Падающий тест — `StandardsProviderSpecData.kt`, после `RuleName(value = "OneClassPerFile"),`:
+- [x] 1. Падающий тест — `StandardsProviderSpecData.kt`, после `RuleName(value = "OneClassPerFile"),`:
   ```kotlin
           RuleName(value = "RequiredSerialName"),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — падает: в наборе нет `RequiredSerialName`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — падает: в наборе нет `RequiredSerialName`
+- [x] 3. Минимальный код:
   - `StandardsProvider.kt`, после `{ config -> OneClassPerFile(config) },`:
     ```kotlin
                     { config -> RequiredSerialName(config) },
@@ -724,16 +724,16 @@
       RequiredSerialName: # KT-CLASS-11
         active: true
     ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` и `./gradlew check` — оба `BUILD SUCCESSFUL`; находка `RequiredSerialName` в `scripts` — пропущенная в PR 2 модель: исправить в этой задаче по образцу задачи 3, без бейзлайна
-- [ ] 6. Коммит — три файла вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` и `./gradlew check` — оба `BUILD SUCCESSFUL`; находка `RequiredSerialName` в `scripts` — пропущенная в PR 2 модель: исправить в этой задаче по образцу задачи 3, без бейзлайна
+- [x] 6. Коммит — три файла вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `./gradlew check` в корне зелёный с `RequiredSerialName`, файлов `detekt-baseline-*.xml` не прибавилось и не выросли (`git diff --stat` по ним пуст)
-- [ ] Крайние случаи обработаны: `@Transient`, `get() = …`, `by lazy`, `@Serializable(with = …)` на классе и на свойстве, класс без `@Serializable`, константа `enum` — случаи `RequiredSerialNameSpec`
-- [ ] Полный набор тестов зелёный: `./gradlew -p gradle-plugin check` и `./gradlew check`
-- [ ] Последний блок — критерии цели из «Обзора»: `MarkersSpec` зелёный; `RequiredSerialNameSpec` зелёный; `./gradlew check` зелёный без бейзлайна; ручная проверка ревью плана — «После завершения»
-- [ ] Документация: KT-CLASS-11 в `classes.md`, примеры `kotest-kit.md` — задача 4
+- [x] Что даёт этот PR — проверено: `./gradlew check` в корне зелёный с `RequiredSerialName`, файлов `detekt-baseline-*.xml` не прибавилось и не выросли (`git diff --stat` по ним пуст)
+- [x] Крайние случаи обработаны: `@Transient`, `get() = …`, `by lazy`, `@Serializable(with = …)` на классе и на свойстве, класс без `@Serializable`, константа `enum` — случаи `RequiredSerialNameSpec`
+- [x] Полный набор тестов зелёный: `./gradlew -p gradle-plugin check` и `./gradlew check`
+- [x] Последний блок — критерии цели из «Обзора»: `MarkersSpec` зелёный; `RequiredSerialNameSpec` зелёный; `./gradlew check` зелёный без бейзлайна; ручная проверка ревью плана — «После завершения»
+- [x] Документация: KT-CLASS-11 в `classes.md`, примеры `kotest-kit.md` — задача 4
 
 ## Открыто
 - нет
