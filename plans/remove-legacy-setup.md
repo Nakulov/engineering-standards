@@ -92,7 +92,7 @@
 - PR 1: у setup одна схема шагов ядра
   - [x] Задача 1: исполнитель setup принимает только шаги ядра
   - [x] Задача 2: помощники проверок плагина в пакете `plugin`
-  - [ ] Задача 3: прежний setup и его записи в бейзлайнах удалены
+  - [x] Задача 3: прежний setup и его записи в бейзлайнах удалены
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -609,11 +609,11 @@
 - Удалить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/FindingSpec.kt`, `FindingSpecData.kt`, `SetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml:19-20`, `scripts/detekt-baseline-test.xml:23-24,29-33,38,54,103-105,111-113,300-308`
 
-- [ ] 1. Тест: не применим — удаление без новой логики; проверка — сборка `:scripts` и `:app` и detekt на уменьшенных бейзлайнах. Перед удалением — ничего вне удаляемых файлов не ссылается на `Setup`, `Finding` и данные `SetupSpecData`:
+- [x] 1. Тест: не применим — удаление без новой логики; проверка — сборка `:scripts` и `:app` и detekt на уменьшенных бейзлайнах. Перед удалением — ничего вне удаляемых файлов не ссылается на `Setup`, `Finding` и данные `SetupSpecData`:
   `grep -rnE "standards\.setup\.(Setup|Finding|makeCheckMode|makeApplyMode|makeConfirmedMode|makeCrashMessage|makeProjectRoot)\b" scripts --include='*.kt'` — пусто.
   Ссылка нашлась — ⚠️, вопрос пользователю.
-- [ ] 2. Удалить пять файлов из списка выше. Папки `scripts/src/main/kotlin/io/github/nakulov/standards/setup/` и `scripts/src/test/kotlin/io/github/nakulov/standards/setup/` после этого пусты — git их не хранит.
-- [ ] 3. Бейзлайны — удалить строки целиком.
+- [x] 2. Удалить пять файлов из списка выше. Папки `scripts/src/main/kotlin/io/github/nakulov/standards/setup/` и `scripts/src/test/kotlin/io/github/nakulov/standards/setup/` после этого пусты — git их не хранит.
+- [x] 3. Бейзлайны — удалить строки целиком.
   `scripts/detekt-baseline-main.xml`:
   ```xml
       <ID>FunctionSignature:Labels.kt:Labels$private fun removeDefault: Finding</ID>
@@ -647,9 +647,9 @@
       <ID>StubsInMockBlock:LabelsSpec.kt:LabelsSpec$every { gitHub.write(args = any()) }</ID>
   ```
   Проверка: `grep -cE ":(Labels|InitialBranchSpec|InitialBranchSpecData|LabelsSpec|LabelsSpecData|SetupSpecData)\.kt:" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `:0` у обоих файлов.
-- [ ] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; упал `koverVerify` `:scripts` (порог 97) — ⚠️, вопрос пользователю, порог не снижается
-- [ ] 5. Проверки языка — те же `./gradlew :scripts:check :app:check` из шага 4
-- [ ] 6. Коммит — удаление и бейзлайны вместе
+- [x] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; упал `koverVerify` `:scripts` (порог 97) — ⚠️, вопрос пользователю, порог не снижается
+- [x] 5. Проверки языка — те же `./gradlew :scripts:check :app:check` из шага 4
+- [x] 6. Коммит — удаление и бейзлайны вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — у setup одна схема: `grep -rnE "SetupEntry|Setup\.Step|Legacy" scripts/app/src --include='*.kt'` находит только `LegacyCommand`/`LegacyCliModule` (#211)

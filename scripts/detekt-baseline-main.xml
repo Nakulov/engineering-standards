@@ -16,8 +16,6 @@
     <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
     <ID>FunctionSignature:GroomedCommand.kt:GroomedCommand$override fun run</ID>
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
-    <ID>FunctionSignature:Labels.kt:Labels$private fun removeDefault: Finding</ID>
-    <ID>FunctionSignature:Labels.kt:Labels.Companion$fun parse: List&lt;Label&gt;</ID>
     <ID>FunctionSignature:NewCommand.kt:NewCommand$override fun run</ID>
     <ID>FunctionSignature:Options.kt:Options$fun readFile: String</ID>
     <ID>FunctionSignature:PlanCommand.kt:PlanCommand$override fun run</ID>
