@@ -90,6 +90,21 @@ class RulesetFactsSpec : BehaviorSpec({
             arg3 = makeDevUpdateResult(differing = listOf(element = "target")),
         ),
         case(
+            arg1 = "long: нет non_fast_forward",
+            arg2 = makeLongDiffersFacts(long = makeLongWithRules(rules = makeNoNonFastForwardLongRules())),
+            arg3 = makeLongUpdateResult(differing = listOf(element = "non_fast_forward")),
+        ),
+        case(
+            arg1 = "long: одно одобрение",
+            arg2 = makeLongDiffersFacts(long = makeLongWithRules(rules = makeOneApprovalLongRules())),
+            arg3 = makeLongUpdateResult(differing = listOf(element = "pull_request")),
+        ),
+        case(
+            arg1 = "long: нет required_status_checks при прогоне",
+            arg2 = makeLongDiffersFacts(long = makeLongWithRules(rules = makeNoChecksLongRules())),
+            arg3 = makeLongUpdateResult(differing = listOf(element = "required_status_checks")),
+        ),
+        case(
             arg1 = "tags: нет update",
             arg2 = makeTagsDiffersFacts(tags = makeTagsWithRules(rules = makeNoUpdateTagsRules())),
             arg3 = makeTagsUpdateResult(differing = listOf(element = "update")),

@@ -118,6 +118,31 @@ fun makeDevUpdateResult(differing: List<String>): StepResult {
     )
 }
 
+fun makeLongDiffersFacts(long: Ruleset): RulesetFacts.Available {
+    return makeCheckedFacts(
+        rulesets = listOf(
+            ExistingRuleset(id = DEV_RULESET_ID, ruleset = makeStandardDev()),
+            ExistingRuleset(id = LONG_RULESET_ID, ruleset = long),
+            ExistingRuleset(id = TAGS_RULESET_ID, ruleset = makeStandardTags()),
+        ),
+        foreignNames = emptyList(),
+        isDevProtected = false,
+    )
+}
+
+fun makeLongUpdateResult(differing: List<String>): StepResult {
+    return makeRulesetsResult(
+        actions = listOf(
+            RepositorySetupAction.UpdateRuleset(
+                id = LONG_RULESET_ID,
+                ruleset = makeStandardLong(),
+                differing = differing,
+            ),
+        ),
+        messages = emptyList(),
+    )
+}
+
 fun makeTagsDiffersFacts(tags: Ruleset): RulesetFacts.Available {
     return makeCheckedFacts(
         rulesets = listOf(
@@ -147,6 +172,16 @@ fun makeDevWithRules(rules: List<RulesetRule>): Ruleset {
     return makeBranchRuleset(
         name = "standards/dev",
         include = "refs/heads/dev",
+        isActive = true,
+        bypassCount = 0,
+        rules = rules,
+    )
+}
+
+fun makeLongWithRules(rules: List<RulesetRule>): Ruleset {
+    return makeBranchRuleset(
+        name = "standards/long",
+        include = "refs/heads/long/**",
         isActive = true,
         bypassCount = 0,
         rules = rules,
@@ -251,6 +286,22 @@ fun makeMergeQueueDevRules(): List<RulesetRule> {
     )
 }
 
+fun makeNoNonFastForwardLongRules(): List<RulesetRule> {
+    return listOf(makeStandardPullRequest(), makeCheckRequiredChecks())
+}
+
+fun makeOneApprovalLongRules(): List<RulesetRule> {
+    return listOf(
+        RulesetRule.NonFastForward,
+        makePullRequest(requiredApprovals = 1, isThreadResolutionRequired = true),
+        makeCheckRequiredChecks(),
+    )
+}
+
+fun makeNoChecksLongRules(): List<RulesetRule> {
+    return listOf(RulesetRule.NonFastForward, makeStandardPullRequest())
+}
+
 fun makeNoUpdateTagsRules(): List<RulesetRule> {
     return listOf(RulesetRule.Deletion, RulesetRule.NonFastForward)
 }
@@ -279,16 +330,6 @@ private fun makeStandardTags(): Ruleset {
     )
 }
 
-private fun makeLongWithRules(rules: List<RulesetRule>): Ruleset {
-    return makeBranchRuleset(
-        name = "standards/long",
-        include = "refs/heads/long/**",
-        isActive = true,
-        bypassCount = 0,
-        rules = rules,
-    )
-}
-
 private fun makeStandardExistingRulesets(): List<ExistingRuleset> {
     return listOf(
         ExistingRuleset(id = DEV_RULESET_ID, ruleset = makeStandardDev()),
@@ -301,9 +342,7 @@ private fun makeStandardExistingRulesets(): List<ExistingRuleset> {
 private fun makeCreateWithoutChecks(): List<RepositorySetupAction> {
     return listOf(
         RepositorySetupAction.CreateRuleset(ruleset = makeDevWithRules(rules = makeNoChecksDevRules())),
-        RepositorySetupAction.CreateRuleset(
-            ruleset = makeLongWithRules(rules = listOf(RulesetRule.NonFastForward, makeStandardPullRequest())),
-        ),
+        RepositorySetupAction.CreateRuleset(ruleset = makeLongWithRules(rules = makeNoChecksLongRules())),
         RepositorySetupAction.CreateRuleset(ruleset = makeStandardTags()),
     )
 }
