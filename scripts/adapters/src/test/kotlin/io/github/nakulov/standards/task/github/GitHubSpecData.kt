@@ -13,6 +13,7 @@ const val NUMBERS_JQ = ".[].number"
 const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
 const val RULESET_RESPONSE = "{\"id\":7}"
 const val LABELS_PATH = "repos/owner/repo/labels"
+const val RULESETS_PATH = "repos/owner/repo/rulesets"
 const val PAGES = "[[{\"id\":1}],[{\"id\":2}]]"
 
 fun makeViewArgs(): List<String> {
@@ -109,6 +110,16 @@ fun makeIssuesPagesCommand(): List<String> {
 /** Вывод `--paginate --slurp` по двум страницам — массив страниц, в конце перевод строки. */
 fun makePagesResult(): ShellResult {
     return ShellResult(code = 0, out = "[[{\"id\":1}],[{\"id\":2}]]\n", err = "")
+}
+
+fun makeRulesetsPagesCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--paginate",
+        "--slurp",
+        "repos/owner/repo/rulesets?per_page=100",
+    )
 }
 
 fun makePagedQuery(): String {

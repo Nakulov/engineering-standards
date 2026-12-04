@@ -94,6 +94,19 @@ class GitHub
         return read(args)
     }
 
+    /**
+     * Все страницы REST-списка [path], как [readPages], где «недоступно на плане» — ответ, а не сбой: 403 «Upgrade to
+     * GitHub Pro» → `null`, прочие ошибки — как у [read]. Список ruleset'ов приватного репозитория на бесплатном плане.
+     */
+    fun readPagesUnlessPlanLimited(path: String): String? {
+        return try {
+            readPages(path)
+        } catch (error: TaskError.Failure) {
+            if (PLAN_LIMITED !in error.message.orEmpty()) throw error
+            null
+        }
+    }
+
     /** Строки `--jq` по всем страницам REST-списка [path]. */
     fun listRest(path: String, jq: String): List<String> {
         val separator = if ("?" in path) "&" else "?"

@@ -131,10 +131,10 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 4: факты ruleset'ов и `decideRulesets()`
   - [x] Приёмка
 - PR 4: слой `gh` читает ruleset'ы
-  - [ ] Задача 5: DTO числа элементов
-  - [ ] Задача 6: DTO ruleset'а из ответа
-  - [ ] Задача 7: все страницы списка с 403 плана
-  - [ ] Приёмка
+  - [x] Задача 5: DTO числа элементов
+  - [x] Задача 6: DTO ruleset'а из ответа
+  - [x] Задача 7: все страницы списка с 403 плана
+  - [x] Приёмка
 - PR 5: шаг «защита» на схеме ядра
   - [ ] Задача 8: факты ruleset'ов из `gh api`
   - [ ] Задача 9: шаг ядра вместо старого `Rulesets`
@@ -1646,7 +1646,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/TotalCountResponseSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/check_runs.json`
 
-- [ ] 1. Падающий тест: ответ `check-runs` → число прогонов
+- [x] 1. Падающий тест: ответ `check-runs` → число прогонов
 
   `check_runs.json`:
   ```json
@@ -1676,8 +1676,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — падает: `Unresolved reference: TotalCountResponse`
-- [ ] 3. Минимальный код: `TotalCountResponse.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — падает: `Unresolved reference: TotalCountResponse`
+- [x] 3. Минимальный код: `TotalCountResponse.kt`
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1691,16 +1691,16 @@ PR 5 — шаг «защита» на схеме ядра:
       val totalCount: Int,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*TotalCountResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: DTO ruleset'а из ответа
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RulesetResponse.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RulesetResponseSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/ruleset.json`
 
-- [ ] 1. Падающий тест: ответ `rulesets/{id}` с лишними ключами → DTO
+- [x] 1. Падающий тест: ответ `rulesets/{id}` с лишними ключами → DTO
 
   `ruleset.json` — снят с репозитория, владелец заменён на `owner/repo`; правило `required_status_checks` — по документации GitHub:
   ```json
@@ -1796,8 +1796,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: `Unresolved reference: RulesetResponse`
-- [ ] 3. Минимальный код: `RulesetResponse.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: `Unresolved reference: RulesetResponse`
+- [x] 3. Минимальный код: `RulesetResponse.kt`
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1821,15 +1821,15 @@ PR 5 — шаг «защита» на схеме ядра:
       val bypassActors: List<JsonObject> = emptyList(),
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: все страницы списка с 403 плана
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:95` — `readPagesUnlessPlanLimited(path): String?` после `readPages`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt`
 
-- [ ] 1. Падающий тест: все страницы, 403 плана → `null`, прочая ошибка — сбой
+- [x] 1. Падающий тест: все страницы, 403 плана → `null`, прочая ошибка — сбой
 
   `GitHubSpecData.kt` — константа рядом с `LABELS_PATH`, функция после `makePagesResult()`:
   ```kotlin
@@ -1867,8 +1867,8 @@ PR 5 — шаг «защита» на схеме ядра:
           gitHub.readPagesUnlessPlanLimited(RULESETS_PATH)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference: readPagesUnlessPlanLimited`
-- [ ] 3. Минимальный код: `GitHub.kt` — после `readPages`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference: readPagesUnlessPlanLimited`
+- [x] 3. Минимальный код: `GitHub.kt` — после `readPages`:
   ```kotlin
       /**
        * Все страницы REST-списка [path], как [readPages], где «недоступно на плане» — ответ, а не сбой: 403 «Upgrade to
@@ -1883,14 +1883,14 @@ PR 5 — шаг «защита» на схеме ядра:
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (`TooManyFunctions`: в `GitHub` 11 функций при допустимых 11)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (`TooManyFunctions`: в `GitHub` 11 функций при допустимых 11)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: ответ ruleset'а и счётчики разбираются по DTO, список — всеми страницами
-- [ ] Крайние случаи обработаны: лишние ключи ответа пропускаются; 403 плана → `null`; прочая ошибка — сбой
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: ответ ruleset'а и счётчики разбираются по DTO, список — всеми страницами
+- [x] Крайние случаи обработаны: лишние ключи ответа пропускаются; 403 плана → `null`; прочая ошибка — сбой
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 5: шаг «защита» на схеме ядра
 **Объём:** порт, сборщик, `SetupModule`, удаление старого шага и строк бейзлайна; ≈ 9 файлов (удаления не считаются)
