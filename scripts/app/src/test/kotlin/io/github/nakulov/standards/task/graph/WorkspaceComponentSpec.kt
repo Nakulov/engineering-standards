@@ -6,6 +6,7 @@ import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.action.AdapterActionExecutor
 import io.github.nakulov.standards.task.fact.AdapterFactSource
+import io.github.nakulov.standards.task.setup.SetupRunner
 import io.kotest.core.spec.style.BehaviorSpec
 
 class WorkspaceComponentSpec : BehaviorSpec({
@@ -56,5 +57,9 @@ class WorkspaceComponentSpec : BehaviorSpec({
 
     shouldReturnTest(expected = AdapterActionExecutor::class) {
         workspace.getActionExecutor()::class
+    }
+
+    shouldReturnTest(expected = SetupRunner::class) {
+        workspace.getSetupRunner()::class
     }
 })

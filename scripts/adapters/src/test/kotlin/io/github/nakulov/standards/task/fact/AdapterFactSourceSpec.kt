@@ -31,9 +31,10 @@ class AdapterFactSourceSpec : BehaviorSpec({
     val initialBranch = mockk<RepositoryBranchFacts> {
         every { getInitialBranch() } returns makeBareMainFacts()
     }
-    val repositorySetup = mockk<RepositorySetupFacts> {
+    val setup = mockk<SetupFacts> {
         every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
         every { getRulesets() } returns makeNoDevRulesetFacts()
+        every { getBoard() } returns makeLinkedBoardsFacts()
     }
     val source = AdapterFactSource(
         git = git,
@@ -41,7 +42,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
         file = file,
         settings = settings,
         initialBranch = initialBranch,
-        repositorySetup = repositorySetup,
+        setup = setup,
     )
 
     shouldReturnTest(expected = makeCleanWorkspace()) {
@@ -94,5 +95,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeNoDevRulesetFacts()) {
         source.getRulesets()
+    }
+
+    shouldReturnTest(expected = makeLinkedBoardsFacts()) {
+        source.getBoard()
     }
 })

@@ -35,6 +35,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTaskLabelUpdate(), arg2 = LABEL_ACTION_UPDATE_DESCRIPTION),
         case(arg1 = makeUsedBugLabelDelete(), arg2 = LABEL_ACTION_DELETE_USED_DESCRIPTION),
         case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = LABEL_ACTION_DELETE_UNUSED_DESCRIPTION),
+        case(arg1 = makeMyServiceBoardCopy(), arg2 = BOARD_ACTION_COPY_DESCRIPTION),
+        case(arg1 = makeFreshBoardLink(), arg2 = BOARD_ACTION_LINK_DESCRIPTION),
+        case(arg1 = makeMissingStatusesUpdate(), arg2 = BOARD_ACTION_STATUSES_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -54,6 +57,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTaskLabelUpdate(), arg2 = LABEL_ACTION_UPDATE_REPORT),
         case(arg1 = makeUsedBugLabelDelete(), arg2 = LABEL_ACTION_DELETE_USED_REPORT),
         case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = LABEL_ACTION_DELETE_UNUSED_REPORT),
+        case(arg1 = makeMyServiceBoardCopy(), arg2 = BOARD_ACTION_COPY_REPORT),
+        case(arg1 = makeFreshBoardLink(), arg2 = BOARD_ACTION_LINK_REPORT),
+        case(arg1 = makeMissingStatusesUpdate(), arg2 = BOARD_ACTION_STATUSES_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -74,6 +80,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTaskLabelUpdate(), arg2 = false),
         case(arg1 = makeUsedBugLabelDelete(), arg2 = true),
         case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = false),
+        case(arg1 = makeMyServiceBoardCopy(), arg2 = false),
+        case(arg1 = makeFreshBoardLink(), arg2 = false),
+        case(arg1 = makeMissingStatusesUpdate(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

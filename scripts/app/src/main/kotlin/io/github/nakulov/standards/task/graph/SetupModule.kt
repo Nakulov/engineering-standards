@@ -4,7 +4,7 @@ import dagger.Module
 import dagger.Provides
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.fact.FactSource
-import io.github.nakulov.standards.setup.BoardSetup
+import io.github.nakulov.standards.setup.decideBoardSetup
 import io.github.nakulov.standards.setup.decideGitignoreBlock
 import io.github.nakulov.standards.setup.decideInitialBranch
 import io.github.nakulov.standards.setup.decideLabels
@@ -17,15 +17,12 @@ import io.github.nakulov.standards.setup.decideTaskLink
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.fact.TaskProgram
-import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.setup.SetupEntry
 import io.github.nakulov.standards.task.setup.SetupRunner
 import io.github.nakulov.standards.task.setup.SetupStep
 import java.nio.file.Path
-import kotlin.io.path.readText
 
-private const val BOARD = "templates/github/board.yml"
 private const val PROGRAM = "bin/task"
 
 /**
@@ -53,10 +50,7 @@ object SetupModule {
     }
 
     @Provides
-    fun provideEntries(gitHub: GitHub, launch: Launch): List<@JvmSuppressWildcards SetupEntry> {
-        val scratch = launch.getScratchDirectory()
-            .toFile()
-        val board = BoardSetup.parse(text = readTemplate(launch, path = BOARD), file = BOARD)
+    fun provideEntries(): List<@JvmSuppressWildcards SetupEntry> {
         return listOf(
             createStandardFilesEntry(),
             createPythonConfigEntry(),
@@ -66,13 +60,7 @@ object SetupModule {
             createRepositorySettingsEntry(),
             createRulesetsEntry(),
             createLabelsEntry(),
-            SetupEntry.Legacy(
-                BoardSetup(
-                    gitHub,
-                    template = board,
-                    scratch,
-                ),
-            ),
+            createBoardEntry(),
             createTaskLinkEntry(),
         )
     }
@@ -83,12 +71,6 @@ object SetupModule {
         return launch.home
             .resolve(TaskInstallation.DIRECTORY)
             .resolve(PROGRAM)
-    }
-
-    private fun readTemplate(launch: Launch, path: String): String {
-        return launch.pluginRoot
-            .resolve(path)
-            .readText()
     }
 }
 
@@ -160,6 +142,15 @@ private fun createLabelsEntry(): SetupEntry {
         step = SetupStep { facts ->
             facts.getLabels()
                 .decideLabels()
+        },
+    )
+}
+
+private fun createBoardEntry(): SetupEntry {
+    return SetupEntry.Core(
+        step = SetupStep { facts ->
+            facts.getBoard()
+                .decideBoardSetup()
         },
     )
 }

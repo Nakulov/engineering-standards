@@ -23,11 +23,13 @@ class GitHubActionHandlerSpec : BehaviorSpec({
     }
     val gitHub = mockk<GitHub>()
     val repositorySetup = mockk<RepositorySetupActionHandler>()
+    val boardSetup = mockk<BoardActionHandler>()
     val handler = GitHubActionHandler(
         issues = issues,
         board = board,
         gitHub = gitHub,
         repositorySetup = repositorySetup,
+        boardSetup = boardSetup,
     )
 
     given(name = "перевод карточки") {
@@ -84,6 +86,16 @@ class GitHubActionHandlerSpec : BehaviorSpec({
             handler.perform(makeRepositorySettingsUpdate())
             then {
                 verifySequence { repositorySetup.perform(makeRepositorySettingsUpdate()) }
+            }
+        }
+    }
+
+    given(name = "действие шага «доска»") {
+        justRun { boardSetup.perform(makeFreshBoardLink()) }
+        `when` {
+            handler.perform(makeFreshBoardLink())
+            then {
+                verifySequence { boardSetup.perform(makeFreshBoardLink()) }
             }
         }
     }

@@ -126,3 +126,58 @@ private fun makeTaskLabel(): Label {
         description = "Тип: задача — изменение с решением и PR",
     )
 }
+
+const val BOARD_ACTION_COPY_DESCRIPTION = "нет доски — будет создана копия шаблона «my-service»"
+const val BOARD_ACTION_COPY_REPORT = "создана доска «my-service» — копия шаблона"
+const val BOARD_ACTION_LINK_DESCRIPTION = "доска https://github.com/users/owner/projects/7 будет связана " +
+    "с репозиторием"
+const val BOARD_ACTION_LINK_REPORT = "доска https://github.com/users/owner/projects/7 связана с репозиторием"
+const val BOARD_ACTION_STATUSES_DESCRIPTION = "нет статусов: Groomed, In review"
+const val BOARD_ACTION_STATUSES_REPORT = "добавлены статусы: Groomed, In review"
+const val NEW_STATUS_COLOR = "GRAY"
+
+fun makeMyServiceBoardCopy(): GitHubAction.BoardAction.CopyBoard {
+    return GitHubAction.BoardAction.CopyBoard(
+        templateId = "PVT_template",
+        ownerId = "U_1",
+        title = "my-service",
+    )
+}
+
+fun makeFreshBoardLink(): GitHubAction.BoardAction.LinkBoard {
+    return GitHubAction.BoardAction.LinkBoard(
+        boardId = "PVT_7",
+        url = "https://github.com/users/owner/projects/7",
+        repositoryId = "R_1",
+    )
+}
+
+fun makeMissingStatusesUpdate(): GitHubAction.BoardAction.UpdateStatusOptions {
+    return GitHubAction.BoardAction.UpdateStatusOptions(
+        fieldId = "PVTSSF_1",
+        options = listOf(
+            StatusOption(
+                name = "Backlog",
+                color = "BLUE",
+                description = "",
+                id = "o1",
+            ),
+            StatusOption(
+                name = "Groomed",
+                color = NEW_STATUS_COLOR,
+                description = "",
+            ),
+            StatusOption(
+                name = "In review",
+                color = NEW_STATUS_COLOR,
+                description = "",
+            ),
+            StatusOption(
+                name = "Done",
+                color = "GREEN",
+                description = "",
+                id = "o5",
+            ),
+        ),
+    )
+}
