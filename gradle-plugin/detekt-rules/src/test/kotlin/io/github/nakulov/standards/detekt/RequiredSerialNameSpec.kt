@@ -29,6 +29,16 @@ class RequiredSerialNameSpec : BehaviorSpec({
             arg2 = "без @Serializable",
             arg3 = NOT_SERIALIZABLE_CODE,
         ),
+        case(
+            arg1 = emptyList(),
+            arg2 = "abstract val и свойство interface",
+            arg3 = ABSTRACT_FIELDS_CODE,
+        ),
+        case(
+            arg1 = emptyList(),
+            arg2 = "параметр конструктора без val и var",
+            arg3 = PLAIN_PARAMETER_CODE,
+        ),
     ) { expected, _, code ->
         shouldReturnTest(expected) {
             RequiredSerialName(Config.empty).findLintLinesInFile(code, filename = "Models.kt")

@@ -76,6 +76,50 @@ data class Account(
 )
 """
 
+const val ABSTRACT_FIELDS_CODE = """
+package sample
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed class EventDto {
+
+    abstract val id: Long
+}
+
+@Serializable
+sealed interface PayloadDto {
+
+    val kind: String
+}
+
+@Serializable
+@SerialName("click")
+data class ClickDto(
+    @SerialName("id")
+    override val id: Long,
+) : EventDto()
+"""
+
+// Плагин kotlinx.serialization такой код не скомпилирует (параметр без val): он нужен только разбору правилом,
+// чтобы проверить ветку «параметр без val и var — не поле».
+const val PLAIN_PARAMETER_CODE = """
+package sample
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+class SeedDto(
+    seed: Int,
+) {
+
+    init {
+        check(seed > 0)
+    }
+}
+"""
+
 fun makeUnnamedFieldsFindings(): List<String> {
     return listOf(
         "11:9 KT-CLASS-11. «name»: без @SerialName — переименование меняет ключ JSON.",

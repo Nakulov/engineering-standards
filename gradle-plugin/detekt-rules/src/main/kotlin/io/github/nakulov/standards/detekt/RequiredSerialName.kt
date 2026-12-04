@@ -4,6 +4,7 @@ import dev.detekt.api.Config
 import dev.detekt.api.Entity
 import dev.detekt.api.Finding
 import dev.detekt.api.Rule
+import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.KtAnnotated
 import org.jetbrains.kotlin.psi.KtAnnotationEntry
 import org.jetbrains.kotlin.psi.KtClass
@@ -50,14 +51,16 @@ internal class RequiredSerialName(
         }
         val parameters: List<KtNamedDeclaration> = klass.primaryConstructorParameters
             .filter { parameter -> parameter.hasValOrVar() }
+        if (klass.isInterface()) return parameters
         val properties = klass.getProperties()
             .filter { property -> hasBackingField(property) }
         return parameters + properties
     }
 
-    // Свойство без поля хранения (`val title get() = …`) и делегат (`by lazy { … }`) kotlinx не сериализует.
+    // Свойство без поля хранения (`val title get() = …`), делегат (`by lazy { … }`) и абстрактное
+    // свойство (`abstract val`, свойство interface) kotlinx не сериализует: ключ задаёт переопределение.
     private fun hasBackingField(property: KtProperty): Boolean {
-        if (property.hasDelegate()) return false
+        if (property.hasDelegate() || property.hasModifier(KtTokens.ABSTRACT_KEYWORD)) return false
         return property.hasInitializer() || property.getter == null
     }
 
