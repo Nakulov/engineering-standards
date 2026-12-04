@@ -108,7 +108,7 @@
   - [x] Задача 3: `@SerialName` у каждого поля 8 моделей
   - [x] Приёмка
 - PR 3: detekt требует `@SerialName` у полей сериализуемых классов
-  - [ ] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
+  - [x] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
   - [ ] Задача 5: правило detekt `RequiredSerialName`
   - [ ] Задача 6: `RequiredSerialName` включено в набор `standards`
   - [ ] Приёмка
@@ -401,9 +401,9 @@
 
 Тест: не применим — текст банка. Новый раздел банк не добавляет — `BankIndexSpec` не затронут.
 
-- [ ] 1. Тест не применим — текст банка
-- [ ] 2. Запуск «падает» не применим
-- [ ] 3. Текст:
+- [x] 1. Тест не применим — текст банка
+- [x] 2. Запуск «падает» не применим
+- [x] 3. Текст:
   - `docs/code-style/kotlin/classes.md` — после KT-CLASS-10 (конец файла) пустая строка и:
     ````markdown
     ### KT-CLASS-11. Поле и константа `enum` сериализуемого класса — с `@SerialName`
@@ -474,9 +474,9 @@
         val price: BigDecimal,
     )
     ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL` (оглавление банка не затронуто)
-- [ ] 5. Проверки языка: не применимы — Markdown
-- [ ] 6. Коммит — `classes.md`, `kotest-kit.md`
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*BankIndexSpec*'` — `BUILD SUCCESSFUL` (оглавление банка не затронуто)
+- [x] 5. Проверки языка: не применимы — Markdown
+- [x] 6. Коммит — `classes.md`, `kotest-kit.md`
 
 ### Задача 5: правило detekt `RequiredSerialName`
 - Создать: `gradle-plugin/detekt-rules/src/main/kotlin/io/github/nakulov/standards/detekt/RequiredSerialName.kt` — находит поле и константу `enum` без `@SerialName`
