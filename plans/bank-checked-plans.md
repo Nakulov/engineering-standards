@@ -106,7 +106,7 @@
   - [x] Приёмка
 - PR 2: ключи JSON моделей GitHub закреплены `@SerialName`
   - [x] Задача 3: `@SerialName` у каждого поля 8 моделей
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: detekt требует `@SerialName` у полей сериализуемых классов
   - [ ] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
   - [ ] Задача 5: правило detekt `RequiredSerialName`
@@ -388,9 +388,9 @@
 - [x] 6. Коммит — 8 моделей
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: у каждого поля 14 файлов `@Serializable` в `task/github/` есть `@SerialName` (6 уже были размечены)
-- [ ] Крайние случаи обработаны: ключ каждой аннотации совпадает с именем свойства буква в букву
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: у каждого поля 14 файлов `@Serializable` в `task/github/` есть `@SerialName` (6 уже были размечены)
+- [x] Крайние случаи обработаны: ключ каждой аннотации совпадает с именем свойства буква в букву
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 3: detekt требует `@SerialName` у полей сериализуемых классов
 **Объём:** `docs/code-style/kotlin/classes.md`, `docs/testing/kotlin/kotest-kit.md` — правило и примеры банка; `gradle-plugin/detekt-rules/…/RequiredSerialName.kt` + спека + данные — правило; `StandardsProvider.kt`, `StandardsProviderSpecData.kt`, `standards/detekt.yml` — включение; ≈ 8 файлов
