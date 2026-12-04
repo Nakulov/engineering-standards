@@ -10,6 +10,10 @@ const val UNPAGED_QUERY_MESSAGE = "GraphQL-список без \$endCursor и pa
 const val RETRY_PAUSE = 1000L
 const val OPEN_ISSUES_PATH = "repos/owner/repo/issues?state=open"
 const val NUMBERS_JQ = ".[].number"
+const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
+const val RULESET_RESPONSE = "{\"id\":7}"
+const val LABELS_PATH = "repos/owner/repo/labels"
+const val PAGES = "[[{\"id\":1}],[{\"id\":2}]]"
 
 fun makeViewArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "title", "--jq", ".title")
@@ -25,6 +29,33 @@ fun makeEditArgs(): List<String> {
 
 fun makeEditCommand(): List<String> {
     return listOf("gh", "issue", "edit", "13", "--add-label", "type:task")
+}
+
+fun makeRulesetCreateArgs(): List<String> {
+    return listOf(
+        "api",
+        "--method",
+        "POST",
+        "repos/{owner}/{repo}/rulesets",
+        "--input",
+        "-",
+    )
+}
+
+fun makeRulesetCreateCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/{owner}/{repo}/rulesets",
+        "--input",
+        "-",
+    )
+}
+
+fun makeRulesetCreateResult(): ShellResult {
+    return ShellResult(code = 0, out = "{\"id\":7}\n", err = "")
 }
 
 fun makeTitleResult(): ShellResult {
@@ -43,8 +74,41 @@ fun makeHttpNotFound(): ShellResult {
     return ShellResult(code = 1, out = "", err = "gh: Not Found (HTTP 404)\n")
 }
 
+fun makePlanLimited(): ShellResult {
+    return ShellResult(
+        code = 1,
+        out = "",
+        err = "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)\n",
+    )
+}
+
 fun makeRestListCommand(): List<String> {
     return listOf("gh", "api", "--paginate", "repos/owner/repo/issues?state=open&per_page=100", "--jq", ".[].number")
+}
+
+fun makeLabelsPagesCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--paginate",
+        "--slurp",
+        "repos/owner/repo/labels?per_page=100",
+    )
+}
+
+fun makeIssuesPagesCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--paginate",
+        "--slurp",
+        "repos/owner/repo/issues?state=open&per_page=100",
+    )
+}
+
+/** Вывод `--paginate --slurp` по двум страницам — массив страниц, в конце перевод строки. */
+fun makePagesResult(): ShellResult {
+    return ShellResult(code = 0, out = "[[{\"id\":1}],[{\"id\":2}]]\n", err = "")
 }
 
 fun makePagedQuery(): String {

@@ -21,6 +21,16 @@ class ProcessShellSpec : BehaviorSpec({
         }
     }
 
+    withGivens(
+        nameFn = { given -> "команда ${given.arg1} с вводом" },
+        case(arg1 = makeCatCommand(), arg2 = STDIN_TEXT, arg3 = makeCatResult()),
+        case(arg1 = makeEarlyExitCommand(), arg2 = STDIN_TEXT, arg3 = makeEarlyExitResult()),
+    ) { command, input, expected ->
+        shouldReturnTest(expected) {
+            shell.run(command, input)
+        }
+    }
+
     shouldThrowWithMessageTest<TaskError.Failure>(message = MISSING_TOOL_MESSAGE) {
         shell.run(makeMissingToolCommand())
     }

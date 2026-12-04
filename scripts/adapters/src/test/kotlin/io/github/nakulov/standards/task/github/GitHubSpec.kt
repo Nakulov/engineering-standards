@@ -91,6 +91,19 @@ class GitHubSpec : BehaviorSpec({
         }
     }
 
+    given(name = "запись с телом") {
+        every {
+            shell.run(command = makeRulesetCreateCommand(), input = RULESET_BODY)
+        } returns makeRulesetCreateResult()
+        `when` {
+            val out = gitHub.write(makeRulesetCreateArgs(), input = RULESET_BODY)
+            then {
+                out shouldBe RULESET_RESPONSE
+                verifySequence { shell.run(command = makeRulesetCreateCommand(), input = RULESET_BODY) }
+            }
+        }
+    }
+
     given(name = "REST-список") {
         every { shell.run(command = makeRestListCommand()) } returns makeIdsResult()
         `when` {
@@ -99,6 +112,17 @@ class GitHubSpec : BehaviorSpec({
                 ids shouldBe makeIds()
                 verifySequence { shell.run(command = makeRestListCommand()) }
             }
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "все страницы: ${case.arg1}" },
+        case(arg1 = LABELS_PATH, arg2 = makeLabelsPagesCommand()),
+        case(arg1 = OPEN_ISSUES_PATH, arg2 = makeIssuesPagesCommand()),
+    ) { path, command ->
+        shouldReturnTest(PAGES) {
+            every { shell.run(command) } returns makePagesResult()
+            gitHub.readPages(path)
         }
     }
 
@@ -140,5 +164,24 @@ class GitHubSpec : BehaviorSpec({
     shouldThrowWithMessageTest<TaskError.Failure>(message = NOT_FOUND_MESSAGE) {
         every { shell.run(command = makeViewCommand()) } returns makeNotFound()
         gitHub.findOrNull(makeViewArgs())
+    }
+
+    withGivens(
+        nameFn = { case -> "прочитать без 403 плана: ${case.arg1}" },
+        case(arg1 = "есть", arg2 = makeTitleResult(), arg3 = TITLE),
+        case(arg1 = "403 плана", arg2 = makePlanLimited(), arg3 = null),
+    ) { name, result, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { shell.run(command = makeViewCommand()) } returns result
+            gitHub.readUnlessPlanLimited(makeViewArgs())
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(
+        message = NOT_FOUND_MESSAGE,
+        options = TestOptions(name = "прочитать без 403 плана: прочая ошибка"),
+    ) {
+        every { shell.run(command = makeViewCommand()) } returns makeNotFound()
+        gitHub.readUnlessPlanLimited(makeViewArgs())
     }
 })
