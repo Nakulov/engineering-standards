@@ -91,6 +91,19 @@ class GitHubSpec : BehaviorSpec({
         }
     }
 
+    given(name = "запись с телом") {
+        every {
+            shell.run(command = makeRulesetCreateCommand(), input = RULESET_BODY)
+        } returns makeRulesetCreateResult()
+        `when` {
+            val out = gitHub.write(makeRulesetCreateArgs(), input = RULESET_BODY)
+            then {
+                out shouldBe RULESET_RESPONSE
+                verifySequence { shell.run(command = makeRulesetCreateCommand(), input = RULESET_BODY) }
+            }
+        }
+    }
+
     given(name = "REST-список") {
         every { shell.run(command = makeRestListCommand()) } returns makeIdsResult()
         `when` {

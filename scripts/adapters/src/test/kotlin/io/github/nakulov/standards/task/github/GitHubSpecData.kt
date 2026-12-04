@@ -10,6 +10,8 @@ const val UNPAGED_QUERY_MESSAGE = "GraphQL-список без \$endCursor и pa
 const val RETRY_PAUSE = 1000L
 const val OPEN_ISSUES_PATH = "repos/owner/repo/issues?state=open"
 const val NUMBERS_JQ = ".[].number"
+const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
+const val RULESET_RESPONSE = "{\"id\":7}"
 
 fun makeViewArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "title", "--jq", ".title")
@@ -25,6 +27,33 @@ fun makeEditArgs(): List<String> {
 
 fun makeEditCommand(): List<String> {
     return listOf("gh", "issue", "edit", "13", "--add-label", "type:task")
+}
+
+fun makeRulesetCreateArgs(): List<String> {
+    return listOf(
+        "api",
+        "--method",
+        "POST",
+        "repos/{owner}/{repo}/rulesets",
+        "--input",
+        "-",
+    )
+}
+
+fun makeRulesetCreateCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/{owner}/{repo}/rulesets",
+        "--input",
+        "-",
+    )
+}
+
+fun makeRulesetCreateResult(): ShellResult {
+    return ShellResult(code = 0, out = "{\"id\":7}\n", err = "")
 }
 
 fun makeTitleResult(): ShellResult {

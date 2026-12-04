@@ -77,7 +77,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: слой `gh` умеет тело stdin, 403 плана и все страницы
   - [x] Задача 1: вход stdin у `Shell` и `ProcessShell`
-  - [ ] Задача 2: запись `gh` с телом
+  - [x] Задача 2: запись `gh` с телом
   - [ ] Задача 3: чтение с 403 плана → `null`
   - [ ] Задача 4: все страницы REST-списка одним JSON
   - [ ] Приёмка
@@ -211,7 +211,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:61` — `write(args, input)`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt` — случай «запись с телом»
 
-- [ ] 1. Падающий тест: тело уходит в `Shell` вместе с командой.
+- [x] 1. Падающий тест: тело уходит в `Shell` вместе с командой.
   В `GitHubSpecData.kt` — константы к остальным, функции после `makeEditCommand()`:
   ```kotlin
   const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
@@ -259,8 +259,8 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `No parameter with name 'input' found` (у `GitHub.write`)
-- [ ] 3. Минимальный код. В `GitHub.kt` `write` целиком:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `No parameter with name 'input' found` (у `GitHub.write`)
+- [x] 3. Минимальный код. В `GitHub.kt` `write` целиком:
   ```kotlin
   /** [input] — тело запроса в stdin `gh`: в [args] для него — `--input -`. */
   fun write(args: List<String>, input: String? = null): String {
@@ -268,9 +268,9 @@
       return output(code = result.code, out = result.out, err = result.err)
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 2: запись `gh` с телом»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 2: запись `gh` с телом»
 
 ### Задача 3: чтение с 403 плана → `null`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt` — `readUnlessPlanLimited(args)` после `findOrNull`, константа `PLAN_LIMITED`

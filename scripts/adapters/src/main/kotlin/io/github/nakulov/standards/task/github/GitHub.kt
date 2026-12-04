@@ -58,8 +58,9 @@ class GitHub
         }
     }
 
-    fun write(args: List<String>): String {
-        val result = shell.run(command = listOf(GH) + args)
+    /** [input] — тело запроса в stdin `gh`: в [args] для него — `--input -`. */
+    fun write(args: List<String>, input: String? = null): String {
+        val result = shell.run(command = listOf(GH) + args, input = input)
         return output(code = result.code, out = result.out, err = result.err)
     }
 
