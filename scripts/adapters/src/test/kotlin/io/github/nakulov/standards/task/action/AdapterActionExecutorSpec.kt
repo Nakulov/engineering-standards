@@ -18,8 +18,13 @@ class AdapterActionExecutorSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val gitHub = mockk<GitHubActionHandler>()
+    val git = mockk<GitActionHandler>()
     val file = mockk<FileActionHandler>()
-    val executor = AdapterActionExecutor(gitHub, file)
+    val executor = AdapterActionExecutor(
+        gitHub,
+        git,
+        file,
+    )
 
     given(name = "действие области GitHub") {
         justRun { gitHub.perform(makeMove()) }
@@ -27,6 +32,16 @@ class AdapterActionExecutorSpec : BehaviorSpec({
             executor.perform(makeMove())
             then {
                 verifySequence { gitHub.perform(makeMove()) }
+            }
+        }
+    }
+
+    given(name = "действие области git") {
+        justRun { git.perform(makeExecutorPush()) }
+        `when` {
+            executor.perform(makeExecutorPush())
+            then {
+                verifySequence { git.perform(makeExecutorPush()) }
             }
         }
     }

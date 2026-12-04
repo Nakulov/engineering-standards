@@ -9,4 +9,5 @@ interface FactSource :
     GitFactSource,
     GitHubFactSource,
     FileFactSource,
-    SettingsFactSource
+    SettingsFactSource,
+    InitialBranchFactSource

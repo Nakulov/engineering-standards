@@ -1,0 +1,38 @@
+package io.github.nakulov.standards.action
+
+import io.github.nakulov.kotestkit.case
+import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.withGivens
+import io.kotest.core.spec.style.BehaviorSpec
+
+class GitActionSpec : BehaviorSpec({
+    withGivens(
+        nameFn = { case -> "строка вместо выполнения: ${case.arg1}" },
+        case(arg1 = makeDevFirstCommit(), arg2 = GIT_ACTION_COMMIT_DESCRIPTION),
+        case(arg1 = makeDevPush(), arg2 = GIT_ACTION_PUSH_DESCRIPTION),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.describe()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "строка после выполнения: ${case.arg1}" },
+        case(arg1 = makeDevFirstCommit(), arg2 = GIT_ACTION_COMMIT_REPORT),
+        case(arg1 = makeDevPush(), arg2 = GIT_ACTION_PUSH_REPORT),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.report()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "удаляющее: ${case.arg1}" },
+        case(arg1 = makeDevFirstCommit(), arg2 = false),
+        case(arg1 = makeDevPush(), arg2 = false),
+    ) { action, expected ->
+        shouldReturnTest(expected) {
+            action.isDestructive
+        }
+    }
+})

@@ -2,24 +2,81 @@ package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.github.GitHub.Companion.API
+import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
+import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.Issues
+import io.github.nakulov.standards.task.github.RefResponse
 import jakarta.inject.Inject
+
+private const val METHOD = "--method"
+private const val FIELD = "-f"
+private const val REFS = "$REPOSITORY/git/refs"
 
 /** Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке. */
 class GitHubActionHandler
 @Inject constructor(
     private val issues: Issues,
     private val board: Board,
+    private val gitHub: GitHub,
 ) {
 
     fun perform(action: GitHubAction) {
         when (action) {
             is GitHubAction.MoveCard -> moveCard(action)
+            is GitHubAction.CreateBranch -> createBranch(action)
+            is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
+            is GitHubAction.DeleteBranch -> deleteBranch(action)
         }
     }
 
     private fun moveCard(action: GitHubAction.MoveCard) {
         val item = board.item(issue = action.issue, nodeId = issues.nodeId(action.issue))
         board.move(item, status = action.status.title)
+    }
+
+    // sha ветки-источника читает обработчик: решению шага нужно имя ветки, а не её коммит.
+    private fun createBranch(action: GitHubAction.CreateBranch) {
+        val ref = GitHubJson.decode(
+            RefResponse.serializer(),
+            gitHub.read(listOf(API, "$REPOSITORY/git/ref/heads/${action.from}")),
+        )
+        gitHub.write(
+            listOf(
+                API,
+                METHOD,
+                "POST",
+                REFS,
+                FIELD,
+                "ref=refs/heads/${action.name}",
+                FIELD,
+                "sha=${ref.target.sha}",
+            ),
+        )
+    }
+
+    private fun setDefaultBranch(action: GitHubAction.SetDefaultBranch) {
+        gitHub.write(
+            listOf(
+                API,
+                METHOD,
+                "PATCH",
+                REPOSITORY,
+                FIELD,
+                "default_branch=${action.name}",
+            ),
+        )
+    }
+
+    private fun deleteBranch(action: GitHubAction.DeleteBranch) {
+        gitHub.write(
+            listOf(
+                API,
+                METHOD,
+                "DELETE",
+                "$REFS/heads/${action.name}",
+            ),
+        )
     }
 }
