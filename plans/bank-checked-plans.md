@@ -101,7 +101,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: план пишется и проверяется по банку знаний
-  - [ ] Задача 1: `plan-reviewer` проверяет код шагов по банку
+  - [x] Задача 1: `plan-reviewer` проверяет код шагов по банку
   - [ ] Задача 2: `decompose` читает банк вне бюджета и пишет код шагов по нему
   - [ ] Приёмка
 - PR 2: ключи JSON моделей GitHub закреплены `@SerialName`
@@ -121,10 +121,11 @@
 
 ### Задача 1: `plan-reviewer` проверяет код шагов по банку
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/MarkersSpecData.kt:11` — `plan-reviewer` в агентах с копией `rules:bank`
+- Изменить: `scripts/detekt-baseline-test.xml` — удалить записи `RULE_COPIES` и `COPIES` (нарушения KT-TEST-5 исправлены в коде)
 - Изменить: `agents/plan-reviewer.md` — назначение, принцип 2, вход, блок `rules:bank`, проверка 8
 - Изменить: `skills/decompose/SKILL.md:181` — вход «Корень плагина» для агента ревью
 
-- [ ] 1. Падающий тест: копия `rules:bank` ожидается в `plan-reviewer.md`. `MarkersSpecData.kt:11`:
+- [x] 1. Падающий тест: копия `rules:bank` ожидается в `plan-reviewer.md`. `MarkersSpecData.kt:11`:
   было
   ```kotlin
       "bank" to listOf("plan-executor", "standards-reviewer"),
@@ -133,8 +134,9 @@
   ```kotlin
       "bank" to listOf("plan-executor", "plan-reviewer", "standards-reviewer"),
   ```
-- [ ] 2. Запустить `./gradlew :scripts:test --tests '*MarkersSpec*'` — падает: случай «блоки plan:*, execute:*, rules:* и agents:* — копии 1 в 1», ожидалось `[]`, получено `[rules:bank]` (блока нет в `plan-reviewer.md`)
-- [ ] 3. Минимальный код — `agents/plan-reviewer.md`:
+  Правка строки меняет текст объявления `RULE_COPIES` — ключ его записи в бейзлайне перестаёт совпадать, и KT-TEST-5 («val без const») срабатывает снова. Исправлено в коде, бейзлайн не перезаписывается: `private val RULE_COPIES = mapOf(` → `private fun makeRuleCopies(): Map<String, List<String>> = mapOf(`; так же `private val COPIES = listOf(` → `private fun makeCopies(): List<Copies> = listOf(`; вызовы `RULE_COPIES.flatMap` → `makeRuleCopies().flatMap`, `COPIES.flatMap` → `makeCopies().flatMap`. Записи `RULE_COPIES` и `COPIES` из `scripts/detekt-baseline-test.xml` удалены.
+- [x] 2. Запустить `./gradlew :scripts:test --tests '*MarkersSpec*'` — падает: случай «блоки plan:*, execute:*, rules:* и agents:* — копии 1 в 1», ожидалось `[]`, получено `[rules:bank]` (блока нет в `plan-reviewer.md`)
+- [x] 3. Минимальный код — `agents/plan-reviewer.md`:
   - `:12` — было «Проверить план реализации на три цели:», стало «Проверить план реализации на четыре цели:»; после `:15` («- **конкретная декомпозиция** — …») — строка:
     ```markdown
     - **по банку** — код шагов соответствует правилам банка знаний: исполнитель переносит его в файлы как есть.
@@ -177,9 +179,9 @@
     - журнал груминга `plans/journal/groom-<N>.md` — если есть;
     - корень плагина — путь из строки «Корень плагина» в начале сессии: по нему агент читает банк знаний.
     ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка: `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (изменён только `MarkersSpecData.kt`; Markdown — тест не применим, формат блоков проверяет `MarkersSpec`)
-- [ ] 6. Коммит — `MarkersSpecData.kt`, `agents/plan-reviewer.md`, `skills/decompose/SKILL.md` вместе
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: `./gradlew :scripts:check` — `BUILD SUCCESSFUL` (изменены `MarkersSpecData.kt` и бейзлайн; Markdown — тест не применим, формат блоков проверяет `MarkersSpec`)
+- [x] 6. Коммит — `MarkersSpecData.kt`, `scripts/detekt-baseline-test.xml`, `agents/plan-reviewer.md`, `skills/decompose/SKILL.md` вместе
 
 ### Задача 2: `decompose` читает банк вне бюджета и пишет код шагов по нему
 - Изменить: `skills/decompose/SKILL.md:22` — банк вне бюджета
