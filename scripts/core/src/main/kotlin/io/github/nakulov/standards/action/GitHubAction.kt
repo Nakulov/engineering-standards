@@ -219,4 +219,73 @@ sealed interface GitHubAction : Action {
             }
         }
     }
+
+    /**
+     * Действия шага `setup` «доска» — свой обработчик и не под [RepositorySetupAction]: маршрут обработчика области
+     * GitHub увёл бы их в обработчик шагов над репозиторием. Действие не ссылается на результат другого: следующий
+     * проход видит новую доску как факт.
+     */
+    sealed interface BoardAction : GitHubAction {
+
+        /** Скопировать доску-шаблон [templateId] владельцу [ownerId] с названием [title]. */
+        data class CopyBoard(
+            val templateId: String,
+            val ownerId: String,
+            val title: String,
+        ) : BoardAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "нет доски — будет создана копия шаблона «$title»"
+            }
+
+            override fun report(): String {
+                return "создана доска «$title» — копия шаблона"
+            }
+        }
+
+        /** Связать доску [boardId] с репозиторием [repositoryId]; [url] — для строк отчёта. */
+        data class LinkBoard(
+            val boardId: String,
+            val url: String,
+            val repositoryId: String,
+        ) : BoardAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "доска $url будет связана с репозиторием"
+            }
+
+            override fun report(): String {
+                return "доска $url связана с репозиторием"
+            }
+        }
+
+        /**
+         * Записать варианты поля Status [fieldId] целым списком [options]: порядок — порядок колонок, текущие — со
+         * своими id, без id — недостающие статусы стандарта.
+         */
+        data class UpdateStatusOptions(
+            val fieldId: String,
+            val options: List<StatusOption>,
+        ) : BoardAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "нет статусов: ${formatAdded()}"
+            }
+
+            override fun report(): String {
+                return "добавлены статусы: ${formatAdded()}"
+            }
+
+            private fun formatAdded(): String {
+                return options.filter { option -> option.id == null }
+                    .joinToString(separator = ", ") { option -> option.name }
+            }
+        }
+    }
 }
