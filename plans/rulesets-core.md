@@ -128,8 +128,8 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 3: ruleset, три действия и их выполнение
   - [x] Приёмка
 - PR 3: решение шага «защита»
-  - [ ] Задача 4: факты ruleset'ов и `decideRulesets()`
-  - [ ] Приёмка
+  - [x] Задача 4: факты ruleset'ов и `decideRulesets()`
+  - [x] Приёмка
 - PR 4: слой `gh` читает ruleset'ы
   - [ ] Задача 5: DTO числа элементов
   - [ ] Задача 6: DTO ruleset'а из ответа
@@ -914,7 +914,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/RulesetFacts.kt` — факты, эталоны, решение
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RulesetFactsSpec.kt`, `RulesetFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: решение по случаям — списки целиком, сообщения точным текстом
+- [x] 1. Падающий тест: решение по случаям — списки целиком, сообщения точным текстом
 
   `RulesetFactsSpecData.kt`:
   ```kotlin
@@ -1064,9 +1064,8 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   fun makeDevWithRules(rules: List<RulesetRule>): Ruleset {
-      return makeRuleset(
+      return makeBranchRuleset(
           name = "standards/dev",
-          target = "branch",
           include = "refs/heads/dev",
           isActive = true,
           bypassCount = 0,
@@ -1075,20 +1074,16 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   fun makeTagsWithRules(rules: List<RulesetRule>): Ruleset {
-      return makeRuleset(
+      return makeTagRuleset(
           name = "standards/tags",
-          target = "tag",
           include = "refs/tags/v*",
-          isActive = true,
-          bypassCount = 0,
           rules = rules,
       )
   }
 
   fun makeDisabledDev(): Ruleset {
-      return makeRuleset(
+      return makeBranchRuleset(
           name = "standards/dev",
-          target = "branch",
           include = "refs/heads/dev",
           isActive = false,
           bypassCount = 0,
@@ -1097,9 +1092,8 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   fun makeMainIncludeDev(): Ruleset {
-      return makeRuleset(
+      return makeBranchRuleset(
           name = "standards/dev",
-          target = "branch",
           include = "refs/heads/main",
           isActive = true,
           bypassCount = 0,
@@ -1108,9 +1102,8 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   fun makeBypassedDev(): Ruleset {
-      return makeRuleset(
+      return makeBranchRuleset(
           name = "standards/dev",
-          target = "branch",
           include = "refs/heads/dev",
           isActive = true,
           bypassCount = 1,
@@ -1119,12 +1112,9 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   fun makeTagTargetDev(): Ruleset {
-      return makeRuleset(
+      return makeTagRuleset(
           name = "standards/dev",
-          target = "tag",
           include = "refs/heads/dev",
-          isActive = true,
-          bypassCount = 0,
           rules = makeStandardDevRules(),
       )
   }
@@ -1210,9 +1200,8 @@ PR 5 — шаг «защита» на схеме ядра:
   }
 
   private fun makeLongWithRules(rules: List<RulesetRule>): Ruleset {
-      return makeRuleset(
+      return makeBranchRuleset(
           name = "standards/long",
-          target = "branch",
           include = "refs/heads/long/**",
           isActive = true,
           bypassCount = 0,
@@ -1281,9 +1270,8 @@ PR 5 — шаг «защита» на схеме ядра:
       )
   }
 
-  private fun makeRuleset(
+  private fun makeBranchRuleset(
       name: String,
-      target: String,
       include: String,
       isActive: Boolean,
       bypassCount: Int,
@@ -1291,10 +1279,25 @@ PR 5 — шаг «защита» на схеме ядра:
   ): Ruleset {
       return Ruleset(
           name = name,
-          target = target,
+          target = "branch",
           include = listOf(include),
           isActive = isActive,
           bypassCount = bypassCount,
+          rules = rules,
+      )
+  }
+
+  private fun makeTagRuleset(
+      name: String,
+      include: String,
+      rules: List<RulesetRule>,
+  ): Ruleset {
+      return Ruleset(
+          name = name,
+          target = "tag",
+          include = listOf(include),
+          isActive = true,
+          bypassCount = 0,
           rules = rules,
       )
   }
@@ -1420,8 +1423,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: `Unresolved reference: RulesetFacts`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: `Unresolved reference: RulesetFacts`
+- [x] 3. Минимальный код
 
   `ExistingRuleset.kt`:
   ```kotlin
@@ -1626,14 +1629,14 @@ PR 5 — шаг «защита» на схеме ядра:
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: каждое решение из «Технических деталей» — случай спеки
-- [ ] Крайние случаи обработаны: параметр `null`, лишний тип правила, `DeleteBranchProtection` последним, три случая прогона и workflow
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: каждое решение из «Технических деталей» — случай спеки
+- [x] Крайние случаи обработаны: параметр `null`, лишний тип правила, `DeleteBranchProtection` последним, три случая прогона и workflow
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 4: слой `gh` читает ruleset'ы
 **Объём:** DTO ответов, образцы, `GitHub.readPagesUnlessPlanLimited`; ≈ 9 файлов
