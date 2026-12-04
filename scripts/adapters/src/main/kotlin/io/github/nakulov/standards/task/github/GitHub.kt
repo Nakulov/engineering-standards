@@ -8,7 +8,9 @@ import jakarta.inject.Inject
 private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
 private const val PAGE = "per_page=100"
+private const val PAGINATE = "--paginate"
 private const val NOT_FOUND = "HTTP 404"
+private const val PLAN_LIMITED = "Upgrade to GitHub Pro"
 private val TRANSIENT = Regex(
     pattern = "HTTP 5\\d\\d|timeout|timed out|connection reset|unexpected EOF|TLS handshake",
     option = RegexOption.IGNORE_CASE,
@@ -58,15 +60,54 @@ class GitHub
         }
     }
 
-    fun write(args: List<String>): String {
-        val result = shell.run(command = listOf(GH) + args)
+    /**
+     * Чтение, где «недоступно на плане» — ответ, а не сбой: 403 «Upgrade to GitHub Pro» (приватный репозиторий на
+     * бесплатном плане) → `null`, прочие ошибки — как у [read]. Не [findOrNull]: там `null` значит «нет».
+     */
+    fun readUnlessPlanLimited(args: List<String>): String? {
+        return try {
+            read(args)
+        } catch (error: TaskError.Failure) {
+            if (PLAN_LIMITED !in error.message.orEmpty()) throw error
+            null
+        }
+    }
+
+    /** [input] — тело запроса в stdin `gh`: в [args] для него — `--input -`. */
+    fun write(args: List<String>, input: String? = null): String {
+        val result = shell.run(command = listOf(GH) + args, input = input)
         return output(code = result.code, out = result.out, err = result.err)
+    }
+
+    /**
+     * Все страницы REST-списка [path] одним JSON — массив страниц (`--paginate --slurp`), для разбора в DTO. `--jq` с
+     * `--slurp` `gh` не сочетает: построчный список — [listRest].
+     */
+    fun readPages(path: String): String {
+        val separator = if ("?" in path) "&" else "?"
+        val args = listOf(
+            API,
+            PAGINATE,
+            "--slurp",
+            "$path$separator$PAGE",
+        )
+        return read(args)
     }
 
     /** Строки `--jq` по всем страницам REST-списка [path]. */
     fun listRest(path: String, jq: String): List<String> {
         val separator = if ("?" in path) "&" else "?"
-        return lines(text = read(args = listOf("api", "--paginate", "$path$separator$PAGE", "--jq", jq)))
+        return lines(
+            text = read(
+                args = listOf(
+                    API,
+                    PAGINATE,
+                    "$path$separator$PAGE",
+                    "--jq",
+                    jq,
+                ),
+            ),
+        )
     }
 
     /**
@@ -82,7 +123,14 @@ class GitHub
             "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
         }
         val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
-        val args = listOf("api", "graphql", "--paginate", "-f", "query=$query") + fields + listOf("--jq", jq)
+        val queryArgs = listOf(
+            API,
+            "graphql",
+            PAGINATE,
+            "-f",
+            "query=$query",
+        )
+        val args = queryArgs + fields + listOf("--jq", jq)
         return lines(text = read(args))
     }
 
