@@ -133,7 +133,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - PR 4: слой `gh` читает ruleset'ы
   - [x] Задача 5: DTO числа элементов
   - [x] Задача 6: DTO ruleset'а из ответа
-  - [ ] Задача 7: все страницы списка с 403 плана
+  - [x] Задача 7: все страницы списка с 403 плана
   - [ ] Приёмка
 - PR 5: шаг «защита» на схеме ядра
   - [ ] Задача 8: факты ruleset'ов из `gh api`
@@ -1829,7 +1829,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:95` — `readPagesUnlessPlanLimited(path): String?` после `readPages`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt`
 
-- [ ] 1. Падающий тест: все страницы, 403 плана → `null`, прочая ошибка — сбой
+- [x] 1. Падающий тест: все страницы, 403 плана → `null`, прочая ошибка — сбой
 
   `GitHubSpecData.kt` — константа рядом с `LABELS_PATH`, функция после `makePagesResult()`:
   ```kotlin
@@ -1867,8 +1867,8 @@ PR 5 — шаг «защита» на схеме ядра:
           gitHub.readPagesUnlessPlanLimited(RULESETS_PATH)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference: readPagesUnlessPlanLimited`
-- [ ] 3. Минимальный код: `GitHub.kt` — после `readPages`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает: `Unresolved reference: readPagesUnlessPlanLimited`
+- [x] 3. Минимальный код: `GitHub.kt` — после `readPages`:
   ```kotlin
       /**
        * Все страницы REST-списка [path], как [readPages], где «недоступно на плане» — ответ, а не сбой: 403 «Upgrade to
@@ -1883,9 +1883,9 @@ PR 5 — шаг «защита» на схеме ядра:
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (`TooManyFunctions`: в `GitHub` 11 функций при допустимых 11)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (`TooManyFunctions`: в `GitHub` 11 функций при допустимых 11)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: ответ ruleset'а и счётчики разбираются по DTO, список — всеми страницами
