@@ -14,12 +14,16 @@ private const val METHOD = "--method"
 private const val FIELD = "-f"
 private const val REFS = "$REPOSITORY/git/refs"
 
-/** Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке. */
+/**
+ * Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке; действия шагов
+ * над репозиторием — в [RepositorySetupActionHandler].
+ */
 class GitHubActionHandler
 @Inject constructor(
     private val issues: Issues,
     private val board: Board,
     private val gitHub: GitHub,
+    private val repositorySetup: RepositorySetupActionHandler,
 ) {
 
     fun perform(action: GitHubAction) {
@@ -28,6 +32,7 @@ class GitHubActionHandler
             is GitHubAction.CreateBranch -> createBranch(action)
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
             is GitHubAction.DeleteBranch -> deleteBranch(action)
+            is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)
         }
     }
 

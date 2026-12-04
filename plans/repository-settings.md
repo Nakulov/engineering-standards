@@ -93,8 +93,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: настройки применяются одним действием
   - [x] Задача 1: действие `UpdateRepositorySettings`
-  - [ ] Задача 2: обработчик действий шагов над репозиторием
-  - [ ] Приёмка
+  - [x] Задача 2: обработчик действий шагов над репозиторием
+  - [x] Приёмка
 - PR 2: решение по фактам настроек
   - [ ] Задача 3: факты настроек и `decideRepositorySettings`
   - [ ] Задача 4: DTO ответа настроек
@@ -237,7 +237,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt:18` — параметр и ветка
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt` — случай ветки
 
-- [ ] 1. Падающий тест: PATCH с `-f` для строк, `-F` для булевых, оба поля squash-пары; `GitHubActionHandler` передаёт действие обработчику.
+- [x] 1. Падающий тест: PATCH с `-f` для строк, `-F` для булевых, оба поля squash-пары; `GitHubActionHandler` передаёт действие обработчику.
   `RepositorySetupActionHandlerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -334,8 +334,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` — падает: `Unresolved reference: RepositorySetupActionHandler`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` — падает: `Unresolved reference: RepositorySetupActionHandler`
+- [x] 3. Минимальный код.
   `RepositorySetupActionHandler.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -403,14 +403,14 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: действие даёт одну строку на все поля, обработчик — один PATCH
-- [ ] Крайние случаи обработаны: неотличающееся поле пары не в строке, но в PATCH; булево — `-F`, строка — `-f`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: действие даёт одну строку на все поля, обработчик — один PATCH
+- [x] Крайние случаи обработаны: неотличающееся поле пары не в строке, но в PATCH; булево — `-F`, строка — `-f`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: решение по фактам настроек
 **Объём:** `:core` — факты с решением; `:adapters` — DTO ответа; ≈ 7 файлов

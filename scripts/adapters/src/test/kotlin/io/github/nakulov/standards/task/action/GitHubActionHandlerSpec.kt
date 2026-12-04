@@ -22,10 +22,12 @@ class GitHubActionHandlerSpec : BehaviorSpec({
         every { item(issue = ISSUE, nodeId = NODE_ID) } returns makeItem()
     }
     val gitHub = mockk<GitHub>()
+    val repositorySetup = mockk<RepositorySetupActionHandler>()
     val handler = GitHubActionHandler(
-        issues,
-        board,
-        gitHub,
+        issues = issues,
+        board = board,
+        gitHub = gitHub,
+        repositorySetup = repositorySetup,
     )
 
     given(name = "перевод карточки") {
@@ -72,6 +74,16 @@ class GitHubActionHandlerSpec : BehaviorSpec({
             handler.perform(makeHandlerMainDelete())
             then {
                 verifySequence { gitHub.write(makeMainDeleteArgs()) }
+            }
+        }
+    }
+
+    given(name = "действие шага над репозиторием") {
+        justRun { repositorySetup.perform(makeRepositorySettingsUpdate()) }
+        `when` {
+            handler.perform(makeRepositorySettingsUpdate())
+            then {
+                verifySequence { repositorySetup.perform(makeRepositorySettingsUpdate()) }
             }
         }
     }
