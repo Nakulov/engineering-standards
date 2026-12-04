@@ -162,7 +162,7 @@
   - [x] Задача 4: `decideBoardSetup`
   - [x] Приёмка
 - PR 4: слой gh читает GraphQL-список одним JSON
-  - [ ] Задача 5: `readGraphqlPages`
+  - [x] Задача 5: `readGraphqlPages`
   - [ ] Приёмка
 - PR 5: ответ «доски репозитория» разбирается по DTO
   - [ ] Задача 6: DTO досок репозитория
@@ -1578,7 +1578,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/ReadGraphqlPages.kt` — расширение `GitHub`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/ReadGraphqlPagesSpec.kt`, `ReadGraphqlPagesSpecData.kt`
 
-- [ ] 1. Падающий тест: аргументы `gh` — `--paginate --slurp`, переменные полями `-F`; запрос без `$endCursor` — `IllegalArgumentException`
+- [x] 1. Падающий тест: аргументы `gh` — `--paginate --slurp`, переменные полями `-F`; запрос без `$endCursor` — `IllegalArgumentException`
   `ReadGraphqlPagesSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -1637,8 +1637,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ReadGraphqlPagesSpec*'` — падает: `Unresolved reference 'readGraphqlPages'`
-- [ ] 3. Минимальный код: `ReadGraphqlPages.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ReadGraphqlPagesSpec*'` — падает: `Unresolved reference 'readGraphqlPages'`
+- [x] 3. Минимальный код: `ReadGraphqlPages.kt`
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1669,9 +1669,9 @@
       return read(queryArgs + fields)
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ReadGraphqlPagesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ReadGraphqlPagesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: страницы GraphQL-списка читаются одним JSON
