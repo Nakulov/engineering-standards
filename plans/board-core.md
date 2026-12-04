@@ -165,8 +165,9 @@
   - [x] Задача 5: `readGraphqlPages`
   - [x] Приёмка
 - PR 5: ответ «доски репозитория» разбирается по DTO
-  - [ ] Задача 6: DTO досок репозитория
-  - [ ] Приёмка
+  - [x] Задача 6: DTO досок репозитория
+  - [x] Задача 6.1: тестовые данные задачи по KT-TEST
+  - [x] Приёмка
 - PR 6: ответы «шаблон» и «доски владельца» разбираются по DTO
   - [ ] Задача 7: DTO шаблона и досок владельца
   - [ ] Приёмка
@@ -1685,7 +1686,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GraphqlResponse.kt`, `NodesDto.kt`, `NodeIdDto.kt`, `RepositoryBoardsDto.kt`, `BoardRepositoryDto.kt`, `LinkedBoardDto.kt`, `StatusFieldDto.kt`, `WorkflowDto.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/repository_boards.json`
 
-- [ ] 1. Падающий тест: страница досок репозитория — поле Status, пустое поле (не одиночный выбор), `null`; `pageInfo` пропускается
+- [x] 1. Падающий тест: страница досок репозитория — поле Status, пустое поле (не одиночный выбор), `null`; `pageInfo` пропускается
   `scripts/adapters/src/test/resources/dto/github/repository_boards.json`:
   ```json
   {
@@ -1810,8 +1811,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'GraphqlResponse'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'GraphqlResponse'`
+- [x] 3. Минимальный код
   `GraphqlResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -1923,21 +1924,157 @@
       val isEnabled: Boolean,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
+
+### Задача 6.1: тестовые данные задачи по KT-TEST
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpecData.kt`, `StatusOptionsRequestSpecData.kt`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt`, `StatusOptionsRequestSpec.kt` — данные из тела спеки в `make…`
+- Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/BoardFactsSpecData.kt` — константы, KDoc → `//`
+- Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitHubActionSpecData.kt` — константа цвета
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/BoardActionHandlerSpecData.kt` — KDoc → `//`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt` — дубль `makeHandlerBoardLink` → `makeFreshBoardLink`
+- Изменить: `plans/board-core.md` — код задач 7 и 8 по тем же правилам
+
+- [x] 1. Тест: не применим — перенос данных без изменения поведения; проверка — те же спеки зелёные до и после
+- [x] 2. Запуск до изменений: `./gradlew :core:test :adapters:test` — `BUILD SUCCESSFUL`
+- [x] 3. Изменения
+  `GraphqlResponseSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.github
+
+  fun makeRepositoryBoardsResponse(): GraphqlResponse<RepositoryBoardsDto> {
+      return GraphqlResponse(
+          data = RepositoryBoardsDto(
+              repository = BoardRepositoryDto(
+                  id = "R_1",
+                  name = "my-service",
+                  owner = NodeIdDto(id = "U_1"),
+                  boards = NodesDto(
+                      nodes = listOf(
+                          makeStatusFieldBoard(),
+                          makeNotSingleSelectBoard(),
+                          makeNoStatusFieldBoard(),
+                      ),
+                  ),
+              ),
+          ),
+      )
+  }
+
+  private fun makeStatusFieldBoard(): LinkedBoardDto {
+      return LinkedBoardDto(
+          id = "PVT_7",
+          url = "https://github.com/users/owner/projects/7",
+          workflows = makeBoardWorkflows(),
+          field = StatusFieldDto(
+              options = listOf(
+                  StatusOptionDto(
+                      name = "Backlog",
+                      color = "BLUE",
+                      description = "Ещё не взята",
+                      id = "o1",
+                  ),
+              ),
+              id = "PVTSSF_1",
+          ),
+      )
+  }
+
+  // Поле Status не одиночного выбора GitHub отдаёт пустым объектом.
+  private fun makeNotSingleSelectBoard(): LinkedBoardDto {
+      return LinkedBoardDto(
+          id = "PVT_8",
+          url = "https://github.com/users/owner/projects/8",
+          workflows = NodesDto(nodes = emptyList()),
+          field = StatusFieldDto(),
+      )
+  }
+
+  private fun makeNoStatusFieldBoard(): LinkedBoardDto {
+      return LinkedBoardDto(
+          id = "PVT_9",
+          url = "https://github.com/users/owner/projects/9",
+          workflows = NodesDto(nodes = emptyList()),
+      )
+  }
+
+  private fun makeBoardWorkflows(): NodesDto<WorkflowDto> {
+      return NodesDto(
+          nodes = listOf(
+              WorkflowDto(name = "Item closed", isEnabled = true),
+              WorkflowDto(name = "Auto-archive items", isEnabled = false),
+          ),
+      )
+  }
+  ```
+  `GraphqlResponseSpec.kt` — тело спеки целиком:
+  ```kotlin
+  class GraphqlResponseSpec : BehaviorSpec({
+      withJson(json = GitHubJson.format) {
+          shouldDecodeTest(resource = "dto/github/repository_boards.json", expected = makeRepositoryBoardsResponse())
+      }
+  })
+  ```
+  `StatusOptionsRequestSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.github
+
+  const val STATUS_OPTIONS_RESOURCE = "dto/github/status_options_request.json"
+
+  fun makeQuotedStatusOptionsRequest(): StatusOptionsRequest {
+      return StatusOptionsRequest(
+          query = "mutation { updateProjectV2Field }",
+          variables = StatusOptionsVariablesDto(
+              field = "PVTSSF_1",
+              options = listOf(
+                  StatusOptionDto(
+                      name = "Backlog",
+                      color = "BLUE",
+                      description = "Задача \"на потом\"\nвторая строка",
+                      id = "o1",
+                  ),
+                  StatusOptionDto(
+                      name = "Groomed",
+                      color = "GRAY",
+                      description = "",
+                  ),
+              ),
+          ),
+      )
+  }
+  ```
+  `StatusOptionsRequestSpec.kt` — тело спеки целиком:
+  ```kotlin
+  class StatusOptionsRequestSpec : BehaviorSpec({
+      withJson(json = GitHubJson.format) {
+          shouldEncodeTest(value = makeQuotedStatusOptionsRequest(), resource = STATUS_OPTIONS_RESOURCE)
+          shouldDecodeTest(resource = STATUS_OPTIONS_RESOURCE, expected = makeQuotedStatusOptionsRequest())
+      }
+  })
+  ```
+  `BoardFactsSpecData.kt`: после `const val SECOND_BOARD_URL = …` — `const val BOARD_ID = "PVT_7"`, `const val SECOND_BOARD_ID = "PVT_8"`, `const val NEW_STATUS_COLOR = "GRAY"`; все `"PVT_7"` → `BOARD_ID`, `"PVT_8"` → `SECOND_BOARD_ID`, `"GRAY"` → `NEW_STATUS_COLOR`; четыре `/** … */` (строки 8, 156, 174, 192) → `// …` с тем же текстом.
+  `GitHubActionSpecData.kt`: после `const val BOARD_ACTION_STATUSES_REPORT = …` — `const val NEW_STATUS_COLOR = "GRAY"`; оба `"GRAY"` → `NEW_STATUS_COLOR`.
+  `BoardActionHandlerSpecData.kt:15`: `/** Тело одной строкой: … */` → `// Тело одной строкой: …`.
+  `GitHubActionHandlerSpec.kt`: три `makeHandlerBoardLink()` → `makeFreshBoardLink()`; в `GitHubActionHandlerSpecData.kt` удалить `makeHandlerBoardLink`.
+  `plans/board-core.md`, задача 7: `val templateBoard`, `val ownerBoards` → `makeTemplateBoardResponse()`, `makeOwnerBoardsResponse()` в `GraphqlResponseSpecData.kt`; workflow шаблона — `makeBoardWorkflows()`; повторы `"PVT_7"`, `"my-service"`, URL доски 7 — константы `GRAPHQL_BOARD_ID`, `GRAPHQL_REPOSITORY_NAME`, `GRAPHQL_BOARD_URL`, и ими же заменить литералы в `makeStatusFieldBoard`; `shouldDecodeTest(…, expected = make…())`.
+  `plans/board-core.md`, задача 8: в `BoardSetupFactsSpecData.kt` два `/** … */` → `// …`; повторы `"R_1"`, `"U_1"`, `"my-service"`, `"PVT_7"`, `"Item closed"` — константы `BOARD_FACTS_REPOSITORY_ID`, `BOARD_FACTS_OWNER_ID`, `BOARD_FACTS_REPOSITORY_NAME`, `BOARD_FACTS_BOARD_ID`, `BOARD_FACTS_ITEM_CLOSED` в `make…` (в JSON-строках литералы остаются — образец ответа).
+- [x] 4. Запустить `./gradlew :core:test :adapters:test` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`; `grep -n "^    val .* = [A-Z][A-Za-z]*Dto\|^    val .* = GraphqlResponse\|^    val .* = StatusOptionsRequest" scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/StatusOptionsRequestSpec.kt` — пусто
+- [x] 6. Коммит — данные и план вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: страница досок репозитория разбирается в DTO
-- [ ] Крайние случаи обработаны: поле Status — `{}` и `null`, выключенный workflow
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: страница досок репозитория разбирается в DTO
+- [x] Крайние случаи обработаны: поле Status — `{}` и `null`, выключенный workflow
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: ответы «шаблон» и «доски владельца» разбираются по DTO
 **Объём:** 6 DTO, спека, 2 образца; ≈ 9 файлов
 
 ### Задача 7: DTO шаблона и досок владельца
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/OwnerDataDto.kt`, `TemplateOwnerDto.kt`, `TemplateBoardDto.kt`, `BoardOwnerDto.kt`, `OwnerBoardDto.kt`, `TotalCountDto.kt`
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt` — два ответа
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt`, `GraphqlResponseSpecData.kt` — два ответа
 - Создать: `scripts/adapters/src/test/resources/dto/github/template_board.json`, `owner_boards.json`
 
 - [ ] 1. Падающий тест: ответ «шаблон» и страница «доски владельца»
@@ -1993,32 +2130,35 @@
     }
   }
   ```
-  В `GraphqlResponseSpec.kt` — после `val repositoryBoards = …`:
+  В `GraphqlResponseSpecData.kt` — после строки `package` константы, перед `makeRepositoryBoardsResponse`, и две функции в конец файла:
   ```kotlin
-      val templateBoard = GraphqlResponse(
+  const val GRAPHQL_BOARD_ID = "PVT_7"
+  const val GRAPHQL_REPOSITORY_NAME = "my-service"
+  const val GRAPHQL_BOARD_URL = "https://github.com/users/owner/projects/7"
+
+  fun makeTemplateBoardResponse(): GraphqlResponse<OwnerDataDto<TemplateOwnerDto>> {
+      return GraphqlResponse(
           data = OwnerDataDto(
               repositoryOwner = TemplateOwnerDto(
                   board = TemplateBoardDto(
                       id = "PVT_template",
-                      workflows = NodesDto(
-                          nodes = listOf(
-                              WorkflowDto(name = "Item closed", isEnabled = true),
-                              WorkflowDto(name = "Auto-archive items", isEnabled = false),
-                          ),
-                      ),
+                      workflows = makeBoardWorkflows(),
                   ),
               ),
           ),
       )
-      val ownerBoards = GraphqlResponse(
+  }
+
+  fun makeOwnerBoardsResponse(): GraphqlResponse<OwnerDataDto<BoardOwnerDto>> {
+      return GraphqlResponse(
           data = OwnerDataDto(
               repositoryOwner = BoardOwnerDto(
                   boards = NodesDto(
                       nodes = listOf(
                           OwnerBoardDto(
-                              id = "PVT_7",
-                              title = "my-service",
-                              url = "https://github.com/users/owner/projects/7",
+                              id = GRAPHQL_BOARD_ID,
+                              title = GRAPHQL_REPOSITORY_NAME,
+                              url = GRAPHQL_BOARD_URL,
                               items = TotalCountDto(totalCount = 0),
                               repositories = TotalCountDto(totalCount = 1),
                           ),
@@ -2027,11 +2167,13 @@
               ),
           ),
       )
+  }
   ```
-  в `withJson` — после `shouldDecodeTest(resource = "dto/github/repository_boards.json", …)`:
+  в `makeRepositoryBoardsResponse` и `makeStatusFieldBoard` литералы `"my-service"`, `"PVT_7"` и URL доски 7 заменить на `GRAPHQL_REPOSITORY_NAME`, `GRAPHQL_BOARD_ID`, `GRAPHQL_BOARD_URL`.
+  В `GraphqlResponseSpec.kt` — в `withJson`, после `shouldDecodeTest(resource = "dto/github/repository_boards.json", …)`:
   ```kotlin
-          shouldDecodeTest(resource = "dto/github/template_board.json", expected = templateBoard)
-          shouldDecodeTest(resource = "dto/github/owner_boards.json", expected = ownerBoards)
+          shouldDecodeTest(resource = "dto/github/template_board.json", expected = makeTemplateBoardResponse())
+          shouldDecodeTest(resource = "dto/github/owner_boards.json", expected = makeOwnerBoardsResponse())
   ```
 - [ ] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'OwnerDataDto'`
 - [ ] 3. Минимальный код
@@ -2155,6 +2297,11 @@
   const val BOARD_FACTS_MISSING_TEMPLATE_MESSAGE = "доска-шаблон owner/12 из templates/github/board.yml не найдена " +
       "или недоступна"
   const val BOARD_FACTS_URL = "https://github.com/users/owner/projects/7"
+  const val BOARD_FACTS_REPOSITORY_ID = "R_1"
+  const val BOARD_FACTS_OWNER_ID = "U_1"
+  const val BOARD_FACTS_REPOSITORY_NAME = "my-service"
+  const val BOARD_FACTS_BOARD_ID = "PVT_7"
+  const val BOARD_FACTS_ITEM_CLOSED = "Item closed"
   const val BOARD_FACTS_REPOSITORY_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
       "repository(owner:\$owner,name:\$name){id name owner{id} projectsV2(first:20,after:\$endCursor){nodes{id url " +
       "field(name:\"Status\"){... on ProjectV2SingleSelectField{id options{id name color description}}} " +
@@ -2165,7 +2312,7 @@
       "... on ProjectV2Owner{projectsV2(first:50,after:\$endCursor){nodes{id title url items{totalCount} " +
       "repositories{totalCount}} pageInfo{hasNextPage endCursor}}}}}"
 
-  /** Две страницы: доска с полем Status, доска с полем не одиночного выбора ({}), доска без поля (null). */
+  // Две страницы: доска с полем Status, доска с полем не одиночного выбора ({}), доска без поля (null).
   const val BOARD_FACTS_LINKED_PAGES = "[" +
       "{\"data\":{\"repository\":{\"id\":\"R_1\",\"name\":\"my-service\",\"owner\":{\"id\":\"U_1\"}," +
       "\"projectsV2\":{\"nodes\":[{\"id\":\"PVT_7\",\"url\":\"$BOARD_FACTS_URL\",\"field\":{\"id\":\"PVTSSF_1\"," +
@@ -2186,7 +2333,7 @@
       "{\"name\":\"Auto-archive items\",\"enabled\":false}]}}}}}"
   const val BOARD_FACTS_MISSING_TEMPLATE = "{\"data\":{\"repositoryOwner\":{\"projectV2\":null}}}"
 
-  /** Владельца из `board.yml` нет: опечатка в `owner` или нет доступа. */
+  // Владельца из `board.yml` нет: опечатка в `owner` или нет доступа.
   const val BOARD_FACTS_MISSING_OWNER = "{\"data\":{\"repositoryOwner\":null}}"
   const val BOARD_FACTS_OWNER_PAGES = "[{\"data\":{\"repositoryOwner\":{\"projectsV2\":{\"nodes\":[" +
       "{\"id\":\"PVT_7\",\"title\":\"my-service\",\"url\":\"$BOARD_FACTS_URL\",\"items\":{\"totalCount\":0}," +
@@ -2236,14 +2383,14 @@
 
   fun makeLinkedBoardsFacts(): BoardFacts {
       return BoardFacts(
-          repositoryId = "R_1",
-          ownerId = "U_1",
-          repositoryName = "my-service",
+          repositoryId = BOARD_FACTS_REPOSITORY_ID,
+          ownerId = BOARD_FACTS_OWNER_ID,
+          repositoryName = BOARD_FACTS_REPOSITORY_NAME,
           linked = listOf(
               LinkedBoard(
-                  id = "PVT_7",
+                  id = BOARD_FACTS_BOARD_ID,
                   url = BOARD_FACTS_URL,
-                  enabledWorkflows = listOf("Item closed"),
+                  enabledWorkflows = listOf(BOARD_FACTS_ITEM_CLOSED),
                   statusField = StatusField(
                       id = "PVTSSF_1",
                       options = listOf(
@@ -2274,14 +2421,14 @@
 
   fun makeFreshCopyOwnerFacts(): BoardFacts {
       return BoardFacts(
-          repositoryId = "R_1",
-          ownerId = "U_1",
-          repositoryName = "my-service",
+          repositoryId = BOARD_FACTS_REPOSITORY_ID,
+          ownerId = BOARD_FACTS_OWNER_ID,
+          repositoryName = BOARD_FACTS_REPOSITORY_NAME,
           linked = emptyList(),
           owned = listOf(
               OwnerBoard(
-                  id = "PVT_7",
-                  title = "my-service",
+                  id = BOARD_FACTS_BOARD_ID,
+                  title = BOARD_FACTS_REPOSITORY_NAME,
                   url = BOARD_FACTS_URL,
                   itemCount = 0,
                   linkedCount = 0,
@@ -2292,7 +2439,7 @@
   }
 
   private fun makeFactsBoardTemplate(): BoardTemplate {
-      return BoardTemplate(id = "PVT_template", enabledWorkflows = listOf("Item closed"))
+      return BoardTemplate(id = "PVT_template", enabledWorkflows = listOf(BOARD_FACTS_ITEM_CLOSED))
   }
   ```
   `BoardSetupFactsSpec.kt`:

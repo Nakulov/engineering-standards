@@ -78,11 +78,3 @@ fun makeMainDeleteArgs(): List<String> {
         "repos/{owner}/{repo}/git/refs/heads/main",
     )
 }
-
-fun makeHandlerBoardLink(): GitHubAction.BoardAction.LinkBoard {
-    return GitHubAction.BoardAction.LinkBoard(
-        boardId = "PVT_7",
-        url = "https://github.com/users/owner/projects/7",
-        repositoryId = "R_1",
-    )
-}

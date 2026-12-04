@@ -1,0 +1,62 @@
+{
+  "data": {
+    "repository": {
+      "id": "R_1",
+      "name": "my-service",
+      "owner": {
+        "id": "U_1"
+      },
+      "projectsV2": {
+        "nodes": [
+          {
+            "id": "PVT_7",
+            "url": "https://github.com/users/owner/projects/7",
+            "field": {
+              "id": "PVTSSF_1",
+              "options": [
+                {
+                  "id": "o1",
+                  "name": "Backlog",
+                  "color": "BLUE",
+                  "description": "Ещё не взята"
+                }
+              ]
+            },
+            "workflows": {
+              "nodes": [
+                {
+                  "name": "Item closed",
+                  "enabled": true
+                },
+                {
+                  "name": "Auto-archive items",
+                  "enabled": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "PVT_8",
+            "url": "https://github.com/users/owner/projects/8",
+            "field": {},
+            "workflows": {
+              "nodes": []
+            }
+          },
+          {
+            "id": "PVT_9",
+            "url": "https://github.com/users/owner/projects/9",
+            "field": null,
+            "workflows": {
+              "nodes": []
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "Mw"
+        }
+      }
+    }
+  }
+}

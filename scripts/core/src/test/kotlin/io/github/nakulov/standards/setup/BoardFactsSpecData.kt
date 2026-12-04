@@ -5,7 +5,7 @@ import io.github.nakulov.standards.action.StatusOption
 
 const val BOARD_YML_FILE = "board.yml"
 
-/** `board.yml` с комментарием и пустой строкой — их разбор пропускает. */
+// `board.yml` с комментарием и пустой строкой — их разбор пропускает.
 const val BOARD_YML_TEXT = "# Доска-шаблон\n\nowner: owner\nnumber: 12\n"
 const val BOARD_YML_NO_OWNER_TEXT = "number: 12\n"
 const val BOARD_YML_BAD_NUMBER_TEXT = "owner: owner\nnumber: twelve\n"
@@ -23,6 +23,9 @@ const val BOARD_TEMPLATE_ID = "PVT_template"
 const val BOARD_FIELD_ID = "PVTSSF_1"
 const val BOARD_URL = "https://github.com/users/owner/projects/7"
 const val SECOND_BOARD_URL = "https://github.com/users/owner/projects/8"
+const val BOARD_ID = "PVT_7"
+const val SECOND_BOARD_ID = "PVT_8"
+const val NEW_STATUS_COLOR = "GRAY"
 const val ITEM_CLOSED = "Item closed"
 const val PULL_REQUEST_MERGED = "Pull request merged"
 const val TWO_LINKED_BOARDS_MESSAGE = "с репозиторием связано досок: 2 — task работает с одной, лишние отвяжите"
@@ -37,7 +40,7 @@ fun makeTwoLinkedBoardsFacts(): BoardFacts {
         linked = listOf(
             makeLinkedBoard(options = makeStandardOptions(), enabledWorkflows = makeTemplateWorkflows()),
             LinkedBoard(
-                id = "PVT_8",
+                id = SECOND_BOARD_ID,
                 url = SECOND_BOARD_URL,
                 enabledWorkflows = makeTemplateWorkflows(),
             ),
@@ -69,7 +72,7 @@ fun makeCopyBoardResult(): StepResult {
 }
 
 fun makeFreshCopyFacts(): BoardFacts {
-    return makeBoardFacts(linked = emptyList(), owned = listOf(makeFreshCopy(id = "PVT_7", url = BOARD_URL)))
+    return makeBoardFacts(linked = emptyList(), owned = listOf(makeFreshCopy(id = BOARD_ID, url = BOARD_URL)))
 }
 
 fun makeLinkBoardResult(): StepResult {
@@ -77,7 +80,7 @@ fun makeLinkBoardResult(): StepResult {
         area = BOARD_AREA,
         actions = listOf(
             BoardAction.LinkBoard(
-                boardId = "PVT_7",
+                boardId = BOARD_ID,
                 url = BOARD_URL,
                 repositoryId = BOARD_REPOSITORY_ID,
             ),
@@ -90,8 +93,8 @@ fun makeTwoCopiesFacts(): BoardFacts {
     return makeBoardFacts(
         linked = emptyList(),
         owned = listOf(
-            makeFreshCopy(id = "PVT_7", url = BOARD_URL),
-            makeFreshCopy(id = "PVT_8", url = SECOND_BOARD_URL),
+            makeFreshCopy(id = BOARD_ID, url = BOARD_URL),
+            makeFreshCopy(id = SECOND_BOARD_ID, url = SECOND_BOARD_URL),
         ),
     )
 }
@@ -105,7 +108,7 @@ fun makeCopyWithItemsFacts(): BoardFacts {
         linked = emptyList(),
         owned = listOf(
             OwnerBoard(
-                id = "PVT_7",
+                id = BOARD_ID,
                 title = BOARD_REPOSITORY_NAME,
                 url = BOARD_URL,
                 itemCount = 3,
@@ -128,7 +131,7 @@ fun makeSimilarTitleFacts(): BoardFacts {
         linked = emptyList(),
         owned = listOf(
             OwnerBoard(
-                id = "PVT_7",
+                id = BOARD_ID,
                 title = "my-service old",
                 url = BOARD_URL,
                 itemCount = 0,
@@ -143,7 +146,7 @@ fun makeLinkedElsewhereFacts(): BoardFacts {
         linked = emptyList(),
         owned = listOf(
             OwnerBoard(
-                id = "PVT_7",
+                id = BOARD_ID,
                 title = BOARD_REPOSITORY_NAME,
                 url = BOARD_URL,
                 itemCount = 0,
@@ -153,12 +156,12 @@ fun makeLinkedElsewhereFacts(): BoardFacts {
     )
 }
 
-/** Без поля Status и с выключенным workflow — workflow уже не проверяются. */
+// Без поля Status и с выключенным workflow — workflow уже не проверяются.
 fun makeNoStatusFieldFacts(): BoardFacts {
     return makeBoardFacts(
         linked = listOf(
             LinkedBoard(
-                id = "PVT_7",
+                id = BOARD_ID,
                 url = BOARD_URL,
                 enabledWorkflows = listOf(ITEM_CLOSED),
             ),
@@ -171,7 +174,7 @@ fun makeNoStatusFieldResult(): StepResult {
     return makeBoardDeviationResult(text = NO_STATUS_FIELD_MESSAGE)
 }
 
-/** Нет Groomed и In review, лишний Blocked — посередине. */
+// Нет Groomed и In review, лишний Blocked — посередине.
 fun makeMissingStatusesFacts(): BoardFacts {
     return makeBoardFacts(
         linked = listOf(
@@ -189,7 +192,7 @@ fun makeMissingStatusesFacts(): BoardFacts {
     )
 }
 
-/** Порядок стандарта, текущие — со своими id, новые — серые без описания, лишний Blocked — в конце. */
+// Порядок стандарта, текущие — со своими id, новые — серые без описания, лишний Blocked — в конце.
 fun makeMissingStatusesResult(): StepResult {
     return StepResult(
         area = BOARD_AREA,
@@ -200,13 +203,13 @@ fun makeMissingStatusesResult(): StepResult {
                     makeBacklogOption(),
                     StatusOption(
                         name = "Groomed",
-                        color = "GRAY",
+                        color = NEW_STATUS_COLOR,
                         description = "",
                     ),
                     makeInProgressOption(),
                     StatusOption(
                         name = "In review",
-                        color = "GRAY",
+                        color = NEW_STATUS_COLOR,
                         description = "",
                     ),
                     makeDoneOption(),
@@ -288,7 +291,7 @@ private fun makeTemplateWorkflows(): List<String> {
 
 private fun makeLinkedBoard(options: List<StatusOption>, enabledWorkflows: List<String>): LinkedBoard {
     return LinkedBoard(
-        id = "PVT_7",
+        id = BOARD_ID,
         url = BOARD_URL,
         enabledWorkflows = enabledWorkflows,
         statusField = StatusField(id = BOARD_FIELD_ID, options = options),
