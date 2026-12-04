@@ -101,7 +101,7 @@
   - [x] Приёмка
 - PR 3: шаг настроек работает на ядре
   - [x] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
-  - [ ] Задача 6: шаг ядра вместо старого
+  - [x] Задача 6: шаг ядра вместо старого
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1026,7 +1026,7 @@
 
 Тест: не применим — `SetupModule` без спеки (сборка графа Dagger, как у прежних переводов шагов); поведение шага покрыто спеками задач 3 и 5, проверка — сборка и ручной запуск.
 
-- [ ] 1. `SetupModule.kt` — импорт `io.github.nakulov.standards.setup.RepositorySettings` заменить на `io.github.nakulov.standards.setup.decideRepositorySettings` (по алфавиту — после `decidePythonConfig`), строку списка — на вызов:
+- [x] 1. `SetupModule.kt` — импорт `io.github.nakulov.standards.setup.RepositorySettings` заменить на `io.github.nakulov.standards.setup.decideRepositorySettings` (по алфавиту — после `decidePythonConfig`), строку списка — на вызов:
   ```kotlin
               createInitialBranchEntry(),
               createRepositorySettingsEntry(),
@@ -1043,10 +1043,10 @@
           )
       }
   ```
-- [ ] 2. Удалить `RepositorySettings.kt`, `RepositorySettingsSpec.kt`, `RepositorySettingsSpecData.kt`; в `scripts/detekt-baseline-test.xml` удалить строку `<ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>`
-- [ ] 3. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; падение `Unresolved reference: RepositorySettings` — осталась ссылка на старый шаг
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 2. Удалить `RepositorySettings.kt`, `RepositorySettingsSpec.kt`, `RepositorySettingsSpecData.kt`; в `scripts/detekt-baseline-test.xml` удалить строку `<ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>`
+- [x] 3. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; падение `Unresolved reference: RepositorySettings` — осталась ссылка на старый шаг
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: шаг «настройки» собирает факты адаптером и решает ядром
