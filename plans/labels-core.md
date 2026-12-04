@@ -101,8 +101,8 @@ PR 3 — setup сверяет метки по схеме ядра:
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия над метками выполняются
   - [x] Задача 1: Действия над метками в ядре
-  - [ ] Задача 2: Обработчик действий над метками
-  - [ ] Приёмка
+  - [x] Задача 2: Обработчик действий над метками
+  - [x] Приёмка
 - PR 2: ядро решает, что делать с метками
   - [ ] Задача 3: Решение о метках
   - [ ] Задача 4: Разбор `labels.yml` в ядре
@@ -271,7 +271,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandler.kt:25–36` — конструктор и ветка `LabelAction`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandlerSpec.kt:15–16` — мок обработчика меток, случай маршрута
 
-- [ ] 1. Падающий тест: аргументы трёх действий; «:» и пробел в имени кодируются в пути; действие над меткой уходит обработчику меток.
+- [x] 1. Падающий тест: аргументы трёх действий; «:» и пробел в имени кодируются в пути; действие над меткой уходит обработчику меток.
   В `RepositorySetupActionHandlerSpec.kt`: импорт `io.mockk.justRun`; строки 15–16 →
   ```kotlin
       val gitHub = mockk<GitHub>()
@@ -407,8 +407,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*LabelActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — падает: `Unresolved reference: LabelActionHandler` и `'when' expression must be exhaustive` в `RepositorySetupActionHandler.kt`
-- [ ] 3. Минимальный код — `LabelActionHandler.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*LabelActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — падает: `Unresolved reference: LabelActionHandler` и `'when' expression must be exhaustive` в `RepositorySetupActionHandler.kt`
+- [x] 3. Минимальный код — `LabelActionHandler.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
 
@@ -499,14 +499,14 @@ PR 3 — setup сверяет метки по схеме ядра:
   ```kotlin
               is RepositorySetupAction.LabelAction -> labels.perform(action)
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*LabelActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*LabelActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: три действия над метками описывают себя и выполняются `gh api` с закодированным именем
-- [ ] Крайние случаи обработаны: «:» → `%3A`, пробел → `%20`; `DeleteLabel` удаляющее только при `isDestructive = true`
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: три действия над метками описывают себя и выполняются `gh api` с закодированным именем
+- [x] Крайние случаи обработаны: «:» → `%3A`, пробел → `%20`; `DeleteLabel` удаляющее только при `isDestructive = true`
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 2: ядро решает, что делать с метками
 **Объём:** `setup/LabelFacts.kt` и спека с данными — решение и разбор; `TemplatesSpecData.kt` — разбор из ядра; ≈ 4 файла

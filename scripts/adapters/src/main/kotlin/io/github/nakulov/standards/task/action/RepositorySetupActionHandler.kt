@@ -26,6 +26,7 @@ private const val DISABLED = "disabled"
 class RepositorySetupActionHandler
 @Inject constructor(
     private val gitHub: GitHub,
+    private val labels: LabelActionHandler,
 ) {
 
     fun perform(action: RepositorySetupAction) {
@@ -34,6 +35,7 @@ class RepositorySetupActionHandler
             is RepositorySetupAction.CreateRuleset -> createRuleset(action)
             is RepositorySetupAction.UpdateRuleset -> updateRuleset(action)
             is RepositorySetupAction.DeleteBranchProtection -> deleteBranchProtection(action)
+            is RepositorySetupAction.LabelAction -> labels.perform(action)
         }
     }
 
