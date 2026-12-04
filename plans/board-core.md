@@ -165,8 +165,8 @@
   - [x] Задача 5: `readGraphqlPages`
   - [x] Приёмка
 - PR 5: ответ «доски репозитория» разбирается по DTO
-  - [ ] Задача 6: DTO досок репозитория
-  - [ ] Приёмка
+  - [x] Задача 6: DTO досок репозитория
+  - [x] Приёмка
 - PR 6: ответы «шаблон» и «доски владельца» разбираются по DTO
   - [ ] Задача 7: DTO шаблона и досок владельца
   - [ ] Приёмка
@@ -1685,7 +1685,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GraphqlResponse.kt`, `NodesDto.kt`, `NodeIdDto.kt`, `RepositoryBoardsDto.kt`, `BoardRepositoryDto.kt`, `LinkedBoardDto.kt`, `StatusFieldDto.kt`, `WorkflowDto.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GraphqlResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/repository_boards.json`
 
-- [ ] 1. Падающий тест: страница досок репозитория — поле Status, пустое поле (не одиночный выбор), `null`; `pageInfo` пропускается
+- [x] 1. Падающий тест: страница досок репозитория — поле Status, пустое поле (не одиночный выбор), `null`; `pageInfo` пропускается
   `scripts/adapters/src/test/resources/dto/github/repository_boards.json`:
   ```json
   {
@@ -1810,8 +1810,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'GraphqlResponse'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — падает: `Unresolved reference 'GraphqlResponse'`
+- [x] 3. Минимальный код
   `GraphqlResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -1923,14 +1923,14 @@
       val isEnabled: Boolean,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GraphqlResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: страница досок репозитория разбирается в DTO
-- [ ] Крайние случаи обработаны: поле Status — `{}` и `null`, выключенный workflow
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: страница досок репозитория разбирается в DTO
+- [x] Крайние случаи обработаны: поле Status — `{}` и `null`, выключенный workflow
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: ответы «шаблон» и «доски владельца» разбираются по DTO
 **Объём:** 6 DTO, спека, 2 образца; ≈ 9 файлов
