@@ -110,7 +110,7 @@
 - PR 3: detekt требует `@SerialName` у полей сериализуемых классов
   - [x] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
   - [x] Задача 5: правило detekt `RequiredSerialName`
-  - [ ] Задача 6: `RequiredSerialName` включено в набор `standards`
+  - [x] Задача 6: `RequiredSerialName` включено в набор `standards`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -709,12 +709,12 @@
 - Изменить: `gradle-plugin/detekt-rules/src/main/kotlin/io/github/nakulov/standards/detekt/StandardsProvider.kt:19` — регистрация
 - Изменить: `gradle-plugin/conventions/src/main/resources/standards/detekt.yml:88` — правило включено
 
-- [ ] 1. Падающий тест — `StandardsProviderSpecData.kt`, после `RuleName(value = "OneClassPerFile"),`:
+- [x] 1. Падающий тест — `StandardsProviderSpecData.kt`, после `RuleName(value = "OneClassPerFile"),`:
   ```kotlin
           RuleName(value = "RequiredSerialName"),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — падает: в наборе нет `RequiredSerialName`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — падает: в наборе нет `RequiredSerialName`
+- [x] 3. Минимальный код:
   - `StandardsProvider.kt`, после `{ config -> OneClassPerFile(config) },`:
     ```kotlin
                     { config -> RequiredSerialName(config) },
@@ -724,9 +724,9 @@
       RequiredSerialName: # KT-CLASS-11
         active: true
     ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` и `./gradlew check` — оба `BUILD SUCCESSFUL`; находка `RequiredSerialName` в `scripts` — пропущенная в PR 2 модель: исправить в этой задаче по образцу задачи 3, без бейзлайна
-- [ ] 6. Коммит — три файла вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` и `./gradlew check` — оба `BUILD SUCCESSFUL`; находка `RequiredSerialName` в `scripts` — пропущенная в PR 2 модель: исправить в этой задаче по образцу задачи 3, без бейзлайна
+- [x] 6. Коммит — три файла вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `./gradlew check` в корне зелёный с `RequiredSerialName`, файлов `detekt-baseline-*.xml` не прибавилось и не выросли (`git diff --stat` по ним пуст)
