@@ -121,8 +121,8 @@ PR 5 — шаг «защита» на схеме ядра:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тело ruleset'а в формате GitHub
-  - [ ] Задача 1: DTO тела ruleset'а
-  - [ ] Приёмка
+  - [x] Задача 1: DTO тела ruleset'а
+  - [x] Приёмка
 - PR 2: действия ruleset'ов выполняются
   - [ ] Задача 2: правила ruleset'а с типами API
   - [ ] Задача 3: ruleset, три действия и их выполнение
@@ -156,7 +156,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RulesetRequestSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/ruleset_request.json`
 
-- [ ] 1. Падающий тест: эталон `standards/dev` с обязательной проверкой ↔ образец
+- [x] 1. Падающий тест: эталон `standards/dev` с обязательной проверкой ↔ образец
 
   `scripts/adapters/src/test/resources/dto/github/ruleset_request.json`:
   ```json
@@ -204,6 +204,8 @@ PR 5 — шаг «защита» на схеме ядра:
   import io.kotest.core.spec.style.BehaviorSpec
 
   class RulesetRequestSpec : BehaviorSpec({
+      val devBranch = "refs/heads/dev"
+      val squashMerge = "squash"
       val request = RulesetRequest(
           name = "standards/dev",
           target = "branch",
@@ -211,7 +213,7 @@ PR 5 — шаг «защита» на схеме ядра:
           bypassActors = emptyList(),
           conditions = RulesetConditionsDto(
               refName = RefNameConditionDto(
-                  include = listOf("refs/heads/dev"),
+                  include = listOf(devBranch),
                   exclude = emptyList(),
               ),
           ),
@@ -226,7 +228,7 @@ PR 5 — шаг «защита» на схеме ядра:
                       isCodeOwnerReviewRequired = false,
                       isLastPushApprovalRequired = false,
                       isThreadResolutionRequired = true,
-                      mergeMethods = listOf("squash"),
+                      mergeMethods = listOf(squashMerge),
                   ),
               ),
               RulesetRuleDto(
@@ -245,8 +247,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — падает: `Unresolved reference: RulesetRequest`
-- [ ] 3. Минимальный код: шесть DTO
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — падает: `Unresolved reference: RulesetRequest`
+- [x] 3. Минимальный код: шесть DTO
 
   `RulesetRequest.kt`:
   ```kotlin
@@ -360,14 +362,14 @@ PR 5 — шаг «защита» на схеме ядра:
       val context: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: тело эталона кодируется ровно в образец, `null`-параметры не пишутся
-- [ ] Крайние случаи обработаны: правило без параметров — без ключа `parameters`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: тело эталона кодируется ровно в образец, `null`-параметры не пишутся
+- [x] Крайние случаи обработаны: правило без параметров — без ключа `parameters`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: действия ruleset'ов выполняются
 **Объём:** модель в `:core/action`, три действия, ветки обработчика; ≈ 9 файлов
