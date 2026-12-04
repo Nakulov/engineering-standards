@@ -4,11 +4,10 @@ import io.github.nakulov.standards.action.GitHubAction.RepositorySetupAction.Lab
 import io.github.nakulov.standards.action.Label
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
-import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
+import io.github.nakulov.standards.task.github.GitHub.Companion.LABELS
+import io.github.nakulov.standards.task.github.GitHub.Companion.encodeUrlPart
 import jakarta.inject.Inject
-import java.net.URLEncoder
 
-private const val LABELS = "$REPOSITORY/labels"
 private const val METHOD = "--method"
 private const val FIELD = "-f"
 
@@ -67,10 +66,7 @@ class LabelActionHandler
         )
     }
 
-    // Имя метки — сегмент пути: «:» и пробел кодируются; URLEncoder пишет пробел «+», а GitHub в пути ждёт %20.
     private fun toPath(name: String): String {
-        val encoded = URLEncoder.encode(name, Charsets.UTF_8)
-            .replace(oldValue = "+", newValue = "%20")
-        return "$LABELS/$encoded"
+        return "$LABELS/${encodeUrlPart(name)}"
     }
 }

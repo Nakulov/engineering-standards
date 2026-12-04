@@ -13,7 +13,9 @@ import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
+import io.github.nakulov.standards.task.github.GitHub.Companion.LABELS
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
+import io.github.nakulov.standards.task.github.GitHub.Companion.encodeUrlPart
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.LabelDto
 import io.github.nakulov.standards.task.github.RepositorySettingsResponse
@@ -25,7 +27,6 @@ import jakarta.inject.Inject
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
 import java.io.IOException
-import java.net.URLEncoder
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
 
@@ -36,7 +37,6 @@ private const val CHECK_RUNS = "$REPOSITORY/commits/${InitialBranchFacts.DEV}/ch
 private const val WORKFLOWS = "$REPOSITORY/actions/workflows"
 private const val ACTIVE = "active"
 private val SUMMARY_PAGES = ListSerializer(ListSerializer(RulesetSummaryDto.serializer()))
-private const val LABELS = "$REPOSITORY/labels"
 private const val LABELS_TEMPLATE = "templates/github/labels.yml"
 private const val NOT_INSTALLED = "нет в установке task — переустановите"
 private val LABEL_PAGES = ListSerializer(ListSerializer(LabelDto.serializer()))
@@ -188,9 +188,7 @@ class RepositorySetupFacts
 
     // Хватает одной задачи (per_page=1); поля задачи не нужны — массив разбирается деревом, без DTO.
     private fun isLabelUsed(name: String): Boolean {
-        val encoded = URLEncoder.encode(name, Charsets.UTF_8)
-            .replace(oldValue = "+", newValue = "%20")
-        val path = "$REPOSITORY/issues?state=all&per_page=1&labels=$encoded"
+        val path = "$REPOSITORY/issues?state=all&per_page=1&labels=${encodeUrlPart(name)}"
         return GitHubJson.decode(JsonArray.serializer(), gitHub.read(listOf(API, path)))
             .isNotEmpty()
     }
