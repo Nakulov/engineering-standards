@@ -12,6 +12,27 @@ const val BUG_LABEL_DESCRIPTION = "Тип: баг — работает не та
 const val LABELS_FOREIGN = "вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — " +
     "вручную: gh label edit <старая> --name type:…"
 
+const val LABELS_FILE = "labels.yml"
+
+/** `labels.yml` с комментарием и пустой строкой — их разбор пропускает. */
+const val LABELS_TEXT = "# Метки типа задачи\n\n" +
+    "- name: type:task\n  color: 0E8A16\n  description: \"Тип: задача — изменение с решением и PR\"\n" +
+    "- name: type:bug\n  color: D73A4A\n  description: \"Тип: баг — работает не так, как должно\"\n"
+const val LABELS_BAD_LINE_TEXT = "color: 0E8A16"
+const val LABELS_BAD_LINE_MESSAGE = "labels.yml: «color: 0E8A16» — ожидается «- name: …» или «  ключ: значение»"
+const val LABELS_MISSING_FIELD_TEXT = "- name: type:task\n  color: 0E8A16"
+const val LABELS_MISSING_FIELD_MESSAGE = "labels.yml: у метки type:task нужны name, color и description"
+const val LABELS_NAMELESS_TEXT = "- color: 0E8A16"
+const val LABELS_NAMELESS_MESSAGE = "labels.yml: у метки без имени нужны name, color и description"
+
+/** Описание с «: » без кавычек — невалидный YAML. */
+const val LABELS_UNQUOTED_TEXT = "- name: type:task\n  color: 0E8A16\n  description: Тип: задача"
+const val LABELS_UNQUOTED_MESSAGE = "labels.yml: «  description: Тип: задача» — значение с «: » или «#» — " +
+    "в кавычках, без \" и \\"
+const val LABELS_ESCAPED_TEXT = "- name: type:task\n  color: 0E8A16\n  description: \"Тип \\\" задача\""
+const val LABELS_ESCAPED_MESSAGE = "labels.yml: «  description: \"Тип \\\" задача\"» — значение с «: » или «#» — " +
+    "в кавычках, без \" и \\"
+
 fun makeLowercaseColorLabelFacts(): LabelFacts {
     return LabelFacts(
         standard = makeStandardLabels(),

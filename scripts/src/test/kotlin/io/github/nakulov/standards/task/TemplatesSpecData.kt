@@ -1,6 +1,6 @@
 package io.github.nakulov.standards.task
 
-import io.github.nakulov.standards.setup.Labels
+import io.github.nakulov.standards.setup.LabelFacts
 import io.github.nakulov.standards.task.github.IssueTemplate
 import java.io.File
 
@@ -21,7 +21,7 @@ fun findConcreteContent(): Map<String, List<String>> {
 /** Шаблоны `templates/github/ISSUE_TEMPLATE/`, чьей метки типа нет в `templates/github/labels.yml`. */
 fun findTemplatesWithoutLabel(): List<String> {
     val github = File(System.getProperty("task.repoRoot"), "templates/github")
-    val labels = Labels.parse(text = File(github, "labels.yml").readText(), file = "labels.yml")
+    val labels = LabelFacts.parseLabels(text = File(github, "labels.yml").readText(), file = "labels.yml")
     val names = labels.map { label -> label.name }
     val templates = File(github, "ISSUE_TEMPLATE").listFiles { file -> file.extension == "md" }.orEmpty()
         .sortedBy { file -> file.name }

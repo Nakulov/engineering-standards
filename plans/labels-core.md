@@ -105,7 +105,7 @@ PR 3 — setup сверяет метки по схеме ядра:
   - [x] Приёмка
 - PR 2: ядро решает, что делать с метками
   - [x] Задача 3: Решение о метках
-  - [ ] Задача 4: Разбор `labels.yml` в ядре
+  - [x] Задача 4: Разбор `labels.yml` в ядре
   - [ ] Приёмка
 - PR 3: setup сверяет метки по схеме ядра
   - [ ] Задача 5: DTO метки
@@ -835,7 +835,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/LabelFactsSpec.kt`, `LabelFactsSpecData.kt` — случаи разбора (перенесены из `LabelsSpec`, плюс метка без имени и `\"` в кавычках)
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/TemplatesSpecData.kt:3,24` — `LabelFacts.parseLabels`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В `LabelFactsSpecData.kt` — константы:
   ```kotlin
   const val LABELS_FILE = "labels.yml"
@@ -881,8 +881,8 @@ PR 3 — setup сверяет метки по схеме ядра:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: parseLabels`
-- [ ] 3. Минимальный код в `LabelFacts.kt`: импорт `io.github.nakulov.standards.task.cli.TaskError`; константы под `FOREIGN_HINT`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `Unresolved reference: parseLabels`
+- [x] 3. Минимальный код в `LabelFacts.kt`: импорт `io.github.nakulov.standards.task.cli.TaskError`; константы под `FOREIGN_HINT`:
   ```kotlin
   private const val ITEM = "- "
   private const val SEPARATOR = ": "
@@ -966,9 +966,9 @@ PR 3 — setup сверяет метки по схеме ядра:
   ```kotlin
       val labels = LabelFacts.parseLabels(text = File(github, "labels.yml").readText(), file = "labels.yml")
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` и `./gradlew :scripts:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` и `./gradlew :scripts:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`, покрытие `:core` 100
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `decideLabels` и `parseLabels` покрыты чистыми спеками без моков

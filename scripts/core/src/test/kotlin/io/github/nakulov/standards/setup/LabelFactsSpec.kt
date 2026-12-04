@@ -3,7 +3,9 @@ package io.github.nakulov.standards.setup
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.standards.task.cli.TaskError
 import io.kotest.core.spec.style.BehaviorSpec
 
 class LabelFactsSpec : BehaviorSpec({
@@ -42,6 +44,26 @@ class LabelFactsSpec : BehaviorSpec({
     ) { name, facts, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             facts.decideLabels()
+        }
+    }
+
+    shouldReturnTest(
+        expected = makeStandardLabels(),
+        options = TestOptions(name = "labels.yml: комментарий и пустая строка пропускаются"),
+    ) {
+        LabelFacts.parseLabels(text = LABELS_TEXT, file = LABELS_FILE)
+    }
+
+    withGivens(
+        nameFn = { case -> "сломанный labels.yml: ${case.arg1}" },
+        case(arg1 = LABELS_BAD_LINE_MESSAGE, arg2 = LABELS_BAD_LINE_TEXT),
+        case(arg1 = LABELS_MISSING_FIELD_MESSAGE, arg2 = LABELS_MISSING_FIELD_TEXT),
+        case(arg1 = LABELS_NAMELESS_MESSAGE, arg2 = LABELS_NAMELESS_TEXT),
+        case(arg1 = LABELS_UNQUOTED_MESSAGE, arg2 = LABELS_UNQUOTED_TEXT),
+        case(arg1 = LABELS_ESCAPED_MESSAGE, arg2 = LABELS_ESCAPED_TEXT),
+    ) { message, text ->
+        shouldThrowWithMessageTest<TaskError.Failure>(message) {
+            LabelFacts.parseLabels(text, file = LABELS_FILE)
         }
     }
 })
