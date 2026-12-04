@@ -109,7 +109,7 @@ PR 3 — setup сверяет метки по схеме ядра:
   - [x] Приёмка
 - PR 3: setup сверяет метки по схеме ядра
   - [x] Задача 5: DTO метки
-  - [ ] Задача 6: Сборщик фактов меток
+  - [x] Задача 6: Сборщик фактов меток
   - [ ] Задача 7: Шаг «метки» в графе, старый шаг удалён
   - [ ] Приёмка
 
@@ -1032,7 +1032,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt` — `Launch` в конструкторе, `getLabels()`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpec.kt`, `RepositorySetupFactsSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В конец `RepositorySetupFactsSpecData.kt` (импорты `io.github.nakulov.standards.action.Label`, `io.github.nakulov.standards.setup.LabelFacts`):
   ```kotlin
   const val SETUP_FACTS_LABELS_PATH = "repos/{owner}/{repo}/labels"
@@ -1130,8 +1130,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   ```
   «epic» — не стандартная метка GitHub: запроса «используется» для неё нет — мок без заглушки упал бы. Нет `labels.yml` — запросов к GitHub нет: мок без заглушек.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getLabels` и `Too many arguments for public constructor RepositorySetupFacts(gitHub: GitHub)`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getLabels` и `Too many arguments for public constructor RepositorySetupFacts(gitHub: GitHub)`
+- [x] 3. Минимальный код.
   `RepositorySetupFactSource.kt` — импорт `io.github.nakulov.standards.setup.LabelFacts` и в конец интерфейса:
   ```kotlin
 
@@ -1221,9 +1221,9 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   ```
   Функций в классе — 10, порог `TooManyFunctions` — 11.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: Шаг «метки» в графе, старый шаг удалён
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `createLabelsEntry()`

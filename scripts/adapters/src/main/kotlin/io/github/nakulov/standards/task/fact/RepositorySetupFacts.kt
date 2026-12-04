@@ -1,16 +1,21 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.Label
 import io.github.nakulov.standards.action.Ruleset
 import io.github.nakulov.standards.action.RulesetRule
 import io.github.nakulov.standards.fact.RepositorySetupFactSource
 import io.github.nakulov.standards.setup.ExistingRuleset
 import io.github.nakulov.standards.setup.InitialBranchFacts
+import io.github.nakulov.standards.setup.LabelFacts
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
 import io.github.nakulov.standards.setup.RulesetFacts
+import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
+import io.github.nakulov.standards.task.github.LabelDto
 import io.github.nakulov.standards.task.github.RepositorySettingsResponse
 import io.github.nakulov.standards.task.github.RulesetResponse
 import io.github.nakulov.standards.task.github.RulesetRuleDto
@@ -18,6 +23,11 @@ import io.github.nakulov.standards.task.github.RulesetSummaryDto
 import io.github.nakulov.standards.task.github.TotalCountResponse
 import jakarta.inject.Inject
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonArray
+import java.io.IOException
+import java.net.URLEncoder
+import kotlin.io.path.notExists
+import kotlin.io.path.readText
 
 private const val RULESETS = "$REPOSITORY/rulesets"
 private const val DEV_BRANCH = "$REPOSITORY/branches/${InitialBranchFacts.DEV}"
@@ -26,6 +36,10 @@ private const val CHECK_RUNS = "$REPOSITORY/commits/${InitialBranchFacts.DEV}/ch
 private const val WORKFLOWS = "$REPOSITORY/actions/workflows"
 private const val ACTIVE = "active"
 private val SUMMARY_PAGES = ListSerializer(ListSerializer(RulesetSummaryDto.serializer()))
+private const val LABELS = "$REPOSITORY/labels"
+private const val LABELS_TEMPLATE = "templates/github/labels.yml"
+private const val NOT_INSTALLED = "нет в установке task — переустановите"
+private val LABEL_PAGES = ListSerializer(ListSerializer(LabelDto.serializer()))
 
 /**
  * Факты шагов `setup` над репозиторием GitHub: `gh api` с разбором по DTO. Ошибки `gh` и ответ не по DTO идут дальше
@@ -34,6 +48,7 @@ private val SUMMARY_PAGES = ListSerializer(ListSerializer(RulesetSummaryDto.seri
 class RepositorySetupFacts
 @Inject constructor(
     private val gitHub: GitHub,
+    private val launch: Launch,
 ) : RepositorySetupFactSource {
 
     override fun getRepositorySettings(): RepositorySettingsFacts {
@@ -69,6 +84,22 @@ class RepositorySetupFacts
             hasCheckRun = hasCheckRun,
             hasWorkflows = hasWorkflows,
             isDevProtected = protection != null,
+        )
+    }
+
+    // Эталон — до запросов к GitHub: сломанная установка падает сразу, без лишних вызовов `gh`.
+    override fun getLabels(): LabelFacts {
+        val standard = LabelFacts.parseLabels(text = readLabelsTemplate(), file = LABELS_TEMPLATE)
+        val actual = GitHubJson.decode(LABEL_PAGES, gitHub.readPages(LABELS))
+            .flatten()
+            .map { label -> toLabel(label) }
+        val usedDefaults = actual.map { label -> label.name }
+            .filter { name -> name in LabelFacts.GITHUB_DEFAULTS && isLabelUsed(name) }
+            .toSet()
+        return LabelFacts(
+            standard = standard,
+            actual = actual,
+            usedDefaults = usedDefaults,
         )
     }
 
@@ -130,5 +161,37 @@ class RepositorySetupFacts
     private fun countTotal(path: String): Int {
         return GitHubJson.decode(TotalCountResponse.serializer(), gitHub.read(listOf(API, path)))
             .totalCount
+    }
+
+    // Нет эталона в установке — установка неполная, не читается — сбой с причиной, как в FileFacts: решать по
+    // неполным фактам нельзя.
+    private fun readLabelsTemplate(): String {
+        val file = launch.pluginRoot
+            .resolve(LABELS_TEMPLATE)
+        if (file.notExists()) throw TaskError.Failure(message = "$LABELS_TEMPLATE: $NOT_INSTALLED")
+        return try {
+            file.readText()
+        } catch (error: IOException) {
+            throw TaskError.Failure(message = "$file: не прочитан — проверьте права", cause = error)
+        }
+    }
+
+    // Описания нет — GitHub присылает null; эталон без описания не бывает, а пустая строка сравнивается как раньше.
+    private fun toLabel(label: LabelDto): Label {
+        return Label(
+            name = label.name,
+            color = label.color,
+            description = label.description
+                .orEmpty(),
+        )
+    }
+
+    // Хватает одной задачи (per_page=1); поля задачи не нужны — массив разбирается деревом, без DTO.
+    private fun isLabelUsed(name: String): Boolean {
+        val encoded = URLEncoder.encode(name, Charsets.UTF_8)
+            .replace(oldValue = "+", newValue = "%20")
+        val path = "$REPOSITORY/issues?state=all&per_page=1&labels=$encoded"
+        return GitHubJson.decode(JsonArray.serializer(), gitHub.read(listOf(API, path)))
+            .isNotEmpty()
     }
 }
