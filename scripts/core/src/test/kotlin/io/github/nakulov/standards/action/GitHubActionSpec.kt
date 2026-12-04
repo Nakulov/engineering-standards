@@ -31,6 +31,10 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTagsRulesetCreate(), arg2 = RULESET_ACTION_CREATE_DESCRIPTION),
         case(arg1 = makeDevRulesetUpdate(), arg2 = RULESET_ACTION_UPDATE_DESCRIPTION),
         case(arg1 = makeDevProtectionDelete(), arg2 = PROTECTION_ACTION_DELETE_DESCRIPTION),
+        case(arg1 = makeTaskLabelCreate(), arg2 = LABEL_ACTION_CREATE_DESCRIPTION),
+        case(arg1 = makeTaskLabelUpdate(), arg2 = LABEL_ACTION_UPDATE_DESCRIPTION),
+        case(arg1 = makeUsedBugLabelDelete(), arg2 = LABEL_ACTION_DELETE_USED_DESCRIPTION),
+        case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = LABEL_ACTION_DELETE_UNUSED_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -46,6 +50,10 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTagsRulesetCreate(), arg2 = RULESET_ACTION_CREATE_REPORT),
         case(arg1 = makeDevRulesetUpdate(), arg2 = RULESET_ACTION_UPDATE_REPORT),
         case(arg1 = makeDevProtectionDelete(), arg2 = PROTECTION_ACTION_DELETE_REPORT),
+        case(arg1 = makeTaskLabelCreate(), arg2 = LABEL_ACTION_CREATE_REPORT),
+        case(arg1 = makeTaskLabelUpdate(), arg2 = LABEL_ACTION_UPDATE_REPORT),
+        case(arg1 = makeUsedBugLabelDelete(), arg2 = LABEL_ACTION_DELETE_USED_REPORT),
+        case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = LABEL_ACTION_DELETE_UNUSED_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -62,6 +70,10 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeTagsRulesetCreate(), arg2 = false),
         case(arg1 = makeDevRulesetUpdate(), arg2 = false),
         case(arg1 = makeDevProtectionDelete(), arg2 = true),
+        case(arg1 = makeTaskLabelCreate(), arg2 = false),
+        case(arg1 = makeTaskLabelUpdate(), arg2 = false),
+        case(arg1 = makeUsedBugLabelDelete(), arg2 = true),
+        case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

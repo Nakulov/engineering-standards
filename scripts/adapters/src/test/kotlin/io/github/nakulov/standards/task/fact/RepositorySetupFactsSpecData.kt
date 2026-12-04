@@ -1,8 +1,10 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.Label
 import io.github.nakulov.standards.action.Ruleset
 import io.github.nakulov.standards.action.RulesetRule
 import io.github.nakulov.standards.setup.ExistingRuleset
+import io.github.nakulov.standards.setup.LabelFacts
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
 import io.github.nakulov.standards.setup.RulesetFacts
 
@@ -157,5 +159,62 @@ private fun makeEvaluatedDevRuleset(): Ruleset {
             ),
             RulesetRule.Other(type = "merge_queue"),
         ),
+    )
+}
+
+const val SETUP_FACTS_LABELS_PATH = "repos/{owner}/{repo}/labels"
+const val SETUP_FACTS_LABELS_TEMPLATE = "/install/templates/github/labels.yml"
+const val SETUP_FACTS_LABELS_YML = "- name: type:task\n  color: 0E8A16\n" +
+    "  description: \"Тип: задача — изменение с решением и PR\"\n"
+const val SETUP_FACTS_LABEL_PAGES = "[[{\"name\":\"type:task\",\"color\":\"0e8a16\",\"description\":\"Задача\"}," +
+    "{\"name\":\"bug\",\"color\":\"d73a4a\",\"description\":null}]," +
+    "[{\"name\":\"good first issue\",\"color\":\"7057ff\",\"description\":\"Good for newcomers\"}," +
+    "{\"name\":\"epic\",\"color\":\"3e4b9e\"}]]"
+const val SETUP_FACTS_ONE_ISSUE = "[{\"number\":12}]"
+const val SETUP_FACTS_NO_ISSUES = "[]"
+const val SETUP_FACTS_BROKEN_LABELS = "[[{\"name\":\"bug\"}]]"
+const val SETUP_FACTS_NO_LABELS_MESSAGE = "templates/github/labels.yml: нет в установке task — переустановите"
+const val SETUP_FACTS_UNREADABLE_LABELS_MESSAGE = "/install/templates/github/labels.yml: не прочитан — проверьте права"
+
+fun makeBugUsageArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/issues?state=all&per_page=1&labels=bug")
+}
+
+fun makeGoodFirstIssueUsageArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/issues?state=all&per_page=1&labels=good%20first%20issue")
+}
+
+fun makeRepositoryLabelFacts(): LabelFacts {
+    return LabelFacts(
+        standard = listOf(
+            Label(
+                name = "type:task",
+                color = "0E8A16",
+                description = "Тип: задача — изменение с решением и PR",
+            ),
+        ),
+        actual = listOf(
+            Label(
+                name = "type:task",
+                color = "0e8a16",
+                description = "Задача",
+            ),
+            Label(
+                name = "bug",
+                color = "d73a4a",
+                description = "",
+            ),
+            Label(
+                name = "good first issue",
+                color = "7057ff",
+                description = "Good for newcomers",
+            ),
+            Label(
+                name = "epic",
+                color = "3e4b9e",
+                description = "",
+            ),
+        ),
+        usedDefaults = setOf(element = "bug"),
     )
 }

@@ -5,9 +5,9 @@ import dagger.Provides
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.setup.BoardSetup
-import io.github.nakulov.standards.setup.Labels
 import io.github.nakulov.standards.setup.decideGitignoreBlock
 import io.github.nakulov.standards.setup.decideInitialBranch
+import io.github.nakulov.standards.setup.decideLabels
 import io.github.nakulov.standards.setup.decidePluginSettings
 import io.github.nakulov.standards.setup.decidePythonConfig
 import io.github.nakulov.standards.setup.decideRepositorySettings
@@ -25,7 +25,6 @@ import io.github.nakulov.standards.task.setup.SetupStep
 import java.nio.file.Path
 import kotlin.io.path.readText
 
-private const val LABELS = "templates/github/labels.yml"
 private const val BOARD = "templates/github/board.yml"
 private const val PROGRAM = "bin/task"
 
@@ -57,7 +56,6 @@ object SetupModule {
     fun provideEntries(gitHub: GitHub, launch: Launch): List<@JvmSuppressWildcards SetupEntry> {
         val scratch = launch.getScratchDirectory()
             .toFile()
-        val labels = Labels.parse(text = readTemplate(launch, path = LABELS), file = LABELS)
         val board = BoardSetup.parse(text = readTemplate(launch, path = BOARD), file = BOARD)
         return listOf(
             createStandardFilesEntry(),
@@ -67,7 +65,7 @@ object SetupModule {
             createInitialBranchEntry(),
             createRepositorySettingsEntry(),
             createRulesetsEntry(),
-            SetupEntry.Legacy(Labels(gitHub, standard = labels)),
+            createLabelsEntry(),
             SetupEntry.Legacy(
                 BoardSetup(
                     gitHub,
@@ -153,6 +151,15 @@ private fun createRulesetsEntry(): SetupEntry {
         step = SetupStep { facts ->
             facts.getRulesets()
                 .decideRulesets()
+        },
+    )
+}
+
+private fun createLabelsEntry(): SetupEntry {
+    return SetupEntry.Core(
+        step = SetupStep { facts ->
+            facts.getLabels()
+                .decideLabels()
         },
     )
 }
