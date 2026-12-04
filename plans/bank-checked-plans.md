@@ -111,7 +111,7 @@
   - [x] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
   - [x] Задача 5: правило detekt `RequiredSerialName`
   - [x] Задача 6: `RequiredSerialName` включено в набор `standards`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `plan-reviewer` на плане с нарушением KT-TEST-2 — «После завершения» ниже.
@@ -729,11 +729,11 @@
 - [x] 6. Коммит — три файла вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `./gradlew check` в корне зелёный с `RequiredSerialName`, файлов `detekt-baseline-*.xml` не прибавилось и не выросли (`git diff --stat` по ним пуст)
-- [ ] Крайние случаи обработаны: `@Transient`, `get() = …`, `by lazy`, `@Serializable(with = …)` на классе и на свойстве, класс без `@Serializable`, константа `enum` — случаи `RequiredSerialNameSpec`
-- [ ] Полный набор тестов зелёный: `./gradlew -p gradle-plugin check` и `./gradlew check`
-- [ ] Последний блок — критерии цели из «Обзора»: `MarkersSpec` зелёный; `RequiredSerialNameSpec` зелёный; `./gradlew check` зелёный без бейзлайна; ручная проверка ревью плана — «После завершения»
-- [ ] Документация: KT-CLASS-11 в `classes.md`, примеры `kotest-kit.md` — задача 4
+- [x] Что даёт этот PR — проверено: `./gradlew check` в корне зелёный с `RequiredSerialName`, файлов `detekt-baseline-*.xml` не прибавилось и не выросли (`git diff --stat` по ним пуст)
+- [x] Крайние случаи обработаны: `@Transient`, `get() = …`, `by lazy`, `@Serializable(with = …)` на классе и на свойстве, класс без `@Serializable`, константа `enum` — случаи `RequiredSerialNameSpec`
+- [x] Полный набор тестов зелёный: `./gradlew -p gradle-plugin check` и `./gradlew check`
+- [x] Последний блок — критерии цели из «Обзора»: `MarkersSpec` зелёный; `RequiredSerialNameSpec` зелёный; `./gradlew check` зелёный без бейзлайна; ручная проверка ревью плана — «После завершения»
+- [x] Документация: KT-CLASS-11 в `classes.md`, примеры `kotest-kit.md` — задача 4
 
 ## Открыто
 - нет
