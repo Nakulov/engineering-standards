@@ -2085,7 +2085,7 @@ PR 5 — шаг «защита» на схеме ядра:
           source.getRulesets()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getRulesets`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getRulesets`
 - [x] 3. Минимальный код
 
   `RepositorySetupFactSource.kt` — импорт `io.github.nakulov.standards.setup.RulesetFacts`; в интерфейс:
