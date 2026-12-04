@@ -132,7 +132,7 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Приёмка
 - PR 4: слой `gh` читает ruleset'ы
   - [x] Задача 5: DTO числа элементов
-  - [ ] Задача 6: DTO ruleset'а из ответа
+  - [x] Задача 6: DTO ruleset'а из ответа
   - [ ] Задача 7: все страницы списка с 403 плана
   - [ ] Приёмка
 - PR 5: шаг «защита» на схеме ядра
@@ -1700,7 +1700,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RulesetResponseSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/ruleset.json`
 
-- [ ] 1. Падающий тест: ответ `rulesets/{id}` с лишними ключами → DTO
+- [x] 1. Падающий тест: ответ `rulesets/{id}` с лишними ключами → DTO
 
   `ruleset.json` — снят с репозитория, владелец заменён на `owner/repo`; правило `required_status_checks` — по документации GitHub:
   ```json
@@ -1796,8 +1796,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: `Unresolved reference: RulesetResponse`
-- [ ] 3. Минимальный код: `RulesetResponse.kt`
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: `Unresolved reference: RulesetResponse`
+- [x] 3. Минимальный код: `RulesetResponse.kt`
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1821,9 +1821,9 @@ PR 5 — шаг «защита» на схеме ядра:
       val bypassActors: List<JsonObject> = emptyList(),
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: все страницы списка с 403 плана
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:95` — `readPagesUnlessPlanLimited(path): String?` после `readPages`
