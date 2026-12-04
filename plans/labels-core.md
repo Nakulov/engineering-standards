@@ -108,10 +108,10 @@ PR 3 — setup сверяет метки по схеме ядра:
   - [x] Задача 4: Разбор `labels.yml` в ядре
   - [x] Приёмка
 - PR 3: setup сверяет метки по схеме ядра
-  - [ ] Задача 5: DTO метки
-  - [ ] Задача 6: Сборщик фактов меток
-  - [ ] Задача 7: Шаг «метки» в графе, старый шаг удалён
-  - [ ] Приёмка
+  - [x] Задача 5: DTO метки
+  - [x] Задача 6: Сборщик фактов меток
+  - [x] Задача 7: Шаг «метки» в графе, старый шаг удалён
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup` в настроенном репозитории — раздел «После завершения».
@@ -982,7 +982,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/LabelDto.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/LabelDtoSpec.kt`, `scripts/adapters/src/test/resources/dto/github/label.json`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `label.json`:
   ```json
   {
@@ -1008,8 +1008,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — падает: `Unresolved reference: LabelDto`
-- [ ] 3. Минимальный код — `LabelDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — падает: `Unresolved reference: LabelDto`
+- [x] 3. Минимальный код — `LabelDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1023,16 +1023,16 @@ PR 3 — setup сверяет метки по схеме ядра:
       val description: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Сборщик фактов меток
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/RepositorySetupFactSource.kt` — `getLabels()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt` — `Launch` в конструкторе, `getLabels()`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpec.kt`, `RepositorySetupFactsSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В конец `RepositorySetupFactsSpecData.kt` (импорты `io.github.nakulov.standards.action.Label`, `io.github.nakulov.standards.setup.LabelFacts`):
   ```kotlin
   const val SETUP_FACTS_LABELS_PATH = "repos/{owner}/{repo}/labels"
@@ -1130,8 +1130,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   ```
   «epic» — не стандартная метка GitHub: запроса «используется» для неё нет — мок без заглушки упал бы. Нет `labels.yml` — запросов к GitHub нет: мок без заглушек.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getLabels` и `Too many arguments for public constructor RepositorySetupFacts(gitHub: GitHub)`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: getLabels` и `Too many arguments for public constructor RepositorySetupFacts(gitHub: GitHub)`
+- [x] 3. Минимальный код.
   `RepositorySetupFactSource.kt` — импорт `io.github.nakulov.standards.setup.LabelFacts` и в конец интерфейса:
   ```kotlin
 
@@ -1221,18 +1221,18 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   ```
   Функций в классе — 10, порог `TooManyFunctions` — 11.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: Шаг «метки» в графе, старый шаг удалён
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `createLabelsEntry()`
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt:6–7` — комментарий
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/Labels.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/LabelsSpec.kt`, `LabelsSpecData.kt`
 
-- [ ] 1. Тест: не применим — замена подключения и удаление; поведение покрыто спеками задач 3–6, проверка — компиляция `:app` и полный набор тестов
-- [ ] 2. —
-- [ ] 3. Код. `SetupModule.kt`:
+- [x] 1. Тест: не применим — замена подключения и удаление; поведение покрыто спеками задач 3–6, проверка — компиляция `:app` и полный набор тестов
+- [x] 2. —
+- [x] 3. Код. `SetupModule.kt`:
   - удалить импорт `io.github.nakulov.standards.setup.Labels`, добавить `io.github.nakulov.standards.setup.decideLabels`;
   - удалить `private const val LABELS = "templates/github/labels.yml"`;
   - удалить строку `val labels = Labels.parse(text = readTemplate(launch, path = LABELS), file = LABELS)`;
@@ -1254,15 +1254,15 @@ PR 3 — setup сверяет метки по схеме ядра:
   // (BoardSetupSpec, FindRuffOutput и другие); своей спеки у Setup больше нет.
   ```
   Удалить `Labels.kt`, `LabelsSpec.kt`, `LabelsSpecData.kt` (`git rm`).
-- [ ] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `Unresolved reference: Labels` — осталась ссылка на старый шаг
-- [ ] 5. Проверки языка — тот же `./gradlew check` (detekt, покрытие всех модулей)
-- [ ] 6. Коммит — подключение и удаление вместе
+- [x] 4. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `Unresolved reference: Labels` — осталась ссылка на старый шаг
+- [x] 5. Проверки языка — тот же `./gradlew check` (detekt, покрытие всех модулей)
+- [x] 6. Коммит — подключение и удаление вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: шаг «метки» идёт через `getLabels()` → `decideLabels()`; `Labels.kt` и его спеки удалены
-- [ ] Крайние случаи обработаны: нет `labels.yml` или он не читается — сбой с кодом 2 до запросов; ответ не по DTO — `Failure`; «используется» — только для стандартных меток GitHub, что есть в репозитории
-- [ ] Полный набор тестов зелёный: `./gradlew check`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (ручные — в «После завершения»)
+- [x] Что даёт этот PR — проверено: шаг «метки» идёт через `getLabels()` → `decideLabels()`; `Labels.kt` и его спеки удалены
+- [x] Крайние случаи обработаны: нет `labels.yml` или он не читается — сбой с кодом 2 до запросов; ответ не по DTO — `Failure`; «используется» — только для стандартных меток GitHub, что есть в репозитории
+- [x] Полный набор тестов зелёный: `./gradlew check`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (ручные — в «После завершения»)
 
 ## Открыто
 Нет.

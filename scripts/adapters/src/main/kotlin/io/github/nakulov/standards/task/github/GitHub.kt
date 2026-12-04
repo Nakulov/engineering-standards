@@ -4,6 +4,7 @@ import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.pause.Pause
 import io.github.nakulov.standards.task.shell.Shell
 import jakarta.inject.Inject
+import java.net.URLEncoder
 
 private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
@@ -34,6 +35,18 @@ class GitHub
 
         /** Путь текущего репозитория в `gh api`: владельца и имя подставляет `gh`. */
         const val REPOSITORY = "repos/{owner}/{repo}"
+
+        /** Метки текущего репозитория в `gh api`. */
+        const val LABELS = "$REPOSITORY/labels"
+
+        /**
+         * [value] — для пути или параметра запроса `gh api`: «:» и пробел кодируются. URLEncoder пишет пробел «+», а
+         * GitHub ждёт %20.
+         */
+        fun encodeUrlPart(value: String): String {
+            return URLEncoder.encode(value, Charsets.UTF_8)
+                .replace(oldValue = "+", newValue = "%20")
+        }
     }
 
     fun read(args: List<String>): String {

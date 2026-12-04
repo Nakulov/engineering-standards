@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowExactlyTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.setup.RulesetFacts
 import io.github.nakulov.standards.task.cli.TaskError
@@ -17,7 +18,8 @@ class RepositorySetupFactsSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val gitHub = mockk<GitHub>()
-    val facts = RepositorySetupFacts(gitHub)
+    val fileSystem = makeFactsFileSystem()
+    val facts = RepositorySetupFacts(gitHub, launch = makeFactsLaunch(fileSystem))
 
     withGivens(
         nameFn = { case -> "настройки: ${case.arg1}" },
@@ -91,6 +93,35 @@ class RepositorySetupFactsSpec : BehaviorSpec({
         every { gitHub.read(makeDevRulesetArgs()) } returns SETUP_FACTS_BROKEN_RULESET
         shouldThrowExactlyTest<TaskError.Failure> {
             facts.getRulesets()
+        }
+    }
+
+    given(name = "метки: две страницы, «используется» — только для стандартных GitHub, bug на задачах") {
+        makeFactsFile(fileSystem, path = SETUP_FACTS_LABELS_TEMPLATE, text = SETUP_FACTS_LABELS_YML)
+        every { gitHub.readPages(SETUP_FACTS_LABELS_PATH) } returns SETUP_FACTS_LABEL_PAGES
+        every { gitHub.read(makeBugUsageArgs()) } returns SETUP_FACTS_ONE_ISSUE
+        every { gitHub.read(makeGoodFirstIssueUsageArgs()) } returns SETUP_FACTS_NO_ISSUES
+        shouldReturnTest(makeRepositoryLabelFacts()) {
+            facts.getLabels()
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(message = SETUP_FACTS_NO_LABELS_MESSAGE) {
+        facts.getLabels()
+    }
+
+    given(name = "метки: папка на месте labels.yml — не читается") {
+        makeFactsFolder(fileSystem, path = SETUP_FACTS_LABELS_TEMPLATE)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = SETUP_FACTS_UNREADABLE_LABELS_MESSAGE) {
+            facts.getLabels()
+        }
+    }
+
+    given(name = "метки: ответ не по DTO") {
+        makeFactsFile(fileSystem, path = SETUP_FACTS_LABELS_TEMPLATE, text = SETUP_FACTS_LABELS_YML)
+        every { gitHub.readPages(SETUP_FACTS_LABELS_PATH) } returns SETUP_FACTS_BROKEN_LABELS
+        shouldThrowExactlyTest<TaskError.Failure> {
+            facts.getLabels()
         }
     }
 })
