@@ -109,7 +109,7 @@
   - [x] Приёмка
 - PR 3: detekt требует `@SerialName` у полей сериализуемых классов
   - [x] Задача 4: правило KT-CLASS-11 в банке, примеры `kotest-kit.md` по нему
-  - [ ] Задача 5: правило detekt `RequiredSerialName`
+  - [x] Задача 5: правило detekt `RequiredSerialName`
   - [ ] Задача 6: `RequiredSerialName` включено в набор `standards`
   - [ ] Приёмка
 
@@ -483,7 +483,7 @@
 - Создать: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/RequiredSerialNameSpec.kt` — случаи с находкой и без
 - Создать: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/RequiredSerialNameSpecData.kt` — код примеров и ожидаемые находки
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
 
   `RequiredSerialNameSpecData.kt`
   ```kotlin
@@ -616,8 +616,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — падает: `Unresolved reference 'RequiredSerialName'`
-- [ ] 3. Минимальный код — `RequiredSerialName.kt`:
+- [x] 2. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — падает: `Unresolved reference 'RequiredSerialName'`
+- [x] 3. Минимальный код — `RequiredSerialName.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
 
@@ -700,9 +700,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — `BUILD SUCCESSFUL`, 4 случая. Строка или столбец находки разошлись с ожидаемым — сверить счёт строк примера, не менять правило
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — правило, спека, данные вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :detekt-rules:test --tests '*RequiredSerialNameSpec*'` — `BUILD SUCCESSFUL`, 4 случая. Строка или столбец находки разошлись с ожидаемым — сверить счёт строк примера, не менять правило
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — правило, спека, данные вместе
 
 ### Задача 6: `RequiredSerialName` включено в набор `standards`
 - Изменить: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/StandardsProviderSpecData.kt:15` — имя правила
