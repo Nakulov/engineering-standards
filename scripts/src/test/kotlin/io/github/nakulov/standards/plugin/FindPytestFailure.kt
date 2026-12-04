@@ -1,7 +1,5 @@
 package io.github.nakulov.standards.plugin
 
-import io.github.nakulov.standards.setup.makeProjectRoot
-import io.github.nakulov.standards.setup.writeProjectFile
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
 
@@ -21,7 +19,7 @@ private const val FAILURE = "FAIL "
 // Конфиг покрытия — настоящий templates/project/coveragerc с порогом 100 вместо нулевого порога заготовки.
 // Из вывода остаются код выхода и строка FAIL pytest-cov — остальное (платформа, время) зависит от машины.
 fun findPytestFailure(files: Map<String, String>): List<String> {
-    val project = makeProjectRoot()
+    val project = makeTempDir(prefix = "project")
     File(System.getProperty(/* key = */ "task.repoRoot"), TEMPLATE).copyTo(target = File(project, CONFIG))
     val coverage = File(System.getProperty(/* key = */ "task.repoRoot"), COVERAGE_TEMPLATE).readText()
     require(SEED_THRESHOLD in coverage) { "в $COVERAGE_TEMPLATE нет $SEED_THRESHOLD" }

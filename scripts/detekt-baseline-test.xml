@@ -20,22 +20,14 @@
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:InitialBranchSpecData.kt:fun makeBranchNotFound: String</ID>
-    <ID>FunctionOnlyReturningConstant:InitialBranchSpecData.kt:fun makeFirstCommitMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeNewParts: String</ID>
     <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeParts: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeTwoLabelsTemplate: String</ID>
-    <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeBadLineMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeLabelsJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeLabelsPath: String</ID>
-    <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeUnquotedMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:LabelsSpecData.kt:fun makeUnquotedText: String</ID>
     <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PlanCommandSpecData.kt:fun makePlanIssueBody: String</ID>
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeCopyPath: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeDirtyMessage: String</ID>
@@ -51,7 +43,6 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartHelpLine: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
-    <ID>FunctionSignature:InitialBranchSpecData.kt:fun makeBranchFinding: Finding</ID>
     <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
     <ID>LargeClass:StartCommandSpec.kt:StartCommandSpec : BehaviorSpec</ID>
@@ -100,17 +91,11 @@
     <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"использование: task groomed ${command.usage}"</ID>
     <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"открытая задача в Backlog"</ID>
     <ID>NamedLiteralArgument:GroomingSpec.kt:GroomingSpec$"задача в Backlog"</ID>
-    <ID>NamedLiteralArgument:InitialBranchSpec.kt:InitialBranchSpec$"main с историей"</ID>
-    <ID>NamedLiteralArgument:InitialBranchSpec.kt:InitialBranchSpec$"main с одним коммитом и --confirm: dev от main, основная, main удалена"</ID>
-    <ID>NamedLiteralArgument:InitialBranchSpec.kt:InitialBranchSpec$"пустой репозиторий: первый коммит делает setup"</ID>
     <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в задаче нет раздела «Решено» — исправьте заголовок в файле частей"</ID>
     <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в разделе «Отклонено» метка &lt;!-- план --&gt; без пары — поправьте тело задачи"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpec.kt:IssueTemplateSpec$"type:task"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:".github/ISSUE_TEMPLATE/$type.md"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"labels.yml: у метки type:task нужны name, color и description"</ID>
-    <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"применение без --confirm"</ID>
-    <ID>NamedLiteralArgument:LabelsSpec.kt:LabelsSpec$"применение с --confirm: метка с задачами удаляется"</ID>
     <ID>NamedLiteralArgument:MarkersSpecData.kt:"task.repoRoot"</ID>
     <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"story"</ID>
     <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"task.repoRoot"</ID>
@@ -297,15 +282,6 @@
     <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$every { issues.nodeId(number = 13) }</ID>
     <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.read(args = makeBranchesArgs()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.read(args = makeCommitsArgs()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.read(args = makeDefaultBranchArgs()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.read(args = makeDevBranchArgs()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.read(args = makeMainShaArgs()) }</ID>
-    <ID>StubsInMockBlock:InitialBranchSpec.kt:InitialBranchSpec$every { gitHub.write(args = any()) }</ID>
-    <ID>StubsInMockBlock:LabelsSpec.kt:LabelsSpec$every { gitHub.read(args = makeUsageArgs(encoded = "bug")) }</ID>
-    <ID>StubsInMockBlock:LabelsSpec.kt:LabelsSpec$every { gitHub.read(args = makeUsageArgs(encoded = "good%20first%20issue")) }</ID>
-    <ID>StubsInMockBlock:LabelsSpec.kt:LabelsSpec$every { gitHub.write(args = any()) }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.databaseId(number = 40) }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.nodeId(number = 40) }</ID>
