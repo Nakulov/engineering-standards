@@ -1,0 +1,21 @@
+{
+  "data": {
+    "repositoryOwner": {
+      "projectV2": {
+        "id": "PVT_template",
+        "workflows": {
+          "nodes": [
+            {
+              "name": "Item closed",
+              "enabled": true
+            },
+            {
+              "name": "Auto-archive items",
+              "enabled": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}
