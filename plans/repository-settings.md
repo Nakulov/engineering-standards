@@ -100,9 +100,9 @@
   - [x] Задача 4: DTO ответа настроек
   - [x] Приёмка
 - PR 3: шаг настроек работает на ядре
-  - [ ] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
-  - [ ] Задача 6: шаг ядра вместо старого
-  - [ ] Приёмка
+  - [x] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
+  - [x] Задача 6: шаг ядра вместо старого
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task setup --check` в настроенном репозитории и в репозитории с отличием (раздел «После завершения»)
@@ -821,7 +821,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:12`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
-- [ ] 1. Падающий тест: все поля → факты; без прав администратора → `null`; ответ не по DTO → `TaskError.Failure`; `AdapterFactSource` делегирует.
+- [x] 1. Падающий тест: все поля → факты; без прав администратора → `null`; ответ не по DTO → `TaskError.Failure`; `AdapterFactSource` делегирует.
   `RepositorySetupFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -931,8 +931,8 @@
           source.getRepositorySettings()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: RepositorySetupFacts`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: `Unresolved reference: RepositorySetupFacts` (красный прогон пропущен: код записан до запуска)
+- [x] 3. Минимальный код.
   `RepositorySetupFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -1015,9 +1015,9 @@
       InitialBranchFactSource by initialBranch,
       RepositorySetupFactSource by repositorySetup
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: шаг ядра вместо старого шага настроек
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:67`
@@ -1026,7 +1026,7 @@
 
 Тест: не применим — `SetupModule` без спеки (сборка графа Dagger, как у прежних переводов шагов); поведение шага покрыто спеками задач 3 и 5, проверка — сборка и ручной запуск.
 
-- [ ] 1. `SetupModule.kt` — импорт `io.github.nakulov.standards.setup.RepositorySettings` заменить на `io.github.nakulov.standards.setup.decideRepositorySettings` (по алфавиту — после `decidePythonConfig`), строку списка — на вызов:
+- [x] 1. `SetupModule.kt` — импорт `io.github.nakulov.standards.setup.RepositorySettings` заменить на `io.github.nakulov.standards.setup.decideRepositorySettings` (по алфавиту — после `decidePythonConfig`), строку списка — на вызов:
   ```kotlin
               createInitialBranchEntry(),
               createRepositorySettingsEntry(),
@@ -1043,16 +1043,16 @@
           )
       }
   ```
-- [ ] 2. Удалить `RepositorySettings.kt`, `RepositorySettingsSpec.kt`, `RepositorySettingsSpecData.kt`; в `scripts/detekt-baseline-test.xml` удалить строку `<ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>`
-- [ ] 3. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; падение `Unresolved reference: RepositorySettings` — осталась ссылка на старый шаг
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит
+- [x] 2. Удалить `RepositorySettings.kt`, `RepositorySettingsSpec.kt`, `RepositorySettingsSpecData.kt`; в `scripts/detekt-baseline-test.xml` удалить строку `<ID>NamedLiteralArgument:RepositorySettingsSpec.kt:RepositorySettingsSpec$"применение: тело squash-коммита отличается — заголовок уходит парой"</ID>`
+- [x] 3. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`; падение `Unresolved reference: RepositorySettings` — осталась ссылка на старый шаг
+- [x] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: шаг «настройки» собирает факты адаптером и решает ядром
-- [ ] Крайние случаи обработаны: ответ не по DTO → `TaskError.Failure`, код 2
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: спека `decideRepositorySettings` без моков; спеки обработчика, сборщика и DTO; старый шаг удалён; `task setup --check` → `[ok] настройки`
+- [x] Что даёт этот PR — проверено: шаг «настройки» собирает факты адаптером и решает ядром
+- [x] Крайние случаи обработаны: ответ не по DTO → `TaskError.Failure`, код 2
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: спека `decideRepositorySettings` без моков; спеки обработчика, сборщика и DTO; старый шаг удалён; `task setup --check` → `[ok] настройки`
 
 ## Открыто
 - нет

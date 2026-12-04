@@ -29,6 +29,56 @@ class RepositorySettingsFactsSpec : BehaviorSpec({
             arg2 = makeNoWikiFieldFacts(),
             arg3 = makeNoWikiFieldResult(),
         ),
+        case(
+            arg1 = "оба поля squash",
+            arg2 = makeSquashPairFacts(),
+            arg3 = makeSquashPairResult(),
+        ),
+        case(
+            arg1 = "squash выключен",
+            arg2 = makeNoSquashMergeFacts(),
+            arg3 = makeSingleSettingResult(name = "allow_squash_merge", from = "false", to = "true"),
+        ),
+        case(
+            arg1 = "merge-коммит включён",
+            arg2 = makeMergeCommitFacts(),
+            arg3 = makeSingleSettingResult(name = "allow_merge_commit", from = "true", to = "false"),
+        ),
+        case(
+            arg1 = "rebase включён",
+            arg2 = makeRebaseMergeFacts(),
+            arg3 = makeSingleSettingResult(name = "allow_rebase_merge", from = "true", to = "false"),
+        ),
+        case(
+            arg1 = "автоудаление веток выключено",
+            arg2 = makeKeepBranchFacts(),
+            arg3 = makeSingleSettingResult(name = "delete_branch_on_merge", from = "false", to = "true"),
+        ),
+        case(
+            arg1 = "Update branch выключен",
+            arg2 = makeNoUpdateBranchFacts(),
+            arg3 = makeSingleSettingResult(name = "allow_update_branch", from = "false", to = "true"),
+        ),
+        case(
+            arg1 = "auto-merge включён",
+            arg2 = makeAutoMergeFacts(),
+            arg3 = makeSingleSettingResult(name = "allow_auto_merge", from = "true", to = "false"),
+        ),
+        case(
+            arg1 = "issues выключены",
+            arg2 = makeNoIssuesFacts(),
+            arg3 = makeSingleSettingResult(name = "has_issues", from = "false", to = "true"),
+        ),
+        case(
+            arg1 = "projects выключены",
+            arg2 = makeNoProjectsFacts(),
+            arg3 = makeSingleSettingResult(name = "has_projects", from = "false", to = "true"),
+        ),
+        case(
+            arg1 = "discussions включены",
+            arg2 = makeDiscussionsFacts(),
+            arg3 = makeSingleSettingResult(name = "has_discussions", from = "true", to = "false"),
+        ),
     ) { name, facts, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             facts.decideRepositorySettings()
