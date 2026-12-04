@@ -121,8 +121,8 @@ PR 5 — шаг «защита» на схеме ядра:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: тело ruleset'а в формате GitHub
-  - [ ] Задача 1: DTO тела ruleset'а
-  - [ ] Приёмка
+  - [x] Задача 1: DTO тела ruleset'а
+  - [x] Приёмка
 - PR 2: действия ruleset'ов выполняются
   - [ ] Задача 2: правила ruleset'а с типами API
   - [ ] Задача 3: ruleset, три действия и их выполнение
@@ -156,7 +156,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RulesetRequestSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/ruleset_request.json`
 
-- [ ] 1. Падающий тест: эталон `standards/dev` с обязательной проверкой ↔ образец
+- [x] 1. Падающий тест: эталон `standards/dev` с обязательной проверкой ↔ образец
 
   `scripts/adapters/src/test/resources/dto/github/ruleset_request.json`:
   ```json
@@ -211,7 +211,7 @@ PR 5 — шаг «защита» на схеме ядра:
           bypassActors = emptyList(),
           conditions = RulesetConditionsDto(
               refName = RefNameConditionDto(
-                  include = listOf("refs/heads/dev"),
+                  include = listOf(element = "refs/heads/dev"),
                   exclude = emptyList(),
               ),
           ),
@@ -226,7 +226,7 @@ PR 5 — шаг «защита» на схеме ядра:
                       isCodeOwnerReviewRequired = false,
                       isLastPushApprovalRequired = false,
                       isThreadResolutionRequired = true,
-                      mergeMethods = listOf("squash"),
+                      mergeMethods = listOf(element = "squash"),
                   ),
               ),
               RulesetRuleDto(
@@ -245,8 +245,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — падает: `Unresolved reference: RulesetRequest`
-- [ ] 3. Минимальный код: шесть DTO
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — падает: `Unresolved reference: RulesetRequest`
+- [x] 3. Минимальный код: шесть DTO
 
   `RulesetRequest.kt`:
   ```kotlin
@@ -360,14 +360,14 @@ PR 5 — шаг «защита» на схеме ядра:
       val context: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RulesetRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: тело эталона кодируется ровно в образец, `null`-параметры не пишутся
-- [ ] Крайние случаи обработаны: правило без параметров — без ключа `parameters`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: тело эталона кодируется ровно в образец, `null`-параметры не пишутся
+- [x] Крайние случаи обработаны: правило без параметров — без ключа `parameters`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: действия ruleset'ов выполняются
 **Объём:** модель в `:core/action`, три действия, ветки обработчика; ≈ 9 файлов
@@ -498,7 +498,7 @@ PR 5 — шаг «защита» на схеме ядра:
           ruleset = Ruleset(
               name = "standards/tags",
               target = "tag",
-              include = listOf("refs/tags/v*"),
+              include = listOf(element = "refs/tags/v*"),
               isActive = true,
               bypassCount = 0,
               rules = listOf(
@@ -516,7 +516,7 @@ PR 5 — шаг «защита» на схеме ядра:
           ruleset = Ruleset(
               name = "standards/dev",
               target = "branch",
-              include = listOf("refs/heads/dev"),
+              include = listOf(element = "refs/heads/dev"),
               isActive = true,
               bypassCount = 0,
               rules = listOf(RulesetRule.Deletion),
@@ -566,7 +566,7 @@ PR 5 — шаг «защита» на схеме ядра:
           ruleset = Ruleset(
               name = "standards/tags",
               target = "tag",
-              include = listOf("refs/tags/v*"),
+              include = listOf(element = "refs/tags/v*"),
               isActive = true,
               bypassCount = 0,
               rules = listOf(
@@ -585,7 +585,7 @@ PR 5 — шаг «защита» на схеме ядра:
           ruleset = Ruleset(
               name = "standards/dev",
               target = "branch",
-              include = listOf("refs/heads/dev"),
+              include = listOf(element = "refs/heads/dev"),
               isActive = false,
               bypassCount = 0,
               rules = listOf(
@@ -597,15 +597,15 @@ PR 5 — шаг «защита» на схеме ядра:
                       isCodeOwnerReviewRequired = false,
                       isLastPushApprovalRequired = false,
                       isThreadResolutionRequired = true,
-                      mergeMethods = listOf("squash"),
+                      mergeMethods = listOf(element = "squash"),
                   ),
                   RulesetRule.RequiredChecks(
                       isStrict = true,
-                      contexts = listOf("check"),
+                      contexts = listOf(element = "check"),
                   ),
               ),
           ),
-          differing = listOf("pull_request"),
+          differing = listOf(element = "pull_request"),
       )
   }
 
@@ -956,7 +956,7 @@ PR 5 — шаг «защита» на схеме ядра:
   fun makeForeignRulesetFacts(): RulesetFacts.Available {
       return makeCheckedFacts(
           rulesets = makeStandardExistingRulesets(),
-          foreignNames = listOf("legacy"),
+          foreignNames = listOf(element = "legacy"),
           isDevProtected = false,
       )
   }
@@ -1259,12 +1259,12 @@ PR 5 — шаг «защита» на схеме ядра:
           isCodeOwnerReviewRequired = false,
           isLastPushApprovalRequired = false,
           isThreadResolutionRequired = isThreadResolutionRequired,
-          mergeMethods = listOf("squash"),
+          mergeMethods = listOf(element = "squash"),
       )
   }
 
   private fun makeCheckRequiredChecks(): RulesetRule.RequiredChecks {
-      return RulesetRule.RequiredChecks(isStrict = true, contexts = listOf("check"))
+      return RulesetRule.RequiredChecks(isStrict = true, contexts = listOf(element = "check"))
   }
 
   private fun makeCheckedFacts(
@@ -1354,57 +1354,57 @@ PR 5 — шаг «защита» на схеме ядра:
           case(
               arg1 = "dev: одно одобрение",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeOneApprovalDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("pull_request")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "pull_request")),
           ),
           case(
               arg1 = "dev: параметра pull_request нет",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeNoThreadResolutionDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("pull_request")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "pull_request")),
           ),
           case(
               arg1 = "dev: нет deletion",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeNoDeletionDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("deletion")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "deletion")),
           ),
           case(
               arg1 = "dev: нет non_fast_forward",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeNoNonFastForwardDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("non_fast_forward")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "non_fast_forward")),
           ),
           case(
               arg1 = "dev: нет required_status_checks при прогоне",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeNoChecksDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("required_status_checks")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "required_status_checks")),
           ),
           case(
               arg1 = "dev: лишний тип правила",
               arg2 = makeDevDiffersFacts(dev = makeDevWithRules(rules = makeMergeQueueDevRules())),
-              arg3 = makeDevUpdateResult(differing = listOf("merge_queue")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "merge_queue")),
           ),
           case(
               arg1 = "dev: выключен",
               arg2 = makeDevDiffersFacts(dev = makeDisabledDev()),
-              arg3 = makeDevUpdateResult(differing = listOf("enforcement")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "enforcement")),
           ),
           case(
               arg1 = "dev: другая ветка",
               arg2 = makeDevDiffersFacts(dev = makeMainIncludeDev()),
-              arg3 = makeDevUpdateResult(differing = listOf("include")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "include")),
           ),
           case(
               arg1 = "dev: есть обход",
               arg2 = makeDevDiffersFacts(dev = makeBypassedDev()),
-              arg3 = makeDevUpdateResult(differing = listOf("bypass_actors")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "bypass_actors")),
           ),
           case(
               arg1 = "dev: цель tag",
               arg2 = makeDevDiffersFacts(dev = makeTagTargetDev()),
-              arg3 = makeDevUpdateResult(differing = listOf("target")),
+              arg3 = makeDevUpdateResult(differing = listOf(element = "target")),
           ),
           case(
               arg1 = "tags: нет update",
               arg2 = makeTagsDiffersFacts(tags = makeTagsWithRules(rules = makeNoUpdateTagsRules())),
-              arg3 = makeTagsUpdateResult(differing = listOf("update")),
+              arg3 = makeTagsUpdateResult(differing = listOf(element = "update")),
           ),
       ) { name, facts, expected ->
           shouldReturnTest(expected, options = TestOptions(name)) {
@@ -1459,7 +1459,7 @@ PR 5 — шаг «защита» на схеме ядра:
       isCodeOwnerReviewRequired = false,
       isLastPushApprovalRequired = false,
       isThreadResolutionRequired = true,
-      mergeMethods = listOf("squash"),
+      mergeMethods = listOf(element = "squash"),
   )
   private val REQUIRED_CHECKS = RulesetRule.RequiredChecks(
       isStrict = true,
@@ -1759,7 +1759,7 @@ PR 5 — шаг «защита» на схеме ядра:
           enforcement = "active",
           conditions = RulesetConditionsDto(
               refName = RefNameConditionDto(
-                  include = listOf("refs/heads/dev"),
+                  include = listOf(element = "refs/heads/dev"),
                   exclude = emptyList(),
               ),
           ),
@@ -1774,7 +1774,7 @@ PR 5 — шаг «защита» на схеме ядра:
                       isCodeOwnerReviewRequired = false,
                       isLastPushApprovalRequired = false,
                       isThreadResolutionRequired = true,
-                      mergeMethods = listOf("squash"),
+                      mergeMethods = listOf(element = "squash"),
                   ),
               ),
               RulesetRuleDto(
@@ -1955,7 +1955,7 @@ PR 5 — шаг «защита» на схеме ядра:
               ExistingRuleset(id = 3L, ruleset = makeStandardTagsRuleset()),
               ExistingRuleset(id = 1L, ruleset = makeEvaluatedDevRuleset()),
           ),
-          foreignNames = listOf("legacy"),
+          foreignNames = listOf(element = "legacy"),
           hasCheckRun = true,
           hasWorkflows = false,
           isDevProtected = false,
@@ -1986,7 +1986,7 @@ PR 5 — шаг «защита» на схеме ядра:
       return Ruleset(
           name = "standards/tags",
           target = "tag",
-          include = listOf("refs/tags/v*"),
+          include = listOf(element = "refs/tags/v*"),
           isActive = true,
           bypassCount = 0,
           rules = listOf(
@@ -2001,7 +2001,7 @@ PR 5 — шаг «защита» на схеме ядра:
       return Ruleset(
           name = "standards/dev",
           target = "branch",
-          include = listOf("refs/heads/dev"),
+          include = listOf(element = "refs/heads/dev"),
           isActive = false,
           bypassCount = 1,
           rules = listOf(
@@ -2011,11 +2011,11 @@ PR 5 — шаг «защита» на схеме ядра:
                   shouldDismissStaleReviews = false,
                   isCodeOwnerReviewRequired = false,
                   isLastPushApprovalRequired = false,
-                  mergeMethods = listOf("squash"),
+                  mergeMethods = listOf(element = "squash"),
               ),
               RulesetRule.RequiredChecks(
                   isStrict = true,
-                  contexts = listOf("check"),
+                  contexts = listOf(element = "check"),
               ),
               RulesetRule.Other(type = "merge_queue"),
           ),
