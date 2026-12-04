@@ -76,7 +76,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: слой `gh` умеет тело stdin, 403 плана и все страницы
-  - [ ] Задача 1: вход stdin у `Shell` и `ProcessShell`
+  - [x] Задача 1: вход stdin у `Shell` и `ProcessShell`
   - [ ] Задача 2: запись `gh` с телом
   - [ ] Задача 3: чтение с 403 плана → `null`
   - [ ] Задача 4: все страницы REST-списка одним JSON
@@ -93,13 +93,13 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/shell/ProcessShell.kt:19` — запись stdin
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/shell/ProcessShellSpec.kt`, `ProcessShellSpecData.kt` — случаи с вводом
 
-- [ ] 1. Падающий тест: вход до `cat`; процесс не читает stdin и выходит с кодом 4.
+- [x] 1. Падающий тест: вход до `cat`; процесс не читает stdin и выходит с кодом 4.
   В `ProcessShellSpecData.kt` — после `makeMissingToolCommand()`:
   ```kotlin
   const val STDIN_TEXT = "{\"name\":\"ошибка\"}"
 
   fun makeCatCommand(): List<String> {
-      return listOf("cat")
+      return listOf(element = "cat")
   }
 
   fun makeCatResult(): ShellResult {
@@ -133,8 +133,8 @@
   }
   ```
   Случаи без ввода (`echo`, ошибка, папка) остаются как есть — это проверка «без входа — как раньше».
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — падает при компиляции: `Too many arguments for 'fun run(command: List<String>): ShellResult'`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — падает при компиляции: `Too many arguments for 'fun run(command: List<String>): ShellResult'`
+- [x] 3. Минимальный код.
   `Shell.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.shell
@@ -203,9 +203,9 @@
   }
   ```
   `use` закрывает stdin после записи: без этого `cat` ждёт конца ввода и не выходит.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL` (`:scripts` и `:app` вызывают `Shell` — проверка, что их вызовы и моки не изменились)
-- [ ] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 1: вход stdin у `Shell` и `ProcessShell`», «Файлы:» — четыре файла задачи
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ProcessShellSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL` (`:scripts` и `:app` вызывают `Shell` — проверка, что их вызовы и моки не изменились)
+- [x] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 1: вход stdin у `Shell` и `ProcessShell`», «Файлы:» — четыре файла задачи
 
 ### Задача 2: запись `gh` с телом
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:61` — `write(args, input)`
