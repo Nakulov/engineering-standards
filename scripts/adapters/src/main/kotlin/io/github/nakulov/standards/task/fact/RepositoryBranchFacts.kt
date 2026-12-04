@@ -4,14 +4,13 @@ import io.github.nakulov.standards.fact.InitialBranchFactSource
 import io.github.nakulov.standards.setup.InitialBranchFacts
 import io.github.nakulov.standards.task.git.GitRepository
 import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.github.GitHub.Companion.API
+import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.RepositoryResponse
 import jakarta.inject.Inject
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
-
-private const val API = "api"
-private const val REPOSITORY = "repos/{owner}/{repo}"
 
 /**
  * Факты начальной ветки: ветки и коммиты GitHub — `gh api` с разбором по DTO, пустой репозиторий — ещё и коммиты
