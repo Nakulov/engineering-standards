@@ -91,7 +91,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у setup одна схема шагов ядра
   - [x] Задача 1: исполнитель setup принимает только шаги ядра
-  - [ ] Задача 2: помощники проверок плагина в пакете `plugin`
+  - [x] Задача 2: помощники проверок плагина в пакете `plugin`
   - [ ] Задача 3: прежний setup и его записи в бейзлайнах удалены
   - [ ] Приёмка
 
@@ -569,9 +569,9 @@
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/FindRuffOutput.kt:3-4,19`, `FindPytestFailure.kt:3-4,24` — без импортов `setup`, папка проекта — `makeTempDir(prefix = "project")`
 - Удалить: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/WriteProjectFile.kt`
 
-- [ ] 1. Тест: рефакторинг без новой логики — тот же цикл с прежними проверками. Тест — `PythonTemplatesSpec` (единственный вызывающий `findRuffOutput` и `findPytestFailure`), не меняется. До правки — зелёный: `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 2. Удалить старый `scripts/src/test/kotlin/io/github/nakulov/standards/setup/WriteProjectFile.kt` и запустить `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — падает: `Unresolved reference: writeProjectFile` (импорт `io.github.nakulov.standards.setup.writeProjectFile` в `FindRuffOutput.kt:4`, `FindPytestFailure.kt:4`)
-- [ ] 3. Минимальный код: `writeProjectFile` в пакете `plugin`; проверки плагина — без импортов из `setup`, папка проекта — существующая `makeTempDir` (`makeProjectRoot` в `setup/SetupSpecData.kt` уходит вместе с файлом в задаче 3).
+- [x] 1. Тест: рефакторинг без новой логики — тот же цикл с прежними проверками. Тест — `PythonTemplatesSpec` (единственный вызывающий `findRuffOutput` и `findPytestFailure`), не меняется. До правки — зелёный: `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 2. Удалить старый `scripts/src/test/kotlin/io/github/nakulov/standards/setup/WriteProjectFile.kt` и запустить `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — падает: `Unresolved reference: writeProjectFile` (импорт `io.github.nakulov.standards.setup.writeProjectFile` в `FindRuffOutput.kt:4`, `FindPytestFailure.kt:4`)
+- [x] 3. Минимальный код: `writeProjectFile` в пакете `plugin`; проверки плагина — без импортов из `setup`, папка проекта — существующая `makeTempDir` (`makeProjectRoot` в `setup/SetupSpecData.kt` уходит вместе с файлом в задаче 3).
   В `FindRuffOutput.kt` и `FindPytestFailure.kt` удалить строки 3-4:
   ```kotlin
   import io.github.nakulov.standards.setup.makeProjectRoot
@@ -600,9 +600,9 @@
       file.writeText(text)
   }
   ```
-- [ ] 4. Запустить `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :scripts:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: прежний setup и его записи в бейзлайнах удалены
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/Setup.kt`, `Finding.kt`

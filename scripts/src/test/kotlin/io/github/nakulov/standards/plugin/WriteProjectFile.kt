@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.setup
+package io.github.nakulov.standards.plugin
 
 import java.io.File
 

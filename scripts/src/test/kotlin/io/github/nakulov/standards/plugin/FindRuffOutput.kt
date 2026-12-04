@@ -1,7 +1,5 @@
 package io.github.nakulov.standards.plugin
 
-import io.github.nakulov.standards.setup.makeProjectRoot
-import io.github.nakulov.standards.setup.writeProjectFile
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
 
@@ -16,7 +14,7 @@ fun findRuffOutput(files: Map<String, String>, args: List<String>): List<String>
     val template = File(System.getProperty(/* key = */ "task.repoRoot"), TEMPLATE)
     val match = Regex(pattern = VERSION_PATTERN).find(input = template.readText())
         ?: error(message = "в $TEMPLATE нет required-version")
-    val project = makeProjectRoot()
+    val project = makeTempDir(prefix = "project")
     template.copyTo(target = File(project, CONFIG))
     files.forEach { (path, text) -> writeProjectFile(project, path, text) }
     val command = listOf("uv", "tool", "run", "ruff@${match.groupValues[1]}") + args +
