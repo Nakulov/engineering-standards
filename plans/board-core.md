@@ -158,8 +158,8 @@
   - [x] Задача 2: действия `BoardAction` и их обработчик
   - [x] Приёмка
 - PR 3: решение доски в ядре
-  - [ ] Задача 3: модели фактов доски и разбор `board.yml`
-  - [ ] Задача 4: `decideBoardSetup`
+  - [x] Задача 3: модели фактов доски и разбор `board.yml`
+  - [x] Задача 4: `decideBoardSetup`
   - [ ] Приёмка
 - PR 4: слой gh читает GraphQL-список одним JSON
   - [ ] Задача 5: `readGraphqlPages`
@@ -815,7 +815,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/BoardFacts.kt` — факты и `parseBoardTemplate`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/BoardFactsSpec.kt`, `BoardFactsSpecData.kt` — разбор
 
-- [ ] 1. Падающий тест: разбор `board.yml` — комментарий и пустая строка пропускаются; нет `owner`, `number` не число — `Failure`
+- [x] 1. Падающий тест: разбор `board.yml` — комментарий и пустая строка пропускаются; нет `owner`, `number` не число — `Failure`
   `BoardFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
@@ -863,8 +863,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — падает: `Unresolved reference 'BoardFacts'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — падает: `Unresolved reference 'BoardFacts'`
+- [x] 3. Минимальный код
   `BoardTemplateAddress.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
@@ -978,15 +978,15 @@
       return key to value
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Не применим — перенесено в Задачу 4: покрытие моделей (порог kover 100 %) даёт `decideBoardSetup`; `:core:check` — шаг 5 Задачи 4
+- [x] 6. Не применим — перенесено в Задачу 4: коммит Задачи 3 входит в коммит Задачи 4
 
 ### Задача 4: `decideBoardSetup`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/BoardFacts.kt` — `decideBoardSetup()` и закрытые функции
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/BoardFactsSpec.kt`, `BoardFactsSpecData.kt` — случаи решения
 
-- [ ] 1. Падающий тест: все ветки решения — списки и тексты целиком
+- [x] 1. Падающий тест: все ветки решения — списки и тексты целиком
   В `BoardFactsSpecData.kt`: импорты после `package`:
   ```kotlin
   import io.github.nakulov.standards.action.GitHubAction.BoardAction
@@ -1433,8 +1433,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — падает: `Unresolved reference 'decideBoardSetup'`
-- [ ] 3. Минимальный код: в `BoardFacts.kt` импорты —
+- [x] 2. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — падает: `Unresolved reference 'decideBoardSetup'`
+- [x] 3. Минимальный код: в `BoardFacts.kt` импорты —
   ```kotlin
   import io.github.nakulov.standards.action.GitHubAction.BoardAction
   import io.github.nakulov.standards.action.StatusOption
@@ -1562,9 +1562,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*BoardFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100
+- [x] 6. Коммит — тест и код вместе; в коммит входят и файлы Задачи 3 (`BoardTemplateAddress.kt`, `BoardTemplate.kt`, `LinkedBoard.kt`, `StatusField.kt`, `OwnerBoard.kt`, `BoardFacts.kt`, `BoardFactsSpec.kt`, `BoardFactsSpecData.kt`) и отметки плана
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: каждая ветка решения из «Технических деталей» — случай спеки
