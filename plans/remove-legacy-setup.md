@@ -90,7 +90,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: у setup одна схема шагов ядра
-  - [ ] Задача 1: исполнитель setup принимает только шаги ядра
+  - [x] Задача 1: исполнитель setup принимает только шаги ядра
   - [ ] Задача 2: помощники проверок плагина в пакете `plugin`
   - [ ] Задача 3: прежний setup и его записи в бейзлайнах удалены
   - [ ] Приёмка
@@ -108,7 +108,7 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt` — `provideSteps`, `create…Step()`
 - Удалить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/setup/SetupEntry.kt`
 
-- [ ] 1. Падающий тест: спека на `SetupRunner(steps = …)`; удаляющее действие с `--confirm`; следующий шаг после отклонения.
+- [x] 1. Падающий тест: спека на `SetupRunner(steps = …)`; удаляющее действие с `--confirm`; следующий шаг после отклонения.
   `SetupRunnerSpec.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.setup
@@ -299,8 +299,8 @@
   const val CONFIRMED_LINE = "[исправлено] настройки: #222 → Done"
   ```
   Остальное без изменений.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — падает: `No parameter with name 'steps' found`
-- [ ] 3. Минимальный код: исполнитель по списку шагов, сборка шагов, удалить обвязку.
+- [x] 2. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — падает: `No parameter with name 'steps' found`
+- [x] 3. Минимальный код: исполнитель по списку шагов, сборка шагов, удалить обвязку.
   `SetupRunner.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.setup
@@ -560,9 +560,9 @@
   }
   ```
   Удалить файл `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/setup/SetupEntry.kt`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*SetupRunnerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: помощники проверок плагина в пакете `plugin`
 - Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/WriteProjectFile.kt` — файл образца в папке проекта

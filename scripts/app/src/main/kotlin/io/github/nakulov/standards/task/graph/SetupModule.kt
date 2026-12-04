@@ -18,7 +18,6 @@ import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.fact.TaskProgram
 import io.github.nakulov.standards.task.install.TaskInstallation
-import io.github.nakulov.standards.task.setup.SetupEntry
 import io.github.nakulov.standards.task.setup.SetupRunner
 import io.github.nakulov.standards.task.setup.SetupStep
 import java.nio.file.Path
@@ -27,9 +26,8 @@ private const val PROGRAM = "bin/task"
 
 /**
  * Исполнитель `setup` и шаги стандарта в рабочем графе: шаблоны — от папки установки, репозиторий — папка `-C`.
- * Порядок списка — порядок шагов.
- * Перевод шага на схему ядра — замена `Legacy(…)` на вызов `create…Entry()` на том же месте. `create…Entry()` —
- * функции файла, не объекта: объект не перерастает порог `TooManyFunctions`.
+ * Порядок списка — порядок шагов. `create…Step()` — функции файла, не объекта: объект не перерастает порог
+ * `TooManyFunctions`.
  */
 @Module
 object SetupModule {
@@ -37,31 +35,31 @@ object SetupModule {
     @Provides
     fun provideSetupRunner(
         facts: FactSource,
-        entries: List<@JvmSuppressWildcards SetupEntry>,
+        steps: List<@JvmSuppressWildcards SetupStep>,
         executor: ActionExecutor,
         console: Console,
     ): SetupRunner {
         return SetupRunner(
             facts = facts,
-            entries = entries,
+            steps = steps,
             executor = executor,
             console = console,
         )
     }
 
     @Provides
-    fun provideEntries(): List<@JvmSuppressWildcards SetupEntry> {
+    fun provideSteps(): List<@JvmSuppressWildcards SetupStep> {
         return listOf(
-            createStandardFilesEntry(),
-            createPythonConfigEntry(),
-            createGitignoreEntry(),
-            createPluginSettingsEntry(),
-            createInitialBranchEntry(),
-            createRepositorySettingsEntry(),
-            createRulesetsEntry(),
-            createLabelsEntry(),
-            createBoardEntry(),
-            createTaskLinkEntry(),
+            createStandardFilesStep(),
+            createPythonConfigStep(),
+            createGitignoreStep(),
+            createPluginSettingsStep(),
+            createInitialBranchStep(),
+            createRepositorySettingsStep(),
+            createRulesetsStep(),
+            createLabelsStep(),
+            createBoardStep(),
+            createTaskLinkStep(),
         )
     }
 
@@ -74,92 +72,72 @@ object SetupModule {
     }
 }
 
-private fun createStandardFilesEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getStandardFiles()
-                .decideStandardFiles()
-        },
-    )
+private fun createStandardFilesStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getStandardFiles()
+            .decideStandardFiles()
+    }
 }
 
-private fun createPythonConfigEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getPythonConfig()
-                .decidePythonConfig()
-        },
-    )
+private fun createPythonConfigStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getPythonConfig()
+            .decidePythonConfig()
+    }
 }
 
-private fun createGitignoreEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getGitignore()
-                .decideGitignoreBlock()
-        },
-    )
+private fun createGitignoreStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getGitignore()
+            .decideGitignoreBlock()
+    }
 }
 
-private fun createPluginSettingsEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getPluginSettings()
-                .decidePluginSettings()
-        },
-    )
+private fun createPluginSettingsStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getPluginSettings()
+            .decidePluginSettings()
+    }
 }
 
-private fun createInitialBranchEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getInitialBranch()
-                .decideInitialBranch()
-        },
-    )
+private fun createInitialBranchStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getInitialBranch()
+            .decideInitialBranch()
+    }
 }
 
-private fun createRepositorySettingsEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getRepositorySettings()
-                .decideRepositorySettings()
-        },
-    )
+private fun createRepositorySettingsStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getRepositorySettings()
+            .decideRepositorySettings()
+    }
 }
 
-private fun createRulesetsEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getRulesets()
-                .decideRulesets()
-        },
-    )
+private fun createRulesetsStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getRulesets()
+            .decideRulesets()
+    }
 }
 
-private fun createLabelsEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getLabels()
-                .decideLabels()
-        },
-    )
+private fun createLabelsStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getLabels()
+            .decideLabels()
+    }
 }
 
-private fun createBoardEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getBoard()
-                .decideBoardSetup()
-        },
-    )
+private fun createBoardStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getBoard()
+            .decideBoardSetup()
+    }
 }
 
-private fun createTaskLinkEntry(): SetupEntry {
-    return SetupEntry.Core(
-        step = SetupStep { facts ->
-            facts.getTaskLink()
-                .decideTaskLink()
-        },
-    )
+private fun createTaskLinkStep(): SetupStep {
+    return SetupStep { facts ->
+        facts.getTaskLink()
+            .decideTaskLink()
+    }
 }
