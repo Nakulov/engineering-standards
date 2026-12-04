@@ -96,7 +96,7 @@
   - [x] Задача 2: обработчик действий шагов над репозиторием
   - [x] Приёмка
 - PR 2: решение по фактам настроек
-  - [ ] Задача 3: факты настроек и `decideRepositorySettings`
+  - [x] Задача 3: факты настроек и `decideRepositorySettings`
   - [ ] Задача 4: DTO ответа настроек
   - [ ] Приёмка
 - PR 3: шаг настроек работает на ядре
@@ -419,7 +419,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/RepositorySettingsFacts.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RepositorySettingsFactsSpec.kt`, `RepositorySettingsFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: совпадает → без действий; отличаются тело squash и wiki → одно действие с парой; отличается только заголовок squash → пара; поле не пришло (`null`) → отличие `null → false`.
+- [x] 1. Падающий тест: совпадает → без действий; отличаются тело squash и wiki → одно действие с парой; отличается только заголовок squash → пара; поле не пришло (`null`) → отличие `null → false`.
   `RepositorySettingsFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
@@ -589,8 +589,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RepositorySettingsFactsSpec*'` — падает: `Unresolved reference: RepositorySettingsFacts`
-- [ ] 3. Минимальный код — `RepositorySettingsFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RepositorySettingsFactsSpec*'` — падает: `Unresolved reference: RepositorySettingsFacts`
+- [x] 3. Минимальный код — `RepositorySettingsFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -686,9 +686,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RepositorySettingsFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RepositorySettingsFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: DTO ответа настроек — разбор без `--jq`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RepositorySettingsResponse.kt`
