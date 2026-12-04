@@ -134,6 +134,7 @@ const val BOARD_ACTION_LINK_DESCRIPTION = "доска https://github.com/users/o
 const val BOARD_ACTION_LINK_REPORT = "доска https://github.com/users/owner/projects/7 связана с репозиторием"
 const val BOARD_ACTION_STATUSES_DESCRIPTION = "нет статусов: Groomed, In review"
 const val BOARD_ACTION_STATUSES_REPORT = "добавлены статусы: Groomed, In review"
+const val NEW_STATUS_COLOR = "GRAY"
 
 fun makeMyServiceBoardCopy(): GitHubAction.BoardAction.CopyBoard {
     return GitHubAction.BoardAction.CopyBoard(
@@ -163,12 +164,12 @@ fun makeMissingStatusesUpdate(): GitHubAction.BoardAction.UpdateStatusOptions {
             ),
             StatusOption(
                 name = "Groomed",
-                color = "GRAY",
+                color = NEW_STATUS_COLOR,
                 description = "",
             ),
             StatusOption(
                 name = "In review",
-                color = "GRAY",
+                color = NEW_STATUS_COLOR,
                 description = "",
             ),
             StatusOption(

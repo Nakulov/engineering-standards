@@ -91,11 +91,11 @@ class GitHubActionHandlerSpec : BehaviorSpec({
     }
 
     given(name = "действие шага «доска»") {
-        justRun { boardSetup.perform(makeHandlerBoardLink()) }
+        justRun { boardSetup.perform(makeFreshBoardLink()) }
         `when` {
-            handler.perform(makeHandlerBoardLink())
+            handler.perform(makeFreshBoardLink())
             then {
-                verifySequence { boardSetup.perform(makeHandlerBoardLink()) }
+                verifySequence { boardSetup.perform(makeFreshBoardLink()) }
             }
         }
     }

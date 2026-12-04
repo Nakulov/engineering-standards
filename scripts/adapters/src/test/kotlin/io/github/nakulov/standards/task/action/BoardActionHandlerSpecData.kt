@@ -12,7 +12,7 @@ const val BOARD_STATUSES_MUTATION = "mutation(\$field:ID!,\$options:[ProjectV2Si
     "updateProjectV2Field(input:{fieldId:\$field,singleSelectOptions:\$options}){projectV2Field{" +
     "... on ProjectV2SingleSelectField{id}}}}"
 
-/** Тело одной строкой: у нового варианта ключа id нет, кавычка и перевод строки в описании экранированы. */
+// Тело одной строкой: у нового варианта ключа id нет, кавычка и перевод строки в описании экранированы.
 const val BOARD_STATUSES_BODY = "{\"query\":\"$BOARD_STATUSES_MUTATION\",\"variables\":{\"field\":\"PVTSSF_1\"," +
     "\"options\":[{\"name\":\"Backlog\",\"color\":\"BLUE\",\"description\":\"Задача \\\"на потом\\\"\\nвторая " +
     "строка\",\"id\":\"o1\"},{\"name\":\"Groomed\",\"color\":\"GRAY\",\"description\":\"\"}]}}"
