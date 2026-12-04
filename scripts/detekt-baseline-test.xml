@@ -42,9 +42,6 @@
     <ID>FunctionOnlyReturningConstant:PlanCommandSpecData.kt:fun makePlanIssueBody: String</ID>
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeNotProtected: String</ID>
-    <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:RulesetsSpecData.kt:fun makeRulesetsPath: String</ID>
     <ID>FunctionOnlyReturningConstant:SetupSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeCopyPath: String</ID>
@@ -199,10 +196,6 @@
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"использование: task pr …"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpec.kt:PullRequestDraftSpec$"нет файла no-such.md — сначала запишите текст PR по шаблону"</ID>
     <ID>NamedLiteralArgument:PullRequestDraftSpecData.kt:"pr/body.md"</ID>
-    <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение с --confirm: классическая защита удаляется"</ID>
-    <ID>NamedLiteralArgument:RulesetsSpec.kt:RulesetsSpec$"применение: прогон check есть, ruleset'ов нет, классическая защита есть"</ID>
-    <ID>NamedLiteralArgument:RulesetsSpecData.kt:"rulesets"</ID>
-    <ID>NamedLiteralArgument:RulesetsSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:StageBodySpecData.kt:"task.repoRoot"</ID>
     <ID>NamedLiteralArgument:StageBodySpecData.kt:"templates/github/stage.md"</ID>
     <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"list"</ID>
@@ -369,10 +362,6 @@
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { checks.run(command = any()) }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { git.push(name = any()) }</ID>
-    <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.listRest(path = makeRulesetsPath(), jq = makeRulesetsJq()) }</ID>
-    <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeCheckRunsArgs()) }</ID>
-    <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeClassicArgs()) }</ID>
-    <ID>StubsInMockBlock:RulesetsSpec.kt:RulesetsSpec$every { gitHub.read(args = makeWorkflowsArgs()) }</ID>
     <ID>StubsInMockBlock:StageCommandSpec.kt:StageCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.copyPath(slug = "task-scripts") }</ID>
     <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.isClean() }</ID>
