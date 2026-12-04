@@ -34,6 +34,7 @@ import kotlin.io.path.readText
 private const val BOARD_TEMPLATE = "templates/github/board.yml"
 private const val NOT_INSTALLED = "нет в установке task — переустановите"
 private const val GRAPHQL = "graphql"
+private const val FIELD = "-f"
 private const val OWNER = "owner"
 private const val REPOSITORY_BOARDS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
     "repository(owner:\$owner,name:\$name){id name owner{id} projectsV2(first:20,after:\$endCursor){nodes{id url " +
@@ -97,9 +98,9 @@ class BoardSetupFacts
         val args = listOf(
             API,
             GRAPHQL,
-            "-f",
+            FIELD,
             "query=$TEMPLATE_QUERY",
-            "-f",
+            FIELD,
             "$OWNER=${address.owner}",
             "-F",
             "number=${address.number}",

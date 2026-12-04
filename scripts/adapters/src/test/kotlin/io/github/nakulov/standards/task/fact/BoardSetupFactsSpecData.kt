@@ -56,6 +56,18 @@ const val BOARD_FACTS_OWNER_PAGES = "[{\"data\":{\"repositoryOwner\":{\"projects
     "{\"id\":\"PVT_7\",\"title\":\"my-service\",\"url\":\"$BOARD_FACTS_URL\",\"items\":{\"totalCount\":0}," +
     "\"repositories\":{\"totalCount\":0}}]}}}}]"
 const val BOARD_FACTS_BROKEN_PAGES = "[{\"data\":{}}]"
+const val BOARD_FACTS_GH_FAILURE = "gh: HTTP 502"
+
+// Доски владельца на двух страницах: свободная копия, затем доска с карточками, связанная с репозиторием.
+const val BOARD_FACTS_OWNER_TWO_PAGES = "[" +
+    "{\"data\":{\"repositoryOwner\":{\"projectsV2\":{\"nodes\":[" +
+    "{\"id\":\"PVT_7\",\"title\":\"my-service\",\"url\":\"$BOARD_FACTS_URL\",\"items\":{\"totalCount\":0}," +
+    "\"repositories\":{\"totalCount\":0}}]}}}}," +
+    "{\"data\":{\"repositoryOwner\":{\"projectsV2\":{\"nodes\":[" +
+    "{\"id\":\"PVT_10\",\"title\":\"other-service\",\"url\":\"https://github.com/users/owner/projects/10\"," +
+    "\"items\":{\"totalCount\":3},\"repositories\":{\"totalCount\":1}}]}}}}" +
+    "]"
+const val BOARD_FACTS_NO_OWNER_PAGES = "[$BOARD_FACTS_MISSING_OWNER]"
 
 fun makeRepositoryBoardsArgs(): List<String> {
     return listOf(
@@ -137,20 +149,45 @@ fun makeLinkedBoardsFacts(): BoardFacts {
 }
 
 fun makeFreshCopyOwnerFacts(): BoardFacts {
+    return makeOwnerFacts(owned = listOf(makeFreshCopyBoard()))
+}
+
+fun makeTwoPagesOwnerFacts(): BoardFacts {
+    return makeOwnerFacts(
+        owned = listOf(
+            makeFreshCopyBoard(),
+            OwnerBoard(
+                id = "PVT_10",
+                title = "other-service",
+                url = "https://github.com/users/owner/projects/10",
+                itemCount = 3,
+                linkedCount = 1,
+            ),
+        ),
+    )
+}
+
+fun makeNoOwnerBoardsFacts(): BoardFacts {
+    return makeOwnerFacts(owned = emptyList())
+}
+
+private fun makeFreshCopyBoard(): OwnerBoard {
+    return OwnerBoard(
+        id = BOARD_FACTS_BOARD_ID,
+        title = BOARD_FACTS_REPOSITORY_NAME,
+        url = BOARD_FACTS_URL,
+        itemCount = 0,
+        linkedCount = 0,
+    )
+}
+
+private fun makeOwnerFacts(owned: List<OwnerBoard>): BoardFacts {
     return BoardFacts(
         repositoryId = BOARD_FACTS_REPOSITORY_ID,
         ownerId = BOARD_FACTS_OWNER_ID,
         repositoryName = BOARD_FACTS_REPOSITORY_NAME,
         linked = emptyList(),
-        owned = listOf(
-            OwnerBoard(
-                id = BOARD_FACTS_BOARD_ID,
-                title = BOARD_FACTS_REPOSITORY_NAME,
-                url = BOARD_FACTS_URL,
-                itemCount = 0,
-                linkedCount = 0,
-            ),
-        ),
+        owned = owned,
         template = makeFactsBoardTemplate(),
     )
 }

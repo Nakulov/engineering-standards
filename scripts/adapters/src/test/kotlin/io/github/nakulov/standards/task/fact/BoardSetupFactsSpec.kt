@@ -49,6 +49,32 @@ class BoardSetupFactsSpec : BehaviorSpec({
     }
 
     withGivens(
+        nameFn = { case -> "связанных досок нет, доски владельца: ${case.arg1}" },
+        case(
+            arg1 = "две страницы — кандидаты со всех",
+            arg2 = BOARD_FACTS_OWNER_TWO_PAGES,
+            arg3 = makeTwoPagesOwnerFacts(),
+        ),
+        case(
+            arg1 = "владельца нет — кандидатов нет",
+            arg2 = BOARD_FACTS_NO_OWNER_PAGES,
+            arg3 = makeNoOwnerBoardsFacts(),
+        ),
+    ) { name, response, expected ->
+        makeFactsFile(
+            fileSystem,
+            path = BOARD_FACTS_TEMPLATE_PATH,
+            text = BOARD_FACTS_TEMPLATE_TEXT,
+        )
+        every { gitHub.read(makeRepositoryBoardsArgs()) } returns BOARD_FACTS_NO_LINKED_PAGES
+        every { gitHub.read(makeBoardTemplateArgs()) } returns BOARD_FACTS_TEMPLATE
+        every { gitHub.read(makeOwnerBoardsArgs()) } returns response
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            facts.getBoard()
+        }
+    }
+
+    withGivens(
         nameFn = { case -> "доска-шаблон недоступна: ${case.arg1}" },
         case(arg1 = "доски с таким номером нет", arg2 = BOARD_FACTS_MISSING_TEMPLATE),
         case(arg1 = "владельца с таким логином нет", arg2 = BOARD_FACTS_MISSING_OWNER),
@@ -76,6 +102,18 @@ class BoardSetupFactsSpec : BehaviorSpec({
         )
         every { gitHub.read(makeRepositoryBoardsArgs()) } returns BOARD_FACTS_BROKEN_PAGES
         shouldThrowExactlyTest<TaskError.Failure> {
+            facts.getBoard()
+        }
+    }
+
+    given(name = "gh не отвечает — ошибка проходит без обёртки") {
+        makeFactsFile(
+            fileSystem,
+            path = BOARD_FACTS_TEMPLATE_PATH,
+            text = BOARD_FACTS_TEMPLATE_TEXT,
+        )
+        every { gitHub.read(makeRepositoryBoardsArgs()) } throws TaskError.Failure(message = BOARD_FACTS_GH_FAILURE)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = BOARD_FACTS_GH_FAILURE) {
             facts.getBoard()
         }
     }
