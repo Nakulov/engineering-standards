@@ -154,4 +154,23 @@ class GitHubSpec : BehaviorSpec({
         every { shell.run(command = makeViewCommand()) } returns makeNotFound()
         gitHub.findOrNull(makeViewArgs())
     }
+
+    withGivens(
+        nameFn = { case -> "прочитать без 403 плана: ${case.arg1}" },
+        case(arg1 = "есть", arg2 = makeTitleResult(), arg3 = TITLE),
+        case(arg1 = "403 плана", arg2 = makePlanLimited(), arg3 = null),
+    ) { name, result, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            every { shell.run(command = makeViewCommand()) } returns result
+            gitHub.readUnlessPlanLimited(makeViewArgs())
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(
+        message = NOT_FOUND_MESSAGE,
+        options = TestOptions(name = "прочитать без 403 плана: прочая ошибка"),
+    ) {
+        every { shell.run(command = makeViewCommand()) } returns makeNotFound()
+        gitHub.readUnlessPlanLimited(makeViewArgs())
+    }
 })

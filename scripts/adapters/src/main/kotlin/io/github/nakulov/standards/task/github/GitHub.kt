@@ -9,6 +9,7 @@ private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
 private const val PAGE = "per_page=100"
 private const val NOT_FOUND = "HTTP 404"
+private const val PLAN_LIMITED = "Upgrade to GitHub Pro"
 private val TRANSIENT = Regex(
     pattern = "HTTP 5\\d\\d|timeout|timed out|connection reset|unexpected EOF|TLS handshake",
     option = RegexOption.IGNORE_CASE,
@@ -54,6 +55,19 @@ class GitHub
             read(args)
         } catch (error: TaskError.Failure) {
             if (NOT_FOUND !in error.message.orEmpty()) throw error
+            null
+        }
+    }
+
+    /**
+     * Чтение, где «недоступно на плане» — ответ, а не сбой: 403 «Upgrade to GitHub Pro» (приватный репозиторий на
+     * бесплатном плане) → `null`, прочие ошибки — как у [read]. Не [findOrNull]: там `null` значит «нет».
+     */
+    fun readUnlessPlanLimited(args: List<String>): String? {
+        return try {
+            read(args)
+        } catch (error: TaskError.Failure) {
+            if (PLAN_LIMITED !in error.message.orEmpty()) throw error
             null
         }
     }

@@ -78,7 +78,7 @@
 - PR 1: слой `gh` умеет тело stdin, 403 плана и все страницы
   - [x] Задача 1: вход stdin у `Shell` и `ProcessShell`
   - [x] Задача 2: запись `gh` с телом
-  - [ ] Задача 3: чтение с 403 плана → `null`
+  - [x] Задача 3: чтение с 403 плана → `null`
   - [ ] Задача 4: все страницы REST-списка одним JSON
   - [ ] Приёмка
 
@@ -276,7 +276,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt` — `readUnlessPlanLimited(args)` после `findOrNull`, константа `PLAN_LIMITED`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt` — случаи «есть», «403 плана», «прочая ошибка»
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В `GitHubSpecData.kt` — после `makeHttpNotFound()`:
   ```kotlin
   fun makePlanLimited(): ShellResult {
@@ -309,8 +309,8 @@
   }
   ```
   Имя задано: тот же `NOT_FOUND_MESSAGE` у теста `findOrNull` дал бы два теста с одним именем (форма — `UpdateCommandSpec.kt:95`).
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `Unresolved reference 'readUnlessPlanLimited'`
-- [ ] 3. Минимальный код. В `GitHub.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `Unresolved reference 'readUnlessPlanLimited'`
+- [x] 3. Минимальный код. В `GitHub.kt`:
   константа — к приватным константам над классом, после `NOT_FOUND`:
   ```kotlin
   private const val PLAN_LIMITED = "Upgrade to GitHub Pro"
@@ -330,9 +330,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 3: чтение с 403 плана → `null`»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 3: чтение с 403 плана → `null`»
 
 ### Задача 4: все страницы REST-списка одним JSON
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:67` — `readPages(path)`, константа `PAGINATE` в `readPages`, `listRest`, `listGraphql`

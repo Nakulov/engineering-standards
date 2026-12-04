@@ -72,6 +72,14 @@ fun makeHttpNotFound(): ShellResult {
     return ShellResult(code = 1, out = "", err = "gh: Not Found (HTTP 404)\n")
 }
 
+fun makePlanLimited(): ShellResult {
+    return ShellResult(
+        code = 1,
+        out = "",
+        err = "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)\n",
+    )
+}
+
 fun makeRestListCommand(): List<String> {
     return listOf("gh", "api", "--paginate", "repos/owner/repo/issues?state=open&per_page=100", "--jq", ".[].number")
 }
