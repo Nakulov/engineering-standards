@@ -50,3 +50,46 @@ fun makeSquashWikiSettingsUpdate(): GitHubAction.RepositorySetupAction.UpdateRep
         ),
     )
 }
+
+const val RULESET_ACTION_CREATE_DESCRIPTION = "нет ruleset standards/tags"
+const val RULESET_ACTION_CREATE_REPORT = "создан ruleset standards/tags"
+const val RULESET_ACTION_UPDATE_DESCRIPTION = "ruleset standards/dev отличается: enforcement, pull_request"
+const val RULESET_ACTION_UPDATE_REPORT = "ruleset standards/dev исправлен"
+const val PROTECTION_ACTION_DELETE_DESCRIPTION = "удалит классическую защиту dev — её заменяет ruleset"
+const val PROTECTION_ACTION_DELETE_REPORT = "классическая защита dev удалена"
+
+fun makeTagsRulesetCreate(): GitHubAction.RepositorySetupAction.CreateRuleset {
+    return GitHubAction.RepositorySetupAction.CreateRuleset(
+        ruleset = Ruleset(
+            name = "standards/tags",
+            target = "tag",
+            include = listOf(element = "refs/tags/v*"),
+            isActive = true,
+            bypassCount = 0,
+            rules = listOf(
+                RulesetRule.Deletion,
+                RulesetRule.Update,
+                RulesetRule.NonFastForward,
+            ),
+        ),
+    )
+}
+
+fun makeDevRulesetUpdate(): GitHubAction.RepositorySetupAction.UpdateRuleset {
+    return GitHubAction.RepositorySetupAction.UpdateRuleset(
+        id = 7L,
+        ruleset = Ruleset(
+            name = "standards/dev",
+            target = "branch",
+            include = listOf(element = "refs/heads/dev"),
+            isActive = true,
+            bypassCount = 0,
+            rules = listOf(RulesetRule.Deletion),
+        ),
+        differing = listOf("enforcement", "pull_request"),
+    )
+}
+
+fun makeDevProtectionDelete(): GitHubAction.RepositorySetupAction.DeleteBranchProtection {
+    return GitHubAction.RepositorySetupAction.DeleteBranchProtection(branch = "dev")
+}

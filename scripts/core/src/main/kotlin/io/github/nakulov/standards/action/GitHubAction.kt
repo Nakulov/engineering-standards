@@ -104,5 +104,55 @@ sealed interface GitHubAction : Action {
                     .joinToString(separator = ", ") { change -> "${change.name}: ${change.from} → ${change.to}" }
             }
         }
+
+        /** Создать ruleset [ruleset] — его ещё нет в репозитории. */
+        data class CreateRuleset(
+            val ruleset: Ruleset,
+        ) : RepositorySetupAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "нет ruleset ${ruleset.name}"
+            }
+
+            override fun report(): String {
+                return "создан ruleset ${ruleset.name}"
+            }
+        }
+
+        /** Перезаписать ruleset [id] эталоном [ruleset]; [differing] — отличавшиеся поля и типы правил. */
+        data class UpdateRuleset(
+            val id: Long,
+            val ruleset: Ruleset,
+            val differing: List<String>,
+        ) : RepositorySetupAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "ruleset ${ruleset.name} отличается: ${differing.joinToString(separator = ", ")}"
+            }
+
+            override fun report(): String {
+                return "ruleset ${ruleset.name} исправлен"
+            }
+        }
+
+        /** Снять классическую защиту ветки [branch] — её заменяет ruleset; всегда удаляющее. */
+        data class DeleteBranchProtection(
+            val branch: String,
+        ) : RepositorySetupAction {
+
+            override val isDestructive: Boolean = true
+
+            override fun describe(): String {
+                return "удалит классическую защиту $branch — её заменяет ruleset"
+            }
+
+            override fun report(): String {
+                return "классическая защита $branch удалена"
+            }
+        }
     }
 }

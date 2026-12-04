@@ -124,9 +124,9 @@ PR 5 — шаг «защита» на схеме ядра:
   - [x] Задача 1: DTO тела ruleset'а
   - [x] Приёмка
 - PR 2: действия ruleset'ов выполняются
-  - [ ] Задача 2: правила ruleset'а с типами API
-  - [ ] Задача 3: ruleset, три действия и их выполнение
-  - [ ] Приёмка
+  - [x] Задача 2: правила ruleset'а с типами API
+  - [x] Задача 3: ruleset, три действия и их выполнение
+  - [x] Приёмка
 - PR 3: решение шага «защита»
   - [ ] Задача 4: факты ruleset'ов и `decideRulesets()`
   - [ ] Приёмка
@@ -376,7 +376,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/RulesetRule.kt` — правило ruleset'а
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/RulesetRuleSpec.kt` — тип каждого правила
 
-- [ ] 1. Падающий тест: тип правила в API
+- [x] 1. Падающий тест: тип правила в API
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -401,8 +401,8 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — падает: `Unresolved reference: RulesetRule`
-- [ ] 3. Минимальный код: `RulesetRule.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — падает: `Unresolved reference: RulesetRule`
+- [x] 3. Минимальный код: `RulesetRule.kt`
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -469,9 +469,9 @@ PR 5 — шаг «защита» на схеме ядра:
       ) : RulesetRule
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesetRuleSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: ruleset, три действия и их выполнение
 Действия и ветки обработчика — одна задача: `when (action)` обработчика (`RepositorySetupActionHandler.kt:19`) по sealed-типу без ветки нового действия не компилируется.
@@ -482,7 +482,7 @@ PR 5 — шаг «защита» на схеме ядра:
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandler.kt`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandlerSpec.kt`, `RepositorySetupActionHandlerSpecData.kt`
 
-- [ ] 1. Падающие тесты: строки и «удаляющее» действий; аргументы и тело `gh` по действиям
+- [x] 1. Падающие тесты: строки и «удаляющее» действий; аргументы и тело `gh` по действиям
 
   `GitHubActionSpecData.kt` — дописать в конец:
   ```kotlin
@@ -677,8 +677,8 @@ PR 5 — шаг «защита» на схеме ядра:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: Ruleset`
-- [ ] 3. Минимальный код: модель, действия, ветки обработчика
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: Ruleset`
+- [x] 3. Минимальный код: модель, действия, ветки обработчика
 
   `Ruleset.kt`:
   ```kotlin
@@ -897,14 +897,14 @@ PR 5 — шаг «защита» на схеме ядра:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: три действия — строки отчёта, «удаляющее» только у `DeleteBranchProtection`; обработчик шлёт POST/PUT с телом в stdin и DELETE защиты
-- [ ] Крайние случаи обработаны: выключенный ruleset → `disabled` в теле; правило без параметров — без `parameters`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: три действия — строки отчёта, «удаляющее» только у `DeleteBranchProtection`; обработчик шлёт POST/PUT с телом в stdin и DELETE защиты
+- [x] Крайние случаи обработаны: выключенный ruleset → `disabled` в теле; правило без параметров — без `parameters`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 3: решение шага «защита»
 **Объём:** `scripts/core/…/setup/` — факты, эталоны, `decideRulesets()`, спека; ≈ 4 файла
