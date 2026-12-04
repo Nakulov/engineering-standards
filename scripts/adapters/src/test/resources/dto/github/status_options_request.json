@@ -1,0 +1,19 @@
+{
+  "query": "mutation { updateProjectV2Field }",
+  "variables": {
+    "field": "PVTSSF_1",
+    "options": [
+      {
+        "name": "Backlog",
+        "color": "BLUE",
+        "description": "Задача \"на потом\"\nвторая строка",
+        "id": "o1"
+      },
+      {
+        "name": "Groomed",
+        "color": "GRAY",
+        "description": ""
+      }
+    ]
+  }
+}
