@@ -37,6 +37,167 @@ fun makeNoWikiFieldFacts(): RepositorySettingsFacts {
     )
 }
 
+fun makeSquashPairFacts(): RepositorySettingsFacts {
+    return makeSettingsFacts(
+        title = "COMMIT_OR_PR_TITLE",
+        message = "COMMIT_MESSAGES",
+        hasWiki = false,
+    )
+}
+
+fun makeNoSquashMergeFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = false,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeMergeCommitFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = true,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeRebaseMergeFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = true,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeKeepBranchFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = false,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeNoUpdateBranchFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = false,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeAutoMergeFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = true,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeNoIssuesFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = false,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeNoProjectsFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = false,
+        hasWiki = false,
+        hasDiscussions = false,
+    )
+}
+
+fun makeDiscussionsFacts(): RepositorySettingsFacts {
+    return RepositorySettingsFacts(
+        canSquashMerge = true,
+        canMergeCommit = false,
+        canRebaseMerge = false,
+        squashMergeCommitTitle = "PR_TITLE",
+        squashMergeCommitMessage = "PR_BODY",
+        shouldDeleteBranchOnMerge = true,
+        canUpdateBranch = true,
+        canAutoMerge = false,
+        hasIssues = true,
+        hasProjects = true,
+        hasWiki = false,
+        hasDiscussions = true,
+    )
+}
+
 fun makeSettingsOkResult(): StepResult {
     return StepResult(
         area = SETTINGS_AREA,
@@ -79,6 +240,39 @@ fun makeSquashTitleResult(): StepResult {
                 name = "squash_merge_commit_message",
                 from = "PR_BODY",
                 to = "PR_BODY",
+            ),
+        ),
+    )
+}
+
+fun makeSquashPairResult(): StepResult {
+    return makeSettingsUpdateResult(
+        changes = listOf(
+            SettingChange(
+                name = "squash_merge_commit_title",
+                from = "COMMIT_OR_PR_TITLE",
+                to = "PR_TITLE",
+            ),
+            SettingChange(
+                name = "squash_merge_commit_message",
+                from = "COMMIT_MESSAGES",
+                to = "PR_BODY",
+            ),
+        ),
+    )
+}
+
+fun makeSingleSettingResult(
+    name: String,
+    from: String,
+    to: String,
+): StepResult {
+    return makeSettingsUpdateResult(
+        changes = listOf(
+            SettingChange(
+                name = name,
+                from = from,
+                to = to,
             ),
         ),
     )
