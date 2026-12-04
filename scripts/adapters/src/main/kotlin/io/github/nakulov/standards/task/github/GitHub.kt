@@ -8,6 +8,7 @@ import jakarta.inject.Inject
 private const val GH = "gh"
 private const val RETRY_PAUSE_MS = 1000L
 private const val PAGE = "per_page=100"
+private const val PAGINATE = "--paginate"
 private const val NOT_FOUND = "HTTP 404"
 private const val PLAN_LIMITED = "Upgrade to GitHub Pro"
 private val TRANSIENT = Regex(
@@ -78,10 +79,35 @@ class GitHub
         return output(code = result.code, out = result.out, err = result.err)
     }
 
+    /**
+     * Все страницы REST-списка [path] одним JSON — массив страниц (`--paginate --slurp`), для разбора в DTO. `--jq` с
+     * `--slurp` `gh` не сочетает: построчный список — [listRest].
+     */
+    fun readPages(path: String): String {
+        val separator = if ("?" in path) "&" else "?"
+        val args = listOf(
+            API,
+            PAGINATE,
+            "--slurp",
+            "$path$separator$PAGE",
+        )
+        return read(args)
+    }
+
     /** Строки `--jq` по всем страницам REST-списка [path]. */
     fun listRest(path: String, jq: String): List<String> {
         val separator = if ("?" in path) "&" else "?"
-        return lines(text = read(args = listOf("api", "--paginate", "$path$separator$PAGE", "--jq", jq)))
+        return lines(
+            text = read(
+                args = listOf(
+                    API,
+                    PAGINATE,
+                    "$path$separator$PAGE",
+                    "--jq",
+                    jq,
+                ),
+            ),
+        )
     }
 
     /**
@@ -97,7 +123,14 @@ class GitHub
             "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
         }
         val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
-        val args = listOf("api", "graphql", "--paginate", "-f", "query=$query") + fields + listOf("--jq", jq)
+        val queryArgs = listOf(
+            API,
+            "graphql",
+            PAGINATE,
+            "-f",
+            "query=$query",
+        )
+        val args = queryArgs + fields + listOf("--jq", jq)
         return lines(text = read(args))
     }
 

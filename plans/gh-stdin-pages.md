@@ -79,7 +79,7 @@
   - [x] Задача 1: вход stdin у `Shell` и `ProcessShell`
   - [x] Задача 2: запись `gh` с телом
   - [x] Задача 3: чтение с 403 плана → `null`
-  - [ ] Задача 4: все страницы REST-списка одним JSON
+  - [x] Задача 4: все страницы REST-списка одним JSON
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -338,7 +338,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/GitHub.kt:67` — `readPages(path)`, константа `PAGINATE` в `readPages`, `listRest`, `listGraphql`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubSpec.kt`, `GitHubSpecData.kt` — пути с `?` и без
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   В `GitHubSpecData.kt` — константы к остальным, функции после `makeRestListCommand()`:
   ```kotlin
   const val LABELS_PATH = "repos/owner/repo/labels"
@@ -383,8 +383,8 @@
   }
   ```
   Заглушка — точной командой: другие аргументы — у мока нет ответа, случай падает.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `Unresolved reference 'readPages'`
-- [ ] 3. Минимальный код. В `GitHub.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — падает при компиляции: `Unresolved reference 'readPages'`
+- [x] 3. Минимальный код. В `GitHub.kt`:
   константа — к приватным константам над классом, после `PAGE`:
   ```kotlin
   private const val PAGINATE = "--paginate"
@@ -433,9 +433,9 @@
   val args = queryArgs + fields + listOf("--jq", jq)
   ```
   Строки поменялись из-за `PAGINATE` — вызов на 5 аргументов разнесён по KT-FMT-11.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL` (прежние «REST-список» и «GraphQL-список» тоже зелёные — аргументы не изменились)
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL` (`listRest` и `listGraphql` вызывают `:scripts` и `:app`)
-- [ ] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 4: все страницы REST-списка одним JSON»
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubSpec*'` — `BUILD SUCCESSFUL` (прежние «REST-список» и «GraphQL-список» тоже зелёные — аргументы не изменились)
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:check` — `BUILD SUCCESSFUL` (`listRest` и `listGraphql` вызывают `:scripts` и `:app`)
+- [x] 6. Коммит `task commit --message-file <файл>` — тест и код вместе; «Задача плана: Задача 4: все страницы REST-списка одним JSON»
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `ProcessShellSpec` и `GitHubSpec` содержат все случаи критериев цели

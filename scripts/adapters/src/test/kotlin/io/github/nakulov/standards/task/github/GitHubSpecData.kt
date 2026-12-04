@@ -12,6 +12,8 @@ const val OPEN_ISSUES_PATH = "repos/owner/repo/issues?state=open"
 const val NUMBERS_JQ = ".[].number"
 const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
 const val RULESET_RESPONSE = "{\"id\":7}"
+const val LABELS_PATH = "repos/owner/repo/labels"
+const val PAGES = "[[{\"id\":1}],[{\"id\":2}]]"
 
 fun makeViewArgs(): List<String> {
     return listOf("issue", "view", "13", "--json", "title", "--jq", ".title")
@@ -82,6 +84,31 @@ fun makePlanLimited(): ShellResult {
 
 fun makeRestListCommand(): List<String> {
     return listOf("gh", "api", "--paginate", "repos/owner/repo/issues?state=open&per_page=100", "--jq", ".[].number")
+}
+
+fun makeLabelsPagesCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--paginate",
+        "--slurp",
+        "repos/owner/repo/labels?per_page=100",
+    )
+}
+
+fun makeIssuesPagesCommand(): List<String> {
+    return listOf(
+        "gh",
+        "api",
+        "--paginate",
+        "--slurp",
+        "repos/owner/repo/issues?state=open&per_page=100",
+    )
+}
+
+/** Вывод `--paginate --slurp` по двум страницам — массив страниц, в конце перевод строки. */
+fun makePagesResult(): ShellResult {
+    return ShellResult(code = 0, out = "[[{\"id\":1}],[{\"id\":2}]]\n", err = "")
 }
 
 fun makePagedQuery(): String {

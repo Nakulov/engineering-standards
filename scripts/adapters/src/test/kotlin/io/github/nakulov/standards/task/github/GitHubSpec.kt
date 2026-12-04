@@ -115,6 +115,17 @@ class GitHubSpec : BehaviorSpec({
         }
     }
 
+    withGivens(
+        nameFn = { case -> "все страницы: ${case.arg1}" },
+        case(arg1 = LABELS_PATH, arg2 = makeLabelsPagesCommand()),
+        case(arg1 = OPEN_ISSUES_PATH, arg2 = makeIssuesPagesCommand()),
+    ) { path, command ->
+        shouldReturnTest(PAGES) {
+            every { shell.run(command) } returns makePagesResult()
+            gitHub.readPages(path)
+        }
+    }
+
     given(name = "GraphQL-список") {
         every { shell.run(command = makeGraphqlListCommand()) } returns makeIdsResult()
         `when` {
