@@ -108,7 +108,7 @@ PR 3 — setup сверяет метки по схеме ядра:
   - [x] Задача 4: Разбор `labels.yml` в ядре
   - [x] Приёмка
 - PR 3: setup сверяет метки по схеме ядра
-  - [ ] Задача 5: DTO метки
+  - [x] Задача 5: DTO метки
   - [ ] Задача 6: Сборщик фактов меток
   - [ ] Задача 7: Шаг «метки» в графе, старый шаг удалён
   - [ ] Приёмка
@@ -982,7 +982,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/LabelDto.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/LabelDtoSpec.kt`, `scripts/adapters/src/test/resources/dto/github/label.json`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `label.json`:
   ```json
   {
@@ -1008,8 +1008,8 @@ PR 3 — setup сверяет метки по схеме ядра:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — падает: `Unresolved reference: LabelDto`
-- [ ] 3. Минимальный код — `LabelDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — падает: `Unresolved reference: LabelDto`
+- [x] 3. Минимальный код — `LabelDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -1023,9 +1023,9 @@ PR 3 — setup сверяет метки по схеме ядра:
       val description: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*LabelDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Сборщик фактов меток
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/RepositorySetupFactSource.kt` — `getLabels()`
