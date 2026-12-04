@@ -10,7 +10,7 @@ import io.github.nakulov.standards.task.setup.SetupRunner
 import io.kotest.core.spec.style.BehaviorSpec
 
 class WorkspaceComponentSpec : BehaviorSpec({
-    val directory = makePluginDirectory()
+    val directory = makeWorkDirectory()
     val workspace = DaggerTaskComponent.builder()
         .launchModule(LaunchModule(makeLaunch(directory)))
         .build()

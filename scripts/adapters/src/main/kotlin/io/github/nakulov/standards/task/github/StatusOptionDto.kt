@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.github
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -8,8 +9,12 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class StatusOptionDto(
+    @SerialName("name")
     val name: String,
+    @SerialName("color")
     val color: String,
+    @SerialName("description")
     val description: String,
+    @SerialName("id")
     val id: String? = null,
 )

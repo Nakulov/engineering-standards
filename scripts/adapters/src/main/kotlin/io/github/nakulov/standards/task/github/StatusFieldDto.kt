@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.github
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -8,6 +9,8 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class StatusFieldDto(
+    @SerialName("options")
     val options: List<StatusOptionDto> = emptyList(),
+    @SerialName("id")
     val id: String? = null,
 )

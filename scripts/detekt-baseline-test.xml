@@ -7,13 +7,6 @@
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(name = "нет дат и #N вне комментариев")</ID>
     <ID>BinaryExpressionWrapping:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
     <ID>FunctionLiteral:StartCommandSpec.kt:StartCommandSpec$&lt;anonymous&gt;</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeBoardUrl: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeCopyJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeCopyRow: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeOptionsJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeRepositoryJq: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateError: String</ID>
-    <ID>FunctionOnlyReturningConstant:BoardSetupSpecData.kt:fun makeTemplateRow: String</ID>
     <ID>FunctionOnlyReturningConstant:CheckRunnerSpecData.kt:fun makeFailedCheckMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoFilesText: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoPlanTaskCommitText: String</ID>
@@ -58,7 +51,6 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartHelpLine: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
-    <ID>FunctionSignature:BoardSetupSpecData.kt:fun makeBoardFinding: Finding</ID>
     <ID>FunctionSignature:InitialBranchSpecData.kt:fun makeBranchFinding: Finding</ID>
     <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
@@ -73,10 +65,6 @@
     <ID>MaxLineLength:WorktreeFilesSpecData.kt:/** Основная папка с `local.properties` и `.idea/x.xml`; [include] — содержимое `.worktreeinclude`, `null` — файла нет. */</ID>
     <ID>MaximumLineLength:StartCommandSpec.kt:StartCommandSpec$true</ID>
     <ID>MaximumLineLength:TemplatesSpec.kt:TemplatesSpec${</ID>
-    <ID>NamedLiteralArgument:BoardSetupSpec.kt:BoardSetupSpec$"доска без статуса, с лишним статусом и выключенным workflow"</ID>
-    <ID>NamedLiteralArgument:BoardSetupSpec.kt:BoardSetupSpec$"нет доски: копия шаблона и связь с репозиторием"</ID>
-    <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"board"</ID>
-    <ID>NamedLiteralArgument:BoardSetupSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"`scripts/b.kt` не изменён или не существует — уберите из «Файлов»"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"message.txt"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"no-plan-task.txt"</ID>
@@ -274,9 +262,6 @@
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findTemplatesWithoutLabel: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val COMMENT = Regex(pattern = "&lt;!--.*?--&gt;", option = RegexOption.DOT_MATCHES_ALL)</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val CONCRETE = Regex(pattern = "[0-9]{4}-[0-9]{2}-[0-9]{2}|#[0-9]+")</ID>
-    <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.listGraphql(query = any(), jq = any(), variables = makeRepositoryVariables()) }</ID>
-    <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.read(args = match { args -&gt; args.last() == makeRepositoryJq() }) }</ID>
-    <ID>StubsInMockBlock:BoardSetupSpec.kt:BoardSetupSpec$every { gitHub.read(args = match { args -&gt; args.last() == makeTemplateJq() }) }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$every { git.addedPaths(base = "origin/dev") }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { git.commitPaths(paths = any(), messageFile = any()) }</ID>

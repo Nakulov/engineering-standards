@@ -4,13 +4,8 @@
   <CurrentIssues>
     <ID>ArgumentListWrapping:DoneCommand.kt:DoneCommand$(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>ArgumentListWrapping:FinalCommand.kt:FinalCommand$(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>BlankLineBetweenWhenConditions:BoardSetup.kt:BoardSetup$when (boards.size) { 0 -&gt; listOf( create( mode = mode, templateId = reference.first(), ownerId = ownerId, repositoryId = repositoryId, name = name, ), ) 1 -&gt; check(board = boards.first().split("\t"), reference = reference, mode = mode) else -&gt; listOf( Finding( status = Finding.Status.DEVIATION, area = AREA, text = "с репозиторием связано досок: ${boards.size} — task работает с одной, лишние отвяжите", ), ) }</ID>
     <ID>BlankLineBetweenWhenConditions:StartCommand.kt:StartCommand$when { info.type == RESEARCH -&gt; { research(request = request, console = console) null } request.worktree -&gt; openCopy(request = request, console = console) else -&gt; { switchToBranch(request = request, console = console) null } }</ID>
     <ID>CyclomaticComplexMethod:PlanCommand.kt:PlanCommand$override fun run</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:BoardSetup.kt:BoardSetup$val (_, url, fieldId, optionsText, workflowsText) = board</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:BoardSetup.kt:BoardSetup$val (id, name, color, description) = "$line\t\t\t".split("\t")</ID>
-    <ID>FunctionSignature:BoardSetup.kt:BoardSetup$private fun addStatuses</ID>
-    <ID>FunctionSignature:BoardSetup.kt:BoardSetup.Companion$fun parse: Template</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
     <ID>FunctionSignature:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>FunctionSignature:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
@@ -52,7 +47,6 @@
     <ID>MaxLineLength:StartCommand.kt:StartCommand$*</ID>
     <ID>MaximumLineLength:DoneCommand.kt:DoneCommand$)</ID>
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
-    <ID>NamedLiteralArgument:BoardSetup.kt:BoardSetup$"board-statuses.json"</ID>
     <ID>NamedLiteralArgument:IssueParts.kt:IssueParts$""</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>

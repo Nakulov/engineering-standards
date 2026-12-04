@@ -8,7 +8,7 @@
 
 ## Ограничения
 - Не трогать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt` — доска команд `task` и её `--jq` переводит #219.
-- Не трогать: `SetupEntry.Legacy`, `Setup`, `Finding`, `Launch.getScratchDirectory()`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt` — старый `setup` удаляет #227; после этой задачи у `getScratchDirectory()` не остаётся вызовов в рабочем коде, а комментарий `SetupSpecData.kt:6–7` называет удалённую `BoardSetupSpec` — файл уходит в #227, а правка вывела бы PR 7 за лимит в 10 файлов.
+- Не трогать: `SetupEntry.Legacy`, `Setup`, `Finding`, `Launch.getScratchDirectory()`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/SetupSpecData.kt` — старый `setup` удаляет #227; после этой задачи у `getScratchDirectory()` не остаётся вызовов в рабочем коде, а комментарий `SetupSpecData.kt:6–7` называет удалённую `BoardSetupSpec` — файл уходит в #227, а правка вывела бы PR 7 за лимит в 10 файлов. Исключение — `FindingSpec` и `FindingSpecData.kt` (задача 9): новые файлы, `Finding` не меняется; решение пользователя после падения `koverVerify` — порог `:scripts` не снижается, покрытие добирается тестами.
 - `@Suppress` — только с согласия пользователя (KT-DOC-7): нарушение detekt исправляется в коде.
 - Ответы `gh api` разбирает `GitHubJson`; объект `Json` файла `.claude/settings.json` (#223) не используется.
 - Порог `:core` — 100 %, `:adapters` — 99 % (`scripts/ARCHITECTURE.md`): не снижается.
@@ -94,11 +94,18 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:14` — строка порта
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — сборщик фактов доски
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpec.kt`, `BoardSetupFactsSpecData.kt` — запросы, страницы, сбои
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — делегирование порта
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — новый параметр конструктора и случай `getBoard()`
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/SetupFacts.kt` — композит шагов `setup`: делегирует порты `RepositorySetupFactSource` и `BoardSetupFactSource`; новые шаги добавляются сюда, конструктор `AdapterFactSource` не растёт
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SetupFactsSpec.kt` — делегирование обоих портов
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — параметр `setup: SetupFacts` вместо `repositorySetup`, делегаты `by setup`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр `setup` и случай `getBoard()`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:56–92` — `createBoardEntry()`; уходят `BoardSetup.parse`, `scratch`, `readTemplate`, `BOARD`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — удаляются строки удалённых файлов
+- Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — граф не читает шаблон
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/FindingSpec.kt`, `FindingSpecData.kt` — `line()` и `failing` семи статусов `Finding`; `Finding` не меняется, спеку вместе с ним удалит #227
+- Изменить (правки по ревью, задача 10): `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpec.kt`, `BoardSetupFactsSpecData.kt` — случаи «сбой `gh`», «доски владельца: две страницы», «владельца нет»
+- Изменить (задача 10): `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — литерал `"-f"` → константа файла `FIELD`
+- Изменить (задача 10): в `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/` — `@SerialName` на каждое поле конструктора: `GraphqlResponse.kt`, `NodesDto.kt`, `NodeIdDto.kt`, `TotalCountDto.kt`, `OwnerDataDto.kt`, `OwnerBoardDto.kt`, `LinkedBoardDto.kt`, `TemplateBoardDto.kt`, `StatusFieldDto.kt`, `StatusOptionDto.kt`, `StatusOptionsRequest.kt`, `StatusOptionsVariablesDto.kt`, `BoardRepositoryDto.kt`, `RepositoryBoardsDto.kt`, `WorkflowDto.kt` (15 файлов)
 
 ## Прогресс
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
@@ -172,8 +179,9 @@
   - [x] Задача 7: DTO шаблона и досок владельца
   - [x] Приёмка
 - PR 7: шаг «доска» работает по схеме ядра
-  - [ ] Задача 8: порт и сборщик фактов доски
-  - [ ] Задача 9: шаг в графе, `BoardSetup` удалён
+  - [x] Задача 8: порт и сборщик фактов доски
+  - [x] Задача 9: шаг в графе, `BoardSetup` удалён
+  - [x] Задача 10: правки по ревью
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2268,17 +2276,19 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 7: шаг «доска» работает по схеме ядра
-**Объём:** порт, сборщик и спеки, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt; удаление `BoardSetup` со спеками; ≈ 10 файлов (удалённые файлы не считаются)
+**Объём:** порт, сборщик и спеки, `SetupFacts` со спекой, `AdapterFactSource` со спекой, `SetupModule`, два бейзлайна detekt, `WorkspaceComponentSpec` с данными, `FindingSpec` с данными (покрытие `:scripts`); удаление `BoardSetup` со спеками; правки по ревью — `@SerialName` в 15 DTO слоя `github`, константа в сборщике, случаи сборщика; ≈ 31 файл (удалённые файлы не считаются; сборщик и его спеки уже в счёте, 15 DTO добавлены задачей 10)
 
 ### Задача 8: порт и сборщик фактов доски
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/BoardSetupFactSource.kt` — порт
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:14` — строка порта
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — сборщик
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpec.kt`, `BoardSetupFactsSpecData.kt`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — делегирование
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр и случай
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/SetupFacts.kt` — композит шагов `setup`: делегирует порты `RepositorySetupFactSource` и `BoardSetupFactSource`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/SetupFactsSpec.kt` — делегирование обоих портов
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt` — параметр `setup: SetupFacts` вместо `repositorySetup`, делегаты `by setup`
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — параметр `setup` и случай `getBoard()`
 
-- [ ] 1. Падающий тест: запросы сборщика, страницы, «доски владельца — только при 0 связанных», сбои
+- [x] 1. Падающий тест: запросы сборщика, страницы, «доски владельца — только при 0 связанных», сбои, делегирование `SetupFacts`
   `BoardSetupFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2538,21 +2548,58 @@
       }
   })
   ```
-  В `AdapterFactSourceSpec.kt`: после блока `val repositorySetup = mockk<RepositorySetupFacts> { … }` —
+  `SetupFactsSpec.kt`:
   ```kotlin
-      val boardSetup = mockk<BoardSetupFacts> {
+  package io.github.nakulov.standards.task.fact
+
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.kotest.core.spec.IsolationMode
+  import io.kotest.core.spec.style.BehaviorSpec
+  import io.mockk.every
+  import io.mockk.mockk
+
+  class SetupFactsSpec : BehaviorSpec({
+      isolationMode = IsolationMode.InstancePerRoot
+
+      val repository = mockk<RepositorySetupFacts> {
+          every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+          every { getRulesets() } returns makeNoDevRulesetFacts()
+      }
+      val board = mockk<BoardSetupFacts> {
+          every { getBoard() } returns makeLinkedBoardsFacts()
+      }
+      val facts = SetupFacts(repository = repository, board = board)
+
+      shouldReturnTest(expected = makeCommitMessagesSettingsFacts()) {
+          facts.getRepositorySettings()
+      }
+
+      shouldReturnTest(expected = makeNoDevRulesetFacts()) {
+          facts.getRulesets()
+      }
+
+      shouldReturnTest(expected = makeLinkedBoardsFacts()) {
+          facts.getBoard()
+      }
+  })
+  ```
+  В `AdapterFactSourceSpec.kt`: блок `val repositorySetup = mockk<RepositorySetupFacts> { … }` заменить блоком
+  ```kotlin
+      val setup = mockk<SetupFacts> {
+          every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+          every { getRulesets() } returns makeNoDevRulesetFacts()
           every { getBoard() } returns makeLinkedBoardsFacts()
       }
   ```
-  в вызов `AdapterFactSource(` после `repositorySetup = repositorySetup,` — `boardSetup = boardSetup,`; в конец спеки, перед `})`:
+  в вызове `AdapterFactSource(` строку `repositorySetup = repositorySetup,` заменить на `setup = setup,`; в конец спеки, перед `})`:
   ```kotlin
 
       shouldReturnTest(expected = makeLinkedBoardsFacts()) {
           source.getBoard()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'BoardSetupFacts'`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*SetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference 'BoardSetupFacts'`
+- [x] 3. Минимальный код
   `BoardSetupFactSource.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -2772,20 +2819,52 @@
       }
   }
   ```
-  В `AdapterFactSource.kt`: импорт `io.github.nakulov.standards.fact.BoardSetupFactSource`; в конструктор после `repositorySetup: RepositorySetupFacts,` — `boardSetup: BoardSetupFacts,`; в список делегатов после `RepositorySetupFactSource by repositorySetup` — `,` и строка `BoardSetupFactSource by boardSetup`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger создаёт `BoardSetupFacts` по `@Inject constructor`)
-- [ ] 6. Коммит — тест и код вместе
+  `SetupFacts.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.task.fact
+
+  import io.github.nakulov.standards.fact.BoardSetupFactSource
+  import io.github.nakulov.standards.fact.RepositorySetupFactSource
+  import jakarta.inject.Inject
+
+  /**
+   * Факты шагов `setup`: каждый шаг — своим сборщиком, здесь только делегирование портов.
+   * Новые шаги `setup` добавляются сюда, конструктор [AdapterFactSource] от них не растёт.
+   */
+  class SetupFacts
+  @Inject constructor(
+      repository: RepositorySetupFacts,
+      board: BoardSetupFacts,
+  ) : RepositorySetupFactSource by repository,
+      BoardSetupFactSource by board
+  ```
+  В `AdapterFactSource.kt`: импорты `BoardSetupFactSource` и `RepositorySetupFactSource` остаются; в конструкторе параметры `repositorySetup: RepositorySetupFacts,` и `boardSetup: BoardSetupFacts,` заменить одним `setup: SetupFacts,`; в списке делегатов — `RepositorySetupFactSource by setup,` и `BoardSetupFactSource by setup` (последняя без запятой):
+  ```kotlin
+      initialBranch: RepositoryBranchFacts,
+      setup: SetupFacts,
+  ) : FactSource,
+      GitFactSource by git,
+      GitHubFactSource by gitHub,
+      FileFactSource by file,
+      SettingsFactSource by settings,
+      InitialBranchFactSource by initialBranch,
+      RepositorySetupFactSource by setup,
+      BoardSetupFactSource by setup
+  ```
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*SetupFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (Dagger создаёт `BoardSetupFacts` и `SetupFacts` по `@Inject constructor`)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: шаг в графе, `BoardSetup` удалён
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:7,20,26,28,55–92` — `createBoardEntry()`; уходят `BoardSetup`, `GitHub`, `readText`, `BOARD`, `readTemplate`, параметры `provideEntries`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/setup/BoardSetup.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpec.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/setup/BoardSetupSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml:7,10–13,55`, `scripts/detekt-baseline-test.xml:10–16,61,76–79,277–279` — удалить строки `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — `makePluginDirectory()` в спеке → `makeWorkDirectory()`; удалить функцию `makePluginDirectory`, константы `BOARD_TEMPLATE`, `BOARD_TEMPLATE_TEXT`, импорты `createDirectories`, `writeText`: `provideEntries()` больше не читает шаблон
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/setup/FindingSpec.kt`, `FindingSpecData.kt` — `line()` и `failing` семи статусов `Finding`. Причина: строки `Finding` и `Finding.Status` в `:scripts` покрывали только спеки старых шагов; после удаления `BoardSetupSpec` покрытие модуля 96,67 % (843 из 872 строк) при пороге 97 %, порог не снижается (KT-TEST-7). 15 строк `Finding` — после спеки 858 из 872 (98,4 %). `Finding.kt` не меняется (ограничения)
 
-- [ ] 1. Тест: не применим — замена записи в списке графа без логики; поведение шага проверено спеками задач 4 и 8, порядок шагов — сборкой графа Dagger (`:app:check`)
-- [ ] 2. Запуск до изменений: не применим (тест не пишется)
-- [ ] 3. Изменения
+- [x] 1. Тест: не применим — замена записи в списке графа без логики; поведение шага проверено спеками задач 4 и 8, порядок шагов — сборкой графа Dagger (`:app:check`)
+- [x] 2. Запуск до изменений: не применим (тест не пишется)
+- [x] 3. Изменения
   `SetupModule.kt`: импорты — удалить `io.github.nakulov.standards.setup.BoardSetup`, `io.github.nakulov.standards.task.github.GitHub`, `kotlin.io.path.readText`; добавить `io.github.nakulov.standards.setup.decideBoardSetup` (по алфавиту — перед `decideGitignoreBlock`); удалить `private const val BOARD = "templates/github/board.yml"`; `provideEntries` —
   ```kotlin
       @Provides
@@ -2817,16 +2896,359 @@
   }
   ```
   Удалить три файла `BoardSetup*`. В `WorkspaceComponentSpec*` вернуть `makeWorkDirectory()`, удалить `makePluginDirectory` и её константы и импорты — шаблон граф больше не читает. В бейзлайнах удалить все строки `<ID>…</ID>` с `BoardSetup.kt`, `BoardSetupSpec.kt`, `BoardSetupSpecData.kt` — только их, другие не трогать.
-- [ ] 4. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `grep -rn "BoardSetup\b\|BoardSetup\.\|BoardSetupSpec" scripts` — пусто (кроме `BoardSetupFact…`)
-- [ ] 6. Коммит — изменения и удаления вместе
+- [x] 4. Тесты на `Finding` для порога покрытия `:scripts`. Падающий тест не применим: спеки проверяют существующее поведение `Finding`, код не меняется; порог до них не проходит (`:scripts:koverVerify` — 96,67 % при 97 %), после — проходит
+  `FindingSpecData.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.setup
+
+  const val FINDING_AREA = "доска"
+  const val FINDING_TEXT = "нужна доска"
+
+  fun makeFinding(status: Finding.Status): Finding {
+      return Finding(status = status, area = FINDING_AREA, text = FINDING_TEXT)
+  }
+  ```
+  `FindingSpec.kt`:
+  ```kotlin
+  package io.github.nakulov.standards.setup
+
+  import io.github.nakulov.kotestkit.case
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.github.nakulov.kotestkit.withGivens
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  class FindingSpec : BehaviorSpec({
+      withGivens(
+          nameFn = { case -> "строка отчёта: ${case.arg1}" },
+          case(arg1 = Finding.Status.OK, arg2 = "[ok] доска: нужна доска"),
+          case(arg1 = Finding.Status.FIXED, arg2 = "[исправлено] доска: нужна доска"),
+          case(arg1 = Finding.Status.DEVIATION, arg2 = "[отклонение] доска: нужна доска"),
+          case(arg1 = Finding.Status.NEEDS_CONFIRM, arg2 = "[нужен --confirm] доска: нужна доска"),
+          case(arg1 = Finding.Status.UNAVAILABLE, arg2 = "[недоступно] доска: нужна доска"),
+          case(arg1 = Finding.Status.WAITING_CI, arg2 = "[ждёт CI] доска: нужна доска"),
+          case(arg1 = Finding.Status.NOTE, arg2 = "[заметка] доска: нужна доска"),
+      ) { status, expected ->
+          shouldReturnTest(expected) {
+              makeFinding(status).line()
+          }
+      }
+
+      withGivens(
+          nameFn = { case -> "роняет проверку: ${case.arg1}" },
+          case(arg1 = Finding.Status.OK, arg2 = false),
+          case(arg1 = Finding.Status.FIXED, arg2 = false),
+          case(arg1 = Finding.Status.DEVIATION, arg2 = true),
+          case(arg1 = Finding.Status.NEEDS_CONFIRM, arg2 = true),
+          case(arg1 = Finding.Status.UNAVAILABLE, arg2 = false),
+          case(arg1 = Finding.Status.WAITING_CI, arg2 = false),
+          case(arg1 = Finding.Status.NOTE, arg2 = false),
+      ) { status, expected ->
+          shouldReturnTest(expected) {
+              status.failing
+          }
+      }
+  })
+  ```
+- [x] 5. Запустить `./gradlew :scripts:test --tests '*FindingSpec*'` — `BUILD SUCCESSFUL`, 14 случаев зелёные
+- [x] 6. Запустить `./gradlew build` — `BUILD SUCCESSFUL` (`:scripts:koverVerify` — покрытие строк не ниже 97 %)
+- [x] 7. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; `grep -rn "BoardSetup\b\|BoardSetup\.\|BoardSetupSpec" scripts` — пусто (кроме `BoardSetupFact…`)
+- [x] 8. Коммит — изменения, удаления и спека `Finding` вместе
+
+### Задача 10: правки по ревью
+- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFactsSpecData.kt`, `BoardSetupFactsSpec.kt` — случаи «сбой `gh`», «доски владельца: две страницы», «владельца нет» (находки ревью В1, В2)
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/` — `@SerialName` на каждое поле конструктора в 15 DTO: `GraphqlResponse.kt`, `NodesDto.kt`, `NodeIdDto.kt`, `TotalCountDto.kt`, `OwnerDataDto.kt`, `OwnerBoardDto.kt`, `LinkedBoardDto.kt`, `TemplateBoardDto.kt`, `StatusFieldDto.kt`, `StatusOptionDto.kt`, `StatusOptionsRequest.kt`, `StatusOptionsVariablesDto.kt`, `BoardRepositoryDto.kt`, `RepositoryBoardsDto.kt`, `WorkflowDto.kt` (СВ1, KT-CLASS-11). `BoardOwnerDto.kt` и `TemplateOwnerDto.kt` уже с `@SerialName` на всех полях
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/BoardSetupFacts.kt` — литерал `"-f"` → константа файла `FIELD` (СВ2, KT-CLASS-3)
+
+Вне задачи (минорные находки, пользователь не берёт): М1, М2, СМ1, СМ2. DTO старых областей (`LabelDto`, `Ref*`, `Ruleset*`, `StatusCheckDto`) без `@SerialName` — не из этого плана, не трогаются.
+
+- [x] 1. Тест: не применим как «падающий» — случаи В1 и В2 проверяют существующее поведение `BoardSetupFacts`: `getBoard()` не ловит ошибку `gh` (нет `try`) и собирает `owned` по `flatMap` всех страниц, `repositoryOwner?.boards?.nodes.orEmpty()` даёт пустой список. Случаи закрепляют его
+  `BoardSetupFactsSpecData.kt` — константы, после `BOARD_FACTS_BROKEN_PAGES` (выше функций):
+  ```kotlin
+  const val BOARD_FACTS_GH_FAILURE = "gh: HTTP 502"
+
+  // Доски владельца на двух страницах: свободная копия, затем доска с карточками, связанная с репозиторием.
+  const val BOARD_FACTS_OWNER_TWO_PAGES = "[" +
+      "{\"data\":{\"repositoryOwner\":{\"projectsV2\":{\"nodes\":[" +
+      "{\"id\":\"PVT_7\",\"title\":\"my-service\",\"url\":\"$BOARD_FACTS_URL\",\"items\":{\"totalCount\":0}," +
+      "\"repositories\":{\"totalCount\":0}}]}}}}," +
+      "{\"data\":{\"repositoryOwner\":{\"projectsV2\":{\"nodes\":[" +
+      "{\"id\":\"PVT_10\",\"title\":\"other-service\",\"url\":\"https://github.com/users/owner/projects/10\"," +
+      "\"items\":{\"totalCount\":3},\"repositories\":{\"totalCount\":1}}]}}}}" +
+      "]"
+  const val BOARD_FACTS_NO_OWNER_PAGES = "[$BOARD_FACTS_MISSING_OWNER]"
+  ```
+  `BoardSetupFactsSpecData.kt` — функция `makeFreshCopyOwnerFacts` заменить тремя функциями и двумя помощниками (помощники — рядом с `makeFactsBoardTemplate`, в конце файла):
+  ```kotlin
+  fun makeFreshCopyOwnerFacts(): BoardFacts {
+      return makeOwnerFacts(owned = listOf(makeFreshCopyBoard()))
+  }
+
+  fun makeTwoPagesOwnerFacts(): BoardFacts {
+      return makeOwnerFacts(
+          owned = listOf(
+              makeFreshCopyBoard(),
+              OwnerBoard(
+                  id = "PVT_10",
+                  title = "other-service",
+                  url = "https://github.com/users/owner/projects/10",
+                  itemCount = 3,
+                  linkedCount = 1,
+              ),
+          ),
+      )
+  }
+
+  fun makeNoOwnerBoardsFacts(): BoardFacts {
+      return makeOwnerFacts(owned = emptyList())
+  }
+
+  private fun makeFreshCopyBoard(): OwnerBoard {
+      return OwnerBoard(
+          id = BOARD_FACTS_BOARD_ID,
+          title = BOARD_FACTS_REPOSITORY_NAME,
+          url = BOARD_FACTS_URL,
+          itemCount = 0,
+          linkedCount = 0,
+      )
+  }
+
+  private fun makeOwnerFacts(owned: List<OwnerBoard>): BoardFacts {
+      return BoardFacts(
+          repositoryId = BOARD_FACTS_REPOSITORY_ID,
+          ownerId = BOARD_FACTS_OWNER_ID,
+          repositoryName = BOARD_FACTS_REPOSITORY_NAME,
+          linked = emptyList(),
+          owned = owned,
+          template = makeFactsBoardTemplate(),
+      )
+  }
+  ```
+  `BoardSetupFactsSpec.kt` — после `given(name = "связанных досок нет — доски владельца прочитаны") { … }` добавить:
+  ```kotlin
+
+      withGivens(
+          nameFn = { case -> "связанных досок нет, доски владельца: ${case.arg1}" },
+          case(
+              arg1 = "две страницы — кандидаты со всех",
+              arg2 = BOARD_FACTS_OWNER_TWO_PAGES,
+              arg3 = makeTwoPagesOwnerFacts(),
+          ),
+          case(
+              arg1 = "владельца нет — кандидатов нет",
+              arg2 = BOARD_FACTS_NO_OWNER_PAGES,
+              arg3 = makeNoOwnerBoardsFacts(),
+          ),
+      ) { name, response, expected ->
+          makeFactsFile(
+              fileSystem,
+              path = BOARD_FACTS_TEMPLATE_PATH,
+              text = BOARD_FACTS_TEMPLATE_TEXT,
+          )
+          every { gitHub.read(makeRepositoryBoardsArgs()) } returns BOARD_FACTS_NO_LINKED_PAGES
+          every { gitHub.read(makeBoardTemplateArgs()) } returns BOARD_FACTS_TEMPLATE
+          every { gitHub.read(makeOwnerBoardsArgs()) } returns response
+          shouldReturnTest(expected, options = TestOptions(name)) {
+              facts.getBoard()
+          }
+      }
+  ```
+  и после `given(name = "ответ досок не по DTO") { … }`:
+  ```kotlin
+
+      given(name = "gh не отвечает — ошибка проходит без обёртки") {
+          makeFactsFile(
+              fileSystem,
+              path = BOARD_FACTS_TEMPLATE_PATH,
+              text = BOARD_FACTS_TEMPLATE_TEXT,
+          )
+          every { gitHub.read(makeRepositoryBoardsArgs()) } throws TaskError.Failure(message = BOARD_FACTS_GH_FAILURE)
+          shouldThrowWithMessageTest<TaskError.Failure>(message = BOARD_FACTS_GH_FAILURE) {
+              facts.getBoard()
+          }
+      }
+  ```
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*'` — `BUILD SUCCESSFUL`, три новых случая зелёные (тест проверяет существующее поведение — до изменений кода он не падает)
+- [x] 3. `@SerialName` на каждое поле конструктора (СВ1): в каждом из 15 файлов добавить `import kotlinx.serialization.SerialName` перед `import kotlinx.serialization.Serializable`, `@SerialName` — над каждым полем; уже стоящий `@SerialName` не трогать. KDoc всех файлов остаётся как есть
+  `GraphqlResponse.kt`:
+  ```kotlin
+  @Serializable
+  data class GraphqlResponse<T>(
+      @SerialName("data")
+      val data: T,
+  )
+  ```
+  `NodesDto.kt`:
+  ```kotlin
+  @Serializable
+  data class NodesDto<T>(
+      @SerialName("nodes")
+      val nodes: List<T>,
+  )
+  ```
+  `NodeIdDto.kt`:
+  ```kotlin
+  @Serializable
+  data class NodeIdDto(
+      @SerialName("id")
+      val id: String,
+  )
+  ```
+  `TotalCountDto.kt`:
+  ```kotlin
+  @Serializable
+  data class TotalCountDto(
+      @SerialName("totalCount")
+      val totalCount: Int,
+  )
+  ```
+  `OwnerDataDto.kt`:
+  ```kotlin
+  @Serializable
+  data class OwnerDataDto<T>(
+      @SerialName("repositoryOwner")
+      val repositoryOwner: T? = null,
+  )
+  ```
+  `OwnerBoardDto.kt`:
+  ```kotlin
+  @Serializable
+  data class OwnerBoardDto(
+      @SerialName("id")
+      val id: String,
+      @SerialName("title")
+      val title: String,
+      @SerialName("url")
+      val url: String,
+      @SerialName("items")
+      val items: TotalCountDto,
+      @SerialName("repositories")
+      val repositories: TotalCountDto,
+  )
+  ```
+  `LinkedBoardDto.kt`:
+  ```kotlin
+  @Serializable
+  data class LinkedBoardDto(
+      @SerialName("id")
+      val id: String,
+      @SerialName("url")
+      val url: String,
+      @SerialName("workflows")
+      val workflows: NodesDto<WorkflowDto>,
+      @SerialName("field")
+      val field: StatusFieldDto? = null,
+  )
+  ```
+  `TemplateBoardDto.kt`:
+  ```kotlin
+  @Serializable
+  data class TemplateBoardDto(
+      @SerialName("id")
+      val id: String,
+      @SerialName("workflows")
+      val workflows: NodesDto<WorkflowDto>,
+  )
+  ```
+  `StatusFieldDto.kt`:
+  ```kotlin
+  @Serializable
+  data class StatusFieldDto(
+      @SerialName("options")
+      val options: List<StatusOptionDto> = emptyList(),
+      @SerialName("id")
+      val id: String? = null,
+  )
+  ```
+  `StatusOptionDto.kt`:
+  ```kotlin
+  @Serializable
+  data class StatusOptionDto(
+      @SerialName("name")
+      val name: String,
+      @SerialName("color")
+      val color: String,
+      @SerialName("description")
+      val description: String,
+      @SerialName("id")
+      val id: String? = null,
+  )
+  ```
+  `StatusOptionsRequest.kt`:
+  ```kotlin
+  @Serializable
+  data class StatusOptionsRequest(
+      @SerialName("query")
+      val query: String,
+      @SerialName("variables")
+      val variables: StatusOptionsVariablesDto,
+  )
+  ```
+  `StatusOptionsVariablesDto.kt`:
+  ```kotlin
+  @Serializable
+  data class StatusOptionsVariablesDto(
+      @SerialName("field")
+      val field: String,
+      @SerialName("options")
+      val options: List<StatusOptionDto>,
+  )
+  ```
+  `BoardRepositoryDto.kt`:
+  ```kotlin
+  @Serializable
+  data class BoardRepositoryDto(
+      @SerialName("id")
+      val id: String,
+      @SerialName("name")
+      val name: String,
+      @SerialName("owner")
+      val owner: NodeIdDto,
+      @SerialName("projectsV2")
+      val boards: NodesDto<LinkedBoardDto>,
+  )
+  ```
+  `RepositoryBoardsDto.kt`:
+  ```kotlin
+  @Serializable
+  data class RepositoryBoardsDto(
+      @SerialName("repository")
+      val repository: BoardRepositoryDto,
+  )
+  ```
+  `WorkflowDto.kt`:
+  ```kotlin
+  @Serializable
+  data class WorkflowDto(
+      @SerialName("name")
+      val name: String,
+      @SerialName("enabled")
+      val isEnabled: Boolean,
+  )
+  ```
+- [x] 4. Константа `"-f"` (СВ2): в `BoardSetupFacts.kt` после `private const val GRAPHQL = "graphql"` добавить `private const val FIELD = "-f"` (имя — как в `BoardActionHandler.kt:14`), в `readTemplate` заменить оба литерала `"-f"` на `FIELD`:
+  ```kotlin
+          val args = listOf(
+              API,
+              GRAPHQL,
+              FIELD,
+              "query=$TEMPLATE_QUERY",
+              FIELD,
+              "$OWNER=${address.owner}",
+              "-F",
+              "number=${address.number}",
+          )
+  ```
+- [x] 5. Запустить `./gradlew :adapters:test --tests '*BoardSetupFactsSpec*' --tests '*GraphqlResponseSpec*' --tests '*StatusOptionsRequestSpec*' --tests '*BoardActionHandlerSpec*'` — `BUILD SUCCESSFUL`: разбор ответов и тело мутации с явными `@SerialName` не изменились
+- [x] 6. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (ktlint, detekt)
+- [x] 7. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — тесты и изменения кода вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task setup --check` из сборки ветки в настроенном репозитории — строка `[ok] доска`
-- [ ] Крайние случаи обработаны: связанные доски — доски владельца не читаются; шаблон недоступен, нет `board.yml`, ответ не по DTO — код 2
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: нечего обновлять — `scripts/ARCHITECTURE.md` без новых модулей и зависимостей
+- [x] Что даёт этот PR — проверено: `task setup --check` из сборки ветки в настроенном репозитории — строка `[ok] доска`
+- [x] Крайние случаи обработаны: связанные доски — доски владельца не читаются; шаблон недоступен, нет `board.yml`, ответ не по DTO — код 2
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: нечего обновлять — `scripts/ARCHITECTURE.md` без новых модулей и зависимостей
 
 ## Открыто
 - нет
