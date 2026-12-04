@@ -261,12 +261,10 @@
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"worktree-files"</ID>
     <ID>NoBlankLineBeforeRbrace:StartCommandSpec.kt:StartCommandSpec$ </ID>
-    <ID>SpecDataContent:MarkersSpecData.kt:/** Правило плагина → агенты с его копией: правила плагина грузятся только основной сессии. */ private val RULE_COPIES = mapOf( "bash-commands" to listOf("plan-executor", "implementation-reviewer", "test-reviewer", "standards-reviewer"), "bank" to listOf("plan-executor", "standards-reviewer"), )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:// Блок: `&lt;!-- &gt;&gt;&gt; &lt;префикс&gt;:&lt;имя&gt; --&gt;` + перевод строки + текст + `&lt;!-- &lt;&lt;&lt; &lt;префикс&gt;:&lt;имя&gt; --&gt;`; `\1` — то же имя. private val BLOCK = Regex( pattern = "&lt;!-- &gt;&gt;&gt; ([a-z]+:[a-z-]+) --&gt;\\n(.*?)&lt;!-- &lt;&lt;&lt; \\1 --&gt;", option = RegexOption.DOT_MATCHES_ALL, )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findMarkerMismatches: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findSourceMarkers: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:private fun blocks: Map&lt;String, String&gt;</ID>
-    <ID>SpecDataContent:MarkersSpecData.kt:private val COPIES = listOf( Copies(source = "skills/decompose/SKILL.md", copy = "agents/plan-reviewer.md", prefix = "plan"), Copies(source = "skills/execute/SKILL.md", copy = "agents/plan-executor.md", prefix = "execute"), ) + RULE_COPIES.flatMap { (rule, agents) -&gt; agents.map { agent -&gt; Copies(source = "rules/$rule.md", copy = "agents/$agent.md", prefix = "rules:$rule") } } + listOf("implementation-reviewer", "test-reviewer", "standards-reviewer").map { reviewer -&gt; Copies(source = "agents/plan-executor.md", copy = "agents/$reviewer.md", prefix = "agents") }</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateChecks: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
     <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
