@@ -32,7 +32,7 @@
   - `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt:25` — `when` по `GitHubAction`;
   - `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/SetupModule.kt:67` — `SetupEntry.Legacy(RepositorySettings(gitHub))`.
 - Паттерны: решение — расширение `Facts.decide…(): StepResult` в файле фактов; строка отчёта `[ok] <область>` — `StepResult.toOkLine()` (`StepResult.kt:25`), если строк нет; действие — `describe()` до выполнения, `report()` после.
-- Зависимости: `GitHub.read`/`write` (`GitHub.kt:37`, `GitHub.kt:61`), `GitHubJson.decode` (`GitHubJson.kt:17`) — сбой разбора → `TaskError.Failure`.
+- Зависимости: `GitHub.read`/`write` (`GitHub.kt:39`, `GitHub.kt:77`), `GitHubJson.decode` (`GitHubJson.kt:17`) — сбой разбора → `TaskError.Failure`.
 
 ## Структура файлов
 
