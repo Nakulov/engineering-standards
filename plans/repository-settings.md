@@ -97,8 +97,8 @@
   - [x] Приёмка
 - PR 2: решение по фактам настроек
   - [x] Задача 3: факты настроек и `decideRepositorySettings`
-  - [ ] Задача 4: DTO ответа настроек
-  - [ ] Приёмка
+  - [x] Задача 4: DTO ответа настроек
+  - [x] Приёмка
 - PR 3: шаг настроек работает на ядре
   - [ ] Задача 5: порт и сборщик фактов области «репозиторий GitHub»
   - [ ] Задача 6: шаг ядра вместо старого
@@ -695,7 +695,7 @@
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/RepositorySettingsResponseSpec.kt`
 - Создать: `scripts/adapters/src/test/resources/dto/github/repository_settings.json`, `repository_settings_without_admin.json`
 
-- [ ] 1. Падающий тест: полный ответ ↔ DTO; ответ без полей администратора → `null`.
+- [x] 1. Падающий тест: полный ответ ↔ DTO; ответ без полей администратора → `null`.
   `repository_settings.json`:
   ```json
   {
@@ -761,8 +761,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySettingsResponseSpec*'` — падает: `Unresolved reference: RepositorySettingsResponse`
-- [ ] 3. Минимальный код — `RepositorySettingsResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySettingsResponseSpec*'` — падает: `Unresolved reference: RepositorySettingsResponse`
+- [x] 3. Минимальный код — `RepositorySettingsResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -801,14 +801,14 @@
       val hasDiscussions: Boolean? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySettingsResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySettingsResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: решение по фактам — без моков, DTO читает ответ GitHub
-- [ ] Крайние случаи обработаны: только заголовок squash → пара; поле `null` → отличие; ответ без прав администратора → `null`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: решение по фактам — без моков, DTO читает ответ GitHub
+- [x] Крайние случаи обработаны: только заголовок squash → пара; поле `null` → отличие; ответ без прав администратора → `null`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 3: шаг настроек работает на ядре
 **Объём:** `:core` — порт; `:adapters` — сборщик и делегат; `:app` — шаг в списке; удаление старого шага; ≈ 9 файлов (удаления не считаются)
