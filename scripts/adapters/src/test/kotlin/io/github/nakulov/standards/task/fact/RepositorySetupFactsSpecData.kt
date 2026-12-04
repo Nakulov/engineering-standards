@@ -1,6 +1,10 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.Ruleset
+import io.github.nakulov.standards.action.RulesetRule
+import io.github.nakulov.standards.setup.ExistingRuleset
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
+import io.github.nakulov.standards.setup.RulesetFacts
 
 const val SETUP_FACTS_SETTINGS = "{\"id\":1296269,\"allow_squash_merge\":true,\"allow_merge_commit\":false," +
     "\"allow_rebase_merge\":false,\"squash_merge_commit_title\":\"PR_TITLE\"," +
@@ -34,5 +38,124 @@ fun makeWithoutAdminSettingsFacts(): RepositorySettingsFacts {
         hasProjects = true,
         hasWiki = false,
         hasDiscussions = false,
+    )
+}
+
+const val SETUP_FACTS_RULESETS_PATH = "repos/{owner}/{repo}/rulesets"
+const val SETUP_FACTS_RULESET_PAGES = "[[{\"id\":3,\"name\":\"standards/tags\"},{\"id\":9,\"name\":\"legacy\"}]," +
+    "[{\"id\":1,\"name\":\"standards/dev\"}]]"
+const val SETUP_FACTS_DEV_PAGES = "[[{\"id\":1,\"name\":\"standards/dev\"}]]"
+const val SETUP_FACTS_EMPTY_PAGES = "[[]]"
+const val SETUP_FACTS_TAGS_RULESET = "{\"id\":3,\"name\":\"standards/tags\",\"target\":\"tag\"," +
+    "\"enforcement\":\"active\",\"conditions\":{\"ref_name\":{\"exclude\":[],\"include\":[\"refs/tags/v*\"]}}," +
+    "\"rules\":[{\"type\":\"deletion\"},{\"type\":\"update\"},{\"type\":\"non_fast_forward\"}]}"
+const val SETUP_FACTS_DEV_RULESET = "{\"id\":1,\"name\":\"standards/dev\",\"target\":\"branch\"," +
+    "\"enforcement\":\"evaluate\",\"conditions\":{\"ref_name\":{\"exclude\":[],\"include\":[\"refs/heads/dev\"]}}," +
+    "\"rules\":[{\"type\":\"non_fast_forward\"},{\"type\":\"pull_request\",\"parameters\":{" +
+    "\"required_approving_review_count\":0,\"dismiss_stale_reviews_on_push\":false," +
+    "\"require_code_owner_review\":false,\"require_last_push_approval\":false," +
+    "\"allowed_merge_methods\":[\"squash\"]}},{\"type\":\"required_status_checks\",\"parameters\":{" +
+    "\"strict_required_status_checks_policy\":true,\"required_status_checks\":[{\"context\":\"check\"}]}}," +
+    "{\"type\":\"merge_queue\",\"parameters\":{\"merge_method\":\"SQUASH\"}}]," +
+    "\"bypass_actors\":[{\"actor_id\":5,\"actor_type\":\"RepositoryRole\"}]}"
+const val SETUP_FACTS_BROKEN_RULESET = "{\"id\":1,\"name\":\"standards/dev\"}"
+const val SETUP_FACTS_DEV_BRANCH = "{\"name\":\"dev\"}"
+const val SETUP_FACTS_ONE_RUN = "{\"total_count\":1}"
+const val SETUP_FACTS_ZERO_COUNT = "{\"total_count\":0}"
+const val SETUP_FACTS_TWO_WORKFLOWS = "{\"total_count\":2}"
+const val SETUP_FACTS_PROTECTION = "{\"url\":\"https://api.github.com/repos/owner/repo/branches/dev/protection\"}"
+
+fun makeTagsRulesetArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/rulesets/3")
+}
+
+fun makeDevRulesetArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/rulesets/1")
+}
+
+fun makeCheckRunsArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/commits/dev/check-runs?check_name=check")
+}
+
+fun makeWorkflowsArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/actions/workflows")
+}
+
+fun makeDevProtectionArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/branches/dev/protection")
+}
+
+// tags: ключа bypass_actors нет → обходов 0. dev: enforcement evaluate → выключен, параметра thread resolution нет →
+// null, merge_queue → Other, один обход.
+fun makeTagsAndDevRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = listOf(
+            ExistingRuleset(id = 3L, ruleset = makeStandardTagsRuleset()),
+            ExistingRuleset(id = 1L, ruleset = makeEvaluatedDevRuleset()),
+        ),
+        foreignNames = listOf(element = "legacy"),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+    )
+}
+
+fun makeNoDevRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = false,
+        hasWorkflows = false,
+        isDevProtected = false,
+    )
+}
+
+fun makeProtectedNoRunRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = false,
+        hasWorkflows = true,
+        isDevProtected = true,
+    )
+}
+
+private fun makeStandardTagsRuleset(): Ruleset {
+    return Ruleset(
+        name = "standards/tags",
+        target = "tag",
+        include = listOf(element = "refs/tags/v*"),
+        isActive = true,
+        bypassCount = 0,
+        rules = listOf(
+            RulesetRule.Deletion,
+            RulesetRule.Update,
+            RulesetRule.NonFastForward,
+        ),
+    )
+}
+
+private fun makeEvaluatedDevRuleset(): Ruleset {
+    return Ruleset(
+        name = "standards/dev",
+        target = "branch",
+        include = listOf(element = "refs/heads/dev"),
+        isActive = false,
+        bypassCount = 1,
+        rules = listOf(
+            RulesetRule.NonFastForward,
+            RulesetRule.PullRequest(
+                requiredApprovals = 0,
+                shouldDismissStaleReviews = false,
+                isCodeOwnerReviewRequired = false,
+                isLastPushApprovalRequired = false,
+                mergeMethods = listOf(element = "squash"),
+            ),
+            RulesetRule.RequiredChecks(
+                isStrict = true,
+                contexts = listOf(element = "check"),
+            ),
+            RulesetRule.Other(type = "merge_queue"),
+        ),
     )
 }

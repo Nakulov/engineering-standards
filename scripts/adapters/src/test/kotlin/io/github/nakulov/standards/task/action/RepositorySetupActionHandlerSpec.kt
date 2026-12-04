@@ -24,4 +24,34 @@ class RepositorySetupActionHandlerSpec : BehaviorSpec({
             }
         }
     }
+
+    given(name = "создать ruleset: тело в stdin") {
+        every { gitHub.write(makeRulesetCreateArgs(), input = TAGS_RULESET_BODY) } returns RULESET_WRITE_RESPONSE
+        `when` {
+            handler.perform(makeTagsRulesetCreate())
+            then {
+                verifySequence { gitHub.write(makeRulesetCreateArgs(), input = TAGS_RULESET_BODY) }
+            }
+        }
+    }
+
+    given(name = "перезаписать ruleset: параметры правил, обязательная проверка, выключен") {
+        every { gitHub.write(makeDevRulesetUpdateArgs(), input = DEV_RULESET_BODY) } returns RULESET_WRITE_RESPONSE
+        `when` {
+            handler.perform(makeDevRulesetUpdate())
+            then {
+                verifySequence { gitHub.write(makeDevRulesetUpdateArgs(), input = DEV_RULESET_BODY) }
+            }
+        }
+    }
+
+    given(name = "снять классическую защиту dev") {
+        every { gitHub.write(makeDevProtectionDeleteArgs()) } returns ""
+        `when` {
+            handler.perform(makeDevProtectionDelete())
+            then {
+                verifySequence { gitHub.write(makeDevProtectionDeleteArgs()) }
+            }
+        }
+    }
 })

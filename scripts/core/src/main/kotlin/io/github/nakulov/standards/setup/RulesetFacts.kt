@@ -1,0 +1,187 @@
+package io.github.nakulov.standards.setup
+
+import io.github.nakulov.standards.action.GitHubAction.RepositorySetupAction
+import io.github.nakulov.standards.action.Ruleset
+import io.github.nakulov.standards.action.RulesetRule
+
+private const val AREA = "защита"
+private const val DEV = "standards/dev"
+private const val LONG = "standards/long"
+private const val TAGS = "standards/tags"
+private const val BRANCH = "branch"
+private const val UNAVAILABLE_TEXT = "приватный репозиторий на бесплатном плане — защиты веток и тегов нет"
+private const val NO_CI_TEXT = "обязательной проверки нет: CI не настроен"
+private const val MISSING_RUN_TEXT = "workflow есть, а прогона ${RulesetFacts.REQUIRED_CHECK} на " +
+    "${InitialBranchFacts.DEV} нет — обязательная проверка должна называться ${RulesetFacts.REQUIRED_CHECK}"
+private val PULL_REQUEST = RulesetRule.PullRequest(
+    requiredApprovals = 0,
+    shouldDismissStaleReviews = false,
+    isCodeOwnerReviewRequired = false,
+    isLastPushApprovalRequired = false,
+    isThreadResolutionRequired = true,
+    mergeMethods = listOf(element = "squash"),
+)
+private val REQUIRED_CHECKS = RulesetRule.RequiredChecks(
+    isStrict = true,
+    contexts = listOf(RulesetFacts.REQUIRED_CHECK),
+)
+
+/**
+ * Защита ruleset'ами: `dev`, long-ветки `long/…`, теги `v…`. Ruleset задаётся шаблоном имени и существует до
+ * появления ветки; защита тегов есть только у ruleset'ов. [Unavailable] — приватный репозиторий на бесплатном плане.
+ */
+sealed interface RulesetFacts {
+
+    companion object {
+
+        /** Имя обязательной проверки: её прогон на `dev` включает правило `required_status_checks` в эталоны. */
+        const val REQUIRED_CHECK = "check"
+
+        /** Имена ruleset'ов стандарта: подробности сборщик читает только для них. */
+        val STANDARD_NAMES: Set<String> = setOf(DEV, LONG, TAGS)
+    }
+
+    data object Unavailable : RulesetFacts
+
+    /**
+     * [rulesets] — ruleset'ы стандарта, которые уже есть; [foreignNames] — имена прочих; [hasWorkflows] собирается,
+     * только когда [hasCheckRun] ложно; [isDevProtected] — на `dev` классическая защита.
+     */
+    data class Available(
+        val rulesets: List<ExistingRuleset>,
+        val foreignNames: List<String>,
+        val hasCheckRun: Boolean,
+        val hasWorkflows: Boolean,
+        val isDevProtected: Boolean,
+    ) : RulesetFacts
+}
+
+/**
+ * Ruleset'ы стандарта: нет — создать, отличаются — перезаписать эталоном; классическая защита `dev` снимается последним
+ * действием, после ruleset'ов. Обязательная проверка входит в эталоны `dev` и `long`, только когда её прогон уже есть
+ * на `dev`: без CI она повесила бы все PR.
+ */
+fun RulesetFacts.decideRulesets(): StepResult {
+    return when (this) {
+        RulesetFacts.Unavailable -> StepResult(
+            area = AREA,
+            actions = emptyList(),
+            messages = listOf(StepMessage(kind = MessageKind.UNAVAILABLE, text = UNAVAILABLE_TEXT)),
+        )
+
+        is RulesetFacts.Available -> decideAvailable()
+    }
+}
+
+private fun RulesetFacts.Available.decideAvailable(): StepResult {
+    val syncActions = createStandardRulesets(hasCheckRun)
+        .mapNotNull { standard -> decideRuleset(standard) }
+    val protectionActions = if (isDevProtected) {
+        listOf(RepositorySetupAction.DeleteBranchProtection(branch = InitialBranchFacts.DEV))
+    } else {
+        emptyList()
+    }
+    val foreignMessages = foreignNames.map { name ->
+        StepMessage(kind = MessageKind.NOTE, text = "ruleset вне стандарта: $name")
+    }
+    return StepResult(
+        area = AREA,
+        actions = syncActions + protectionActions,
+        messages = listOfNotNull(decideRequiredCheck()) + foreignMessages,
+    )
+}
+
+private fun RulesetFacts.Available.decideRuleset(standard: Ruleset): RepositorySetupAction? {
+    val existing = rulesets.find { (_, ruleset) -> ruleset.name == standard.name }
+        ?: return RepositorySetupAction.CreateRuleset(ruleset = standard)
+    val differing = findDifferences(actual = existing.ruleset, standard = standard)
+    return if (differing.isEmpty()) {
+        null
+    } else {
+        RepositorySetupAction.UpdateRuleset(
+            id = existing.id,
+            ruleset = standard,
+            differing = differing,
+        )
+    }
+}
+
+// Поля — именами API; правила — по типу целиком: другой параметр, нет правила или лишний тип — отличие.
+private fun findDifferences(actual: Ruleset, standard: Ruleset): List<String> {
+    val isFieldSame = mapOf(
+        "target" to (actual.target == standard.target),
+        "include" to (actual.include == standard.include),
+        "enforcement" to (actual.isActive == standard.isActive),
+        "bypass_actors" to (actual.bypassCount == standard.bypassCount),
+    )
+    val actualRules = actual.rules
+        .associateBy { rule -> rule.type }
+    val standardRules = standard.rules
+        .associateBy { rule -> rule.type }
+    val differingFields = isFieldSame.filterValues { isSame -> !isSame }
+        .keys
+        .toList()
+    val differingRules = (standardRules.keys + actualRules.keys)
+        .filter { type -> actualRules[type] != standardRules[type] }
+    return differingFields + differingRules
+}
+
+private fun RulesetFacts.Available.decideRequiredCheck(): StepMessage? {
+    if (hasCheckRun) return null
+    return if (hasWorkflows) {
+        StepMessage(kind = MessageKind.DEVIATION, text = MISSING_RUN_TEXT)
+    } else {
+        StepMessage(kind = MessageKind.WAITING_CI, text = NO_CI_TEXT)
+    }
+}
+
+private fun createStandardRulesets(hasCheckRun: Boolean): List<Ruleset> {
+    val checks = if (hasCheckRun) listOf(REQUIRED_CHECKS) else emptyList()
+    val devRules = listOf(
+        RulesetRule.Deletion,
+        RulesetRule.NonFastForward,
+        PULL_REQUEST,
+    )
+    val tagsRules = listOf(
+        RulesetRule.Deletion,
+        RulesetRule.Update,
+        RulesetRule.NonFastForward,
+    )
+    return listOf(
+        createActiveRuleset(
+            name = DEV,
+            target = BRANCH,
+            include = "refs/heads/${InitialBranchFacts.DEV}",
+            rules = devRules + checks,
+        ),
+        createActiveRuleset(
+            name = LONG,
+            target = BRANCH,
+            include = "refs/heads/long/**",
+            rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + checks,
+        ),
+        createActiveRuleset(
+            name = TAGS,
+            target = "tag",
+            include = "refs/tags/v*",
+            rules = tagsRules,
+        ),
+    )
+}
+
+// Ruleset стандарта действует всегда и обходов не допускает.
+private fun createActiveRuleset(
+    name: String,
+    target: String,
+    include: String,
+    rules: List<RulesetRule>,
+): Ruleset {
+    return Ruleset(
+        name = name,
+        target = target,
+        include = listOf(include),
+        isActive = true,
+        bypassCount = 0,
+        rules = rules,
+    )
+}

@@ -33,6 +33,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
     }
     val repositorySetup = mockk<RepositorySetupFacts> {
         every { getRepositorySettings() } returns makeCommitMessagesSettingsFacts()
+        every { getRulesets() } returns makeNoDevRulesetFacts()
     }
     val source = AdapterFactSource(
         git = git,
@@ -89,5 +90,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeCommitMessagesSettingsFacts()) {
         source.getRepositorySettings()
+    }
+
+    shouldReturnTest(expected = makeNoDevRulesetFacts()) {
+        source.getRulesets()
     }
 })

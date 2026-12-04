@@ -28,6 +28,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_DESCRIPTION),
         case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_DESCRIPTION),
         case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = SETTINGS_ACTION_TEXT),
+        case(arg1 = makeTagsRulesetCreate(), arg2 = RULESET_ACTION_CREATE_DESCRIPTION),
+        case(arg1 = makeDevRulesetUpdate(), arg2 = RULESET_ACTION_UPDATE_DESCRIPTION),
+        case(arg1 = makeDevProtectionDelete(), arg2 = PROTECTION_ACTION_DELETE_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -40,6 +43,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeReplacingDevDefault(), arg2 = BRANCH_ACTION_DEFAULT_REPORT),
         case(arg1 = makeMainDelete(), arg2 = BRANCH_ACTION_DELETE_REPORT),
         case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = SETTINGS_ACTION_TEXT),
+        case(arg1 = makeTagsRulesetCreate(), arg2 = RULESET_ACTION_CREATE_REPORT),
+        case(arg1 = makeDevRulesetUpdate(), arg2 = RULESET_ACTION_UPDATE_REPORT),
+        case(arg1 = makeDevProtectionDelete(), arg2 = PROTECTION_ACTION_DELETE_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -53,6 +59,9 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeReplacingDevDefault(), arg2 = true),
         case(arg1 = makeMainDelete(), arg2 = true),
         case(arg1 = makeSquashWikiSettingsUpdate(), arg2 = false),
+        case(arg1 = makeTagsRulesetCreate(), arg2 = false),
+        case(arg1 = makeDevRulesetUpdate(), arg2 = false),
+        case(arg1 = makeDevProtectionDelete(), arg2 = true),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive
