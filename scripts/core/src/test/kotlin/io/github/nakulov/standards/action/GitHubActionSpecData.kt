@@ -93,3 +93,36 @@ fun makeDevRulesetUpdate(): GitHubAction.RepositorySetupAction.UpdateRuleset {
 fun makeDevProtectionDelete(): GitHubAction.RepositorySetupAction.DeleteBranchProtection {
     return GitHubAction.RepositorySetupAction.DeleteBranchProtection(branch = "dev")
 }
+
+const val LABEL_ACTION_CREATE_DESCRIPTION = "нет метки type:task"
+const val LABEL_ACTION_CREATE_REPORT = "создана метка type:task"
+const val LABEL_ACTION_UPDATE_DESCRIPTION = "type:task отличается цветом или описанием"
+const val LABEL_ACTION_UPDATE_REPORT = "метка type:task исправлена"
+const val LABEL_ACTION_DELETE_USED_DESCRIPTION = "удалит стандартную метку GitHub bug (стоит на задачах)"
+const val LABEL_ACTION_DELETE_USED_REPORT = "стандартная метка GitHub bug удалена (стоит на задачах)"
+const val LABEL_ACTION_DELETE_UNUSED_DESCRIPTION = "удалит стандартную метку GitHub wontfix (не используется)"
+const val LABEL_ACTION_DELETE_UNUSED_REPORT = "стандартная метка GitHub wontfix удалена (не используется)"
+
+fun makeTaskLabelCreate(): GitHubAction.RepositorySetupAction.LabelAction.CreateLabel {
+    return GitHubAction.RepositorySetupAction.LabelAction.CreateLabel(label = makeTaskLabel())
+}
+
+fun makeTaskLabelUpdate(): GitHubAction.RepositorySetupAction.LabelAction.UpdateLabel {
+    return GitHubAction.RepositorySetupAction.LabelAction.UpdateLabel(label = makeTaskLabel())
+}
+
+fun makeUsedBugLabelDelete(): GitHubAction.RepositorySetupAction.LabelAction.DeleteLabel {
+    return GitHubAction.RepositorySetupAction.LabelAction.DeleteLabel(name = "bug", isDestructive = true)
+}
+
+fun makeUnusedWontfixLabelDelete(): GitHubAction.RepositorySetupAction.LabelAction.DeleteLabel {
+    return GitHubAction.RepositorySetupAction.LabelAction.DeleteLabel(name = "wontfix", isDestructive = false)
+}
+
+private fun makeTaskLabel(): Label {
+    return Label(
+        name = "type:task",
+        color = "0E8A16",
+        description = "Тип: задача — изменение с решением и PR",
+    )
+}

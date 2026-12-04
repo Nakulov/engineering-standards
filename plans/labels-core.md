@@ -100,7 +100,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия над метками выполняются
-  - [ ] Задача 1: Действия над метками в ядре
+  - [x] Задача 1: Действия над метками в ядре
   - [ ] Задача 2: Обработчик действий над метками
   - [ ] Приёмка
 - PR 2: ядро решает, что делать с метками
@@ -124,7 +124,7 @@ PR 3 — setup сверяет метки по схеме ядра:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitHubAction.kt` — `LabelAction` внутри `RepositorySetupAction`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitHubActionSpec.kt`, `GitHubActionSpecData.kt` — случаи трёх действий
 
-- [ ] 1. Падающий тест: строки и `isDestructive` трёх действий.
+- [x] 1. Падающий тест: строки и `isDestructive` трёх действий.
   В конец `GitHubActionSpecData.kt`:
   ```kotlin
   const val LABEL_ACTION_CREATE_DESCRIPTION = "нет метки type:task"
@@ -180,8 +180,8 @@ PR 3 — setup сверяет метки по схеме ядра:
   case(arg1 = makeUsedBugLabelDelete(), arg2 = true),
   case(arg1 = makeUnusedWontfixLabelDelete(), arg2 = false),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: Label` / `LabelAction`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: Label` / `LabelAction`
+- [x] 3. Минимальный код.
   `Label.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
@@ -260,9 +260,9 @@ PR 3 — setup сверяет метки по схеме ядра:
               }
           }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`. `:adapters` здесь не собирается: `when` в `RepositorySetupActionHandler.perform` не разбирает `LabelAction` — его закрывает задача 2 того же PR
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`. `:adapters` здесь не собирается: `when` в `RepositorySetupActionHandler.perform` не разбирает `LabelAction` — его закрывает задача 2 того же PR
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Обработчик действий над метками
 Обработчик и маршрут к нему — одна задача: после задачи 1 `:adapters` не компилируется, пока `when` в `RepositorySetupActionHandler.perform` не разбирает `LabelAction`.

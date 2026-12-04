@@ -154,5 +154,69 @@ sealed interface GitHubAction : Action {
                 return "классическая защита $branch удалена"
             }
         }
+
+        /**
+         * Действия над метками репозитория — свой обработчик: обработчик шагов `setup` над репозиторием не
+         * перерастает порог `TooManyFunctions`.
+         */
+        sealed interface LabelAction : RepositorySetupAction {
+
+            /** Создать метку [label] — её нет в репозитории. */
+            data class CreateLabel(
+                val label: Label,
+            ) : LabelAction {
+
+                override val isDestructive: Boolean = false
+
+                override fun describe(): String {
+                    return "нет метки ${label.name}"
+                }
+
+                override fun report(): String {
+                    return "создана метка ${label.name}"
+                }
+            }
+
+            /** Перезаписать цвет и описание метки эталоном [label]. */
+            data class UpdateLabel(
+                val label: Label,
+            ) : LabelAction {
+
+                override val isDestructive: Boolean = false
+
+                override fun describe(): String {
+                    return "${label.name} отличается цветом или описанием"
+                }
+
+                override fun report(): String {
+                    return "метка ${label.name} исправлена"
+                }
+            }
+
+            /**
+             * Удалить стандартную метку GitHub [name]. Стоит на задачах — удаляющее: удаление снимет её с задач.
+             */
+            data class DeleteLabel(
+                val name: String,
+                override val isDestructive: Boolean,
+            ) : LabelAction {
+
+                override fun describe(): String {
+                    return "удалит стандартную метку GitHub $name (${formatUsage()})"
+                }
+
+                override fun report(): String {
+                    return "стандартная метка GitHub $name удалена (${formatUsage()})"
+                }
+
+                private fun formatUsage(): String {
+                    return if (isDestructive) {
+                        "стоит на задачах"
+                    } else {
+                        "не используется"
+                    }
+                }
+            }
+        }
     }
 }
