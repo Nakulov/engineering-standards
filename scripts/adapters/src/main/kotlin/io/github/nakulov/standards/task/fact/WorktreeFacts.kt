@@ -10,7 +10,6 @@ import java.nio.file.FileSystem
 import kotlin.io.path.exists
 import kotlin.io.path.notExists
 
-private const val INCLUDE_LIST = ".worktreeinclude"
 private const val SPECIAL_STARTS = "#!"
 private const val PATTERN_CHARS = "*?["
 
@@ -53,7 +52,7 @@ class WorktreeFacts
 
     fun getIncludedFiles(): IncludedFiles {
         val main = repository.mainRoot()
-        val list = fileSystem.getPath(main, INCLUDE_LIST)
+        val list = fileSystem.getPath(main, IncludedFiles.LIST_FILE)
             .toString()
         val text = files.findFileText(list) ?: return IncludedFiles(paths = emptyList(), missing = emptyList())
         return IncludedFiles(

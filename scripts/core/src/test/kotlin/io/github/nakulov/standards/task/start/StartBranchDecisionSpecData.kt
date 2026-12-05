@@ -48,6 +48,29 @@ fun makeFromStartRequest(): StartRequest {
     )
 }
 
+fun makeLongCopyStartRequest(): StartRequest {
+    return StartRequest(
+        branch = BranchName(
+            issue = START_ISSUE,
+            slug = START_SLUG,
+            long = true,
+        ),
+        isWorktree = true,
+    )
+}
+
+fun makeFromCopyStartRequest(): StartRequest {
+    return StartRequest(
+        branch = BranchName(
+            issue = START_ISSUE,
+            slug = START_SLUG,
+            long = false,
+        ),
+        isWorktree = true,
+        from = START_FROM,
+    )
+}
+
 fun makePushedFromBranch(): BranchFacts {
     return BranchFacts(
         name = START_FROM,
@@ -111,19 +134,22 @@ fun makePushedFromFacts(): StartFacts {
 }
 
 fun makeMissingFromFacts(): StartFacts {
-    return makeFromBranchFacts(
-        fromBranch = BranchFacts(
-            name = START_FROM,
-            hasLocal = false,
-            hasRemote = false,
-        ),
-    )
+    return makeFromBranchFacts(fromBranch = makeMissingFromBranch())
 }
 
 // Ветка в копии: открыта в своей копии и отстала от origin — повторный запуск после слияния PR блока.
 fun makeOpenedCopyFacts(): StartFacts {
     return makeCopyBranchFacts(
         branch = makeExistingStartBranch(sync = Sync.BEHIND, openedAt = START_COPY),
+        copy = makeOwnStartCopy(),
+        included = makeNoStartIncluded(),
+    )
+}
+
+// Ветка в копии: открыта в своей копии и не отстала — повторный запуск без новых коммитов.
+fun makeOpenedSameCopyFacts(): StartFacts {
+    return makeCopyBranchFacts(
+        branch = makeExistingStartBranch(sync = Sync.SAME, openedAt = START_COPY),
         copy = makeOwnStartCopy(),
         included = makeNoStartIncluded(),
     )
@@ -201,6 +227,45 @@ fun makeNewEmptyCopyFacts(): StartFacts {
     )
 }
 
+fun makeNewLongCopyFacts(): StartFacts {
+    return StartFacts(
+        workspace = makeCleanStartWorkspace(),
+        task = makeGroomedStartTask(),
+        branch = BranchFacts(
+            name = START_LONG_BRANCH,
+            hasLocal = false,
+            hasRemote = false,
+        ),
+        copy = makeAbsentStartCopy(),
+        included = makeListedStartIncluded(),
+    )
+}
+
+fun makePushedFromCopyFacts(): StartFacts {
+    return makeFromCopyBranchFacts(
+        branch = makeAbsentStartBranch(),
+        fromBranch = makePushedFromBranch(),
+        included = makeListedStartIncluded(),
+    )
+}
+
+fun makeMissingFromCopyFacts(): StartFacts {
+    return makeFromCopyBranchFacts(
+        branch = makeAbsentStartBranch(),
+        fromBranch = makeMissingFromBranch(),
+        included = makeNoStartIncluded(),
+    )
+}
+
+// Ветка уже есть: long-ветка `--from` не нужна, отказа про неё нет.
+fun makeExistingFromCopyFacts(): StartFacts {
+    return makeFromCopyBranchFacts(
+        branch = makeRemoteOnlyStartBranch(),
+        fromBranch = makeMissingFromBranch(),
+        included = makeNoStartIncluded(),
+    )
+}
+
 fun makeAbsentBranchDecision(): Decision.Proceed {
     return Decision.Proceed(actions = listOf(BranchAction.CreateBranch(branch = START_BRANCH, base = START_DEV)))
 }
@@ -239,6 +304,13 @@ fun makeFromBranchDecision(): Decision.Proceed {
 fun makeOpenedCopyDecision(): Decision.Proceed {
     return Decision.Proceed(
         actions = listOf(BranchAction.FastForward(branch = START_BRANCH, copy = START_COPY)),
+        notes = listOf(START_COPY_EXISTS_NOTE),
+    )
+}
+
+fun makeOpenedSameCopyDecision(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = emptyList(),
         notes = listOf(START_COPY_EXISTS_NOTE),
     )
 }
@@ -285,6 +357,48 @@ fun makeNewEmptyCopyDecision(): Decision.Proceed {
                 copy = START_COPY,
             ),
         ),
+    )
+}
+
+fun makeNewLongCopyDecision(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(
+            BranchAction.CreateBranch(
+                branch = START_LONG_BRANCH,
+                base = START_DEV,
+                copy = START_COPY,
+            ),
+            makeIncludedStartCopy(),
+            GitAction.PushBranch(branch = START_LONG_BRANCH),
+        ),
+        notes = listOf(START_MISSING_NOTE),
+    )
+}
+
+fun makeFromCopyDecision(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(
+            BranchAction.CreateBranch(
+                branch = START_BRANCH,
+                base = START_FROM_BASE,
+                copy = START_COPY,
+            ),
+            BranchAction.SetBase(branch = START_BRANCH, base = START_FROM),
+            makeIncludedStartCopy(),
+        ),
+        notes = listOf(START_MISSING_NOTE),
+    )
+}
+
+fun makeExistingFromCopyDecision(): Decision.Proceed {
+    return Decision.Proceed(actions = listOf(BranchAction.AddCopy(copy = START_COPY, branch = START_BRANCH)))
+}
+
+private fun makeMissingFromBranch(): BranchFacts {
+    return BranchFacts(
+        name = START_FROM,
+        hasLocal = false,
+        hasRemote = false,
     )
 }
 
@@ -354,6 +468,21 @@ private fun makeCopyBranchFacts(
         task = makeGroomedStartTask(),
         branch = branch,
         copy = copy,
+        included = included,
+    )
+}
+
+private fun makeFromCopyBranchFacts(
+    branch: BranchFacts,
+    fromBranch: BranchFacts,
+    included: IncludedFiles,
+): StartFacts {
+    return StartFacts(
+        workspace = makeCleanStartWorkspace(),
+        task = makeGroomedStartTask(),
+        branch = branch,
+        fromBranch = fromBranch,
+        copy = makeAbsentStartCopy(),
         included = included,
     )
 }

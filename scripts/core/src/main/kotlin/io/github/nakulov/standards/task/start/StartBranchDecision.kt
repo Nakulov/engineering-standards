@@ -5,13 +5,13 @@ import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.action.Decision
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
+import io.github.nakulov.standards.fact.IncludedFiles
 import io.github.nakulov.standards.fact.Sync
 import io.github.nakulov.standards.fact.WorktreeCopy
 import io.github.nakulov.standards.rules.Rules
 
 private const val DEV = "origin/dev"
 private const val ORIGIN = "origin/"
-private const val INCLUDE_LIST = ".worktreeinclude"
 
 /**
  * Ветка задачи для `task start`: новая — от `origin/dev` или long-ветки `--from`, существующая — переключение и
@@ -133,7 +133,7 @@ internal object StartBranchDecision {
         return facts.included
             ?.missing
             .orEmpty()
-            .map { line -> "$INCLUDE_LIST: $line — нет в основной папке, пропущено" }
+            .map { line -> "${IncludedFiles.LIST_FILE}: $line — нет в основной папке, пропущено" }
     }
 
     private fun createFastForward(facts: StartFacts, copy: String?): List<BranchAction> {

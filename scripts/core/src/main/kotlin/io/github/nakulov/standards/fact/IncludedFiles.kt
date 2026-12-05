@@ -7,4 +7,10 @@ package io.github.nakulov.standards.fact
 data class IncludedFiles(
     val paths: List<String>,
     val missing: List<String>,
-)
+) {
+
+    companion object {
+
+        const val LIST_FILE = ".worktreeinclude"
+    }
+}

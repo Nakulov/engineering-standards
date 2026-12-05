@@ -1,5 +1,7 @@
 package io.github.nakulov.standards.action
 
+import io.github.nakulov.standards.fact.IncludedFiles
+
 private const val WRITTEN = "записан, закоммитьте через задачу"
 private const val NO_LINK = "ссылки нет — поставлю ссылку"
 private const val OLD_WRAPPER = "обёртка прошлой версии — заменю ссылкой"
@@ -7,7 +9,6 @@ private const val LINKED = "ссылка поставлена"
 private const val WRAPPER_REPLACED = "обёртка заменена ссылкой"
 private const val MACHINE_RECORD = "запись вне репозитория, одна на машину"
 private const val COMMIT = "закоммитьте через задачу"
-private const val WORKTREE_INCLUDE = ".worktreeinclude"
 
 /**
  * Действия области файлов: файл проекта, подключение плагина в `.claude/settings.json`, ссылка на машине и файлы
@@ -157,11 +158,11 @@ sealed interface FileAction : Action {
         override val isDestructive: Boolean = false
 
         override fun describe(): String {
-            return "$WORKTREE_INCLUDE: скопировать в $to: ${paths.joinToString()}"
+            return "${IncludedFiles.LIST_FILE}: скопировать в $to: ${paths.joinToString()}"
         }
 
         override fun report(): String {
-            return "из $WORKTREE_INCLUDE скопировано: ${paths.joinToString()}"
+            return "из ${IncludedFiles.LIST_FILE} скопировано: ${paths.joinToString()}"
         }
     }
 }

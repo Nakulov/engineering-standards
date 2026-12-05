@@ -76,6 +76,12 @@ class StartBranchDecisionSpec : BehaviorSpec({
             arg4 = makeOpenedCopyDecision(),
         ),
         case(
+            arg1 = "открыта в своей копии, не отстала",
+            arg2 = makeOpenedSameCopyFacts(),
+            arg3 = makeOwnStartCopy(),
+            arg4 = makeOpenedSameCopyDecision(),
+        ),
+        case(
             arg1 = "открыта в основной папке",
             arg2 = makeOpenedMainCopyFacts(),
             arg3 = makeAbsentStartCopy(),
@@ -132,6 +138,38 @@ class StartBranchDecisionSpec : BehaviorSpec({
     ) { name, facts, copy, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             StartBranchDecision.decideCopy(facts, makeCopyStartRequest(), copy)
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "ветка в копии с ключом: ${case.arg1}" },
+        case(
+            arg1 = "--long, ветки нет",
+            arg2 = makeNewLongCopyFacts(),
+            arg3 = makeLongCopyStartRequest(),
+            arg4 = makeNewLongCopyDecision(),
+        ),
+        case(
+            arg1 = "--from, ветки нет, long-ветка есть",
+            arg2 = makePushedFromCopyFacts(),
+            arg3 = makeFromCopyStartRequest(),
+            arg4 = makeFromCopyDecision(),
+        ),
+        case(
+            arg1 = "--from, ветки нет, long-ветки нет",
+            arg2 = makeMissingFromCopyFacts(),
+            arg3 = makeFromCopyStartRequest(),
+            arg4 = makeStartRefusal(START_NO_FROM_TEXT),
+        ),
+        case(
+            arg1 = "--from, ветка есть, long-ветки нет",
+            arg2 = makeExistingFromCopyFacts(),
+            arg3 = makeFromCopyStartRequest(),
+            arg4 = makeExistingFromCopyDecision(),
+        ),
+    ) { name, facts, request, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            StartBranchDecision.decideCopy(facts, request, makeAbsentStartCopy())
         }
     }
 })
