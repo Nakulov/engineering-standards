@@ -333,6 +333,7 @@ private fun makePlanTask(
         number = PLAN_ISSUE,
         isOpen = isOpen,
         isEpic = isEpic,
+        isResearch = false,
         openBlockers = emptyList(),
         status = status,
     )

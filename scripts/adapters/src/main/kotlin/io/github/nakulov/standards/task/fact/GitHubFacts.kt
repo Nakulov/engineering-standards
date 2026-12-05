@@ -13,6 +13,7 @@ import io.github.nakulov.standards.task.github.PullRequests
 import jakarta.inject.Inject
 
 private const val EPIC = "type:epic"
+private const val RESEARCH = "type:research"
 private const val CLOSES = "Closes"
 private const val SCOPES_HEADER = "X-OAuth-Scopes"
 private const val ADMIN = "true"
@@ -38,6 +39,7 @@ class GitHubFacts
             number = number,
             isOpen = info.open,
             isEpic = info.type == EPIC,
+            isResearch = info.type == RESEARCH,
             openBlockers = info.openBlockers,
             status = toStatus(issue = number, title = item.status),
         )

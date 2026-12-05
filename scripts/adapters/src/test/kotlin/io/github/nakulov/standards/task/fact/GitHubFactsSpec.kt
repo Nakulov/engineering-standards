@@ -35,6 +35,11 @@ class GitHubFactsSpec : BehaviorSpec({
         nameFn = { case -> "задача: ${case.arg2}, статус на доске: ${case.arg3}" },
         case(arg1 = makeOpenTaskFacts(), arg2 = makeOpenTaskInfo(), arg3 = IN_PROGRESS),
         case(arg1 = makeClosedEpicFacts(), arg2 = makeClosedEpicInfo(), arg3 = DONE),
+        case(
+            arg1 = makeOpenResearchFacts(),
+            arg2 = makeOpenResearchInfo(),
+            arg3 = GROOMED,
+        ),
     ) { expected, info, status ->
         every { issues.info(ISSUE) } returns info
         every { board.item(issue = ISSUE, nodeId = NODE_ID) } returns makeBoardItem(status)

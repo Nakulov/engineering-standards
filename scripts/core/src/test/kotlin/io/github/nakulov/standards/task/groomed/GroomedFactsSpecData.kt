@@ -71,6 +71,7 @@ private fun makeGroomedTask(
         number = GROOMED_ISSUE,
         isOpen = isOpen,
         isEpic = isEpic,
+        isResearch = false,
         openBlockers = emptyList(),
         status = status,
     )
