@@ -1,7 +1,10 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.kotestkit.TestOptions
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.setup.LinkState
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
@@ -107,5 +110,40 @@ class FileFactsSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeInstalledTaskLinkFacts(LinkState.TO_PROGRAM)) {
         facts.getTaskLink()
+    }
+
+    shouldReturnTest(expected = null, options = TestOptions(name = "текста файла нет")) {
+        facts.findFileText(TEXT_FILE_PLAN)
+    }
+
+    // Путь чтения и путь, где лежит файл: относительный — от корня репозитория, абсолютный — как есть.
+    withGivens(
+        nameFn = { case -> "текст файла: ${case.arg1}" },
+        case(
+            arg1 = TEXT_FILE_PLAN,
+            arg2 = TEXT_FILE_PLAN_PATH,
+            arg3 = TEXT_FILE_PLAN_TEXT,
+        ),
+        case(
+            arg1 = TEXT_FILE_PARTS_PATH,
+            arg2 = TEXT_FILE_PARTS_PATH,
+            arg3 = TEXT_FILE_PARTS_TEXT,
+        ),
+    ) { path, location, text ->
+        makeFactsFile(
+            fileSystem,
+            path = location,
+            text = text,
+        )
+        shouldReturnTest(expected = text) {
+            facts.findFileText(path)
+        }
+    }
+
+    given(name = "на месте плана папка") {
+        makeFactsFolder(fileSystem, path = TEXT_FILE_PLAN_PATH)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = TEXT_FILE_UNREADABLE_MESSAGE) {
+            facts.findFileText(TEXT_FILE_PLAN)
+        }
     }
 })

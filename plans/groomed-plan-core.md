@@ -157,8 +157,8 @@
   - [x] Задача 5: факт тела задачи
   - [x] Приёмка
 - PR 3: решение читает текст файла как факт
-  - [ ] Задача 6: факт текста файла
-  - [ ] Приёмка
+  - [x] Задача 6: факт текста файла
+  - [x] Приёмка
 - PR 4: исполнитель записывает тело задачи
   - [ ] Задача 7: действие `EditIssueBody`
   - [ ] Приёмка
@@ -917,7 +917,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt` — случаи
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt` — делегирование (`FileFactSource by file` — без правки `AdapterFactSource`)
 
-- [ ] 1. Падающий тест: файла нет — `null`; относительный путь — от корня; абсолютный — как есть; не читается — сбой
+- [x] 1. Падающий тест: файла нет — `null`; относительный путь — от корня; абсолютный — как есть; не читается — сбой
   `FileFactsSpecData.kt` — в конец (`ROOT` — из `GitFactsSpecData.kt`, `makeFactsFile`, `makeFactsFolder` — этого файла):
   ```kotlin
   const val TEXT_FILE_PLAN = "plans/groomed-plan-core.md"
@@ -970,8 +970,8 @@
           source.findFileText(path)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: findFileText`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: findFileText`
+- [x] 3. Минимальный код:
   `FileFactSource.kt` — KDoc интерфейса: было «Факты файлов для шагов `setup`: файлы проекта, эталоны папки установки и ссылка `task` на машине — только чтение;», стало «Факты файлов: для шагов `setup` — файлы проекта, эталоны папки установки и ссылка `task` на машине, для решений команд — текст файла; только чтение;»; после `getTaskLink`:
   ```kotlin
 
@@ -989,14 +989,14 @@
   `FileFacts.kt:50` — KDoc класса: было «Факты файлов для шагов `setup`: файлы проекта — от корня репозитория папки `-C`», стало «Факты файлов для шагов `setup` и текст файла для решений команд: файлы проекта — от корня репозитория папки `-C`»;
   `FileFacts.kt:54` — было `// Ссылку собирает LinkFacts: порт файлов один, а без неё в классе уже 10 функций — порог TooManyFunctions.`, стало `// Ссылку собирает LinkFacts: порт файлов один, а в классе 11 функций — порог TooManyFunctions (allowedFunctionsPerClass).`;
   `SettingsFacts.kt:28-29` — было «Отдельно от [FileFacts]: там 10 функций — порог `TooManyFunctions`.», стало «Отдельно от [FileFacts]: там 11 функций — порог `TooManyFunctions`.».
-- [ ] 4. Сначала `./gradlew :adapters:detekt` — `BUILD SUCCESSFUL`; находка `TooManyFunctions` у `FileFacts` — ⚠️ остановиться и спросить (порог detekt не меняется, `@Suppress` нет). Затем `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Сначала `./gradlew :adapters:detekt` — `BUILD SUCCESSFUL`; находка `TooManyFunctions` у `FileFacts` — ⚠️ остановиться и спросить (порог detekt не меняется, `@Suppress` нет). Затем `./gradlew :adapters:test --tests '*FileFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Решение читает текст файла как факт — `FileFactsSpec`, `AdapterFactSourceSpec` зелёные
-- [ ] Крайние случаи обработаны: файла нет, абсолютный путь, файл не читается
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Решение читает текст файла как факт — `FileFactsSpec`, `AdapterFactSourceSpec` зелёные
+- [x] Крайние случаи обработаны: файла нет, абсолютный путь, файл не читается
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 4: исполнитель записывает тело задачи
 **Объём:** `GitHubAction.EditIssueBody` со спекой, ветка в `GitHubActionHandler` со спекой; ≈ 6 файлов
