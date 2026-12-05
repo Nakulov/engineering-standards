@@ -147,7 +147,7 @@
   - [x] Приёмка
 - PR 4: ядро решает, что делает start
   - [x] Задача 4: действия ветки и копии для start
-  - [ ] Задача 5: решение start — отказы, исследование, статус
+  - [x] Задача 5: решение start — отказы, исследование, статус
   - [ ] Приёмка
 - PR 5: ядро читает факты копии задачи
   - [ ] Задача 6: факты копий в адаптере
@@ -1805,7 +1805,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartFactsSpecData.kt` — случаи
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartFactsSpec.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `StartFactsSpecData.kt` — импорты `io.github.nakulov.standards.action.BranchAction`, `io.github.nakulov.standards.action.GitHubAction`; после констант:
   ```kotlin
   const val START_BLOCKER = 3
@@ -1929,13 +1929,14 @@
   }
 
   private fun makeDirtyStartWorkspace(): Workspace {
+      val change = "README.md"
       return Workspace(
           root = START_ROOT,
           mainRoot = START_ROOT,
           commonDir = "/repo/.git",
           isWorktree = false,
           isClean = false,
-          changes = listOf("README.md"),
+          changes = listOf(change),
           currentBranch = "dev",
           worktrees = listOf(START_ROOT),
       )
@@ -2087,8 +2088,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — падает: `Unresolved reference 'decideStart'`.
-- [ ] 3. Минимальный код. `StartFacts.kt` — импорты `io.github.nakulov.standards.action.Decision`, `io.github.nakulov.standards.lifecycle.TaskLifecycle`, `io.github.nakulov.standards.rules.Rules`; над KDoc класса:
+- [x] 2. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — падает: `Unresolved reference 'decideStart'`.
+- [x] 3. Минимальный код. `StartFacts.kt` — импорты `io.github.nakulov.standards.action.Decision`, `io.github.nakulov.standards.lifecycle.TaskLifecycle`, `io.github.nakulov.standards.rules.Rules`; над KDoc класса:
   ```kotlin
   private const val EPIC_HINT = "в работу берутся его подзадачи"
   ```
@@ -2134,7 +2135,8 @@
 
   private fun StartFacts.decideResearch(request: StartRequest): Decision {
       if (request.isWorktree) return Decision.Refused(text = "#${task.number} — исследование: ветка и копия не нужны")
-      return Decision.Proceed(actions = emptyList(), notes = listOf("#${task.number} — исследование: ветка не нужна"))
+      val researchNote = "#${task.number} — исследование: ветка не нужна"
+      return Decision.Proceed(actions = emptyList(), notes = listOf(researchNote))
   }
 
   // Действия ветки — до статуса: сбой git останавливает выполнение раньше, чем задача уйдёт в In progress.
@@ -2143,9 +2145,9 @@
       return Decision.Proceed(actions = work.actions + status.actions, notes = work.notes + status.notes)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
 - [ ] Отказы — в порядке и с текстами `docs/commands/start.md`; при двух причинах — первая
