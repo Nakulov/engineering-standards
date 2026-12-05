@@ -22,6 +22,7 @@ const val NOT_ON_BOARD_MESSAGE = "#186 не на доске — добавьте
 const val GH_FAILURE_MESSAGE = "GraphQL: Could not resolve to an issue or pull request with the number of 186."
 const val CLOSES_LINK = "Closes #186"
 const val PART_OF_LINK = "Part of #186"
+const val GITHUB_FACTS_BODY = "## Проблема\nТекст.\n"
 
 fun makeOpenTaskInfo(): IssueInfo {
     return IssueInfo(

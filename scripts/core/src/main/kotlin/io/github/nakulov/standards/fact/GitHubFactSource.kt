@@ -7,6 +7,9 @@ interface GitHubFactSource {
 
     fun getTask(number: Int): TaskFacts
 
+    /** Тело задачи [number] — для частей плана. */
+    fun getIssueBody(number: Int): String
+
     /** PR, открытый из ветки [branch], или `null`. */
     fun findPullRequest(branch: String): PullRequestFacts?
 

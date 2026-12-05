@@ -154,8 +154,8 @@
   - [x] Приёмка
 - PR 2: ядро собирает тело задачи с частями плана
   - [x] Задача 4: `IssueParts` в ядре
-  - [ ] Задача 5: факт тела задачи
-  - [ ] Приёмка
+  - [x] Задача 5: факт тела задачи
+  - [x] Приёмка
 - PR 3: решение читает текст файла как факт
   - [ ] Задача 6: факт текста файла
   - [ ] Приёмка
@@ -867,7 +867,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt:44` — реализация после `getTask`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`, `AdapterFactSourceSpec.kt` — случаи
 
-- [ ] 1. Падающий тест: тело задачи из `Issues.body`, делегирование в `AdapterFactSource`
+- [x] 1. Падающий тест: тело задачи из `Issues.body`, делегирование в `AdapterFactSource`
   `GitHubFactsSpecData.kt` — после `PART_OF_LINK`:
   ```kotlin
   const val GITHUB_FACTS_BODY = "## Проблема\nТекст.\n"
@@ -885,8 +885,8 @@
           source.getIssueBody(number)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getIssueBody`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getIssueBody`
+- [x] 3. Минимальный код:
   `GitHubFactSource.kt` — после `getTask`:
   ```kotlin
       /** Тело задачи [number] — для частей плана. */
@@ -898,14 +898,14 @@
           return issues.body(number)
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Ядро собирает тело задачи с частями плана — `IssuePartsSpec` в `:core` зелёный, старая `PlanCommand` работает с `IssueParts` ядра (`PlanCommandSpec` зелёный)
-- [ ] Крайние случаи обработаны: повтор, `\r\n`, последний раздел, тело без заголовков, раздела нет, метка без пары
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Ядро собирает тело задачи с частями плана — `IssuePartsSpec` в `:core` зелёный, старая `PlanCommand` работает с `IssueParts` ядра (`PlanCommandSpec` зелёный)
+- [x] Крайние случаи обработаны: повтор, `\r\n`, последний раздел, тело без заголовков, раздела нет, метка без пары
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 3: решение читает текст файла как факт
 **Объём:** метод `findFileText` порта `FileFactSource` и `FileFacts`, комментарии о пороге `TooManyFunctions`, спеки; 6 файлов

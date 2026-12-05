@@ -70,6 +70,11 @@ class GitHubFactsSpec : BehaviorSpec({
         }
     }
 
+    shouldReturnTest(expected = GITHUB_FACTS_BODY, input = ISSUE) { number ->
+        every { issues.body(number) } returns GITHUB_FACTS_BODY
+        facts.getIssueBody(number)
+    }
+
     shouldReturnTest(expected = null, options = TestOptions(name = "у ветки нет PR")) {
         every { issues.pullRequest(BRANCH) } returns null
         facts.findPullRequest(BRANCH)

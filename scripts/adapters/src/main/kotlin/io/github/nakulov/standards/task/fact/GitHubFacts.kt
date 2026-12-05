@@ -43,6 +43,10 @@ class GitHubFacts
         )
     }
 
+    override fun getIssueBody(number: Int): String {
+        return issues.body(number)
+    }
+
     override fun findPullRequest(branch: String): PullRequestFacts? {
         val pullRequest = issues.pullRequest(branch) ?: return null
         return PullRequestFacts(
