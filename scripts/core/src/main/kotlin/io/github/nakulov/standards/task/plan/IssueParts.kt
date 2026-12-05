@@ -16,7 +16,7 @@ private val BOLD = Regex(pattern = "^\\*\\*[^*]+:\\*\\*$")
  * приходит с `\r\n` — переводы строк приводятся к `\n`, иначе метки не найдутся и блок задвоится. Раздела нет или
  * метка без пары — отказ [TaskError.Refusal].
  */
-object IssueParts {
+internal object IssueParts {
 
     fun merge(
         body: String,
@@ -81,7 +81,6 @@ object IssueParts {
         return line.startsWith(prefix = HEADING) || BOLD.matches(input = line.trim())
     }
 
-    // Раздел файла частей — «## <название>» и строки до следующего, без пустых по краям.
     private fun findSections(text: String): List<Pair<String, List<String>>> {
         val result = mutableListOf<Pair<String, MutableList<String>>>()
         text.lines()

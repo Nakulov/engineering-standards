@@ -79,7 +79,6 @@ private fun PlanFacts.findTitle(): String? {
         ?.trim()
 }
 
-// Части не ложатся в тело — отказ IssueParts; иначе план, тело, локальная копия и переход по таблице groomed.
 private fun PlanFacts.decideMerge(request: PlanRequest): Decision {
     val merged = try {
         mergeBody(request)
@@ -98,13 +97,12 @@ private fun PlanFacts.decideMerge(request: PlanRequest): Decision {
 
 private fun PlanFacts.mergeBody(request: PlanRequest): String {
     return IssueParts.merge(
-        body = body,
+        body,
         parts = parts.orEmpty(),
         planLine = "План: ветка `${branch.name}`, `${request.planPath}`",
     )
 }
 
-// Ветка уже в origin — план поверх неё; нет — от origin/dev. Локальная есть — переводится на результат.
 private fun PlanFacts.createSavePlan(request: PlanRequest): GitAction.SavePlan {
     val name = branch.name
     val verb = if (branch.hasRemote) UPDATE else ADD

@@ -50,8 +50,8 @@ class IssuePartsSpec : BehaviorSpec({
     ) { name, body, parts, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             IssueParts.merge(
-                body = body,
-                parts = parts,
+                body,
+                parts,
                 planLine = ISSUE_PARTS_PLAN_LINE,
             )
         }
@@ -72,8 +72,8 @@ class IssuePartsSpec : BehaviorSpec({
     ) { message, body, parts ->
         shouldThrowWithMessageTest<TaskError.Refusal>(message) {
             IssueParts.merge(
-                body = body,
-                parts = parts,
+                body,
+                parts,
                 planLine = ISSUE_PARTS_PLAN_LINE,
             )
         }
