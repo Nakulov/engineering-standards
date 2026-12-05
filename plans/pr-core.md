@@ -177,7 +177,7 @@ PR 7 — команда pr в :app:
 - PR 7: команда pr в :app
   - [x] Задача 15: Clikt-команда `PrCommand`
   - [x] Задача 16: `pr` в наборе команд, старая команда удалена
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task pr` и `task pr --ready` на тестовой задаче;
@@ -3076,17 +3076,17 @@ PR 7 — команда pr в :app:
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task pr` — Clikt-команда в наборе `@IntoSet`, обёртки и `providePr` нет
-- [ ] Крайние случаи обработаны: `--ready` с другими опциями, пустой заголовок, лишний аргумент — код 2
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] разбор Clikt → `collectPrFacts` → `decidePr` → `runDecision` — `PrCommand.kt`;
-  - [ ] PR слит — отказ до действий — случай `PrFactsSpec` «PR ветки уже слит: отказ до отправки»;
-  - [ ] провал `--check` — отказ обработчика, код 1 — `CheckActionHandlerSpec`;
-  - [ ] ссылка на PR после строки действия — `PrCommandSpec` «чистая папка…», `RunDecisionSpec`;
-  - [ ] `TaskComponentSpec` зелёный;
-  - [ ] `grep -c "PrCommand\|PrBody" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`;
-  - [ ] `./gradlew build` зелёный.
+- [x] Что даёт этот PR — проверено: `task pr` — Clikt-команда в наборе `@IntoSet`, обёртки и `providePr` нет
+- [x] Крайние случаи обработаны: `--ready` с другими опциями, пустой заголовок, лишний аргумент — код 2
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] разбор Clikt → `collectPrFacts` → `decidePr` → `runDecision` — `PrCommand.kt`;
+  - [x] PR слит — отказ до действий — случай `PrFactsSpec` «PR ветки уже слит: отказ до отправки»;
+  - [x] провал `--check` — отказ обработчика, код 1 — `CheckActionHandlerSpec`;
+  - [x] ссылка на PR после строки действия — `PrCommandSpec` «чистая папка…», `RunDecisionSpec`;
+  - [x] `TaskComponentSpec` зелёный;
+  - [x] `grep -c "PrCommand\|PrBody" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`;
+  - [x] `./gradlew build` зелёный.
 
 ## Открыто
 - Нет
