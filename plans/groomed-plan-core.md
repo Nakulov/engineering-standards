@@ -150,8 +150,8 @@
 - PR 1: команда groomed работает по схеме ядра
   - [x] Задача 1: решение `groomed` в ядре
   - [x] Задача 2: сбор фактов `groomed`
-  - [ ] Задача 3: Clikt-команда `groomed` вместо обёртки
-  - [ ] Приёмка
+  - [x] Задача 3: Clikt-команда `groomed` вместо обёртки
+  - [x] Приёмка
 - PR 2: ядро собирает тело задачи с частями плана
   - [ ] Задача 4: `IssueParts` в ядре
   - [ ] Задача 5: факт тела задачи
@@ -407,7 +407,7 @@
 - Изменить (удаление): `LegacyCliModule.kt:18`, `FlowCommandModule.kt:12,30-35`, `WorkspaceComponentSpec.kt:39`, `WorkspaceComponentSpecData.kt:11,40`, `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/GroomedCommand.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/GroomedCommandSpec.kt`
 
-- [ ] 1. Падающий тест: номер задачи доходит до факта задачи; без номера, не число, лишний аргумент — `UsageError`
+- [x] 1. Падающий тест: номер задачи доходит до факта задачи; без номера, не число, лишний аргумент — `UsageError`
   ```kotlin
   // GroomedCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -528,8 +528,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*GroomedCommandSpec*'` — падает: `Unresolved reference: GroomedCommand`
-- [ ] 3. Минимальный код: команда, регистрация, удаление обёртки и старой команды
+- [x] 2. Запустить `./gradlew :app:test --tests '*GroomedCommandSpec*'` — падает: `Unresolved reference: GroomedCommand`
+- [x] 3. Минимальный код: команда, регистрация, удаление обёртки и старой команды
   ```kotlin
   // GroomedCommand.kt
   package io.github.nakulov.standards.task.cli
@@ -595,15 +595,15 @@
   - файлы `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/GroomedCommand.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/GroomedCommandSpec.kt`;
   - `scripts/detekt-baseline-main.xml` — `<ID>FunctionSignature:GroomedCommand.kt:GroomedCommand$override fun run</ID>`, `<ID>ThrowsCount:GroomedCommand.kt:GroomedCommand$override fun run</ID>`;
   - `scripts/detekt-baseline-test.xml` — все восемь строк `<ID>` с `GroomedCommandSpec.kt` (4 `NamedLiteralArgument`, 4 `StubsInMockBlock`).
-- [ ] 4. Запустить `./gradlew :app:test --tests '*GroomedCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется: строка `groomed` та же)
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c GroomedCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих. Упал `koverVerify` модуля `:scripts` (порог 97) после удаления старой команды — ⚠️ остановиться и спросить: порог не снижается без согласия
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*GroomedCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется: строка `groomed` та же)
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c GroomedCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих. Упал `koverVerify` модуля `:scripts` (порог 97) после удаления старой команды — ⚠️ остановиться и спросить: порог не снижается без согласия
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Команда groomed работает по схеме ядра — проверено спеками `GroomedFactsSpec`, `GroomedRequestSpec`, `GroomedCommandSpec`
-- [ ] Крайние случаи обработаны: закрыта, эпик, уже в Groomed, без номера, не число, лишний аргумент
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Документация: `docs/commands/groomed.md` — в PR 8 (лимит файлов); до него документ описывает прежний текст ошибки разбора
+- [x] Команда groomed работает по схеме ядра — проверено спеками `GroomedFactsSpec`, `GroomedRequestSpec`, `GroomedCommandSpec`
+- [x] Крайние случаи обработаны: закрыта, эпик, уже в Groomed, без номера, не число, лишний аргумент
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Документация: `docs/commands/groomed.md` — в PR 8 (лимит файлов); до него документ описывает прежний текст ошибки разбора
 
 ## PR 2: ядро собирает тело задачи с частями плана
 **Объём:** `IssueParts` в `:core` со спекой и данными; импорт в старой `PlanCommand` и её спеке; факт `getIssueBody` — порт, адаптер, спеки; ≈ 10 файлов

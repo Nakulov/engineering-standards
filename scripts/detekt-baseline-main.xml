@@ -14,7 +14,6 @@
     <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun leaveBranch: Boolean</ID>
     <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun removeOwnCopy</ID>
     <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
-    <ID>FunctionSignature:GroomedCommand.kt:GroomedCommand$override fun run</ID>
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
     <ID>FunctionSignature:NewCommand.kt:NewCommand$override fun run</ID>
     <ID>FunctionSignature:Options.kt:Options$fun readFile: String</ID>
@@ -56,7 +55,6 @@
     <ID>ThrowsCount:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>ThrowsCount:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
     <ID>ThrowsCount:DoneCommand.kt:DoneCommand$override fun run</ID>
-    <ID>ThrowsCount:GroomedCommand.kt:GroomedCommand$override fun run</ID>
     <ID>ThrowsCount:PlanCommand.kt:PlanCommand$override fun run</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
