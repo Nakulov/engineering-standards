@@ -1235,10 +1235,10 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Решение `done` проверено без моков `Git`, `Issues`, `Board`: все случаи старой `DoneCommandSpec` — в `DoneFactsSpec`
-- [ ] Крайние случаи: отсоединённый `HEAD` и `dev` — «не ветка задачи»; long-ветки нет; long-ветка только в `origin` или только локально; копия long-ветки после ветки блока остаётся
+- [x] Решение `done` проверено без моков `Git`, `Issues`, `Board`: все случаи старой `DoneCommandSpec` — в `DoneFactsSpec`
+- [x] Крайние случаи: отсоединённый `HEAD` и `dev` — «не ветка задачи»; long-ветки нет; long-ветка только в `origin` или только локально; копия long-ветки после ветки блока остаётся
 - [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Документация: `docs/commands/done.md` — проверки доски
+- [x] Документация: `docs/commands/done.md` — проверки доски
 
 ## PR 4: команда `done` в `:app` вместо прежней
 **Объём:** `DoneCommand.kt` (`:app`), `DoneCommandSpec.kt`, `DoneCommandSpecData.kt`, `CliModule.kt`, `FlowCommandModule.kt`, `LegacyCliModule.kt`, `WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt`, `detekt-baseline-main.xml`, `detekt-baseline-test.xml`; удаляются `DoneCommand.kt`, `DoneCommandSpec.kt`, `DoneCommandSpecData.kt` из `:scripts` (не считаются); ≈ 10 файлов
