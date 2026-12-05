@@ -10,8 +10,6 @@
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
     <ID>FunctionSignature:NewCommand.kt:NewCommand$override fun run</ID>
     <ID>FunctionSignature:Options.kt:Options$fun readFile: String</ID>
-    <ID>FunctionSignature:PrBody.kt:PrBody$private fun commentEnd: Int</ID>
-    <ID>FunctionSignature:PrBody.kt:PrBody$private fun withLink: List&lt;String&gt;</ID>
     <ID>FunctionSignature:PrCommand.kt:PrCommand$override fun run</ID>
     <ID>FunctionSignature:Publisher.kt:Publisher$fun publish</ID>
     <ID>FunctionSignature:StageBody.kt:StageBody$fun emptySections: List&lt;String&gt;</ID>
@@ -22,7 +20,6 @@
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>
-    <ID>NamedLiteralArgument:PrBody.kt:PrBody$"$AUTOMATIC нет"</ID>
     <ID>ThrowsCount:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>ThrowsCount:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>

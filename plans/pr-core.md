@@ -152,7 +152,7 @@ PR 7 — команда pr в :app:
   - [x] Задача 1: `perform` возвращает итог, `runDecision` печатает его
   - [x] Приёмка
 - PR 2: тело PR собирается в ядре
-  - [ ] Задача 2: `PrBody` в `:core`
+  - [x] Задача 2: `PrBody` в `:core`
   - [ ] Задача 3: шаблон PR сверяется в `:repo-checks`
   - [ ] Приёмка
 - PR 3: PR создаётся, обновляется и уходит в ревью действиями
@@ -423,7 +423,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/github/StageBodySpecData.kt` — `makeResource`
 - Изменить: `scripts/build.gradle.kts:25`, `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Падающий тест: тело PR — связь, проверки, вырезанные подсказки, отказ без «**Автоматически:**».
+- [x] 1. Падающий тест: тело PR — связь, проверки, вырезанные подсказки, отказ без «**Автоматически:**».
   `PrBodySpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -524,8 +524,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` — падает: `Unresolved reference: PrBody` (`:core` не видит `:scripts`)
-- [ ] 3. Минимальный код: `PrBody` в `:core` по банку; старый — удалён.
+- [x] 2. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` — падает: `Unresolved reference: PrBody` (`:core` не видит `:scripts`)
+- [x] 3. Минимальный код: `PrBody` в `:core` по банку; старый — удалён.
   `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/github/PrBody.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -653,9 +653,9 @@ PR 7 — команда pr в :app:
       <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
       <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` и `./gradlew :scripts:test` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` и `./gradlew :scripts:test` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: шаблон PR сверяется в `:repo-checks`
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/ComposeRepoTemplateBody.kt`
