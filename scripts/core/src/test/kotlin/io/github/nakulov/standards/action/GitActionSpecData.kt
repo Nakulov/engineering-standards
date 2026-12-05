@@ -18,3 +18,16 @@ fun makeDevFirstCommit(): GitAction.CommitFirst {
 fun makeDevPush(): GitAction.PushBranch {
     return GitAction.PushBranch(branch = GIT_ACTION_BRANCH)
 }
+
+const val GIT_ACTION_PLAN_DESCRIPTION = "сохранить plans/groomed-plan-core.md в long/205-groomed-plan-core"
+const val GIT_ACTION_PLAN_REPORT = "plans/groomed-plan-core.md → long/205-groomed-plan-core"
+
+fun makeGroomedPlanSave(): GitAction.SavePlan {
+    return GitAction.SavePlan(
+        branch = "long/205-groomed-plan-core",
+        slug = "groomed-plan-core",
+        base = "origin/dev",
+        message = "Добавить план: Команды groomed и plan по схеме ядра",
+        isMovingLocal = false,
+    )
+}

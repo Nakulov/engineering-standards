@@ -1,6 +1,9 @@
 package io.github.nakulov.standards.action
 
-/** Действия области локального git: коммит и отправка в `origin`. Выполняет `GitActionHandler` в `:adapters`. */
+/**
+ * Действия области локального git: коммит, отправка в `origin` и план в ветку задачи.
+ * Выполняет `GitActionHandler` в `:adapters`.
+ */
 sealed interface GitAction : Action {
 
     /** Первый коммит пустого репозитория — в ветку [branch], только [paths]. */
@@ -34,6 +37,30 @@ sealed interface GitAction : Action {
 
         override fun report(): String {
             return "$branch отправлена в origin"
+        }
+    }
+
+    /**
+     * Сохранить `plans/[slug].md` в ветку [branch] в `origin` коммитом [message] во временной копии от [base]: рабочая
+     * папка и ветка пользователя не трогаются. План не изменился — коммита нет. [isMovingLocal] — локальная ветка
+     * есть и переводится на результат.
+     */
+    data class SavePlan(
+        val branch: String,
+        val slug: String,
+        val base: String,
+        val message: String,
+        val isMovingLocal: Boolean,
+    ) : GitAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "сохранить plans/$slug.md в $branch"
+        }
+
+        override fun report(): String {
+            return "plans/$slug.md → $branch"
         }
     }
 }

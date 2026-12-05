@@ -163,8 +163,8 @@
   - [x] Задача 7: действие `EditIssueBody`
   - [x] Приёмка
 - PR 5: исполнитель сохраняет план в ветку задачи
-  - [ ] Задача 8: действие `SavePlan`
-  - [ ] Приёмка
+  - [x] Задача 8: действие `SavePlan`
+  - [x] Приёмка
 - PR 6: исполнитель удаляет файл репозитория
   - [ ] Задача 9: действие `DeleteFile`
   - [ ] Приёмка
@@ -1085,7 +1085,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt` — зависимости и сохранение
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt` — сохранение
 
-- [ ] 1. Падающий тест: строки действия; добавить, обновить, не изменился, сбой push, сбой копирования
+- [x] 1. Падающий тест: строки действия; добавить, обновить, не изменился, сбой push, сбой копирования
   `GitActionSpecData.kt` — в конец:
   ```kotlin
   const val GIT_ACTION_PLAN_DESCRIPTION = "сохранить plans/groomed-plan-core.md в long/205-groomed-plan-core"
@@ -1385,8 +1385,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` и `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — оба падают: `Unresolved reference: SavePlan`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` и `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — оба падают: `Unresolved reference: SavePlan`
+- [x] 3. Минимальный код:
   `GitAction.kt` — после `PushBranch`; KDoc интерфейса: было «коммит и отправка в `origin`», стало «коммит, отправка в `origin` и план в ветку задачи»:
   ```kotlin
       /**
@@ -1528,14 +1528,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` и `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`FileSystem` в графе уже есть: его берёт `FileActionHandler`)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` и `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`FileSystem` в графе уже есть: его берёт `FileActionHandler`)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Исполнитель сохраняет план в ветку задачи — `GitActionHandlerSpec` зелёный
-- [ ] Крайние случаи обработаны: план не изменился, локальная отстала, сбой push (копия удалена), копия не удалилась, сбой push и удаления (причина — push), плана нет на диске
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Исполнитель сохраняет план в ветку задачи — `GitActionHandlerSpec` зелёный
+- [x] Крайние случаи обработаны: план не изменился, локальная отстала, сбой push (копия удалена), копия не удалилась, сбой push и удаления (причина — push), плана нет на диске
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 6: исполнитель удаляет файл репозитория
 **Объём:** `FileAction.DeleteFile` со спекой, ветка в `FileActionHandler` со спекой; ≈ 6 файлов
