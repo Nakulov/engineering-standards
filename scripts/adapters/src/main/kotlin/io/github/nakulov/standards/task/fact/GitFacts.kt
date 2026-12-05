@@ -55,6 +55,11 @@ class GitFacts
         )
     }
 
+    override fun findLongBranch(issue: Int): BranchFacts? {
+        val name = branches.longBranch(issue) ?: return null
+        return getBranch(name)
+    }
+
     override fun getCopy(slug: String): WorktreeCopy {
         return worktree.getCopy(slug)
     }

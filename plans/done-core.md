@@ -102,8 +102,8 @@
   - [x] Задача 2: удаление — `DeleteBranch`, `DeleteRemoteBranch`, `RemoveCopy`
   - [x] Приёмка
 - PR 2: факт long-ветки задачи в порту git
-  - [ ] Задача 3: `findLongBranch(issue)`
-  - [ ] Приёмка
+  - [x] Задача 3: `findLongBranch(issue)`
+  - [x] Приёмка
 - PR 3: решение `done` в ядре
   - [ ] Задача 4: правило «PR не слит»
   - [ ] Задача 5: факты и решение `decideDone`
@@ -404,7 +404,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt` — реализация
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt`, `GitFactsSpecData.kt` — есть и нет
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `GitFactsSpecData.kt`:
   ```kotlin
   const val LONG_ISSUE = 9
@@ -436,8 +436,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: findLongBranch`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: findLongBranch`
+- [x] 3. Минимальный код.
   `GitFactSource.kt` — после `getBranch`:
   ```kotlin
       /**
@@ -453,13 +453,13 @@
           return getBranch(name)
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Порт отдаёт long-ветку задачи или `null` — `GitFactsSpec` зелёный
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Порт отдаёт long-ветку задачи или `null` — `GitFactsSpec` зелёный
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: решение `done` в ядре
 **Объём:** `Rules.kt`, `RulesSpec.kt`, `DoneFacts.kt`, `DoneFactsSpec.kt`, `DoneFactsSpecData.kt`, `DoneRequest.kt`, `DoneRequestSpec.kt`, `docs/commands/done.md` — решение и сбор фактов `done`; ≈ 8 файлов
