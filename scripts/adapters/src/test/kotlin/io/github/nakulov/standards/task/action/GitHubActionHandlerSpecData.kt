@@ -22,6 +22,12 @@ fun makeItem(): BoardItem {
     )
 }
 
+const val BODY_HANDLER_TEXT = "## Проблема\nТекст.\n"
+
+fun makeHandlerBodyEdit(): GitHubAction.EditIssueBody {
+    return GitHubAction.EditIssueBody(issue = ISSUE, body = BODY_HANDLER_TEXT)
+}
+
 const val BRANCH_HANDLER_SHA = "aa218f56b14c9653891f9e74264a383fa43fefbd"
 const val BRANCH_HANDLER_REF_TEXT = "{\"ref\":\"refs/heads/main\",\"object\":{\"sha\":\"$BRANCH_HANDLER_SHA\"," +
     "\"type\":\"commit\"}}"
