@@ -149,7 +149,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда groomed работает по схеме ядра
   - [x] Задача 1: решение `groomed` в ядре
-  - [ ] Задача 2: сбор фактов `groomed`
+  - [x] Задача 2: сбор фактов `groomed`
   - [ ] Задача 3: Clikt-команда `groomed` вместо обёртки
   - [ ] Приёмка
 - PR 2: ядро собирает тело задачи с частями плана
@@ -344,7 +344,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/groomed/GroomedRequest.kt` — запрос и сбор
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/groomed/GroomedRequestSpec.kt` — порядок чтения; данные — из `GroomedFactsSpecData.kt` (тот же пакет, как `AdapterFactSourceSpec` берёт данные соседних спек)
 
-- [ ] 1. Падающий тест: сбор читает задачу
+- [x] 1. Падающий тест: сбор читает задачу
   ```kotlin
   // GroomedRequestSpec.kt
   package io.github.nakulov.standards.task.groomed
@@ -377,8 +377,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GroomedRequestSpec*'` — падает: `Unresolved reference: GroomedRequest`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GroomedRequestSpec*'` — падает: `Unresolved reference: GroomedRequest`
+- [x] 3. Минимальный код:
   ```kotlin
   // GroomedRequest.kt
   package io.github.nakulov.standards.task.groomed
@@ -395,9 +395,9 @@
       return GroomedFacts(task = source.getTask(issue))
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GroomedRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GroomedRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Clikt-команда `groomed` вместо обёртки
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/GroomedCommand.kt` — разбор `<N>`, `runDecision`
