@@ -80,6 +80,7 @@ dependencies {
     implementation(libs.dagger)
     ksp(libs.dagger.compiler)
     testImplementation(libs.kotestkit)
+    testImplementation(libs.jimfs)
     testImplementation(libs.mockk)
 }
 

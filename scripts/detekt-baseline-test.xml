@@ -86,10 +86,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из long-ветки, final только в origin"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"13"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"x"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"использование: task groomed ${command.usage}"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"открытая задача в Backlog"</ID>
     <ID>NamedLiteralArgument:GroomingSpec.kt:GroomingSpec$"задача в Backlog"</ID>
     <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в задаче нет раздела «Решено» — исправьте заголовок в файле частей"</ID>
     <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в разделе «Отклонено» метка &lt;!-- план --&gt; без пары — поправьте тело задачи"</ID>
@@ -276,10 +272,6 @@
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$every { issues.nodeId(number = 13) }</ID>
     <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$justRun { board.move(item = any(), status = any()) }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { git.root() }</ID>

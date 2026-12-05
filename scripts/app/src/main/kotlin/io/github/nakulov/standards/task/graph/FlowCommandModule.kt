@@ -9,7 +9,6 @@ import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.command.CheckRunner
 import io.github.nakulov.standards.task.command.DoneCommand
 import io.github.nakulov.standards.task.command.FinalCommand
-import io.github.nakulov.standards.task.command.GroomedCommand
 import io.github.nakulov.standards.task.command.PlanArchive
 import io.github.nakulov.standards.task.command.PlanCommand
 import io.github.nakulov.standards.task.command.PrCommand
@@ -26,13 +25,6 @@ import java.nio.file.Path
 /** Прежние команды цикла задачи — от groomed до final — по имени в рабочем графе. */
 @Module
 object FlowCommandModule {
-
-    @Provides
-    @IntoMap
-    @StringKey("groomed")
-    fun provideGroomed(issues: Issues, board: Board): Command {
-        return GroomedCommand(issues, board)
-    }
 
     @Provides
     @IntoMap
