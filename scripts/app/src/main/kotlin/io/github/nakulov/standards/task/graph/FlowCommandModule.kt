@@ -7,7 +7,6 @@ import dagger.multibindings.StringKey
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.command.CheckRunner
-import io.github.nakulov.standards.task.command.DoneCommand
 import io.github.nakulov.standards.task.command.FinalCommand
 import io.github.nakulov.standards.task.command.PlanArchive
 import io.github.nakulov.standards.task.command.PrCommand
@@ -17,7 +16,7 @@ import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.shell.Shell
 
-/** Прежние команды цикла задачи — pr, done, final — по имени в рабочем графе. */
+/** Прежние команды цикла задачи — pr, final — по имени в рабочем графе. */
 @Module
 object FlowCommandModule {
 
@@ -37,21 +36,6 @@ object FlowCommandModule {
             board = board,
             pullRequests = pullRequests,
             publisher = publisher,
-        )
-    }
-
-    @Provides
-    @IntoMap
-    @StringKey("done")
-    fun provideDone(
-        git: Git,
-        issues: Issues,
-        board: Board,
-    ): Command {
-        return DoneCommand(
-            git = git,
-            issues = issues,
-            board = board,
         )
     }
 

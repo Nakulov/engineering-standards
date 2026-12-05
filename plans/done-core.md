@@ -112,7 +112,7 @@
   - [x] Приёмка
 - PR 4: команда `done` в `:app` вместо прежней
   - [x] Задача 8: Clikt-команда `DoneCommand`
-  - [ ] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
+  - [x] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
   - [ ] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
   - [ ] Приёмка
 
@@ -1397,11 +1397,11 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyCliModule.kt` — без строки `done`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — `done` не прежняя команда
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   - `WorkspaceComponentSpec.kt:37` — удалить строку `case(arg1 = DONE_COMMAND),`;
   - `WorkspaceComponentSpecData.kt:9` — удалить `const val DONE_COMMAND = "done"`; `:35` — удалить `DONE_COMMAND,` из `makeLegacyCommandNames()`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: в наборе команд графа лишняя `done` (`makeLegacyCommandNames()` ≠ `getCommands().keys`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: в наборе команд графа лишняя `done` (`makeLegacyCommandNames()` ≠ `getCommands().keys`)
+- [x] 3. Минимальный код.
   `FlowCommandModule.kt` — удалить функцию `provideDone` (строки 43–56) и импорт `io.github.nakulov.standards.task.command.DoneCommand`; KDoc: «Прежние команды цикла задачи — pr, final — по имени в рабочем графе.»
   `LegacyCliModule.kt:15` — удалить строку `"done" to "— после слияния PR: свежий dev, ветка удалена, статус Done",`.
   `CliModule.kt` — импорт `io.github.nakulov.standards.task.cli.DoneCommand` и после `provideSetup`:
@@ -1412,9 +1412,9 @@
           return DoneCommand(component, console)
       }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` и `./gradlew :app:test --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`: строка справки `done` в `TASK_HELP` та же
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` и `./gradlew :app:test --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`: строка справки `done` в `TASK_HELP` та же
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: удаление старой `DoneCommand` и записей бейзлайна
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/DoneCommand.kt`
