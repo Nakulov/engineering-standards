@@ -1,10 +1,17 @@
 package io.github.nakulov.standards.action
 
 /**
- * Действия области ветки задачи в локальном git: создать, переключить, перемотать, открыть в копии, записать базу.
+ * Действия области ветки задачи в локальном git: создать, переключить, перемотать, открыть в копии, записать базу,
+ * уйти с ветки, удалить ветку и копию.
  * Выполняет `BranchActionHandler` в `:adapters`.
  */
 sealed interface BranchAction : Action {
+
+    companion object {
+
+        /** База ухода с ветки задачи после слияния её PR. */
+        const val DEV_BASE = "origin/dev"
+    }
 
     /** Новая ветка [branch] от [base] без отслеживания — здесь или, с [copy], сразу в копии [copy]. */
     data class CreateBranch(
@@ -109,6 +116,34 @@ sealed interface BranchAction : Action {
 
         override fun report(): String {
             return "база $branch — $base: PR пойдёт в неё"
+        }
+    }
+
+    /** `dev` основной папки — до свежего `origin/dev`, только перемоткой. */
+    data object UpdateDev : BranchAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "обновить dev до $DEV_BASE"
+        }
+
+        override fun report(): String {
+            return "dev обновлён до $DEV_BASE"
+        }
+    }
+
+    /** Копию — со своей ветки на свежий `origin/dev`: `dev` открыт в основной папке и не трогается. */
+    data object DetachCopy : BranchAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "отсоединить копию на $DEV_BASE"
+        }
+
+        override fun report(): String {
+            return "worktree отсоединён на $DEV_BASE, dev не тронут"
         }
     }
 }

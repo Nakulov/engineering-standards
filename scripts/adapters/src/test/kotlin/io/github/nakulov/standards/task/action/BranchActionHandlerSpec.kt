@@ -2,6 +2,7 @@ package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.task.git.GitBranchBase
 import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitRemote
@@ -114,6 +115,34 @@ class BranchActionHandlerSpec : BehaviorSpec({
             handler.perform(makeHandlerBaseSet())
             then {
                 verifySequence { branchBase.setBase(START_HANDLER_BRANCH, START_HANDLER_LONG) }
+            }
+        }
+    }
+
+    given(name = "dev до свежего origin/dev") {
+        justRun { remote.fetch() }
+        justRun { branches.updateDev() }
+        `when` {
+            handler.perform(BranchAction.UpdateDev)
+            then {
+                verifySequence {
+                    remote.fetch()
+                    branches.updateDev()
+                }
+            }
+        }
+    }
+
+    given(name = "копия — на свежий origin/dev") {
+        justRun { remote.fetch() }
+        justRun { branches.detach(START_HANDLER_BASE) }
+        `when` {
+            handler.perform(BranchAction.DetachCopy)
+            then {
+                verifySequence {
+                    remote.fetch()
+                    branches.detach(START_HANDLER_BASE)
+                }
             }
         }
     }

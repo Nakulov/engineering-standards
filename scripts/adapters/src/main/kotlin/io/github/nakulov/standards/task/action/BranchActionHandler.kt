@@ -27,6 +27,8 @@ class BranchActionHandler
             is BranchAction.AddCopy -> worktrees.addWorktreeOn(action.copy, action.branch)
             is BranchAction.SwitchCopy -> worktrees.switchIn(action.copy, action.branch)
             is BranchAction.SetBase -> branchBase.setBase(action.branch, action.base)
+            BranchAction.UpdateDev -> updateDev()
+            BranchAction.DetachCopy -> detachCopy()
         }
     }
 
@@ -50,5 +52,16 @@ class BranchActionHandler
         } else {
             remote.fastForwardIn(copy, action.branch)
         }
+    }
+
+    // Свежий origin — до ухода с ветки: после слияния PR локальная origin/dev отстаёт.
+    private fun updateDev() {
+        remote.fetch()
+        branches.updateDev()
+    }
+
+    private fun detachCopy() {
+        remote.fetch()
+        branches.detach(BranchAction.DEV_BASE)
     }
 }

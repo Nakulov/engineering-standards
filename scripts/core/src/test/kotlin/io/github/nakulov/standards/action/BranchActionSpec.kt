@@ -16,6 +16,8 @@ class BranchActionSpec : BehaviorSpec({
         case(arg1 = makeTaskCopyAdd(), arg2 = TASK_BRANCH_ADD_COPY_DESCRIPTION),
         case(arg1 = makeTaskCopySwitch(), arg2 = TASK_BRANCH_SWITCH_COPY_DESCRIPTION),
         case(arg1 = makeTaskBaseSet(), arg2 = TASK_BRANCH_SET_BASE_DESCRIPTION),
+        case(arg1 = BranchAction.UpdateDev, arg2 = TASK_BRANCH_UPDATE_DEV_DESCRIPTION),
+        case(arg1 = BranchAction.DetachCopy, arg2 = TASK_BRANCH_DETACH_COPY_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -32,6 +34,8 @@ class BranchActionSpec : BehaviorSpec({
         case(arg1 = makeTaskCopyAdd(), arg2 = TASK_BRANCH_ADD_COPY_REPORT),
         case(arg1 = makeTaskCopySwitch(), arg2 = TASK_BRANCH_SWITCH_COPY_REPORT),
         case(arg1 = makeTaskBaseSet(), arg2 = TASK_BRANCH_SET_BASE_REPORT),
+        case(arg1 = BranchAction.UpdateDev, arg2 = TASK_BRANCH_UPDATE_DEV_REPORT),
+        case(arg1 = BranchAction.DetachCopy, arg2 = TASK_BRANCH_DETACH_COPY_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -46,6 +50,8 @@ class BranchActionSpec : BehaviorSpec({
         case(arg1 = makeTaskCopyAdd(), arg2 = false),
         case(arg1 = makeTaskCopySwitch(), arg2 = false),
         case(arg1 = makeTaskBaseSet(), arg2 = false),
+        case(arg1 = BranchAction.UpdateDev, arg2 = false),
+        case(arg1 = BranchAction.DetachCopy, arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

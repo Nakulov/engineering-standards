@@ -25,6 +25,10 @@ const val TASK_BRANCH_SWITCH_COPY_DESCRIPTION = "переключить копи
 const val TASK_BRANCH_SWITCH_COPY_REPORT = "копия /repo/.worktrees/task-scripts переключена на task/13-task-scripts"
 const val TASK_BRANCH_SET_BASE_DESCRIPTION = "записать базу task/13-task-scripts: long/5-big"
 const val TASK_BRANCH_SET_BASE_REPORT = "база task/13-task-scripts — long/5-big: PR пойдёт в неё"
+const val TASK_BRANCH_UPDATE_DEV_DESCRIPTION = "обновить dev до origin/dev"
+const val TASK_BRANCH_UPDATE_DEV_REPORT = "dev обновлён до origin/dev"
+const val TASK_BRANCH_DETACH_COPY_DESCRIPTION = "отсоединить копию на origin/dev"
+const val TASK_BRANCH_DETACH_COPY_REPORT = "worktree отсоединён на origin/dev, dev не тронут"
 
 fun makeTaskBranchCreate(): BranchAction.CreateBranch {
     return BranchAction.CreateBranch(branch = TASK_BRANCH_NAME, base = TASK_BRANCH_DEV)
