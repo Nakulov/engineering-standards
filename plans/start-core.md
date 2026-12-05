@@ -143,8 +143,8 @@
   - [x] Задача 2: область действий ветки задачи
   - [x] Приёмка
 - PR 3: исполнитель копирует файлы `.worktreeinclude`
-  - [ ] Задача 3: действие копирования файлов
-  - [ ] Приёмка
+  - [x] Задача 3: действие копирования файлов
+  - [x] Приёмка
 - PR 4: ядро решает, что делает start
   - [ ] Задача 4: действия ветки и копии для start
   - [ ] Задача 5: решение start — отказы, исследование, статус
@@ -794,7 +794,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/FileActionHandler.kt` — `copyFiles`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/FileActionHandlerSpec.kt`, `FileActionHandlerSpecData.kt` — копирование на Jimfs
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `FileActionSpecData.kt` — в конец:
   ```kotlin
   const val COPY_FILES_DESCRIPTION = ".worktreeinclude: скопировать в /repo/.worktrees/task-scripts: " +
@@ -897,8 +897,8 @@
           handler.perform(makeHandlerPropertiesCopy())
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference 'CopyFiles'`. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference 'CopyFiles'` (данные спеки обработчика).
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `Unresolved reference 'CopyFiles'`. Запустить `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — падает: `Unresolved reference 'CopyFiles'` (данные спеки обработчика).
+- [x] 3. Минимальный код.
   `FileAction.kt` — после `private const val COMMIT = "закоммитьте через задачу"`:
   ```kotlin
   private const val WORKTREE_INCLUDE = ".worktreeinclude"
@@ -956,13 +956,13 @@
       }
   ```
   Одна функция, а не две: в классе станет 10 функций — ниже порога `TooManyFunctions` (11).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Файлы копируются с папками над ними; файл в копии заменяется; нет источника — сбой с путём
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Файлы копируются с папками над ними; файл в копии заменяется; нет источника — сбой с путём
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 4: ядро решает, что делает start
 **Объём:** `:core/task/start/` — запрос, факты, решение; факты копии — данные; спеки и данные; ≈ 9 файлов

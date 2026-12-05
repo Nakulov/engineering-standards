@@ -69,3 +69,15 @@ const val FILE_DELETE_REPORT = "plans/groomed-plan-core.md: локальная �
 fun makePlanDelete(): FileAction.DeleteFile {
     return FileAction.DeleteFile(path = FILE_DELETE_PATH)
 }
+
+const val COPY_FILES_DESCRIPTION = ".worktreeinclude: скопировать в /repo/.worktrees/task-scripts: " +
+    "local.properties, .idea/x.xml"
+const val COPY_FILES_REPORT = "из .worktreeinclude скопировано: local.properties, .idea/x.xml"
+
+fun makeIncludedCopy(): FileAction.CopyFiles {
+    return FileAction.CopyFiles(
+        paths = listOf("local.properties", ".idea/x.xml"),
+        from = "/repo",
+        to = "/repo/.worktrees/task-scripts",
+    )
+}
