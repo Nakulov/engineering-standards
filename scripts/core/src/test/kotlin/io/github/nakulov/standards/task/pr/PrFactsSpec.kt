@@ -22,6 +22,18 @@ class PrFactsSpec : BehaviorSpec({
             arg4 = makePrRefusal(PR_LONG_TEXT),
         ),
         case(
+            arg1 = "--ready не из ветки задачи",
+            arg2 = makeDevPrFacts(),
+            arg3 = makeReadyPrRequest(),
+            arg4 = makePrRefusal(PR_NOT_TASK_TEXT),
+        ),
+        case(
+            arg1 = "--ready из long-ветки",
+            arg2 = makeLongPrFacts(),
+            arg3 = makeReadyPrRequest(),
+            arg4 = makePrRefusal(PR_LONG_TEXT),
+        ),
+        case(
             arg1 = "правки в рабочей папке",
             arg2 = makeDirtyPrFacts(),
             arg3 = makePrPublishRequest(),
@@ -56,6 +68,12 @@ class PrFactsSpec : BehaviorSpec({
             arg2 = makeFirstPrFacts(),
             arg3 = makePrPublishRequest(),
             arg4 = makeFirstPrDecision(),
+        ),
+        case(
+            arg1 = "повтор в dev при открытом PR: план убран, проверка, отправка, PR обновлён с Closes",
+            arg2 = makeRepeatPrFacts(),
+            arg3 = makePrPublishRequest(),
+            arg4 = makeRepeatPrDecision(),
         ),
         case(
             arg1 = "повтор с --part: PR обновлён",

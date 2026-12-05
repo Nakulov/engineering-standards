@@ -175,9 +175,9 @@ PR 7 — команда pr в :app:
   - [x] Задача 14: `docs/commands/pr.md` по решению
   - [x] Приёмка
 - PR 7: команда pr в :app
-  - [ ] Задача 15: Clikt-команда `PrCommand`
-  - [ ] Задача 16: `pr` в наборе команд, старая команда удалена
-  - [ ] Приёмка
+  - [x] Задача 15: Clikt-команда `PrCommand`
+  - [x] Задача 16: `pr` в наборе команд, старая команда удалена
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task pr` и `task pr --ready` на тестовой задаче;
@@ -2618,7 +2618,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/PrCommand.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/PrCommandSpec.kt`, `PrCommandSpecData.kt`
 
-- [ ] 1. Падающий тест: аргументы → запрос (по чтениям фактов и действиям), неверные аргументы → `UsageError`.
+- [x] 1. Падающий тест: аргументы → запрос (по чтениям фактов и действиям), неверные аргументы → `UsageError`.
   `PrCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -2927,8 +2927,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — падает: `Unresolved reference: PrCommand` в пакете `task.cli` (старая `PrCommand` — в `task.command`, её спека в `:scripts`)
-- [ ] 3. Минимальный код: `PrCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — падает: `Unresolved reference: PrCommand` в пакете `task.cli` (старая `PrCommand` — в `task.command`, её спека в `:scripts`)
+- [x] 3. Минимальный код: `PrCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3018,9 +3018,9 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: `pr` в наборе команд, старая команда удалена
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt`, `FlowCommandModule.kt`, `LegacyCliModule.kt`
@@ -3028,11 +3028,11 @@ PR 7 — команда pr в :app:
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PrCommand.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PrCommandSpec.kt`, `PrCommandSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Падающий тест: в рабочем графе прежних команд нет `pr`.
+- [x] 1. Падающий тест: в рабочем графе прежних команд нет `pr`.
   `WorkspaceComponentSpecData.kt` — удалить `const val PR_COMMAND = "pr"` и строку `PR_COMMAND,` в `makeLegacyCommandNames()`.
   `WorkspaceComponentSpec.kt` — удалить строку `case(arg1 = PR_COMMAND),`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: ожидаемый набор без `pr`, в графе `pr` есть (`FlowCommandModule.providePr`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: ожидаемый набор без `pr`, в графе `pr` есть (`FlowCommandModule.providePr`)
+- [x] 3. Минимальный код.
   `CliModule.kt` — импорт `io.github.nakulov.standards.task.cli.PrCommand`; после `providePlan`:
   ```kotlin
       @Provides
@@ -3071,22 +3071,22 @@ PR 7 — команда pr в :app:
       <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { pullRequests.ready(head = any()) }</ID>
   ```
   Справка `task --help` не меняется: `PR_HELP` совпадает с удалённой строкой `LEGACY_USAGES` — `TaskComponentSpecData.TASK_HELP` не правится.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task pr` — Clikt-команда в наборе `@IntoSet`, обёртки и `providePr` нет
-- [ ] Крайние случаи обработаны: `--ready` с другими опциями, пустой заголовок, лишний аргумент — код 2
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам:
-  - [ ] разбор Clikt → `collectPrFacts` → `decidePr` → `runDecision` — `PrCommand.kt`;
-  - [ ] PR слит — отказ до действий — случай `PrFactsSpec` «PR ветки уже слит: отказ до отправки»;
-  - [ ] провал `--check` — отказ обработчика, код 1 — `CheckActionHandlerSpec`;
-  - [ ] ссылка на PR после строки действия — `PrCommandSpec` «чистая папка…», `RunDecisionSpec`;
-  - [ ] `TaskComponentSpec` зелёный;
-  - [ ] `grep -c "PrCommand\|PrBody" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`;
-  - [ ] `./gradlew build` зелёный.
+- [x] Что даёт этот PR — проверено: `task pr` — Clikt-команда в наборе `@IntoSet`, обёртки и `providePr` нет
+- [x] Крайние случаи обработаны: `--ready` с другими опциями, пустой заголовок, лишний аргумент — код 2
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам:
+  - [x] разбор Clikt → `collectPrFacts` → `decidePr` → `runDecision` — `PrCommand.kt`;
+  - [x] PR слит — отказ до действий — случай `PrFactsSpec` «PR ветки уже слит: отказ до отправки»;
+  - [x] провал `--check` — отказ обработчика, код 1 — `CheckActionHandlerSpec`;
+  - [x] ссылка на PR после строки действия — `PrCommandSpec` «чистая папка…», `RunDecisionSpec`;
+  - [x] `TaskComponentSpec` зелёный;
+  - [x] `grep -c "PrCommand\|PrBody" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`;
+  - [x] `./gradlew build` зелёный.
 
 ## Открыто
 - Нет

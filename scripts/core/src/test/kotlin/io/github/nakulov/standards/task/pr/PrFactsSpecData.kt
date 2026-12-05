@@ -188,6 +188,16 @@ fun makePartPrFacts(): PrFacts {
     )
 }
 
+fun makeRepeatPrFacts(): PrFacts {
+    return PrFacts(
+        workspace = makeTaskPrWorkspace(),
+        plans = makePrPlans(),
+        pullRequest = makeOpenPrPullRequest(),
+        base = PR_DEV,
+        body = PR_TEXT,
+    )
+}
+
 fun makeBlockPrFacts(): PrFacts {
     return PrFacts(
         workspace = makeBlockPrWorkspace(),
@@ -278,15 +288,28 @@ fun makePrRefusal(text: String): Decision {
 fun makeFirstPrDecision(): Decision {
     return Decision.Proceed(
         actions = listOf(
-            GitAction.ArchivePlans(
-                paths = listOf(PR_PLAN_PATH, PR_UNTITLED_PLAN_PATH),
-                doneFolder = PR_DONE_FOLDER,
-                message = PR_ARCHIVE_MESSAGE,
-            ),
+            makePrArchive(),
             CheckAction.RunCheck(command = PR_CHECK),
             GitAction.PushBranch(branch = PR_BRANCH),
             PullRequestAction.CreatePullRequest(
                 base = PR_DEV,
+                head = PR_BRANCH,
+                title = PR_TITLE,
+                body = PR_CLOSES_BODY,
+            ),
+        ),
+    )
+}
+
+// Повтор в dev с Closes при открытом PR: план убран, проверка, отправка, PR обновлён.
+fun makeRepeatPrDecision(): Decision {
+    return Decision.Proceed(
+        actions = listOf(
+            makePrArchive(),
+            CheckAction.RunCheck(command = PR_CHECK),
+            GitAction.PushBranch(branch = PR_BRANCH),
+            PullRequestAction.UpdatePullRequest(
+                number = PR_NUMBER,
                 head = PR_BRANCH,
                 title = PR_TITLE,
                 body = PR_CLOSES_BODY,
@@ -346,6 +369,14 @@ fun makePrPlans(): List<PlanFile> {
     return listOf(
         PlanFile(path = PR_PLAN_PATH, text = PR_PLAN_TEXT),
         PlanFile(path = PR_UNTITLED_PLAN_PATH, text = PR_UNTITLED_PLAN_TEXT),
+    )
+}
+
+private fun makePrArchive(): GitAction.ArchivePlans {
+    return GitAction.ArchivePlans(
+        paths = listOf(PR_PLAN_PATH, PR_UNTITLED_PLAN_PATH),
+        doneFolder = PR_DONE_FOLDER,
+        message = PR_ARCHIVE_MESSAGE,
     )
 }
 
