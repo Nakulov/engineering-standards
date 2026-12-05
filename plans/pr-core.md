@@ -160,7 +160,7 @@ PR 7 — команда pr в :app:
   - [x] Задача 5: обработчик действий PR и маршрут итога
   - [x] Приёмка
 - PR 4: проверка перед PR — действие
-  - [ ] Задача 6: действие `RunCheck` в ядре
+  - [x] Задача 6: действие `RunCheck` в ядре
   - [ ] Задача 7: обработчик проверок
   - [ ] Приёмка
 - PR 5: план уходит из ветки
@@ -1122,7 +1122,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/CheckAction.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/CheckActionSpec.kt`
 
-- [ ] 1. Падающий тест: `CheckActionSpec.kt`:
+- [x] 1. Падающий тест: `CheckActionSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -1146,8 +1146,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — падает: `Unresolved reference: CheckAction`
-- [ ] 3. Минимальный код: `CheckAction.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — падает: `Unresolved reference: CheckAction`
+- [x] 3. Минимальный код: `CheckAction.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -1171,9 +1171,9 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: обработчик проверок
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/CheckActionHandler.kt`
