@@ -149,7 +149,7 @@ PR 7 — команда pr в :app:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: исполнитель отдаёт итог действия
-  - [ ] Задача 1: `perform` возвращает итог, `runDecision` печатает его
+  - [x] Задача 1: `perform` возвращает итог, `runDecision` печатает его
   - [ ] Приёмка
 - PR 2: тело PR собирается в ядре
   - [ ] Задача 2: `PrBody` в `:core`
@@ -193,7 +193,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/RunDecisionSpec.kt`, `RunDecisionSpecData.kt` — случай итога
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/DoneCommandSpec.kt:64`, `StartCommandSpec.kt:39`, `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/setup/SetupRunnerSpec.kt:28` — заглушки
 
-- [ ] 1. Падающий тест: действие с итогом — итог строкой после `report()`.
+- [x] 1. Падающий тест: действие с итогом — итог строкой после `report()`.
   В `RunDecisionSpecData.kt` после `MOVE_FAILURE_MESSAGE`:
   ```kotlin
   const val DECISION_RESULT = "https://github.com/owner/repo/pull/318"
@@ -305,8 +305,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — падает: `Type mismatch` / `Argument type mismatch: actual type is 'String', but 'Unit' was expected` в `returns DECISION_RESULT` (у `perform` нет результата)
-- [ ] 3. Минимальный код: контракт порта, исполнитель, оболочка, заглушки спек.
+- [x] 2. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*'` — падает: `Type mismatch` / `Argument type mismatch: actual type is 'String', but 'Unit' was expected` в `returns DECISION_RESULT` (у `perform` нет результата)
+- [x] 3. Минимальный код: контракт порта, исполнитель, оболочка, заглушки спек.
   `ActionExecutor.kt` — целиком:
   ```kotlin
   package io.github.nakulov.standards.action
@@ -404,9 +404,9 @@ PR 7 — команда pr в :app:
       }
   ```
   `SetupRunnerSpec.kt:28` — `justRun { perform(any()) }` → `every { perform(any()) } returns null` (импорт `justRun` остаётся: им заглушена `console`).
-- [ ] 4. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*' --tests '*DoneCommandSpec*' --tests '*StartCommandSpec*' --tests '*SetupRunnerSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*RunDecisionSpec*' --tests '*DoneCommandSpec*' --tests '*StartCommandSpec*' --tests '*SetupRunnerSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: итог действия печатается строкой после `report()`, `null` — ничего

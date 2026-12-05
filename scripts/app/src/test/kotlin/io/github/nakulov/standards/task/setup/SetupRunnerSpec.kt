@@ -25,7 +25,7 @@ class SetupRunnerSpec : BehaviorSpec({
         every { getEnvironment() } returns makeReadyEnvironment()
     }
     val executor = mockk<ActionExecutor> {
-        justRun { perform(any()) }
+        every { perform(any()) } returns null
     }
     val console = mockk<Console> {
         justRun { line(any()) }
