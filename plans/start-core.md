@@ -150,7 +150,7 @@
   - [x] Задача 5: решение start — отказы, исследование, статус
   - [x] Приёмка
 - PR 5: ядро читает факты копии задачи
-  - [ ] Задача 6: факты копий в адаптере
+  - [x] Задача 6: факты копий в адаптере
   - [ ] Задача 7: сбор фактов start
   - [ ] Приёмка
 - PR 6: `task start` работает по схеме ядра
@@ -2162,7 +2162,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/WorktreeFacts.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/WorktreeFactsSpec.kt`, `WorktreeFactsSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `WorktreeFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2183,6 +2183,8 @@
   const val WORKTREE_PROPERTIES = "/repo/local.properties"
   const val WORKTREE_IDEA = "/repo/.idea"
   const val WORKTREE_PROPERTIES_TEXT = "sdk.dir=/sdk\n"
+  const val WORKTREE_MISSING = "keys.txt"
+
   // Файл, папка, шаблон, комментарий, исключение и путь, которого нет в основной папке.
   const val WORKTREE_LIST_TEXT = "local.properties\n.idea/\n*.jks\n# ключи\n!.idea/workspace.xml\nkeys.txt\n"
   const val WORKTREE_BRANCH = "task/13-task-scripts"
@@ -2248,7 +2250,7 @@
   }
 
   fun makeListedIncludedFiles(): IncludedFiles {
-      return IncludedFiles(paths = makeWorktreeIncludedPaths(), missing = listOf("keys.txt"))
+      return IncludedFiles(paths = makeWorktreeIncludedPaths(), missing = listOf(WORKTREE_MISSING))
   }
 
   private fun makePresentCopy(isRegistered: Boolean, hasChanges: Boolean): WorktreeCopy {
@@ -2356,8 +2358,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — падает: `Unresolved reference 'WorktreeFacts'`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — падает: `Unresolved reference 'WorktreeFacts'`.
+- [x] 3. Минимальный код.
   `WorktreeFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2440,9 +2442,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 7: сбор фактов start
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt` — два факта копии
