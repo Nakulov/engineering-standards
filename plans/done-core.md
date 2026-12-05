@@ -105,11 +105,11 @@
   - [x] Задача 3: `findLongBranch(issue)`
   - [x] Приёмка
 - PR 3: решение `done` в ядре
-  - [ ] Задача 4: правило «PR не слит»
-  - [ ] Задача 5: факты и решение `decideDone`
-  - [ ] Задача 6: запрос и сбор фактов `collectDoneFacts`
-  - [ ] Задача 7: `docs/commands/done.md` — доска читается всегда
-  - [ ] Приёмка
+  - [x] Задача 4: правило «PR не слит»
+  - [x] Задача 5: факты и решение `decideDone`
+  - [x] Задача 6: запрос и сбор фактов `collectDoneFacts`
+  - [x] Задача 7: `docs/commands/done.md` — доска читается всегда
+  - [x] Приёмка
 - PR 4: команда `done` в `:app` вместо прежней
   - [ ] Задача 8: Clikt-команда `DoneCommand`
   - [ ] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
@@ -468,7 +468,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/rules/Rules.kt` — `findNotMergedPullRequestRefusal`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/rules/RulesSpec.kt` — случаи
 
-- [ ] 1. Падающий тест — `RulesSpec.kt`, после случаев `findMergedPullRequestRefusal` (данные `makeOpenPullRequest`, `makeMergedPullRequest` уже есть в `RulesSpecData.kt:61`, `:65`, номер PR — 200):
+- [x] 1. Падающий тест — `RulesSpec.kt`, после случаев `findMergedPullRequestRefusal` (данные `makeOpenPullRequest`, `makeMergedPullRequest` уже есть в `RulesSpecData.kt:61`, `:65`, номер PR — 200):
   ```kotlin
       withGivens(
           nameFn = { case -> "PR для task done: ${case.arg2}" },
@@ -481,23 +481,23 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotMergedPullRequestRefusal`
-- [ ] 3. Минимальный код — `Rules.kt`, после `findMergedPullRequestRefusal`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotMergedPullRequestRefusal`
+- [x] 3. Минимальный код — `Rules.kt`, после `findMergedPullRequestRefusal`:
   ```kotlin
       fun findNotMergedPullRequestRefusal(pullRequest: PullRequestFacts?): Decision.Refused? {
           if (pullRequest == null || pullRequest.isMerged) return null
           return Decision.Refused(text = "PR #${pullRequest.number} не слит — сначала слияние")
       }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: факты и решение `decideDone`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/done/DoneFacts.kt` — факты и решение
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/done/DoneFactsSpec.kt`, `DoneFactsSpecData.kt` — случаи старой `DoneCommandSpec` как решения
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `DoneFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
@@ -988,8 +988,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — падает: `Unresolved reference: DoneFacts`
-- [ ] 3. Минимальный код — `DoneFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — падает: `Unresolved reference: DoneFacts`
+- [x] 3. Минимальный код — `DoneFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
 
@@ -1085,15 +1085,15 @@
       return BranchAction.RemoveCopy(copy = own.path)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: запрос и сбор фактов `collectDoneFacts`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/done/DoneRequest.kt` — запрос и сбор
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/done/DoneRequestSpec.kt` — порядок чтения; данные — из `DoneFactsSpecData.kt`
 
-- [ ] 1. Падающий тест — `DoneRequestSpec.kt`:
+- [x] 1. Падающий тест — `DoneRequestSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
 
@@ -1180,8 +1180,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*DoneRequestSpec*'` — падает: `Unresolved reference: DoneRequest`
-- [ ] 3. Минимальный код — `DoneRequest.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*DoneRequestSpec*'` — падает: `Unresolved reference: DoneRequest`
+- [x] 3. Минимальный код — `DoneRequest.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
 
@@ -1220,25 +1220,25 @@
       return checkNotNull(BranchName.parse(longName)).slug
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*DoneRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*DoneRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: `docs/commands/done.md` — доска читается всегда
 - Изменить: `docs/commands/done.md:22`, `:34`, `:35`
 
-- [ ] 1. Тест: не применим — текст документа команды; проверки языка тоже не применимы.
-- [ ] 2. Правка `done.md`:
+- [x] 1. Тест: не применим — текст документа команды; проверки языка тоже не применимы.
+- [x] 2. Правка `done.md`:
   - строка 22: `7. Если задача закрыта: она ровно на одной доске.` → `7. Задача ровно на одной доске — и когда PR не последний (`Part of`).`
   - строка 34, «Причина»: `задача закрыта, но её нет на доске` → `задачи нет на доске`
   - строка 35, «Причина»: `задача закрыта и стоит на двух и более досках` → `задача стоит на двух и более досках`
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Решение `done` проверено без моков `Git`, `Issues`, `Board`: все случаи старой `DoneCommandSpec` — в `DoneFactsSpec`
-- [ ] Крайние случаи: отсоединённый `HEAD` и `dev` — «не ветка задачи»; long-ветки нет; long-ветка только в `origin` или только локально; копия long-ветки после ветки блока остаётся
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Документация: `docs/commands/done.md` — проверки доски
+- [x] Решение `done` проверено без моков `Git`, `Issues`, `Board`: все случаи старой `DoneCommandSpec` — в `DoneFactsSpec`
+- [x] Крайние случаи: отсоединённый `HEAD` и `dev` — «не ветка задачи»; long-ветки нет; long-ветка только в `origin` или только локально; копия long-ветки после ветки блока остаётся
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Документация: `docs/commands/done.md` — проверки доски
 
 ## PR 4: команда `done` в `:app` вместо прежней
 **Объём:** `DoneCommand.kt` (`:app`), `DoneCommandSpec.kt`, `DoneCommandSpecData.kt`, `CliModule.kt`, `FlowCommandModule.kt`, `LegacyCliModule.kt`, `WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt`, `detekt-baseline-main.xml`, `detekt-baseline-test.xml`; удаляются `DoneCommand.kt`, `DoneCommandSpec.kt`, `DoneCommandSpecData.kt` из `:scripts` (не считаются); ≈ 10 файлов

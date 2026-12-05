@@ -60,6 +60,11 @@ object Rules {
         return Decision.Refused(text = "PR #${pullRequest.number} уже слит — task done")
     }
 
+    fun findNotMergedPullRequestRefusal(pullRequest: PullRequestFacts?): Decision.Refused? {
+        if (pullRequest == null || pullRequest.isMerged) return null
+        return Decision.Refused(text = "PR #${pullRequest.number} не слит — сначала слияние")
+    }
+
     /** [hint] — откуда запускается команда, например «task pr запускается из task/<N>-…». */
     fun findNotTaskBranchRefusal(workspace: Workspace, hint: String): Decision.Refused? {
         if (BranchName.parse(workspace.currentBranch) != null) return null
