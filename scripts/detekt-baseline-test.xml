@@ -10,11 +10,6 @@
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoPlanTaskText: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoTitleText: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makePlanPath: String</ID>
-    <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeDetachedMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeLongOpenedMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeLongRemovedMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNoLongMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
@@ -55,14 +50,6 @@
     <ID>NamedLiteralArgument:CommitMessageSpec.kt:CommitMessageSpec$"первая строка сообщения пуста — напишите, что сделано"</ID>
     <ID>NamedLiteralArgument:CommitMessageSpec.kt:CommitMessageSpec$"раздел «Файлы:» пуст — перечислите файлы строками «- `путь` — что изменено»"</ID>
     <ID>NamedLiteralArgument:CommitMessageSpecData.kt:"scripts/a.kt"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"PR #31 не слит — сначала слияние"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"PR с Part of слит в worktree"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"ветка блока task/13-big-pr1 слита в копии long-ветки .worktrees/big"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"задачу уже закрыли в Done"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"итоговый PR из task/13-final слит в копии long-ветки .worktrees/big"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"итоговый PR из task/13-final слит, long-ветки уже нет"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"последний PR слит в основном клоне"</ID>
-    <ID>NamedLiteralArgument:DoneCommandSpec.kt:DoneCommandSpec$"у ветки task/13-task-scripts нет PR — сначала task pr"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"13"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"первый итоговый PR из long-ветки"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из long-ветки, final только в origin"</ID>
@@ -158,20 +145,6 @@
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$every { git.addedPaths(base = "origin/dev") }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:CommitCommandSpec.kt:CommitCommandSpec$justRun { git.commitPaths(paths = any(), messageFile = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { git.copyPath(slug = "task-scripts") }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { git.currentBranch() }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { git.isClean() }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { git.root() }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$every { issues.pullRequest(branch = "task/13-task-scripts") }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.deleteBranch(name = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.deleteRemoteBranch(name = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.detach(ref = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.fetch() }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.removeWorktree(path = any()) }</ID>
-    <ID>StubsInMockBlock:DoneCommandSpec.kt:DoneCommandSpec$justRun { git.updateDev() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { git.currentBranch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$every { git.hasLocalBranch(name = "task/13-final") }</ID>
