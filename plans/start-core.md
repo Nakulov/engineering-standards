@@ -150,9 +150,9 @@
   - [x] Задача 5: решение start — отказы, исследование, статус
   - [x] Приёмка
 - PR 5: ядро читает факты копии задачи
-  - [ ] Задача 6: факты копий в адаптере
-  - [ ] Задача 7: сбор фактов start
-  - [ ] Приёмка
+  - [x] Задача 6: факты копий в адаптере
+  - [x] Задача 7: сбор фактов start
+  - [x] Приёмка
 - PR 6: `task start` работает по схеме ядра
   - [ ] Задача 8: Clikt-команда start вместо прежней
   - [ ] Приёмка
@@ -2162,7 +2162,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/WorktreeFacts.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/WorktreeFactsSpec.kt`, `WorktreeFactsSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `WorktreeFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2183,6 +2183,8 @@
   const val WORKTREE_PROPERTIES = "/repo/local.properties"
   const val WORKTREE_IDEA = "/repo/.idea"
   const val WORKTREE_PROPERTIES_TEXT = "sdk.dir=/sdk\n"
+  const val WORKTREE_MISSING = "keys.txt"
+
   // Файл, папка, шаблон, комментарий, исключение и путь, которого нет в основной папке.
   const val WORKTREE_LIST_TEXT = "local.properties\n.idea/\n*.jks\n# ключи\n!.idea/workspace.xml\nkeys.txt\n"
   const val WORKTREE_BRANCH = "task/13-task-scripts"
@@ -2248,7 +2250,7 @@
   }
 
   fun makeListedIncludedFiles(): IncludedFiles {
-      return IncludedFiles(paths = makeWorktreeIncludedPaths(), missing = listOf("keys.txt"))
+      return IncludedFiles(paths = makeWorktreeIncludedPaths(), missing = listOf(WORKTREE_MISSING))
   }
 
   private fun makePresentCopy(isRegistered: Boolean, hasChanges: Boolean): WorktreeCopy {
@@ -2356,8 +2358,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — падает: `Unresolved reference 'WorktreeFacts'`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — падает: `Unresolved reference 'WorktreeFacts'`.
+- [x] 3. Минимальный код.
   `WorktreeFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
@@ -2440,9 +2442,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*WorktreeFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 7: сбор фактов start
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt` — два факта копии
@@ -2452,7 +2454,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/start/StartRequest.kt` — `collectStartFacts`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartRequestSpec.kt`
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `GitFactsSpec.kt` — импорт `io.github.nakulov.standards.task.git.GitWorktrees` убрать; мок `worktrees` заменить на:
   ```kotlin
       val worktree = mockk<WorktreeFacts> {
@@ -2561,8 +2563,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'` — падает: `Unresolved reference 'getCopy'` (в `FactSource` нет). Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'worktree' found`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'` — падает: `Unresolved reference 'getCopy'` (в `FactSource` нет). Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'worktree' found`.
+- [x] 3. Минимальный код.
   `GitFactSource.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -2612,16 +2614,16 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'`, `./gradlew :adapters:test --tests '*GitFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `GitFacts` с `WorktreeFacts`).
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'`, `./gradlew :adapters:test --tests '*GitFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `GitFacts` с `WorktreeFacts`).
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Копия: нет папки / чужая / своя чистая / своя с правками — факты различаются; правки ищутся только в своей копии
-- [ ] `.worktreeinclude`: нет списка — пусто; строки-пути, которых нет, — в `missing`; шаблоны, комментарии, исключения — нет
-- [ ] Факты копии — в порту `GitFactSource`; параметров конструктора у `GitFacts` и `AdapterFactSource` не прибавилось
-- [ ] Сбор фактов: здесь — три чтения; с `--from` — четыре; с `--worktree` — пять
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Копия: нет папки / чужая / своя чистая / своя с правками — факты различаются; правки ищутся только в своей копии
+- [x] `.worktreeinclude`: нет списка — пусто; строки-пути, которых нет, — в `missing`; шаблоны, комментарии, исключения — нет
+- [x] Факты копии — в порту `GitFactSource`; параметров конструктора у `GitFacts` и `AdapterFactSource` не прибавилось
+- [x] Сбор фактов: здесь — три чтения; с `--from` — четыре; с `--worktree` — пять
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 6: `task start` работает по схеме ядра
 **Объём:** Clikt-команда `start`, регистрация, удаление прежней, бейзлайны; ≈ 10 файлов (+ 6 удалённых)

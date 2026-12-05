@@ -11,7 +11,6 @@ import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
-import io.github.nakulov.standards.task.git.GitWorktrees
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -30,9 +29,11 @@ class GitFactsSpec : BehaviorSpec({
         every { currentBranch() } returns BRANCH
     }
     val commits = mockk<GitCommits>()
-    val worktrees = mockk<GitWorktrees> {
-        every { worktrees() } returns makeWorktreePaths()
-        every { openedAt(BRANCH) } returns WORKTREE
+    val worktree = mockk<WorktreeFacts> {
+        every { getWorktrees() } returns makeWorktreePaths()
+        every { findOpenedAt(BRANCH) } returns WORKTREE
+        every { getCopy(WORKTREE_SLUG) } returns makeCleanCopy()
+        every { getIncludedFiles() } returns makeListedIncludedFiles()
     }
     val remote = mockk<GitRemote> {
         justRun { fetch() }
@@ -44,7 +45,7 @@ class GitFactsSpec : BehaviorSpec({
     val git = GitFacts(
         repository = repository,
         commits = commits,
-        worktrees = worktrees,
+        worktree = worktree,
         remote = remote,
         branches = branches,
         branchBase = branchBase,
@@ -104,9 +105,17 @@ class GitFactsSpec : BehaviorSpec({
                     branchBase.isAncestor(ancestor = ORIGIN_BRANCH, descendant = BRANCH)
                     branchBase.isAncestor(ancestor = BRANCH, descendant = ORIGIN_BRANCH)
                     branchBase.base(BRANCH)
-                    worktrees.openedAt(BRANCH)
+                    worktree.findOpenedAt(BRANCH)
                 }
             }
         }
+    }
+
+    shouldReturnTest(expected = makeCleanCopy(), input = WORKTREE_SLUG) { slug ->
+        git.getCopy(slug)
+    }
+
+    shouldReturnTest(expected = makeListedIncludedFiles()) {
+        git.getIncludedFiles()
     }
 })

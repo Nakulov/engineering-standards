@@ -2,24 +2,25 @@ package io.github.nakulov.standards.task.fact
 
 import io.github.nakulov.standards.fact.BranchFacts
 import io.github.nakulov.standards.fact.GitFactSource
+import io.github.nakulov.standards.fact.IncludedFiles
 import io.github.nakulov.standards.fact.Sync
 import io.github.nakulov.standards.fact.Workspace
+import io.github.nakulov.standards.fact.WorktreeCopy
 import io.github.nakulov.standards.task.git.GitBranchBase
 import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
-import io.github.nakulov.standards.task.git.GitWorktrees
 import jakarta.inject.Inject
 
 private const val ORIGIN = "origin/"
 
-/** Факты git: рабочая папка и ветка. */
+/** Факты git: рабочая папка, ветка и копия задачи. */
 class GitFacts
 @Inject constructor(
     private val repository: GitRepository,
     private val commits: GitCommits,
-    private val worktrees: GitWorktrees,
+    private val worktree: WorktreeFacts,
     private val remote: GitRemote,
     private val branches: GitBranches,
     private val branchBase: GitBranchBase,
@@ -35,7 +36,7 @@ class GitFacts
             isClean = changes.isEmpty(),
             changes = changes,
             currentBranch = repository.currentBranch(),
-            worktrees = worktrees.worktrees(),
+            worktrees = worktree.getWorktrees(),
         )
     }
 
@@ -50,8 +51,16 @@ class GitFacts
             hasRemote = hasRemote,
             sync = sync,
             base = branchBase.base(name),
-            openedAt = worktrees.openedAt(name),
+            openedAt = worktree.findOpenedAt(name),
         )
+    }
+
+    override fun getCopy(slug: String): WorktreeCopy {
+        return worktree.getCopy(slug)
+    }
+
+    override fun getIncludedFiles(): IncludedFiles {
+        return worktree.getIncludedFiles()
     }
 
     private fun findSync(name: String): Sync {
