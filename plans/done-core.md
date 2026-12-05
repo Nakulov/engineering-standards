@@ -105,7 +105,7 @@
   - [x] Задача 3: `findLongBranch(issue)`
   - [x] Приёмка
 - PR 3: решение `done` в ядре
-  - [ ] Задача 4: правило «PR не слит»
+  - [x] Задача 4: правило «PR не слит»
   - [ ] Задача 5: факты и решение `decideDone`
   - [ ] Задача 6: запрос и сбор фактов `collectDoneFacts`
   - [ ] Задача 7: `docs/commands/done.md` — доска читается всегда
@@ -468,7 +468,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/rules/Rules.kt` — `findNotMergedPullRequestRefusal`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/rules/RulesSpec.kt` — случаи
 
-- [ ] 1. Падающий тест — `RulesSpec.kt`, после случаев `findMergedPullRequestRefusal` (данные `makeOpenPullRequest`, `makeMergedPullRequest` уже есть в `RulesSpecData.kt:61`, `:65`, номер PR — 200):
+- [x] 1. Падающий тест — `RulesSpec.kt`, после случаев `findMergedPullRequestRefusal` (данные `makeOpenPullRequest`, `makeMergedPullRequest` уже есть в `RulesSpecData.kt:61`, `:65`, номер PR — 200):
   ```kotlin
       withGivens(
           nameFn = { case -> "PR для task done: ${case.arg2}" },
@@ -481,17 +481,17 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotMergedPullRequestRefusal`
-- [ ] 3. Минимальный код — `Rules.kt`, после `findMergedPullRequestRefusal`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — падает: `Unresolved reference: findNotMergedPullRequestRefusal`
+- [x] 3. Минимальный код — `Rules.kt`, после `findMergedPullRequestRefusal`:
   ```kotlin
       fun findNotMergedPullRequestRefusal(pullRequest: PullRequestFacts?): Decision.Refused? {
           if (pullRequest == null || pullRequest.isMerged) return null
           return Decision.Refused(text = "PR #${pullRequest.number} не слит — сначала слияние")
       }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: факты и решение `decideDone`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/done/DoneFacts.kt` — факты и решение

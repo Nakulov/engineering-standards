@@ -115,6 +115,17 @@ class RulesSpec : BehaviorSpec({
     }
 
     withGivens(
+        nameFn = { case -> "PR для task done: ${case.arg2}" },
+        case(arg1 = Decision.Refused(text = "PR #200 не слит — сначала слияние"), arg2 = makeOpenPullRequest()),
+        case(arg1 = null, arg2 = makeMergedPullRequest()),
+        case(arg1 = null, arg2 = null),
+    ) { expected, pullRequest ->
+        shouldReturnTest(expected) {
+            Rules.findNotMergedPullRequestRefusal(pullRequest)
+        }
+    }
+
+    withGivens(
         nameFn = { case -> "текущая ветка: «${case.arg2.currentBranch}»" },
         case(
             arg1 = Decision.Refused(text = "dev — не ветка задачи: task pr запускается из task/<N>-…"),
