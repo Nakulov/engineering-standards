@@ -16,7 +16,8 @@ private const val REFS = "$REPOSITORY/git/refs"
 
 /**
  * Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке; действия шагов
- * над репозиторием — в [RepositorySetupActionHandler], шага «доска» — в [BoardActionHandler].
+ * над репозиторием — в [RepositorySetupActionHandler], шага «доска» — в [BoardActionHandler], над PR — в
+ * [PullRequestActionHandler].
  */
 class GitHubActionHandler
 @Inject constructor(
@@ -25,10 +26,13 @@ class GitHubActionHandler
     private val gitHub: GitHub,
     private val repositorySetup: RepositorySetupActionHandler,
     private val boardSetup: BoardActionHandler,
+    private val pullRequest: PullRequestActionHandler,
 ) {
 
-    fun perform(action: GitHubAction) {
+    /** Итог — только у действий над PR: ссылка на PR от `gh`; у остальных — `null`. */
+    fun perform(action: GitHubAction): String? {
         when (action) {
+            is GitHubAction.PullRequestAction -> return pullRequest.perform(action)
             is GitHubAction.MoveCard -> moveCard(action)
             is GitHubAction.CreateBranch -> createBranch(action)
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
@@ -37,6 +41,7 @@ class GitHubActionHandler
             is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)
             is GitHubAction.BoardAction -> boardSetup.perform(action)
         }
+        return null
     }
 
     private fun moveCard(action: GitHubAction.MoveCard) {
