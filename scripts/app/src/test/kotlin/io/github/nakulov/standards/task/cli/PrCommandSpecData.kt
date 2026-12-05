@@ -3,9 +3,13 @@ package io.github.nakulov.standards.task.cli
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.CheckAction
 import io.github.nakulov.standards.action.GitAction
+import io.github.nakulov.standards.action.GitHubAction
 import io.github.nakulov.standards.action.GitHubAction.PullRequestAction
 import io.github.nakulov.standards.fact.BranchFacts
+import io.github.nakulov.standards.fact.PullRequestFacts
+import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
+import io.github.nakulov.standards.lifecycle.Status
 
 const val PR_COMMAND_BRANCH = "task/208-pr-core"
 const val PR_COMMAND_ADDED_BASE = "origin/dev"
@@ -23,6 +27,10 @@ const val PR_COMMAND_CHECK_REPORT = "проверка «./gradlew build» — п
 const val PR_COMMAND_PUSH_REPORT = "task/208-pr-core отправлена в origin"
 const val PR_COMMAND_CREATE_REPORT = "PR (черновик) из task/208-pr-core в dev открыт"
 const val PR_COMMAND_URL = "https://github.com/owner/repo/pull/318"
+const val PR_COMMAND_ISSUE = 208
+const val PR_COMMAND_NUMBER = 318
+const val PR_COMMAND_READY_REPORT = "PR #318 готов к ревью"
+const val PR_COMMAND_MOVE_REPORT = "#208 → In review"
 
 fun makeDirtyPrCommandWorkspace(): Workspace {
     return makePrCommandWorkspace(isClean = false, changes = listOf(element = "README.md"))
@@ -131,6 +139,33 @@ fun makePrCommandCreate(): Action {
         title = PR_COMMAND_TITLE,
         body = PR_COMMAND_BODY,
     )
+}
+
+fun makeOpenPrCommandPullRequest(): PullRequestFacts {
+    return PullRequestFacts(
+        number = PR_COMMAND_NUMBER,
+        isMerged = false,
+        isClosingIssue = true,
+    )
+}
+
+fun makePrCommandTask(): TaskFacts {
+    return TaskFacts(
+        number = PR_COMMAND_ISSUE,
+        isOpen = true,
+        isEpic = false,
+        isResearch = false,
+        openBlockers = emptyList(),
+        status = Status.IN_PROGRESS,
+    )
+}
+
+fun makePrCommandReady(): Action {
+    return PullRequestAction.MarkPullRequestReady(number = PR_COMMAND_NUMBER, head = PR_COMMAND_BRANCH)
+}
+
+fun makePrCommandMove(): Action {
+    return GitHubAction.MoveCard(issue = PR_COMMAND_ISSUE, status = Status.IN_REVIEW)
 }
 
 private fun makePrCommandWorkspace(isClean: Boolean, changes: List<String>): Workspace {

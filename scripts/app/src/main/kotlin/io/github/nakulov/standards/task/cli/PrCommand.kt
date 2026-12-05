@@ -68,11 +68,11 @@ class PrCommand(
     private fun createRequest(): PrRequest {
         if (isReady) return createReadyRequest()
         val prTitle = title
-        val prBody = bodyFile
-        if (prTitle.isNullOrBlank() || prBody == null) throw UsageError(message = PUBLISH_REQUIRED)
+        val prBodyFile = bodyFile
+        if (prTitle.isNullOrBlank() || prBodyFile == null) throw UsageError(message = PUBLISH_REQUIRED)
         return PrRequest.Publish(
             title = prTitle,
-            bodyPath = directory.resolve(prBody)
+            bodyPath = directory.resolve(prBodyFile)
                 .toString(),
             checks = checks,
             isPart = isPart,

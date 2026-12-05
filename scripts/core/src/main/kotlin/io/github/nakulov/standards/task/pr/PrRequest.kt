@@ -1,12 +1,11 @@
 package io.github.nakulov.standards.task.pr
 
+import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.Workspace
+import io.github.nakulov.standards.setup.InitialBranchFacts
 import io.github.nakulov.standards.task.git.BranchName
-
-private const val DEV = "dev"
-private const val ORIGIN_DEV = "origin/dev"
 
 /** Аргументы `task pr`: [Publish] — открыть или обновить черновик PR, [Ready] — перевести черновик в ревью. */
 sealed interface PrRequest {
@@ -51,7 +50,7 @@ fun PrRequest.collectPrFacts(source: FactSource): PrFacts {
 
 /** PR закрывает задачу (`Closes`): база — `dev`, без `--part`. */
 internal fun PrRequest.Publish.isClosingIssue(base: String): Boolean {
-    return !isPart && base == DEV
+    return !isPart && base == InitialBranchFacts.DEV
 }
 
 // База — ветка, от которой начата ветка задачи (task start --from); нет — dev.
@@ -61,7 +60,7 @@ private fun PrRequest.Publish.collectPublishFacts(
     pullRequest: PullRequestFacts?,
 ): PrFacts {
     val base = source.getBranch(workspace.currentBranch)
-        .base ?: DEV
+        .base ?: InitialBranchFacts.DEV
     val plans = if (isClosingIssue(base)) collectPlans(source) else emptyList()
     return PrFacts(
         workspace = workspace,
@@ -73,7 +72,7 @@ private fun PrRequest.Publish.collectPublishFacts(
 }
 
 private fun collectPlans(source: FactSource): List<PlanFile> {
-    return source.getAddedPaths(ORIGIN_DEV)
+    return source.getAddedPaths(BranchAction.DEV_BASE)
         .filter { path -> PlanFile.isPlanPath(path) }
         .map { path -> PlanFile(path = path, text = source.findFileText(path)) }
 }

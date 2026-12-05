@@ -138,6 +138,30 @@ class PrCommandSpec : BehaviorSpec({
         }
     }
 
+    given(name = "--ready, PR открыт: задача читается, PR в ревью, карточка в In review") {
+        every { source.findPullRequest(PR_COMMAND_BRANCH) } returns makeOpenPrCommandPullRequest()
+        every { source.getTask(PR_COMMAND_ISSUE) } returns makePrCommandTask()
+        every { executor.perform(makePrCommandReady()) } returns null
+        every { executor.perform(makePrCommandMove()) } returns null
+        `when` {
+            command.parse(makeReadyPrCommandArgs())
+            then {
+                verifySequence {
+                    component.createWorkspace(any())
+                    workspace.getFactSource()
+                    source.getWorkspace()
+                    source.findPullRequest(PR_COMMAND_BRANCH)
+                    source.getTask(PR_COMMAND_ISSUE)
+                    workspace.getActionExecutor()
+                    executor.perform(makePrCommandReady())
+                    console.line(PR_COMMAND_READY_REPORT)
+                    executor.perform(makePrCommandMove())
+                    console.line(PR_COMMAND_MOVE_REPORT)
+                }
+            }
+        }
+    }
+
     // Наследники UsageError: TaskLauncher переводит их в одну строку stderr и код 2.
     withGivens(
         nameFn = { case -> "аргументы pr: ${case.arg1}" },

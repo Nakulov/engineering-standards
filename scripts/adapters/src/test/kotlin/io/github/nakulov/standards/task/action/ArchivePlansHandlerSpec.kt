@@ -54,6 +54,55 @@ class ArchivePlansHandlerSpec : BehaviorSpec({
         }
     }
 
+    given(name = "повтор: прежняя копия в plans/done перезаписана") {
+        makeHandlerFile(
+            fileSystem,
+            path = ARCHIVE_HANDLER_SOURCE,
+            text = ARCHIVE_HANDLER_TEXT,
+        )
+        makeHandlerFile(
+            fileSystem,
+            path = ARCHIVE_HANDLER_COPY,
+            text = ARCHIVE_OLD_COPY_TEXT,
+        )
+        justRun { commits.removeAndCommit(makeArchiveHandlerPaths(), ARCHIVE_HANDLER_MESSAGE) }
+        `when` {
+            handler.perform(makeHandlerArchive())
+            then {
+                makeHandlerPath(fileSystem, path = ARCHIVE_HANDLER_COPY).readText() shouldBe ARCHIVE_HANDLER_TEXT
+                verifySequence {
+                    repository.root()
+                    commits.removeAndCommit(makeArchiveHandlerPaths(), ARCHIVE_HANDLER_MESSAGE)
+                }
+            }
+        }
+    }
+
+    given(name = "два плана: оба скопированы в plans/done, один коммит удаления") {
+        makeHandlerFile(
+            fileSystem,
+            path = ARCHIVE_HANDLER_SOURCE,
+            text = ARCHIVE_HANDLER_TEXT,
+        )
+        makeHandlerFile(
+            fileSystem,
+            path = ARCHIVE_NOTES_SOURCE,
+            text = ARCHIVE_NOTES_TEXT,
+        )
+        justRun { commits.removeAndCommit(makeTwoArchiveHandlerPaths(), ARCHIVE_TWO_PLANS_MESSAGE) }
+        `when` {
+            handler.perform(makeTwoPlansHandlerArchive())
+            then {
+                makeHandlerPath(fileSystem, path = ARCHIVE_HANDLER_COPY).readText() shouldBe ARCHIVE_HANDLER_TEXT
+                makeHandlerPath(fileSystem, path = ARCHIVE_NOTES_COPY).readText() shouldBe ARCHIVE_NOTES_TEXT
+                verifySequence {
+                    repository.root()
+                    commits.removeAndCommit(makeTwoArchiveHandlerPaths(), ARCHIVE_TWO_PLANS_MESSAGE)
+                }
+            }
+        }
+    }
+
     // Коммита нет: заглушки removeAndCommit нет — вызов упал бы другим сообщением.
     shouldThrowWithMessageTest<TaskError.Failure>(message = ARCHIVE_NOT_COPIED_MESSAGE) {
         handler.perform(makeHandlerArchive())
