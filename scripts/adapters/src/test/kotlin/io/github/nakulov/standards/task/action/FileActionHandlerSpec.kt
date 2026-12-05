@@ -164,6 +164,22 @@ class FileActionHandlerSpec : BehaviorSpec({
         }
     }
 
+    given(name = "локального плана уже нет, рядом другой план") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_NEIGHBOR_PLAN_PATH,
+            text = HANDLER_OLD_CONTENT,
+        )
+        `when` {
+            handler.perform(makeHandlerPlanDelete())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_PLAN_PATH).exists() shouldBe false
+                makeHandlerPath(fileSystem, path = HANDLER_NEIGHBOR_PLAN_PATH).readText() shouldBe
+                    HANDLER_OLD_CONTENT
+            }
+        }
+    }
+
     given(name = "на месте плана папка с файлом: не удалить") {
         makeHandlerFile(
             fileSystem,

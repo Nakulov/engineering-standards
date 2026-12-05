@@ -10,8 +10,10 @@ import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
 import io.github.nakulov.standards.task.git.GitWorktrees
 import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.assertions.throwables.shouldThrowWithMessage
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.justRun
@@ -214,15 +216,61 @@ class GitActionHandlerSpec : BehaviorSpec({
         every {
             remote.pushHead(PLAN_HANDLER_TEMP, PLAN_HANDLER_BRANCH)
         } throws TaskError.Failure(message = PLAN_HANDLER_PUSH_FAILURE)
-        every {
-            worktrees.removeWorktree(PLAN_HANDLER_TEMP)
-        } throws TaskError.Failure(message = PLAN_HANDLER_REMOVE_FAILURE)
-        shouldThrowWithMessageTest<TaskError.Failure>(message = PLAN_HANDLER_PUSH_FAILURE) {
-            handler.perform(makeNewPlanSave())
+        val removeFailure = TaskError.Failure(message = PLAN_HANDLER_REMOVE_FAILURE)
+        every { worktrees.removeWorktree(PLAN_HANDLER_TEMP) } throws removeFailure
+        `when` {
+            val error = shouldThrow<TaskError.Failure> {
+                handler.perform(makeNewPlanSave())
+            }
+            then {
+                error.message shouldBe PLAN_HANDLER_PUSH_FAILURE
+                error.suppressed shouldHaveSize 1
+                error.suppressed[0].message shouldBe PLAN_COPY_LEFT_MESSAGE
+                error.suppressed[0].cause shouldBe removeFailure
+            }
         }
     }
 
-    shouldThrowWithMessageTest<TaskError.Failure>(message = PLAN_NOT_COPIED_MESSAGE) {
-        handler.perform(makeNewPlanSave())
+    given(name = "commitAll упал — копия удалена") {
+        makeHandlerFile(
+            fileSystem,
+            path = PLAN_HANDLER_SOURCE,
+            text = PLAN_HANDLER_TEXT,
+        )
+        every { commits.hasChanges(PLAN_HANDLER_TEMP) } returns true
+        every {
+            commits.commitAll(PLAN_HANDLER_TEMP, PLAN_HANDLER_ADD_MESSAGE)
+        } throws TaskError.Failure(message = PLAN_HANDLER_COMMIT_FAILURE)
+        `when` {
+            shouldThrowWithMessage<TaskError.Failure>(message = PLAN_HANDLER_COMMIT_FAILURE) {
+                handler.perform(makeNewPlanSave())
+            }
+            then {
+                verifySequence {
+                    repository.commonDir()
+                    worktrees.addWorktree(PLAN_HANDLER_TEMP, PLAN_HANDLER_DEV)
+                    repository.root()
+                    commits.hasChanges(PLAN_HANDLER_TEMP)
+                    commits.commitAll(PLAN_HANDLER_TEMP, PLAN_HANDLER_ADD_MESSAGE)
+                    worktrees.removeWorktree(PLAN_HANDLER_TEMP)
+                }
+            }
+        }
+    }
+
+    given(name = "файла плана нет — не скопирован, копия удалена") {
+        `when` {
+            shouldThrowWithMessage<TaskError.Failure>(message = PLAN_NOT_COPIED_MESSAGE) {
+                handler.perform(makeNewPlanSave())
+            }
+            then {
+                verifySequence {
+                    repository.commonDir()
+                    worktrees.addWorktree(PLAN_HANDLER_TEMP, PLAN_HANDLER_DEV)
+                    repository.root()
+                    worktrees.removeWorktree(PLAN_HANDLER_TEMP)
+                }
+            }
+        }
     }
 })

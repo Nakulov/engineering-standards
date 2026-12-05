@@ -35,6 +35,7 @@ const val PLAN_HANDLER_UPDATE_MESSAGE = "Обновить план: Команд
 const val PLAN_HANDLER_HEAD = "3f1c2a9d0b7e4c5a8f6e2d1b0a9c8e7f6d5c4b3a"
 const val PLAN_HANDLER_PUSH_FAILURE = "git push: сбой"
 const val PLAN_HANDLER_REMOVE_FAILURE = "git worktree remove: сбой"
+const val PLAN_HANDLER_COMMIT_FAILURE = "git commit: сбой"
 const val PLAN_COPY_LEFT_MESSAGE = "копия /repo/.git/task-plan/groomed-plan-core не удалена — удалите: " +
     "git worktree remove --force /repo/.git/task-plan/groomed-plan-core"
 const val PLAN_NOT_COPIED_MESSAGE = "/repo/plans/groomed-plan-core.md: не скопирован в " +
