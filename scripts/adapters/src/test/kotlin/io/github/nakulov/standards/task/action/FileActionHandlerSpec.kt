@@ -190,4 +190,49 @@ class FileActionHandlerSpec : BehaviorSpec({
             handler.perform(makeHandlerPlanDelete())
         }
     }
+
+    given(name = "файлы .worktreeinclude — в новую копию") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_PROPERTIES_PATH,
+            text = HANDLER_PROPERTIES_TEXT,
+        )
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_IDEA_PATH,
+            text = HANDLER_IDEA_TEXT,
+        )
+        `when` {
+            handler.perform(makeHandlerIncludedCopy())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_COPY_PROPERTIES_PATH).readText() shouldBe
+                    HANDLER_PROPERTIES_TEXT
+                makeHandlerPath(fileSystem, path = HANDLER_COPY_IDEA_PATH).readText() shouldBe HANDLER_IDEA_TEXT
+            }
+        }
+    }
+
+    given(name = "файл в копии уже есть — заменён файлом основной папки") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_PROPERTIES_PATH,
+            text = HANDLER_PROPERTIES_TEXT,
+        )
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_COPY_PROPERTIES_PATH,
+            text = HANDLER_OLD_CONTENT,
+        )
+        `when` {
+            handler.perform(makeHandlerPropertiesCopy())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_COPY_PROPERTIES_PATH).readText() shouldBe
+                    HANDLER_PROPERTIES_TEXT
+            }
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Failure>(message = INCLUDED_NOT_COPIED_MESSAGE) {
+        handler.perform(makeHandlerPropertiesCopy())
+    }
 })

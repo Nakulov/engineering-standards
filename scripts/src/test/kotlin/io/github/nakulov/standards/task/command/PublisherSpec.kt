@@ -156,7 +156,7 @@ class PublisherSpec :
             publisher.publish(draft = makeParsedDraft(), console = console)
         }
 
-        shouldThrowWithMessageTest<TaskError.Refusal>(makeDirtyMessage()) {
+        shouldThrowWithMessageTest<TaskError.Refusal>(DIRTY_MESSAGE) {
             every { git.isClean() } returns false
             publisher.publish(draft = makeParsedDraft(), console = console)
         }

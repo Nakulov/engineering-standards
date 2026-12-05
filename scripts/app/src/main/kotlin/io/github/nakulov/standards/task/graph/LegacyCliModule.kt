@@ -20,8 +20,6 @@ internal val LEGACY_USAGES = mapOf(
     "pr" to "--title «…» --body-file <файл> [--check «команда»]… [--part] | --ready — черновик PR по шаблону; " +
         "--ready — к ревью",
     "stage" to "create --title «…» --body-file <файл> [--due ГГГГ-ММ-ДД] — веха этапа по шаблону",
-    "start" to "<N> <slug> [--long | --from long/<M>-…] [--worktree] — ветка task/<N>-<slug> от origin/dev, статус " +
-        "In progress; --worktree — в копии .worktrees/<slug>",
     "update" to "— поставить последнюю версию task из GitHub Packages",
 )
 

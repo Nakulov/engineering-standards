@@ -1,5 +1,7 @@
 package io.github.nakulov.standards.action
 
+import io.github.nakulov.standards.fact.IncludedFiles
+
 private const val WRITTEN = "записан, закоммитьте через задачу"
 private const val NO_LINK = "ссылки нет — поставлю ссылку"
 private const val OLD_WRAPPER = "обёртка прошлой версии — заменю ссылкой"
@@ -9,8 +11,8 @@ private const val MACHINE_RECORD = "запись вне репозитория, 
 private const val COMMIT = "закоммитьте через задачу"
 
 /**
- * Действия области файлов: файл проекта, подключение плагина в `.claude/settings.json` и ссылка на машине. Выполняет
- * `FileActionHandler` в `:adapters`.
+ * Действия области файлов: файл проекта, подключение плагина в `.claude/settings.json`, ссылка на машине и файлы
+ * основной папки в копию задачи. Выполняет `FileActionHandler` в `:adapters`.
  */
 sealed interface FileAction : Action {
 
@@ -140,6 +142,27 @@ sealed interface FileAction : Action {
 
         override fun report(): String {
             return "$path: локальная копия удалена"
+        }
+    }
+
+    /**
+     * Скопировать файлы [paths] — пути от корня основной папки [from] — в копию задачи [to]: файлы
+     * `.worktreeinclude`, без которых копию не собрать (`local.properties`).
+     */
+    data class CopyFiles(
+        val paths: List<String>,
+        val from: String,
+        val to: String,
+    ) : FileAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "${IncludedFiles.LIST_FILE}: скопировать в $to: ${paths.joinToString()}"
+        }
+
+        override fun report(): String {
+            return "из ${IncludedFiles.LIST_FILE} скопировано: ${paths.joinToString()}"
         }
     }
 }

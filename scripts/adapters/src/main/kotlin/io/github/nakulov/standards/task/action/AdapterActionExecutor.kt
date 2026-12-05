@@ -2,6 +2,7 @@ package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.ActionExecutor
+import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
@@ -16,6 +17,7 @@ class AdapterActionExecutor
 @Inject constructor(
     private val gitHub: GitHubActionHandler,
     private val git: GitActionHandler,
+    private val branch: BranchActionHandler,
     private val file: FileActionHandler,
 ) : ActionExecutor {
 
@@ -25,6 +27,8 @@ class AdapterActionExecutor
             is GitHubAction -> gitHub.perform(action)
 
             is GitAction -> git.perform(action)
+
+            is BranchAction -> branch.perform(action)
 
             is FileAction -> file.perform(action)
 

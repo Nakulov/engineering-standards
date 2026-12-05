@@ -96,15 +96,17 @@ extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
 
 // Порог — замер после корня Clikt и графа Dagger с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 51
+    coverageMinBound = 74
 }
 
-// Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.
 kover {
     reports {
         filters {
             excludes {
+                // Точка входа: exitProcess завершает JVM, в тестах её не вызвать (KT-TEST-7); проверяется запуском task.
                 classes("io.github.nakulov.standards.task.cli.MainKt")
+                // Фабрики Dagger: DaggerTaskComponent создаёт классы напрямую, *_Factory никто не вызывает — всегда 0%.
+                classes("*_Factory")
             }
         }
     }

@@ -112,3 +112,30 @@ const val PLAN_NOT_DELETED_MESSAGE = "/repo/plans/groomed-plan-core.md: не у�
 fun makeHandlerPlanDelete(): FileAction.DeleteFile {
     return FileAction.DeleteFile(path = HANDLER_PLAN)
 }
+
+const val HANDLER_PROPERTIES = "local.properties"
+const val HANDLER_IDEA = ".idea/x.xml"
+const val HANDLER_COPY_ROOT = "/repo/.worktrees/task-scripts"
+const val HANDLER_PROPERTIES_PATH = "/repo/local.properties"
+const val HANDLER_IDEA_PATH = "/repo/.idea/x.xml"
+const val HANDLER_COPY_PROPERTIES_PATH = "/repo/.worktrees/task-scripts/local.properties"
+const val HANDLER_COPY_IDEA_PATH = "/repo/.worktrees/task-scripts/.idea/x.xml"
+const val HANDLER_PROPERTIES_TEXT = "sdk.dir=/sdk\n"
+const val HANDLER_IDEA_TEXT = "<x/>\n"
+const val INCLUDED_NOT_COPIED_MESSAGE = "/repo/local.properties: не скопирован в /repo/.worktrees/task-scripts"
+
+fun makeHandlerIncludedCopy(): FileAction.CopyFiles {
+    return FileAction.CopyFiles(
+        paths = listOf(HANDLER_PROPERTIES, HANDLER_IDEA),
+        from = HANDLER_ROOT,
+        to = HANDLER_COPY_ROOT,
+    )
+}
+
+fun makeHandlerPropertiesCopy(): FileAction.CopyFiles {
+    return FileAction.CopyFiles(
+        paths = listOf(HANDLER_PROPERTIES),
+        from = HANDLER_ROOT,
+        to = HANDLER_COPY_ROOT,
+    )
+}

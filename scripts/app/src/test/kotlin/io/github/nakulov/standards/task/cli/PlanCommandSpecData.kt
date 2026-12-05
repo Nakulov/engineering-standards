@@ -86,6 +86,7 @@ fun makePlanCommandTask(): TaskFacts {
         number = PLAN_COMMAND_ISSUE,
         isOpen = true,
         isEpic = false,
+        isResearch = false,
         openBlockers = emptyList(),
         status = Status.BACKLOG,
     )

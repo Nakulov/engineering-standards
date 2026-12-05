@@ -11,6 +11,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.io.IOException
 import java.nio.file.FileSystem
 import java.nio.file.Path
+import kotlin.io.path.copyTo
 import kotlin.io.path.createDirectories
 import kotlin.io.path.createSymbolicLinkPointingTo
 import kotlin.io.path.deleteIfExists
@@ -36,6 +37,7 @@ class FileActionHandler
             FileAction.EnablePlugin -> enablePlugin()
             is FileAction.AddAllow -> addAllow(action.rule)
             is FileAction.DeleteFile -> deleteFile(action)
+            is FileAction.CopyFiles -> copyFiles(action)
         }
     }
 
@@ -98,6 +100,21 @@ class FileActionHandler
             file.deleteIfExists()
         } catch (error: IOException) {
             throw TaskError.Failure(message = "$file: не удалён — проверьте права на ${file.parent}", cause = error)
+        }
+    }
+
+    // Файл в копии заменяется: копия новая, файл из ветки — не тот, что нужен этой машине.
+    private fun copyFiles(action: FileAction.CopyFiles) {
+        action.paths.forEach { path ->
+            val source = fileSystem.getPath(action.from, path)
+            val target = fileSystem.getPath(action.to, path)
+            try {
+                target.parent
+                    .createDirectories()
+                source.copyTo(target, overwrite = true)
+            } catch (error: IOException) {
+                throw TaskError.Failure(message = "$source: не скопирован в ${action.to}", cause = error)
+            }
         }
     }
 
