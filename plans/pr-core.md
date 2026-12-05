@@ -171,7 +171,7 @@ PR 7 — команда pr в :app:
 - PR 6: решение pr в ядре
   - [x] Задача 11: план ветки `PlanFile`
   - [x] Задача 12: запрос и сбор фактов `pr`
-  - [ ] Задача 13: решение `decidePr`
+  - [x] Задача 13: решение `decidePr`
   - [ ] Задача 14: `docs/commands/pr.md` по решению
   - [ ] Приёмка
 - PR 7: команда pr в :app
@@ -2279,7 +2279,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PrFacts.kt` — `decidePr`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/pr/PrFactsSpec.kt`
 
-- [ ] 1. Падающий тест: `PrFactsSpec.kt`:
+- [x] 1. Падающий тест: `PrFactsSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -2389,8 +2389,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PrFactsSpec*'` — падает: `Unresolved reference: decidePr`
-- [ ] 3. Минимальный код: `PrFacts.kt` — целиком:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PrFactsSpec*'` — падает: `Unresolved reference: decidePr`
+- [x] 3. Минимальный код: `PrFacts.kt` — целиком:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -2564,9 +2564,9 @@ PR 7 — команда pr в :app:
       return Decision.Proceed(actions = listOf<Action>(ready) + status.actions, notes = status.notes)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 14: `docs/commands/pr.md` по решению
 - Изменить: `docs/commands/pr.md`
