@@ -87,7 +87,7 @@ PR 5 — план уходит из ветки:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt` — `ArchivePlans`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitActionSpec.kt`, `GitActionSpecData.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt` — копия в `plans/done`, удаление коммитом
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/ArchivePlansHandlerSpec.kt`, `ArchivePlansHandlerSpecData.kt` — отдельная спека: `GitActionHandlerSpec` упёрся в `LargeClass`
 
 PR 6 — решение pr в ядре:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PlanFile.kt` — план ветки: путь, текст, заголовок
@@ -166,7 +166,7 @@ PR 7 — команда pr в :app:
 - PR 5: план уходит из ветки
   - [x] Задача 8: факт добавленных в ветке файлов
   - [x] Задача 9: действие `ArchivePlans` в ядре
-  - [ ] Задача 10: обработчик `ArchivePlans`
+  - [x] Задача 10: обработчик `ArchivePlans`
   - [ ] Приёмка
 - PR 6: решение pr в ядре
   - [ ] Задача 11: план ветки `PlanFile`
@@ -1479,10 +1479,11 @@ PR 7 — команда pr в :app:
 - [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: обработчик `ArchivePlans`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`, `GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`
+- Создать: `ArchivePlansHandlerSpec.kt`, `ArchivePlansHandlerSpecData.kt` (в `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/`)
 
-- [ ] 1. Падающий тест: план скопирован в `plans/done` основной папки и удалён коммитом; плана нет на диске — сбой до коммита.
-  `GitActionHandlerSpecData.kt` — в конец:
+- [x] 1. Падающий тест: план скопирован в `plans/done` основной папки и удалён коммитом; плана нет на диске — сбой до коммита.
+  `ArchivePlansHandlerSpecData.kt` — новый файл, пакет `io.github.nakulov.standards.task.action`:
   ```kotlin
   const val ARCHIVE_HANDLER_PLAN = "plans/pr-core.md"
   const val ARCHIVE_HANDLER_SOURCE = "/repo/plans/pr-core.md"
@@ -1504,7 +1505,7 @@ PR 7 — команда pr в :app:
       )
   }
   ```
-  `GitActionHandlerSpec.kt` — в конец спеки:
+  `ArchivePlansHandlerSpec.kt` — новая спека: `class ArchivePlansHandlerSpec : BehaviorSpec({`, `InstancePerRoot`, `fileSystem = makeHandlerFileSystem()`, `commits` и `repository` (`root()` → `HANDLER_ROOT`) — моки, остальные зависимости `GitActionHandler` — пустые моки; случаи:
   ```kotlin
       given(name = "план убран: копия в plans/done основной папки, затем коммит удаления") {
           makeHandlerFile(
@@ -1530,8 +1531,8 @@ PR 7 — команда pr в :app:
           handler.perform(makeHandlerArchive())
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: компиляция `:adapters` — `'when' expression must be exhaustive, add necessary 'is ArchivePlans' branch` в `GitActionHandler.kt`
-- [ ] 3. Минимальный код: `GitActionHandler.kt` — импорты `java.nio.file.Path`, `kotlin.io.path.name`; ветка в `perform`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ArchivePlansHandlerSpec*'` — падает: компиляция `:adapters` — `'when' expression must be exhaustive, add necessary 'is ArchivePlans' branch` в `GitActionHandler.kt`
+- [x] 3. Минимальный код: `GitActionHandler.kt` — импорты `java.nio.file.Path`, `kotlin.io.path.name`; ветка в `perform`:
   ```kotlin
               is GitAction.ArchivePlans -> archivePlans(action)
   ```
@@ -1555,9 +1556,9 @@ PR 7 — команда pr в :app:
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ArchivePlansHandlerSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: план копируется в `plans/done` основной папки и удаляется из ветки одним коммитом
