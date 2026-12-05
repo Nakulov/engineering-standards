@@ -169,7 +169,7 @@
   - [x] Задача 9: действие `DeleteFile`
   - [x] Приёмка
 - PR 7: команда plan работает по схеме ядра
-  - [ ] Задача 10: решение `plan` в ядре
+  - [x] Задача 10: решение `plan` в ядре
   - [ ] Задача 11: сбор фактов `plan`
   - [ ] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
   - [ ] Приёмка
@@ -1655,7 +1655,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/plan/PlanFacts.kt` — факты и решение
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/plan/PlanFactsSpec.kt`, `PlanFactsSpecData.kt` — отказы и действия; тело и части — из `IssuePartsSpecData.kt` того же пакета
 
-- [ ] 1. Падающий тест: отказы по файлам, задаче, ветке, частям; ветки нет; локальная отстала
+- [x] 1. Падающий тест: отказы по файлам, задаче, ветке, частям; ветки нет; локальная отстала
   ```kotlin
   // PlanFactsSpecData.kt
   package io.github.nakulov.standards.task.plan
@@ -2020,8 +2020,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — падает: `Unresolved reference: PlanRequest`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — падает: `Unresolved reference: PlanRequest`
+- [x] 3. Минимальный код:
   ```kotlin
   // PlanRequest.kt
   package io.github.nakulov.standards.task.plan
@@ -2081,7 +2081,6 @@
   }
 
   private fun PlanFacts.findFileRefusal(request: PlanRequest): String? {
-
       return when {
           plan == null -> "нет ${request.planPath} — сначала напишите план"
           findTitle() == null -> "в ${request.planPath} нет строки «# название»"
@@ -2102,11 +2101,15 @@
   private fun PlanFacts.findBranchRefusal(): String? {
       val name = branch.name
       return when {
-          branch.openedAt != null -> "ветка $name открыта в ${branch.openedAt} — выполнение начато, " +
-              "план правит исполнитель"
+          branch.openedAt != null ->
+              "ветка $name открыта в ${branch.openedAt} — выполнение начато, план правит исполнитель"
+
           branch.hasLocal && !branch.hasRemote -> "локальная $name не отправлена в origin — отправьте её или удалите"
+
           branch.sync == Sync.AHEAD -> "локальная $name впереди $ORIGIN$name — отправьте её: git push"
+
           branch.sync == Sync.DIVERGED -> "локальная $name расходится с $ORIGIN$name — сведите вручную"
+
           else -> null
       }
   }
@@ -2156,9 +2159,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: сбор фактов `plan`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/plan/PlanRequest.kt` — `collectPlanFacts`
