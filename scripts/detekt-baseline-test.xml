@@ -15,8 +15,6 @@
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeTwoLabelsTemplate: String</ID>
     <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureMessage: String</ID>
@@ -80,19 +78,6 @@
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"plans/commit-commands.md"</ID>
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"worktree"</ID>
-    <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"./gradlew :scripts:test"</ID>
-    <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"Closes #13"</ID>
-    <ID>NamedLiteralArgument:PrBodySpecData.kt:"./gradlew test"</ID>
-    <ID>NamedLiteralArgument:PrBodySpecData.kt:"Closes #13"</ID>
-    <ID>NamedLiteralArgument:PrBodySpecData.kt:"task.prTemplate"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"--ready у PR с Part of"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"--ready у последнего PR задачи"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"--ready"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"PR в dev с --part"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"PR в dev"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"«dev» — не ветка задачи: task pr запускается из task/&lt;N&gt;-…"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"ветку начали от long-ветки"</ID>
-    <ID>NamedLiteralArgument:PrCommandSpec.kt:PrCommandSpec$"из long-ветки PR в dev открывает task final 13"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR #32 уже слит — task done"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR --part в dev"</ID>
     <ID>NamedLiteralArgument:PublisherSpec.kt:PublisherSpec$"PR блока в long-ветку"</ID>
@@ -135,9 +120,6 @@
     <ID>SpecDataContent:MarkersSpecData.kt:fun findMarkerMismatches: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findSourceMarkers: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:private fun blocks: Map&lt;String, String&gt;</ID>
-    <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateChecks: List&lt;String&gt;</ID>
-    <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
-    <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findConcreteContent: Map&lt;String, List&lt;String&gt;&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findTemplatesWithoutLabel: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val COMMENT = Regex(pattern = "&lt;!--.*?--&gt;", option = RegexOption.DOT_MATCHES_ALL)</ID>
@@ -168,12 +150,6 @@
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$justRun { git.removeAndCommit(paths = any(), message = any()) }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { git.currentBranch() }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { pullRequests.ready(head = any()) }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$every { git.isClean() }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { archive.run(console = any()) }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { checks.run(command = any()) }</ID>

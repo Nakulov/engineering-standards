@@ -19,4 +19,7 @@ interface GitFactSource {
 
     /** Файлы основной папки для новой копии по `.worktreeinclude`; списка нет — пусто. */
     fun getIncludedFiles(): IncludedFiles
+
+    /** Файлы, добавленные в текущей ветке относительно общего предка с [base]: по ним `task pr` находит план ветки. */
+    fun getAddedPaths(base: String): List<String>
 }

@@ -189,3 +189,39 @@ const val ISSUE_BODY_ACTION_REPORT = "#205: тело задачи обновле
 fun makeIssueBodyEdit(): GitHubAction.EditIssueBody {
     return GitHubAction.EditIssueBody(issue = 205, body = ISSUE_BODY_ACTION_TEXT)
 }
+
+const val PULL_REQUEST_ACTION_HEAD = "task/208-pr-core"
+const val PULL_REQUEST_ACTION_TITLE = "task pr работает по схеме ядра"
+const val PULL_REQUEST_ACTION_BODY = "Closes #208\n"
+const val PULL_REQUEST_ACTION_NUMBER = 318
+const val PULL_REQUEST_ACTION_CREATE_DESCRIPTION = "открыть черновик PR из task/208-pr-core в dev"
+const val PULL_REQUEST_ACTION_CREATE_REPORT = "PR (черновик) из task/208-pr-core в dev открыт"
+const val PULL_REQUEST_ACTION_UPDATE_DESCRIPTION = "обновить заголовок и тело PR #318"
+const val PULL_REQUEST_ACTION_UPDATE_REPORT = "PR #318 обновлён"
+const val PULL_REQUEST_ACTION_READY_DESCRIPTION = "перевести PR #318 из черновика в ревью"
+const val PULL_REQUEST_ACTION_READY_REPORT = "PR #318 готов к ревью"
+
+fun makePrCoreCreate(): GitHubAction.PullRequestAction.CreatePullRequest {
+    return GitHubAction.PullRequestAction.CreatePullRequest(
+        base = "dev",
+        head = PULL_REQUEST_ACTION_HEAD,
+        title = PULL_REQUEST_ACTION_TITLE,
+        body = PULL_REQUEST_ACTION_BODY,
+    )
+}
+
+fun makePrCoreUpdate(): GitHubAction.PullRequestAction.UpdatePullRequest {
+    return GitHubAction.PullRequestAction.UpdatePullRequest(
+        number = PULL_REQUEST_ACTION_NUMBER,
+        head = PULL_REQUEST_ACTION_HEAD,
+        title = PULL_REQUEST_ACTION_TITLE,
+        body = PULL_REQUEST_ACTION_BODY,
+    )
+}
+
+fun makePrCoreReady(): GitHubAction.PullRequestAction.MarkPullRequestReady {
+    return GitHubAction.PullRequestAction.MarkPullRequestReady(
+        number = PULL_REQUEST_ACTION_NUMBER,
+        head = PULL_REQUEST_ACTION_HEAD,
+    )
+}

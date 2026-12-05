@@ -12,6 +12,7 @@ const val NEXT_DECISION_ISSUE = 186
 const val MOVED_REPORT = "#164 → In progress"
 const val NEXT_MOVED_REPORT = "#186 → Done"
 const val MOVE_FAILURE_MESSAGE = "на доске нет статуса «Done» — статусы по стандарту: Backlog, Groomed"
+const val DECISION_RESULT = "https://github.com/owner/repo/pull/318"
 
 fun makeRefused(): Decision {
     return Decision.Refused(text = REFUSED_TEXT)

@@ -11,7 +11,6 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import io.mockk.confirmVerified
 import io.mockk.every
-import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
 
@@ -39,8 +38,8 @@ class RunDecisionSpec : BehaviorSpec({
     }
 
     given(name = "два действия с заметкой") {
-        justRun { executor.perform(makeMove()) }
-        justRun { executor.perform(makeNextMove()) }
+        every { executor.perform(makeMove()) } returns null
+        every { executor.perform(makeNextMove()) } returns null
         `when` {
             runDecision(
                 makeProceedWithNote(),
@@ -59,9 +58,30 @@ class RunDecisionSpec : BehaviorSpec({
         }
     }
 
+    given(name = "действие с итогом: итог — строкой после report()") {
+        every { executor.perform(makeMove()) } returns DECISION_RESULT
+        every { executor.perform(makeNextMove()) } returns null
+        `when` {
+            runDecision(
+                makeProceed(),
+                executor,
+                console,
+            )
+            then {
+                verifySequence {
+                    executor.perform(makeMove())
+                    console.line(MOVED_REPORT)
+                    console.line(DECISION_RESULT)
+                    executor.perform(makeNextMove())
+                    console.line(NEXT_MOVED_REPORT)
+                }
+            }
+        }
+    }
+
     given(name = "второе действие упало") {
         val failure = makeMoveFailure()
-        justRun { executor.perform(makeMove()) }
+        every { executor.perform(makeMove()) } returns null
         every { executor.perform(makeNextMove()) } throws failure
         `when` {
             val error = shouldThrow<TaskError.Failure> {

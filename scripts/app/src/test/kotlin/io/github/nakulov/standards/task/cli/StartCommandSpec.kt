@@ -36,7 +36,9 @@ class StartCommandSpec : BehaviorSpec({
         every { getCopy(START_COMMAND_SLUG) } returns makeAbsentStartCommandCopy()
         every { getIncludedFiles() } returns makeNoStartCommandIncluded()
     }
-    val executor = mockk<ActionExecutor>(relaxUnitFun = true)
+    val executor = mockk<ActionExecutor> {
+        every { perform(any()) } returns null
+    }
     val console = mockk<Console>(relaxUnitFun = true)
     val workspace = mockk<WorkspaceComponent> {
         every { getFactSource() } returns source

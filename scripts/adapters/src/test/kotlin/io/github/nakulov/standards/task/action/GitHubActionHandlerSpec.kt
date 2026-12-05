@@ -7,6 +7,7 @@ import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
@@ -24,12 +25,14 @@ class GitHubActionHandlerSpec : BehaviorSpec({
     val gitHub = mockk<GitHub>()
     val repositorySetup = mockk<RepositorySetupActionHandler>()
     val boardSetup = mockk<BoardActionHandler>()
+    val pullRequest = mockk<PullRequestActionHandler>()
     val handler = GitHubActionHandler(
         issues = issues,
         board = board,
         gitHub = gitHub,
         repositorySetup = repositorySetup,
         boardSetup = boardSetup,
+        pullRequest = pullRequest,
     )
 
     given(name = "перевод карточки") {
@@ -106,6 +109,17 @@ class GitHubActionHandlerSpec : BehaviorSpec({
             handler.perform(makeFreshBoardLink())
             then {
                 verifySequence { boardSetup.perform(makeFreshBoardLink()) }
+            }
+        }
+    }
+
+    given(name = "действие PR — итог обработчика PR") {
+        every { pullRequest.perform(makeHandlerCreate()) } returns PR_HANDLER_URL
+        `when` {
+            val result = handler.perform(makeHandlerCreate())
+            then {
+                result shouldBe PR_HANDLER_URL
+                verifySequence { pullRequest.perform(makeHandlerCreate()) }
             }
         }
     }

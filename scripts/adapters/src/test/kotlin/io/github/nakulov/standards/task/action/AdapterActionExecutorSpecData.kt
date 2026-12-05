@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.BranchAction
+import io.github.nakulov.standards.action.CheckAction
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
@@ -34,4 +35,8 @@ fun makeExecutorPush(): GitAction.PushBranch {
 
 fun makeExecutorSwitch(): BranchAction.SwitchBranch {
     return BranchAction.SwitchBranch(branch = "task/13-task-scripts")
+}
+
+fun makeExecutorCheck(): CheckAction.RunCheck {
+    return CheckAction.RunCheck(command = "./gradlew build")
 }

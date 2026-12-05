@@ -119,6 +119,11 @@ class GitFactsSpec : BehaviorSpec({
         git.getIncludedFiles()
     }
 
+    shouldReturnTest(expected = makeAddedPaths()) {
+        every { repository.addedPaths(ADDED_BASE) } returns makeAddedPaths()
+        git.getAddedPaths(ADDED_BASE)
+    }
+
     withGivens(
         nameFn = { case -> "long-ветка задачи: ${case.arg2}" },
         case(arg1 = makeRemoteLongBranch(), arg2 = LONG_BRANCH),

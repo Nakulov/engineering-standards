@@ -6,6 +6,9 @@ package io.github.nakulov.standards.action
  */
 interface ActionExecutor {
 
-    /** Выполняет [action] во внешнем мире. */
-    fun perform(action: Action)
+    /**
+     * Выполняет [action] во внешнем мире. Итог — строка, которую внешний мир даёт только после выполнения (ссылка на
+     * новый PR); нет — `null`.
+     */
+    fun perform(action: Action): String?
 }

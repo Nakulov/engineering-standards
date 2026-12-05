@@ -10,8 +10,10 @@ import io.github.nakulov.standards.task.git.GitWorktrees
 import jakarta.inject.Inject
 import java.io.IOException
 import java.nio.file.FileSystem
+import java.nio.file.Path
 import kotlin.io.path.copyTo
 import kotlin.io.path.createDirectories
+import kotlin.io.path.name
 
 private const val TEMP_FOLDER = "task-plan"
 
@@ -37,6 +39,8 @@ class GitActionHandler
             is GitAction.PushBranch -> remote.push(action.branch)
 
             is GitAction.SavePlan -> savePlan(action)
+
+            is GitAction.ArchivePlans -> archivePlans(action)
         }
     }
 
@@ -96,6 +100,24 @@ class GitActionHandler
             source.copyTo(target, overwrite = true)
         } catch (error: IOException) {
             throw TaskError.Failure(message = "$source: не скопирован в $temp", cause = error)
+        }
+    }
+
+    // Копия — до коммита: сбой копирования оставляет план в ветке, повтор task pr копирует заново.
+    private fun archivePlans(action: GitAction.ArchivePlans) {
+        val root = fileSystem.getPath(repository.root())
+        val done = fileSystem.getPath(action.doneFolder)
+        action.paths.forEach { path -> copyToDone(root.resolve(path), done) }
+        commits.removeAndCommit(action.paths, action.message)
+    }
+
+    // IOException — не RuntimeException: без перевода в TaskError она прошла бы мимо TaskLauncher со стектрейсом.
+    private fun copyToDone(source: Path, done: Path) {
+        try {
+            done.createDirectories()
+            source.copyTo(done.resolve(source.name), overwrite = true)
+        } catch (error: IOException) {
+            throw TaskError.Failure(message = "$source: не скопирован в $done", cause = error)
         }
     }
 }

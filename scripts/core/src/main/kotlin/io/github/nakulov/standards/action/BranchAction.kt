@@ -9,7 +9,7 @@ sealed interface BranchAction : Action {
 
     companion object {
 
-        /** База ухода с ветки задачи после слияния её PR. */
+        /** `dev` на `origin`: база ухода с ветки задачи после слияния её PR и сравнения ветки задачи с `dev`. */
         const val DEV_BASE = "origin/dev"
     }
 
