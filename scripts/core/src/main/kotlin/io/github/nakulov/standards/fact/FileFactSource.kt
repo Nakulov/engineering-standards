@@ -6,8 +6,8 @@ import io.github.nakulov.standards.setup.StandardFilesFacts
 import io.github.nakulov.standards.setup.TaskLinkFacts
 
 /**
- * Факты файлов для шагов `setup`: файлы проекта, эталоны папки установки и ссылка `task` на машине — только чтение;
- * реализация — `:adapters`.
+ * Факты файлов: для шагов `setup` — файлы проекта, эталоны папки установки и ссылка `task` на машине, для решений
+ * команд — текст файла; только чтение; реализация — `:adapters`.
  */
 interface FileFactSource {
 
@@ -22,4 +22,7 @@ interface FileFactSource {
 
     /** Ссылка `~/.local/bin/task` на установленный task и `PATH`. */
     fun getTaskLink(): TaskLinkFacts
+
+    /** Текст файла [path]: относительный — от корня репозитория папки `-C`, абсолютный — как есть; нет — `null`. */
+    fun findFileText(path: String): String?
 }

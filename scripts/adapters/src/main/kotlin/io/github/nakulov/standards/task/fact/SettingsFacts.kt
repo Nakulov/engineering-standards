@@ -25,7 +25,7 @@ private const val NAME = "name"
 
 /**
  * Факты подключения плагина: `.claude/settings.json` — через [PluginSettingsFile], признак репозитория самого
- * стандарта — `name` манифеста `.claude-plugin/plugin.json` от корня репозитория. Отдельно от [FileFacts]: там 10
+ * стандарта — `name` манифеста `.claude-plugin/plugin.json` от корня репозитория. Отдельно от [FileFacts]: там 11
  * функций — порог `TooManyFunctions`.
  */
 class SettingsFacts

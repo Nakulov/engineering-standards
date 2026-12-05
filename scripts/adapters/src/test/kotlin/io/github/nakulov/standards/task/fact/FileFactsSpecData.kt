@@ -217,3 +217,10 @@ fun makeProjectPythonConfigFacts(): PythonConfigFacts {
         ruffConfig = FACTS_RUFF_CONFIG,
     )
 }
+
+const val TEXT_FILE_PLAN = "plans/groomed-plan-core.md"
+const val TEXT_FILE_PLAN_PATH = "/repo/plans/groomed-plan-core.md"
+const val TEXT_FILE_PLAN_TEXT = "# Команды groomed и plan по схеме ядра\n"
+const val TEXT_FILE_PARTS_PATH = "/tmp/parts.md"
+const val TEXT_FILE_PARTS_TEXT = "## Отклонено\n- вариант — причина\n"
+const val TEXT_FILE_UNREADABLE_MESSAGE = "/repo/plans/groomed-plan-core.md: не прочитан — проверьте права"

@@ -25,6 +25,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
         every { getStandardFiles() } returns makeBareStandardFilesFacts()
         every { getPythonConfig() } returns makeNoPythonConfigFacts()
         every { getTaskLink() } returns makeNoBinTaskLinkFacts()
+        every { findFileText(TEXT_FILE_PLAN) } returns TEXT_FILE_PLAN_TEXT
     }
     val settings = mockk<SettingsFacts> {
         every { getPluginSettings() } returns makeConnectedPluginSettingsFacts()
@@ -104,5 +105,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeLinkedBoardsFacts()) {
         source.getBoard()
+    }
+
+    shouldReturnTest(expected = TEXT_FILE_PLAN_TEXT, input = TEXT_FILE_PLAN) { path ->
+        source.findFileText(path)
     }
 })
