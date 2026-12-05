@@ -170,7 +170,7 @@
   - [x] Приёмка
 - PR 7: команда plan работает по схеме ядра
   - [x] Задача 10: решение `plan` в ядре
-  - [ ] Задача 11: сбор фактов `plan`
+  - [x] Задача 11: сбор фактов `plan`
   - [ ] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
   - [ ] Приёмка
 - PR 8: документы описывают команды после перевода
@@ -2167,7 +2167,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/plan/PlanRequest.kt` — `collectPlanFacts`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/plan/PlanRequestSpec.kt` — порядок чтения; данные — `PlanFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: задача, тело, ветка, план, части — по порядку
+- [x] 1. Падающий тест: задача, тело, ветка, план, части — по порядку
   ```kotlin
   // PlanRequestSpec.kt
   package io.github.nakulov.standards.task.plan
@@ -2210,8 +2210,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — падает: `Unresolved reference: collectPlanFacts`
-- [ ] 3. Минимальный код — `PlanRequest.kt` после класса (импорт `io.github.nakulov.standards.fact.FactSource`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — падает: `Unresolved reference: collectPlanFacts`
+- [x] 3. Минимальный код — `PlanRequest.kt` после класса (импорт `io.github.nakulov.standards.fact.FactSource`):
   ```kotlin
   /** Факты решения [decidePlan] — все, без ветвлений: порядок отказов решает [decidePlan]. */
   fun PlanRequest.collectPlanFacts(source: FactSource): PlanFacts {
@@ -2224,9 +2224,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/PlanCommand.kt` — разбор, `runDecision`
