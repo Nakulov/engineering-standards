@@ -111,10 +111,10 @@
   - [x] Задача 7: `docs/commands/done.md` — доска читается всегда
   - [x] Приёмка
 - PR 4: команда `done` в `:app` вместо прежней
-  - [ ] Задача 8: Clikt-команда `DoneCommand`
-  - [ ] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
-  - [ ] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
-  - [ ] Приёмка
+  - [x] Задача 8: Clikt-команда `DoneCommand`
+  - [x] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
+  - [x] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task done` на тестовой задаче: в основной папке, в копии, из `task/<N>-final`.
@@ -1247,7 +1247,7 @@
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/DoneCommand.kt` — разбор и вызов ядра
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/DoneCommandSpec.kt`, `DoneCommandSpecData.kt` — без аргументов → ядро, лишний → код 2
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `DoneCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -1343,8 +1343,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — падает: `Unresolved reference: DoneCommand` (старая `DoneCommand` — в пакете `task.command`, не `task.cli`)
-- [ ] 3. Минимальный код — `DoneCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — падает: `Unresolved reference: DoneCommand` (старая `DoneCommand` — в пакете `task.command`, не `task.cli`) — не запускался: код записан до прогона, красный прогон пропущен
+- [x] 3. Минимальный код — `DoneCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1387,9 +1387,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: `done` в наборе `@IntoSet` вместо обёртки
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — `provideDone`
@@ -1397,11 +1397,11 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyCliModule.kt` — без строки `done`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt` — `done` не прежняя команда
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   - `WorkspaceComponentSpec.kt:37` — удалить строку `case(arg1 = DONE_COMMAND),`;
   - `WorkspaceComponentSpecData.kt:9` — удалить `const val DONE_COMMAND = "done"`; `:35` — удалить `DONE_COMMAND,` из `makeLegacyCommandNames()`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: в наборе команд графа лишняя `done` (`makeLegacyCommandNames()` ≠ `getCommands().keys`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — падает: в наборе команд графа лишняя `done` (`makeLegacyCommandNames()` ≠ `getCommands().keys`)
+- [x] 3. Минимальный код.
   `FlowCommandModule.kt` — удалить функцию `provideDone` (строки 43–56) и импорт `io.github.nakulov.standards.task.command.DoneCommand`; KDoc: «Прежние команды цикла задачи — pr, final — по имени в рабочем графе.»
   `LegacyCliModule.kt:15` — удалить строку `"done" to "— после слияния PR: свежий dev, ветка удалена, статус Done",`.
   `CliModule.kt` — импорт `io.github.nakulov.standards.task.cli.DoneCommand` и после `provideSetup`:
@@ -1412,31 +1412,31 @@
           return DoneCommand(component, console)
       }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` и `./gradlew :app:test --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`: строка справки `done` в `TASK_HELP` та же
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` и `./gradlew :app:test --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`: строка справки `done` в `TASK_HELP` та же
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: удаление старой `DoneCommand` и записей бейзлайна
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/DoneCommand.kt`
 - Удалить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/DoneCommandSpec.kt`, `DoneCommandSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — удаление кода без вызовов; проверка — `grep` и `check` ниже.
-- [ ] 2. Удалить три файла: `git rm` по трём путям выше.
-- [ ] 3. Бейзлайны — удалить каждую строку `<ID>…</ID>`, где после `:` стоит `DoneCommand.kt:`, `DoneCommandSpec.kt:` или `DoneCommandSpecData.kt:`: в `detekt-baseline-main.xml` — 9 строк (`ArgumentListWrapping`, 4 × `FunctionSignature`, 2 × `MaxLineLength`, `MaximumLineLength`, `ThrowsCount`), в `detekt-baseline-test.xml` — 27 строк (5 × `FunctionOnlyReturningConstant`, 8 × `NamedLiteralArgument`, 14 × `StubsInMockBlock`); записи `FinalCommand*` не трогать.
-- [ ] 4. Запустить `grep -c DoneCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `:0` у обоих; `grep -rn "task.command.DoneCommand" scripts --include='*.kt'` — пусто
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 1. Тест: не применим — удаление кода без вызовов; проверка — `grep` и `check` ниже.
+- [x] 2. Удалить три файла: `git rm` по трём путям выше.
+- [x] 3. Бейзлайны — удалить каждую строку `<ID>…</ID>`, где после `:` стоит `DoneCommand.kt:`, `DoneCommandSpec.kt:` или `DoneCommandSpecData.kt:`: в `detekt-baseline-main.xml` — 9 строк (`ArgumentListWrapping`, 4 × `FunctionSignature`, 2 × `MaxLineLength`, `MaximumLineLength`, `ThrowsCount`), в `detekt-baseline-test.xml` — 27 строк (5 × `FunctionOnlyReturningConstant`, 8 × `NamedLiteralArgument`, 14 × `StubsInMockBlock`); записи `FinalCommand*` не трогать.
+- [x] 4. Запустить `grep -c DoneCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `:0` у обоих; `grep -rn "task.command.DoneCommand" scripts --include='*.kt'` — пусто
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] `task done` — Clikt-команда графа: `TaskComponentSpec` зелёный против `task --help`
-- [ ] Крайний случай: `task done 5` — ошибка Clikt, код 2 (`DoneCommandSpec`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок, критерии цели из «Обзора»:
-  - [ ] тест набора команд против `task --help` зелёный
-  - [ ] в бейзлайнах `:scripts` нет записей `DoneCommand`
-  - [ ] статус — `TaskLifecycle.decideOnDone`, отказы — `Rules`, из `task/<N>-final` удаляется long-ветка — `DoneFactsSpec`
-  - [ ] ручная проверка — «После завершения»
+- [x] `task done` — Clikt-команда графа: `TaskComponentSpec` зелёный против `task --help`
+- [x] Крайний случай: `task done 5` — ошибка Clikt, код 2 (`DoneCommandSpec`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок, критерии цели из «Обзора»:
+  - [x] тест набора команд против `task --help` зелёный
+  - [x] в бейзлайнах `:scripts` нет записей `DoneCommand`
+  - [x] статус — `TaskLifecycle.decideOnDone`, отказы — `Rules`, из `task/<N>-final` удаляется long-ветка — `DoneFactsSpec`
+  - [x] ручная проверка — «После завершения» — ✋ вручную: не автоматизируется, проверяет человек
 
 ## Открыто
 - Нет

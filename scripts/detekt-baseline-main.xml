@@ -2,15 +2,10 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:DoneCommand.kt:DoneCommand$(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>ArgumentListWrapping:FinalCommand.kt:FinalCommand$(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
     <ID>FunctionSignature:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>FunctionSignature:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
-    <ID>FunctionSignature:DoneCommand.kt:DoneCommand$override fun run</ID>
-    <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun finishIssue</ID>
-    <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun leaveBranch: Boolean</ID>
-    <ID>FunctionSignature:DoneCommand.kt:DoneCommand$private fun removeOwnCopy</ID>
     <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
     <ID>FunctionSignature:NewCommand.kt:NewCommand$override fun run</ID>
@@ -23,17 +18,13 @@
     <ID>FunctionSignature:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>FunctionSignature:Task.kt:Task$private fun report</ID>
     <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
-    <ID>MaxLineLength:DoneCommand.kt:DoneCommand$*</ID>
-    <ID>MaxLineLength:DoneCommand.kt:DoneCommand$throw TaskError.Refusal(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>MaxLineLength:FinalCommand.kt:FinalCommand$throw TaskError.Refusal(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>MaximumLineLength:DoneCommand.kt:DoneCommand$)</ID>
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>
     <ID>NamedLiteralArgument:PrBody.kt:PrBody$"$AUTOMATIC нет"</ID>
     <ID>ThrowsCount:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>ThrowsCount:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
-    <ID>ThrowsCount:DoneCommand.kt:DoneCommand$override fun run</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
     <ID>UseOrEmpty:NewCommand.kt:NewCommand$options[BLOCKED_BY]?.split(",")?.map { value -&gt; number(value = value) } ?: emptyList()</ID>

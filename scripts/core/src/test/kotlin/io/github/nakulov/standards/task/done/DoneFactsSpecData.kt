@@ -19,6 +19,7 @@ const val DONE_TASK_COPY = "/repo/.worktrees/task-scripts"
 const val DONE_BLOCK_BRANCH = "task/13-big-pr1"
 const val DONE_BLOCK_COPY = "/repo/.worktrees/big-pr1"
 const val DONE_FINAL_BRANCH = "task/13-final"
+const val DONE_FINAL_SLUG = "final"
 const val DONE_LONG_BRANCH = "long/13-big"
 const val DONE_LONG_SLUG = "big"
 const val DONE_LONG_COPY = "/repo/.worktrees/big"
@@ -54,6 +55,14 @@ fun makeTaskCopyDoneWorkspace(): Workspace {
         root = DONE_TASK_COPY,
         branch = DONE_TASK_BRANCH,
         isWorktree = true,
+    )
+}
+
+fun makeFinalDoneWorkspace(): Workspace {
+    return makeDoneWorkspace(
+        root = DONE_ROOT,
+        branch = DONE_FINAL_BRANCH,
+        isWorktree = false,
     )
 }
 
@@ -205,6 +214,79 @@ fun makeFinalNoLongDoneFacts(): DoneFacts {
     )
 }
 
+fun makeFinalMainDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeFinalDoneWorkspace(),
+        isFinal = true,
+        pullRequest = makeMergedDonePullRequest(),
+        task = makeClosedDoneTask(),
+        longBranch = makeLongDoneBranch(),
+    )
+}
+
+fun makeFinalCopyNoLongDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeFinalCopyDoneWorkspace(),
+        isFinal = true,
+        pullRequest = makeMergedDonePullRequest(),
+        task = makeClosedDoneTask(),
+        copy = makeLongDoneCopy(),
+    )
+}
+
+fun makeLongBranchDoneWorkspace(): Workspace {
+    return makeDoneWorkspace(
+        root = DONE_ROOT,
+        branch = DONE_LONG_BRANCH,
+        isWorktree = false,
+    )
+}
+
+fun makeLongBranchDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeLongBranchDoneWorkspace(),
+        pullRequest = makeMergedDonePullRequest(),
+        task = makeClosedDoneTask(),
+    )
+}
+
+fun makeDirtyNotMergedDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeDirtyDoneWorkspace(),
+        pullRequest = makeOpenDonePullRequest(),
+        task = makeOpenDoneTask(),
+    )
+}
+
+fun makeDirtyNoPullRequestDoneFacts(): DoneFacts {
+    return DoneFacts(workspace = makeDirtyDoneWorkspace(), task = makeClosedDoneTask())
+}
+
+fun makeLongOpenedNotMergedDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeFinalDoneWorkspace(),
+        isFinal = true,
+        pullRequest = makeOpenDonePullRequest(),
+        task = makeOpenDoneTask(),
+        longBranch = makeOpenedLongDoneBranch(),
+    )
+}
+
+fun makeOpenDoneStatusDoneFacts(): DoneFacts {
+    return DoneFacts(
+        workspace = makeTaskDoneWorkspace(),
+        pullRequest = makeMergedDonePullRequest(),
+        task = makeDoneTask(isOpen = true, status = Status.DONE),
+    )
+}
+
+fun makeOpenDoneStatusDoneDecision(): Decision {
+    return Decision.Proceed(
+        actions = listOf(BranchAction.UpdateDev, BranchAction.DeleteBranch(branch = DONE_TASK_BRANCH)),
+        notes = listOf(DONE_STILL_OPEN_NOTE),
+    )
+}
+
 fun makeDoneRefusal(text: String): Decision {
     return Decision.Refused(text = text)
 }
@@ -321,14 +403,6 @@ private fun makeBlockCopyDoneWorkspace(): Workspace {
         root = DONE_LONG_COPY,
         branch = DONE_BLOCK_BRANCH,
         isWorktree = true,
-    )
-}
-
-private fun makeFinalDoneWorkspace(): Workspace {
-    return makeDoneWorkspace(
-        root = DONE_ROOT,
-        branch = DONE_FINAL_BRANCH,
-        isWorktree = false,
     )
 }
 
