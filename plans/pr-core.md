@@ -156,9 +156,9 @@ PR 7 — команда pr в :app:
   - [x] Задача 3: шаблон PR сверяется в `:repo-checks`
   - [x] Приёмка
 - PR 3: PR создаётся, обновляется и уходит в ревью действиями
-  - [ ] Задача 4: действия PR в ядре
-  - [ ] Задача 5: обработчик действий PR и маршрут итога
-  - [ ] Приёмка
+  - [x] Задача 4: действия PR в ядре
+  - [x] Задача 5: обработчик действий PR и маршрут итога
+  - [x] Приёмка
 - PR 4: проверка перед PR — действие
   - [ ] Задача 6: действие `RunCheck` в ядре
   - [ ] Задача 7: обработчик проверок
@@ -738,7 +738,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitHubAction.kt` — `PullRequestAction`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitHubActionSpec.kt`, `GitHubActionSpecData.kt`
 
-- [ ] 1. Падающий тест: строки и признак удаления трёх действий PR.
+- [x] 1. Падающий тест: строки и признак удаления трёх действий PR.
   `GitHubActionSpecData.kt` — в конец:
   ```kotlin
   const val PULL_REQUEST_ACTION_HEAD = "task/208-pr-core"
@@ -797,8 +797,8 @@ PR 7 — команда pr в :app:
           case(arg1 = makePrCoreReady(), arg2 = false),
   ```
   (строки-комментарии в скобках — только для ориентира в плане, в код не переносятся)
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: PullRequestAction`
-- [ ] 3. Минимальный код: `GitHubAction.kt` — после `EditIssueBody`, перед `RepositorySetupAction`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: PullRequestAction`
+- [x] 3. Минимальный код: `GitHubAction.kt` — после `EditIssueBody`, перед `RepositorySetupAction`:
   ```kotlin
       /**
        * Действия над PR ветки — свой обработчик: только у них есть итог, ссылка на PR от `gh`; печатает его оболочка
@@ -863,9 +863,9 @@ PR 7 — команда pr в :app:
       }
   ```
   `GitHubActionHandler.perform` перестаёт компилироваться (`when` неполный) — ветка добавляется в задаче 5; до неё — проверка только `:core`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе (`:adapters` собирается после задачи 5 — она в том же PR)
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе (`:adapters` собирается после задачи 5 — она в том же PR)
 
 ### Задача 5: обработчик действий PR и маршрут итога
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/PullRequestActionHandler.kt`
@@ -873,7 +873,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt`, `GitHubActionHandlerSpec.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt`, `AdapterActionExecutorSpec.kt`
 
-- [ ] 1. Падающий тест: создание и обновление — итог ссылка из `gh`; перевод в ревью — без итога; маршрут GitHub и исполнитель передают итог.
+- [x] 1. Падающий тест: создание и обновление — итог ссылка из `gh`; перевод в ревью — без итога; маршрут GitHub и исполнитель передают итог.
   `PullRequestActionHandlerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -1018,8 +1018,8 @@ PR 7 — команда pr в :app:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — падает на компиляции `:adapters`: первой — `'when' expression must be exhaustive, add necessary 'is PullRequestAction' branch` в `GitHubActionHandler.kt` (после задачи 4), затем `Unresolved reference: PullRequestActionHandler`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — падает на компиляции `:adapters`: первой — `'when' expression must be exhaustive, add necessary 'is PullRequestAction' branch` в `GitHubActionHandler.kt` (после задачи 4), затем `Unresolved reference: PullRequestActionHandler`
+- [x] 3. Минимальный код.
   `PullRequestActionHandler.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -1106,14 +1106,14 @@ PR 7 — команда pr в :app:
               is GitHubAction -> return gitHub.perform(action)
   ```
   и комментарий над `return null` — «У действий остальных областей итога нет.»
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `PullRequestActionHandler` по `@Inject`)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `PullRequestActionHandler` по `@Inject`)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: действия PR выполняются обработчиком, ссылка доходит до исполнителя
-- [ ] Крайние случаи обработаны: перевод в ревью — итог `null`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: действия PR выполняются обработчиком, ссылка доходит до исполнителя
+- [x] Крайние случаи обработаны: перевод в ревью — итог `null`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 4: проверка перед PR — действие
 **Объём:** область `CheckAction`, её обработчик, ветка исполнителя; ≈ 8 файлов

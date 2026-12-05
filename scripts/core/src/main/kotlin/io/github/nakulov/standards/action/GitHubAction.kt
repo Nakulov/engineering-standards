@@ -93,6 +93,70 @@ sealed interface GitHubAction : Action {
     }
 
     /**
+     * Действия над PR ветки — свой обработчик: только у них есть итог, ссылка на PR от `gh`; печатает его оболочка
+     * решения после `report()`.
+     */
+    sealed interface PullRequestAction : GitHubAction {
+
+        /** Открыть черновик PR из [head] в [base] с заголовком [title] и телом [body]. */
+        data class CreatePullRequest(
+            val base: String,
+            val head: String,
+            val title: String,
+            val body: String,
+        ) : PullRequestAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "открыть черновик PR из $head в $base"
+            }
+
+            override fun report(): String {
+                return "PR (черновик) из $head в $base открыт"
+            }
+        }
+
+        /**
+         * Заменить заголовок [title] и тело [body] открытого PR [number] ветки [head]: повтор `task pr` обновляет PR.
+         */
+        data class UpdatePullRequest(
+            val number: Int,
+            val head: String,
+            val title: String,
+            val body: String,
+        ) : PullRequestAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "обновить заголовок и тело PR #$number"
+            }
+
+            override fun report(): String {
+                return "PR #$number обновлён"
+            }
+        }
+
+        /** Перевести черновик PR [number] ветки [head] в ревью. */
+        data class MarkPullRequestReady(
+            val number: Int,
+            val head: String,
+        ) : PullRequestAction {
+
+            override val isDestructive: Boolean = false
+
+            override fun describe(): String {
+                return "перевести PR #$number из черновика в ревью"
+            }
+
+            override fun report(): String {
+                return "PR #$number готов к ревью"
+            }
+        }
+    }
+
+    /**
      * Действия шагов `setup` над репозиторием GitHub — свой обработчик: обработчик области GitHub не перерастает
      * порог `TooManyFunctions`.
      */

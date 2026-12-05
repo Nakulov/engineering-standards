@@ -8,6 +8,7 @@ import io.github.nakulov.standards.task.cli.TaskError
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import io.mockk.every
 import io.mockk.justRun
@@ -29,10 +30,21 @@ class AdapterActionExecutorSpec : BehaviorSpec({
     )
 
     given(name = "действие области GitHub") {
-        justRun { gitHub.perform(makeMove()) }
+        every { gitHub.perform(makeMove()) } returns null
         `when` {
             executor.perform(makeMove())
             then {
+                verifySequence { gitHub.perform(makeMove()) }
+            }
+        }
+    }
+
+    given(name = "итог обработчика GitHub — итог исполнителя") {
+        every { gitHub.perform(makeMove()) } returns PR_HANDLER_URL
+        `when` {
+            val result = executor.perform(makeMove())
+            then {
+                result shouldBe PR_HANDLER_URL
                 verifySequence { gitHub.perform(makeMove()) }
             }
         }

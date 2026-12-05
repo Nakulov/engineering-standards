@@ -24,7 +24,7 @@ class AdapterActionExecutor
     // Action — не sealed (области в своих файлах, KT-NAME-3): тип без обработчика ловится здесь, а не компилятором.
     override fun perform(action: Action): String? {
         when (action) {
-            is GitHubAction -> gitHub.perform(action)
+            is GitHubAction -> return gitHub.perform(action)
 
             is GitAction -> git.perform(action)
 
@@ -37,7 +37,7 @@ class AdapterActionExecutor
                     "AdapterActionExecutor",
             )
         }
-        // У действий этих областей итога нет.
+        // У действий остальных областей итога нет.
         return null
     }
 }
