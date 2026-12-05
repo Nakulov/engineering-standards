@@ -165,7 +165,7 @@ PR 7 — команда pr в :app:
   - [x] Приёмка
 - PR 5: план уходит из ветки
   - [x] Задача 8: факт добавленных в ветке файлов
-  - [ ] Задача 9: действие `ArchivePlans` в ядре
+  - [x] Задача 9: действие `ArchivePlans` в ядре
   - [ ] Задача 10: обработчик `ArchivePlans`
   - [ ] Приёмка
 - PR 6: решение pr в ядре
@@ -1424,7 +1424,7 @@ PR 7 — команда pr в :app:
 ### Задача 9: действие `ArchivePlans` в ядре
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt`, `GitActionSpec.kt`, `GitActionSpecData.kt`
 
-- [ ] 1. Падающий тест: `GitActionSpecData.kt` — в конец:
+- [x] 1. Падающий тест: `GitActionSpecData.kt` — в конец:
   ```kotlin
   const val GIT_ACTION_ARCHIVE_DESCRIPTION = "убрать из ветки plans/pr-core.md, копия — /repo/plans/done"
   const val GIT_ACTION_ARCHIVE_REPORT = "план убран из ветки, копия — /repo/plans/done"
@@ -1447,8 +1447,8 @@ PR 7 — команда pr в :app:
   ```kotlin
           case(arg1 = makePrCoreArchive(), arg2 = false),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: ArchivePlans`
-- [ ] 3. Минимальный код: `GitAction.kt` — KDoc интерфейса «Действия области локального git: коммит, отправка в `origin`, план в ветку задачи и из неё.»; после `SavePlan`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: ArchivePlans`
+- [x] 3. Минимальный код: `GitAction.kt` — KDoc интерфейса «Действия области локального git: коммит, отправка в `origin`, план в ветку задачи и из неё.»; после `SavePlan`:
   ```kotlin
 
       /**
@@ -1474,9 +1474,9 @@ PR 7 — команда pr в :app:
       }
   ```
   `GitActionHandler.perform` перестаёт компилироваться (`when` неполный) — ветка в задаче 10 того же PR.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: обработчик `ArchivePlans`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`, `GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`

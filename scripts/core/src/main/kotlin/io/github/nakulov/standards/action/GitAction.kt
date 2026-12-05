@@ -1,7 +1,7 @@
 package io.github.nakulov.standards.action
 
 /**
- * Действия области локального git: коммит, отправка в `origin` и план в ветку задачи.
+ * Действия области локального git: коммит, отправка в `origin`, план в ветку задачи и из неё.
  * Выполняет `GitActionHandler` в `:adapters`.
  */
 sealed interface GitAction : Action {
@@ -62,6 +62,28 @@ sealed interface GitAction : Action {
 
         override fun report(): String {
             return "$planPath → $branch"
+        }
+    }
+
+    /**
+     * Убрать планы [paths] — пути от корня репозитория — из ветки коммитом [message]: перед удалением каждый
+     * копируется в [doneFolder] основной папки (`plans/done/` в `.gitignore` — копия остаётся у пользователя). Иначе
+     * план попадёт в `dev`.
+     */
+    data class ArchivePlans(
+        val paths: List<String>,
+        val doneFolder: String,
+        val message: String,
+    ) : GitAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "убрать из ветки ${paths.joinToString()}, копия — $doneFolder"
+        }
+
+        override fun report(): String {
+            return "план убран из ветки, копия — $doneFolder"
         }
     }
 }

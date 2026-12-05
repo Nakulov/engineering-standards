@@ -32,3 +32,14 @@ fun makeGroomedPlanSave(): GitAction.SavePlan {
         isMovingLocal = false,
     )
 }
+
+const val GIT_ACTION_ARCHIVE_DESCRIPTION = "убрать из ветки plans/pr-core.md, копия — /repo/plans/done"
+const val GIT_ACTION_ARCHIVE_REPORT = "план убран из ветки, копия — /repo/plans/done"
+
+fun makePrCoreArchive(): GitAction.ArchivePlans {
+    return GitAction.ArchivePlans(
+        paths = listOf(element = "plans/pr-core.md"),
+        doneFolder = "/repo/plans/done",
+        message = "Убрать план: task pr работает по схеме ядра",
+    )
+}
