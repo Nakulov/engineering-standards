@@ -50,6 +50,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_DESCRIPTION),
         case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_DESCRIPTION),
         case(arg1 = makePlanDelete(), arg2 = FILE_DELETE_DESCRIPTION),
+        case(arg1 = makeIncludedCopy(), arg2 = COPY_FILES_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -63,6 +64,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_REPORT),
         case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_REPORT),
         case(arg1 = makePlanDelete(), arg2 = FILE_DELETE_REPORT),
+        case(arg1 = makeIncludedCopy(), arg2 = COPY_FILES_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -76,6 +78,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = FileAction.EnablePlugin, arg2 = false),
         case(arg1 = makeTaskAllow(), arg2 = false),
         case(arg1 = makePlanDelete(), arg2 = false),
+        case(arg1 = makeIncludedCopy(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive
