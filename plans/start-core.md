@@ -140,8 +140,8 @@
   - [x] Задача 1: признак исследования в фактах задачи
   - [x] Приёмка
 - PR 2: исполнитель ведёт ветку задачи
-  - [ ] Задача 2: область действий ветки задачи
-  - [ ] Приёмка
+  - [x] Задача 2: область действий ветки задачи
+  - [x] Приёмка
 - PR 3: исполнитель копирует файлы `.worktreeinclude`
   - [ ] Задача 3: действие копирования файлов
   - [ ] Приёмка
@@ -262,7 +262,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt` — ветка области
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt` — маршрут области
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `BranchActionSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
@@ -570,10 +570,10 @@
   создание исполнителя:
   ```kotlin
       val executor = AdapterActionExecutor(
-          gitHub,
-          git,
-          branch,
-          file,
+          gitHub = gitHub,
+          git = git,
+          branch = branch,
+          file = file,
       )
   ```
   после случая «действие области git»:
@@ -589,8 +589,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` — падает: `Unresolved reference 'BranchAction'`. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — падает: `Unresolved reference 'BranchAction'` (данные спеки обработчика).
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` — падает: `Unresolved reference 'BranchAction'`. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — падает: `Unresolved reference 'BranchAction'` (данные спеки обработчика).
+- [x] 3. Минимальный код.
   `BranchAction.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
@@ -734,15 +734,10 @@
       fun perform(action: BranchAction) {
           when (action) {
               is BranchAction.CreateBranch -> addBranch(action)
-
               is BranchAction.SwitchBranch -> branches.switchTo(action.branch)
-
               is BranchAction.FastForward -> fastForward(action)
-
               is BranchAction.AddCopy -> worktrees.addWorktreeOn(action.copy, action.branch)
-
               is BranchAction.SwitchCopy -> worktrees.switchIn(action.copy, action.branch)
-
               is BranchAction.SetBase -> branchBase.setBase(action.branch, action.base)
           }
       }
@@ -775,15 +770,20 @@
 
               is BranchAction -> branch.perform(action)
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'`, `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` и `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `AdapterActionExecutor` с новым обработчиком).
-- [ ] 6. Коммит — тест и код вместе.
+  `scripts/app/build.gradle.kts` — в блок `kover { reports { filters { excludes { … } } } }` после `classes("io.github.nakulov.standards.task.cli.MainKt")` добавить (дополнено по одобрению пользователя):
+  ```kotlin
+                  classes("*_Factory")
+  ```
+  Причина: сгенерированные Dagger-фабрики `*_Factory` граф не вызывает — `DaggerTaskComponent` создаёт классы напрямую, — поэтому они всегда 0% и новая `BranchActionHandler_Factory` опускает покрытие `:app` ниже порога.
+- [x] 4. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'`, `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` и `./gradlew :adapters:test --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `AdapterActionExecutor` с новым обработчиком).
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Каждый тип действия ветки выполняется своим вызовом git — спека обработчика
-- [ ] Действие области ветки доходит до своего обработчика — спека маршрутизатора
-- [ ] Отчёт создания и перемотки в копии называет копию
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Каждый тип действия ветки выполняется своим вызовом git — спека обработчика
+- [x] Действие области ветки доходит до своего обработчика — спека маршрутизатора
+- [x] Отчёт создания и перемотки в копии называет копию
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 3: исполнитель копирует файлы `.worktreeinclude`
 **Объём:** `FileAction.CopyFiles` и его выполнение; спеки и данные; ≈ 6 файлов

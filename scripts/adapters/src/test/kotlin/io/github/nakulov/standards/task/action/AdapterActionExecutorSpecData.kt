@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
@@ -29,4 +30,8 @@ fun makeExecutorWrite(): FileAction.WriteFile {
 
 fun makeExecutorPush(): GitAction.PushBranch {
     return GitAction.PushBranch(branch = "dev")
+}
+
+fun makeExecutorSwitch(): BranchAction.SwitchBranch {
+    return BranchAction.SwitchBranch(branch = "task/13-task-scripts")
 }
