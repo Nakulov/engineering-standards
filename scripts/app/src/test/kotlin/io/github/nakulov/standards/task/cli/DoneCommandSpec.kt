@@ -16,7 +16,6 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
-import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
 
@@ -61,7 +60,7 @@ class DoneCommandSpec : BehaviorSpec({
         every { source.getWorkspace() } returns makeTaskDoneCommandWorkspace()
         every { source.findPullRequest(DONE_COMMAND_BRANCH) } returns makeMergedDoneCommandPullRequest()
         every { source.getTask(DONE_COMMAND_ISSUE) } returns makeClosedDoneCommandTask()
-        justRun { executor.perform(any()) }
+        every { executor.perform(any()) } returns null
         `when` {
             command.parse(makeNoDoneArgs())
             then {
