@@ -152,9 +152,9 @@ PR 7 — команда pr в :app:
   - [x] Задача 1: `perform` возвращает итог, `runDecision` печатает его
   - [x] Приёмка
 - PR 2: тело PR собирается в ядре
-  - [ ] Задача 2: `PrBody` в `:core`
-  - [ ] Задача 3: шаблон PR сверяется в `:repo-checks`
-  - [ ] Приёмка
+  - [x] Задача 2: `PrBody` в `:core`
+  - [x] Задача 3: шаблон PR сверяется в `:repo-checks`
+  - [x] Приёмка
 - PR 3: PR создаётся, обновляется и уходит в ревью действиями
   - [ ] Задача 4: действия PR в ядре
   - [ ] Задача 5: обработчик действий PR и маршрут итога
@@ -423,7 +423,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/github/StageBodySpecData.kt` — `makeResource`
 - Изменить: `scripts/build.gradle.kts:25`, `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Падающий тест: тело PR — связь, проверки, вырезанные подсказки, отказ без «**Автоматически:**».
+- [x] 1. Падающий тест: тело PR — связь, проверки, вырезанные подсказки, отказ без «**Автоматически:**».
   `PrBodySpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -524,8 +524,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` — падает: `Unresolved reference: PrBody` (`:core` не видит `:scripts`)
-- [ ] 3. Минимальный код: `PrBody` в `:core` по банку; старый — удалён.
+- [x] 2. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` — падает: `Unresolved reference: PrBody` (`:core` не видит `:scripts`)
+- [x] 3. Минимальный код: `PrBody` в `:core` по банку; старый — удалён.
   `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/github/PrBody.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -653,16 +653,16 @@ PR 7 — команда pr в :app:
       <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateHead: List&lt;String&gt;</ID>
       <ID>SpecDataContent:PrBodySpecData.kt:fun readTemplateLinks: List&lt;String&gt;</ID>
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` и `./gradlew :scripts:test` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PrBodySpec*'` и `./gradlew :scripts:test` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: шаблон PR сверяется в `:repo-checks`
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/ComposeRepoTemplateBody.kt`
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/PullRequestTemplateSpec.kt`
 - Изменить: `scripts/repo-checks/build.gradle.kts`
 
-- [ ] 1. Падающий тест: тело из настоящего шаблона PR — связь первой и одна, проверка на месте «**Автоматически:**», подсказок нет (замена трёх проверок удалённого `PrBodySpec`, случай #41).
+- [x] 1. Падающий тест: тело из настоящего шаблона PR — связь первой и одна, проверка на месте «**Автоматически:**», подсказок нет (замена трёх проверок удалённого `PrBodySpec`, случай #41).
   `PullRequestTemplateSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -683,8 +683,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*PullRequestTemplateSpec*'` — падает: `Unresolved reference: composeRepoTemplateBody`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*PullRequestTemplateSpec*'` — падает: `Unresolved reference: composeRepoTemplateBody`
+- [x] 3. Минимальный код.
   `ComposeRepoTemplateBody.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -693,6 +693,7 @@ PR 7 — команда pr в :app:
   import kotlin.io.path.readText
 
   private const val TEMPLATE = "templates/github/pull_request_template.md"
+  private const val CHECK = "./gradlew test"
 
   // Вне стандарта: функция читает шаблон PR репозитория прямо в тесте, без интерфейса — проверяется файл, а не код.
   // Тело собирается, как его соберёт task pr: связь Closes #13, одна пройденная проверка.
@@ -703,7 +704,7 @@ PR 7 — команда pr в :app:
       return PrBody.compose(
           text = template,
           link = "Closes #13",
-          checks = listOf("./gradlew test"),
+          checks = listOf(CHECK),
       )
   }
   ```
@@ -720,15 +721,15 @@ PR 7 — команда pr в :app:
           rootProject.file(/* path = */ "templates/github/pull_request_template.md"),
   ```
   Таблица `scripts/ARCHITECTURE.md` не меняется: `testImplementation` не пишется (`FindArchitectureErrorsSpec`, случай «testImplementation не сверяется»).
-- [ ] 4. Запустить `./gradlew :repo-checks:test` — зелёный. Ожидание расходится с выводом — сверить с `templates/github/pull_request_template.md` (строка `1. ` — с пробелом в конце); шаблон не править.
-- [ ] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :repo-checks:test` — зелёный. Ожидание расходится с выводом — сверить с `templates/github/pull_request_template.md` (строка `1. ` — с пробелом в конце); шаблон не править.
+- [x] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `PrBody` — в `:core`, `Publisher` (`final`) собирается без правки
-- [ ] Крайние случаи обработаны: комментарий без `-->`, с текстом после `-->`, в блоке кода; подсказка между пустыми строками
-- [ ] `grep -c PrBody scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `PrBody` — в `:core`, `Publisher` (`final`) собирается без правки
+- [x] Крайние случаи обработаны: комментарий без `-->`, с текстом после `-->`, в блоке кода; подсказка между пустыми строками
+- [x] `grep -c PrBody scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` → `0` и `0`
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: PR создаётся, обновляется и уходит в ревью действиями
 **Объём:** подобласть `PullRequestAction`, её обработчик, маршрут итога; ≈ 10 файлов
