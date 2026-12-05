@@ -148,7 +148,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: команда groomed работает по схеме ядра
-  - [ ] Задача 1: решение `groomed` в ядре
+  - [x] Задача 1: решение `groomed` в ядре
   - [ ] Задача 2: сбор фактов `groomed`
   - [ ] Задача 3: Clikt-команда `groomed` вместо обёртки
   - [ ] Приёмка
@@ -190,7 +190,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/groomed/GroomedFactsSpec.kt` — отказы и переход
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/groomed/GroomedFactsSpecData.kt` — данные
 
-- [ ] 1. Падающий тест: закрыта, эпик, Backlog → Groomed, уже в Groomed
+- [x] 1. Падающий тест: закрыта, эпик, Backlog → Groomed, уже в Groomed
   ```kotlin
   // GroomedFactsSpecData.kt
   package io.github.nakulov.standards.task.groomed
@@ -311,8 +311,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GroomedFactsSpec*'` — падает: `Unresolved reference: GroomedFacts`
-- [ ] 3. Минимальный код: факты и решение
+- [x] 2. Запустить `./gradlew :core:test --tests '*GroomedFactsSpec*'` — падает: `Unresolved reference: GroomedFacts`
+- [x] 3. Минимальный код: факты и решение
   ```kotlin
   // GroomedFacts.kt
   package io.github.nakulov.standards.task.groomed
@@ -336,9 +336,9 @@
       return TaskLifecycle.decideOnGroomed(task.number, task.status)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GroomedFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GroomedFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: сбор фактов `groomed`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/groomed/GroomedRequest.kt` — запрос и сбор
