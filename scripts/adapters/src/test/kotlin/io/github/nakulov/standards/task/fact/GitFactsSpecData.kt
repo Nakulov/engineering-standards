@@ -11,6 +11,8 @@ const val BRANCH = "task/7-x"
 const val ORIGIN_BRANCH = "origin/task/7-x"
 const val BASE_BRANCH = "long/5-big"
 const val CHANGED_FILE = "README.md"
+const val LONG_ISSUE = 9
+const val LONG_BRANCH = "long/9-big"
 
 fun makeWorktreePaths(): List<String> {
     return listOf(ROOT, WORKTREE)
@@ -38,6 +40,14 @@ fun makeRemoteOnlyBranch(): BranchFacts {
 
 fun makeLocalOnlyBranch(): BranchFacts {
     return makeBranchCopies(hasLocal = true, hasRemote = false, sync = null)
+}
+
+fun makeRemoteLongBranch(): BranchFacts {
+    return BranchFacts(
+        name = LONG_BRANCH,
+        hasLocal = false,
+        hasRemote = true,
+    )
 }
 
 private fun makeWorkspace(isClean: Boolean, changes: List<String>): Workspace {

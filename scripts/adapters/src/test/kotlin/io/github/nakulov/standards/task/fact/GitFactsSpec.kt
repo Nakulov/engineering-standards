@@ -118,4 +118,19 @@ class GitFactsSpec : BehaviorSpec({
     shouldReturnTest(expected = makeListedIncludedFiles()) {
         git.getIncludedFiles()
     }
+
+    withGivens(
+        nameFn = { case -> "long-ветка задачи: ${case.arg2}" },
+        case(arg1 = makeRemoteLongBranch(), arg2 = LONG_BRANCH),
+        case(arg1 = null, arg2 = null),
+    ) { expected, name ->
+        every { branches.longBranch(LONG_ISSUE) } returns name
+        every { branches.hasLocalBranch(LONG_BRANCH) } returns false
+        every { branches.hasRemoteBranch(LONG_BRANCH) } returns true
+        every { branchBase.base(LONG_BRANCH) } returns null
+        every { worktree.findOpenedAt(LONG_BRANCH) } returns null
+        shouldReturnTest(expected) {
+            git.findLongBranch(LONG_ISSUE)
+        }
+    }
 })

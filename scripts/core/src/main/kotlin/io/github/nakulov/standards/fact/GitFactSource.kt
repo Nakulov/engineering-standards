@@ -8,6 +8,12 @@ interface GitFactSource {
     /** Ветка [name]; `git fetch` — внутри: расхождение с origin считается по свежему origin. */
     fun getBranch(name: String): BranchFacts
 
+    /**
+     * Long-ветка задачи [issue] — локальная или только в `origin`; нет — `null`. Ищется по уже известным ссылкам,
+     * `git fetch` — перед чтением фактов найденной ветки, как у [getBranch].
+     */
+    fun findLongBranch(issue: Int): BranchFacts?
+
     /** Копия задачи со [slug] — `.worktrees/<slug>` основной папки. */
     fun getCopy(slug: String): WorktreeCopy
 
