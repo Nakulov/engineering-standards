@@ -49,6 +49,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = REPLACE_MARKETPLACE_DESCRIPTION),
         case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_DESCRIPTION),
         case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_DESCRIPTION),
+        case(arg1 = makePlanDelete(), arg2 = FILE_DELETE_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -61,6 +62,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = REPLACE_MARKETPLACE_REPORT),
         case(arg1 = FileAction.EnablePlugin, arg2 = ENABLE_PLUGIN_REPORT),
         case(arg1 = makeTaskAllow(), arg2 = ADD_ALLOW_REPORT),
+        case(arg1 = makePlanDelete(), arg2 = FILE_DELETE_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -73,6 +75,7 @@ class FileActionSpec : BehaviorSpec({
         case(arg1 = makeDirectoryMarketplaceReplace(), arg2 = true),
         case(arg1 = FileAction.EnablePlugin, arg2 = false),
         case(arg1 = makeTaskAllow(), arg2 = false),
+        case(arg1 = makePlanDelete(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

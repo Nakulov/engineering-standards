@@ -166,8 +166,8 @@
   - [x] Задача 8: действие `SavePlan`
   - [x] Приёмка
 - PR 6: исполнитель удаляет файл репозитория
-  - [ ] Задача 9: действие `DeleteFile`
-  - [ ] Приёмка
+  - [x] Задача 9: действие `DeleteFile`
+  - [x] Приёмка
 - PR 7: команда plan работает по схеме ядра
   - [ ] Задача 10: решение `plan` в ядре
   - [ ] Задача 11: сбор фактов `plan`
@@ -1546,7 +1546,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/FileActionHandler.kt:31` — ветка и удаление
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/FileActionHandlerSpec.kt`, `FileActionHandlerSpecData.kt` — удаление
 
-- [ ] 1. Падающий тест: строки действия; файл удалён; не удалить — сбой
+- [x] 1. Падающий тест: строки действия; файл удалён; не удалить — сбой
   `FileActionSpecData.kt` — в конец:
   ```kotlin
   const val FILE_DELETE_PATH = "plans/groomed-plan-core.md"
@@ -1599,8 +1599,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — оба падают: `Unresolved reference: DeleteFile`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — оба падают: `Unresolved reference: DeleteFile`
+- [x] 3. Минимальный код:
   `FileAction.kt` — после `AddAllow`:
   ```kotlin
       /**
@@ -1638,14 +1638,14 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` и `./gradlew :adapters:test --tests '*FileActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Исполнитель удаляет файл репозитория — `FileActionHandlerSpec` зелёный
-- [ ] Крайние случаи обработаны: файл не удалить — сбой с путём
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Исполнитель удаляет файл репозитория — `FileActionHandlerSpec` зелёный
+- [x] Крайние случаи обработаны: файл не удалить — сбой с путём
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 7: команда plan работает по схеме ядра
 **Объём:** `scripts/core/.../task/plan/Plan*` — решение и сбор; `scripts/app/.../cli/PlanCommand*` — разбор; `CliModule.kt`; 9 файлов (удаления не считаются; документ — в PR 8)
