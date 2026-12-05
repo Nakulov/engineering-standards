@@ -77,6 +77,16 @@ class GitActionHandlerSpec : BehaviorSpec({
         }
     }
 
+    given(name = "коммит путей") {
+        justRun { commits.commitPaths(makeGitHandlerPaths(), GIT_HANDLER_MESSAGE_FILE) }
+        `when` {
+            handler.perform(makeGitHandlerCommit())
+            then {
+                verifySequence { commits.commitPaths(makeGitHandlerPaths(), GIT_HANDLER_MESSAGE_FILE) }
+            }
+        }
+    }
+
     given(name = "ветки в origin нет — план добавлен") {
         makeHandlerFile(
             fileSystem,

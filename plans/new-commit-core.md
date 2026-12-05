@@ -126,7 +126,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действие коммита путей выполняется
-  - [ ] Задача 1: `GitAction.CommitPaths`
+  - [x] Задача 1: `GitAction.CommitPaths`
   - [ ] Приёмка
 - PR 2: ядро решает `task commit`
   - [ ] Задача 2: разбор сообщения
@@ -163,7 +163,7 @@
 - Изменить: `<core>/action/GitAction.kt`, `<adapters>/task/action/GitActionHandler.kt`
 - Изменить: `<coreTest>/action/GitActionSpec.kt`, `GitActionSpecData.kt`, `<adaptersTest>/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
 
-- [ ] 1. Падающий тест. В `GitActionSpecData.kt` добавить:
+- [x] 1. Падающий тест. В `GitActionSpecData.kt` добавить:
   ```kotlin
   const val GIT_ACTION_PATHS_TITLE = "Добавить task commit"
   const val GIT_ACTION_PATHS_DESCRIPTION = "закоммитить «$GIT_ACTION_PATHS_TITLE»: scripts/a.kt, scripts/b.kt"
@@ -212,8 +212,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*' :adapters:test --tests '*GitActionHandlerSpec*' --continue` — падают обе задачи: `Unresolved reference 'CommitPaths'`
-- [ ] 3. Минимальный код. В `GitAction.kt` после `PushBranch`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*' :adapters:test --tests '*GitActionHandlerSpec*' --continue` — падают обе задачи: `Unresolved reference 'CommitPaths'`
+- [x] 3. Минимальный код. В `GitAction.kt` после `PushBranch`:
   ```kotlin
       /** Коммит только [paths] — пути от корня репозитория — с сообщением из [messageFile]; [title] — для строк. */
       data class CommitPaths(
@@ -237,9 +237,9 @@
   ```kotlin
               is GitAction.CommitPaths -> commits.commitPaths(action.paths, action.messageFile)
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*' :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*' :adapters:test --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] `GitAction.CommitPaths` выполняется обработчиком — спека зелёная

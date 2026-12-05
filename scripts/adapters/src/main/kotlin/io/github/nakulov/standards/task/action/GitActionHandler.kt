@@ -38,6 +38,8 @@ class GitActionHandler
 
             is GitAction.PushBranch -> remote.push(action.branch)
 
+            is GitAction.CommitPaths -> commits.commitPaths(action.paths, action.messageFile)
+
             is GitAction.SavePlan -> savePlan(action)
 
             is GitAction.ArchivePlans -> archivePlans(action)
