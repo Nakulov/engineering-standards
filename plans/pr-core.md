@@ -87,7 +87,7 @@ PR 5 — план уходит из ветки:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt` — `ArchivePlans`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitActionSpec.kt`, `GitActionSpecData.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt` — копия в `plans/done`, удаление коммитом
-- Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/ArchivePlansHandlerSpec.kt`, `ArchivePlansHandlerSpecData.kt` — отдельная спека: `GitActionHandlerSpec` упёрся в `LargeClass`
 
 PR 6 — решение pr в ядре:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PlanFile.kt` — план ветки: путь, текст, заголовок
@@ -164,10 +164,10 @@ PR 7 — команда pr в :app:
   - [x] Задача 7: обработчик проверок
   - [x] Приёмка
 - PR 5: план уходит из ветки
-  - [ ] Задача 8: факт добавленных в ветке файлов
-  - [ ] Задача 9: действие `ArchivePlans` в ядре
-  - [ ] Задача 10: обработчик `ArchivePlans`
-  - [ ] Приёмка
+  - [x] Задача 8: факт добавленных в ветке файлов
+  - [x] Задача 9: действие `ArchivePlans` в ядре
+  - [x] Задача 10: обработчик `ArchivePlans`
+  - [x] Приёмка
 - PR 6: решение pr в ядре
   - [ ] Задача 11: план ветки `PlanFile`
   - [ ] Задача 12: запрос и сбор фактов `pr`
@@ -1388,7 +1388,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: `GitFactsSpecData.kt` — в конец:
+- [x] 1. Падающий тест: `GitFactsSpecData.kt` — в конец:
   ```kotlin
   const val ADDED_BASE = "origin/dev"
 
@@ -1403,8 +1403,8 @@ PR 7 — команда pr в :app:
           git.getAddedPaths(ADDED_BASE)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getAddedPaths`
-- [ ] 3. Минимальный код. `GitFactSource.kt` — после `getIncludedFiles()`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getAddedPaths`
+- [x] 3. Минимальный код. `GitFactSource.kt` — после `getIncludedFiles()`:
   ```kotlin
 
       /** Файлы, добавленные в текущей ветке относительно общего предка с [base]: по ним `task pr` находит план ветки. */
@@ -1417,14 +1417,14 @@ PR 7 — команда pr в :app:
       }
   ```
   `AdapterFactSource` делегирует `GitFactSource by git` — правки не нужно.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: действие `ArchivePlans` в ядре
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt`, `GitActionSpec.kt`, `GitActionSpecData.kt`
 
-- [ ] 1. Падающий тест: `GitActionSpecData.kt` — в конец:
+- [x] 1. Падающий тест: `GitActionSpecData.kt` — в конец:
   ```kotlin
   const val GIT_ACTION_ARCHIVE_DESCRIPTION = "убрать из ветки plans/pr-core.md, копия — /repo/plans/done"
   const val GIT_ACTION_ARCHIVE_REPORT = "план убран из ветки, копия — /repo/plans/done"
@@ -1447,8 +1447,8 @@ PR 7 — команда pr в :app:
   ```kotlin
           case(arg1 = makePrCoreArchive(), arg2 = false),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: ArchivePlans`
-- [ ] 3. Минимальный код: `GitAction.kt` — KDoc интерфейса «Действия области локального git: коммит, отправка в `origin`, план в ветку задачи и из неё.»; после `SavePlan`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: ArchivePlans`
+- [x] 3. Минимальный код: `GitAction.kt` — KDoc интерфейса «Действия области локального git: коммит, отправка в `origin`, план в ветку задачи и из неё.»; после `SavePlan`:
   ```kotlin
 
       /**
@@ -1474,15 +1474,16 @@ PR 7 — команда pr в :app:
       }
   ```
   `GitActionHandler.perform` перестаёт компилироваться (`when` неполный) — ветка в задаче 10 того же PR.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: обработчик `ArchivePlans`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`, `GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt`
+- Создать: `ArchivePlansHandlerSpec.kt`, `ArchivePlansHandlerSpecData.kt` (в `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/`)
 
-- [ ] 1. Падающий тест: план скопирован в `plans/done` основной папки и удалён коммитом; плана нет на диске — сбой до коммита.
-  `GitActionHandlerSpecData.kt` — в конец:
+- [x] 1. Падающий тест: план скопирован в `plans/done` основной папки и удалён коммитом; плана нет на диске — сбой до коммита.
+  `ArchivePlansHandlerSpecData.kt` — новый файл, пакет `io.github.nakulov.standards.task.action`:
   ```kotlin
   const val ARCHIVE_HANDLER_PLAN = "plans/pr-core.md"
   const val ARCHIVE_HANDLER_SOURCE = "/repo/plans/pr-core.md"
@@ -1504,7 +1505,7 @@ PR 7 — команда pr в :app:
       )
   }
   ```
-  `GitActionHandlerSpec.kt` — в конец спеки:
+  `ArchivePlansHandlerSpec.kt` — новая спека: `class ArchivePlansHandlerSpec : BehaviorSpec({`, `InstancePerRoot`, `fileSystem = makeHandlerFileSystem()`, `commits` и `repository` (`root()` → `HANDLER_ROOT`) — моки, остальные зависимости `GitActionHandler` — пустые моки; случаи:
   ```kotlin
       given(name = "план убран: копия в plans/done основной папки, затем коммит удаления") {
           makeHandlerFile(
@@ -1530,8 +1531,8 @@ PR 7 — команда pr в :app:
           handler.perform(makeHandlerArchive())
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — падает: компиляция `:adapters` — `'when' expression must be exhaustive, add necessary 'is ArchivePlans' branch` в `GitActionHandler.kt`
-- [ ] 3. Минимальный код: `GitActionHandler.kt` — импорты `java.nio.file.Path`, `kotlin.io.path.name`; ветка в `perform`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ArchivePlansHandlerSpec*'` — падает: компиляция `:adapters` — `'when' expression must be exhaustive, add necessary 'is ArchivePlans' branch` в `GitActionHandler.kt`
+- [x] 3. Минимальный код: `GitActionHandler.kt` — импорты `java.nio.file.Path`, `kotlin.io.path.name`; ветка в `perform`:
   ```kotlin
               is GitAction.ArchivePlans -> archivePlans(action)
   ```
@@ -1555,14 +1556,14 @@ PR 7 — команда pr в :app:
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitActionHandlerSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ArchivePlansHandlerSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: план копируется в `plans/done` основной папки и удаляется из ветки одним коммитом
-- [ ] Крайние случаи обработаны: копия не удалась — коммита нет
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: план копируется в `plans/done` основной папки и удаляется из ветки одним коммитом
+- [x] Крайние случаи обработаны: копия не удалась — коммита нет
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: решение pr в ядре
 **Объём:** `PlanFile`, `PrRequest` + `collectPrFacts`, `PrFacts` + `decidePr`, `docs/commands/pr.md`; ≈ 8 файлов

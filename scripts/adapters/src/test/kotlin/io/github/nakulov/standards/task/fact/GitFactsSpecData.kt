@@ -13,6 +13,7 @@ const val BASE_BRANCH = "long/5-big"
 const val CHANGED_FILE = "README.md"
 const val LONG_ISSUE = 9
 const val LONG_BRANCH = "long/9-big"
+const val ADDED_BASE = "origin/dev"
 
 fun makeWorktreePaths(): List<String> {
     return listOf(ROOT, WORKTREE)
@@ -48,6 +49,10 @@ fun makeRemoteLongBranch(): BranchFacts {
         hasLocal = false,
         hasRemote = true,
     )
+}
+
+fun makeAddedPaths(): List<String> {
+    return listOf("plans/pr-core.md", "scripts/core/src/main/kotlin/Pr.kt")
 }
 
 private fun makeWorkspace(isClean: Boolean, changes: List<String>): Workspace {
