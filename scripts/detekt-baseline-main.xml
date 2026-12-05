@@ -4,7 +4,6 @@
   <CurrentIssues>
     <ID>ArgumentListWrapping:DoneCommand.kt:DoneCommand$(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>ArgumentListWrapping:FinalCommand.kt:FinalCommand$(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>BlankLineBetweenWhenConditions:StartCommand.kt:StartCommand$when { info.type == RESEARCH -&gt; { research(request = request, console = console) null } request.worktree -&gt; openCopy(request = request, console = console) else -&gt; { switchToBranch(request = request, console = console) null } }</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
     <ID>FunctionSignature:CommitCommand.kt:CommitCommand$override fun run</ID>
     <ID>FunctionSignature:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
@@ -22,23 +21,11 @@
     <ID>FunctionSignature:Publisher.kt:Publisher$fun publish</ID>
     <ID>FunctionSignature:StageBody.kt:StageBody$fun emptySections: List&lt;String&gt;</ID>
     <ID>FunctionSignature:StageCommand.kt:StageCommand$override fun run</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$override fun run</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun checkReady</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun isSamePath: Boolean</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun openCopy: String</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun openedRefusal: TaskError.Refusal</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun research</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun switchOwnCopy</ID>
-    <ID>FunctionSignature:StartCommand.kt:StartCommand$private fun switchToBranch</ID>
     <ID>FunctionSignature:Task.kt:Task$private fun report</ID>
-    <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$fun copyInto</ID>
-    <ID>FunctionSignature:WorktreeFiles.kt:WorktreeFiles$private fun missing: List&lt;String&gt;</ID>
-    <ID>LongMethod:StartCommand.kt:StartCommand$private fun openCopy: String</ID>
     <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
     <ID>MaxLineLength:DoneCommand.kt:DoneCommand$*</ID>
     <ID>MaxLineLength:DoneCommand.kt:DoneCommand$throw TaskError.Refusal(message = "ветка $name открыта в $folder — переключите там ветку и повторите task done")</ID>
     <ID>MaxLineLength:FinalCommand.kt:FinalCommand$throw TaskError.Refusal(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>MaxLineLength:StartCommand.kt:StartCommand$*</ID>
     <ID>MaximumLineLength:DoneCommand.kt:DoneCommand$)</ID>
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
@@ -49,7 +36,6 @@
     <ID>ThrowsCount:DoneCommand.kt:DoneCommand$override fun run</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
-    <ID>TooManyFunctions:StartCommand.kt:StartCommand : Command</ID>
     <ID>UseOrEmpty:NewCommand.kt:NewCommand$options[BLOCKED_BY]?.split(",")?.map { value -&gt; number(value = value) } ?: emptyList()</ID>
     <ID>UseOrEmpty:NewCommand.kt:NewCommand$parent?.let { number -&gt; ", подзадача #$number" } ?: ""</ID>
     <ID>UseOrEmpty:StageCommand.kt:StageCommand$due?.let { date -&gt; listOf("-f", "due_on=${date}T00:00:00Z") } ?: emptyList()</ID>

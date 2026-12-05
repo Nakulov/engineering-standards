@@ -12,32 +12,14 @@ import io.github.nakulov.standards.task.command.FinalCommand
 import io.github.nakulov.standards.task.command.PlanArchive
 import io.github.nakulov.standards.task.command.PrCommand
 import io.github.nakulov.standards.task.command.Publisher
-import io.github.nakulov.standards.task.command.StartCommand
-import io.github.nakulov.standards.task.command.WorktreeFiles
 import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.shell.Shell
 
-/** Прежние команды цикла задачи — от start до final — по имени в рабочем графе. */
+/** Прежние команды цикла задачи — pr, done, final — по имени в рабочем графе. */
 @Module
 object FlowCommandModule {
-
-    @Provides
-    @IntoMap
-    @StringKey("start")
-    fun provideStart(
-        git: Git,
-        issues: Issues,
-        board: Board,
-    ): Command {
-        return StartCommand(
-            git = git,
-            issues = issues,
-            board = board,
-            files = WorktreeFiles(git),
-        )
-    }
 
     @Provides
     @IntoMap

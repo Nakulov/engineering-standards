@@ -2,11 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:StartCommandSpec.kt:StartCommandSpec$(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big")</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(emptyMap&lt;String, List&lt;String&gt;&gt;(), options = TestOptions(name = "нет дат и #N вне комментариев"))</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(name = "нет дат и #N вне комментариев")</ID>
-    <ID>BinaryExpressionWrapping:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
-    <ID>FunctionLiteral:StartCommandSpec.kt:StartCommandSpec$&lt;anonymous&gt;</ID>
     <ID>FunctionOnlyReturningConstant:CheckRunnerSpecData.kt:fun makeFailedCheckMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoFilesText: String</ID>
     <ID>FunctionOnlyReturningConstant:CommitMessageSpecData.kt:fun makeNoPlanTaskCommitText: String</ID>
@@ -26,11 +23,6 @@
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeCopyPath: String</ID>
-    <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeDirtyMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeDivergedMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeFastForwardLine: String</ID>
-    <ID>FunctionOnlyReturningConstant:StartCommandSpecData.kt:fun makeNoLongBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureTraceStart: String</ID>
@@ -40,18 +32,11 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartHelpLine: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
-    <ID>ImportOrdering:StartCommandSpec.kt:import io.github.nakulov.kotestkit.case import io.github.nakulov.kotestkit.shouldThrowWithMessageTest import io.github.nakulov.kotestkit.then import io.github.nakulov.kotestkit.`when` import io.github.nakulov.kotestkit.withGivens import io.github.nakulov.standards.task.board.Board import io.github.nakulov.standards.task.cli.Console import io.github.nakulov.standards.task.cli.TaskError import io.github.nakulov.standards.task.git.Git import io.github.nakulov.standards.task.github.Issues import io.kotest.core.spec.IsolationMode import io.kotest.assertions.throwables.shouldThrowWithMessage import io.kotest.core.spec.style.BehaviorSpec import io.mockk.every import io.mockk.justRun import io.mockk.mockk import io.mockk.verifySequence</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
-    <ID>LargeClass:StartCommandSpec.kt:StartCommandSpec : BehaviorSpec</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$13</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$40</ID>
     <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$8</ID>
-    <ID>MagicNumber:StartCommandSpecData.kt:3</ID>
-    <ID>MagicNumber:StartCommandSpecData.kt:8</ID>
-    <ID>MaxLineLength:StartCommandSpec.kt:StartCommandSpec$every { git.isAncestor(ancestor = "origin/long/13-big", descendant = "refs/heads/long/13-big") } returns true</ID>
     <ID>MaxLineLength:TemplatesSpec.kt:TemplatesSpec$shouldReturnTest</ID>
-    <ID>MaxLineLength:WorktreeFilesSpecData.kt:/** Основная папка с `local.properties` и `.idea/x.xml`; [include] — содержимое `.worktreeinclude`, `null` — файла нет. */</ID>
-    <ID>MaximumLineLength:StartCommandSpec.kt:StartCommandSpec$true</ID>
     <ID>MaximumLineLength:TemplatesSpec.kt:TemplatesSpec${</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"`scripts/b.kt` не изменён или не существует — уберите из «Файлов»"</ID>
     <ID>NamedLiteralArgument:CommitCommandSpec.kt:CommitCommandSpec$"message.txt"</ID>
@@ -137,27 +122,6 @@
     <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"срок «1 декабря» — в формате ГГГГ-ММ-ДД"</ID>
     <ID>NamedLiteralArgument:StageCommandSpecData.kt:"task.repoRoot"</ID>
     <ID>NamedLiteralArgument:StageCommandSpecData.kt:"templates/github/stage.md"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"#13 закрыта"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"#13 — исследование: ветка и копия не нужны"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--from long/… --worktree: ветка блока в своей копии"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--long --worktree: новая long-ветка в копии"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--long --worktree: своя копия long-ветки отсоединена после task done ветки блока"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--worktree повторно: копия уже есть, ветка отстала от origin"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--worktree, ветка есть только в origin"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--worktree, ветки нет, основная папка грязная"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"--worktree, локальная ветка отстала от origin, копии нет"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"/repo"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"13"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"ветка есть только в origin"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"задача Groomed, ветки нет"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"исследование"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"локальная long-ветка отстала от origin: в неё слили PR блока"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"локальная ветка разошлась с origin"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"новая long-ветка"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"повторный запуск: long-ветка есть и не отстала от origin, задача уже In progress"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpec.kt:StartCommandSpec$"часть long-ветки: --from"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpecData.kt:"start"</ID>
-    <ID>NamedLiteralArgument:StartCommandSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"--help"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"nope"</ID>
     <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"команда отказывает"</ID>
@@ -180,21 +144,6 @@
     <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"cli"</ID>
     <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"copy"</ID>
     <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$".idea/x.xml"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$".worktreeinclude"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$"local.properties"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$"нет .worktreeinclude"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$"список — файл и папка"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpec.kt:WorktreeFilesSpec$"строки-пути, которых нет в основной папке; шаблоны, комментарии и исключения не проверяются"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:".idea"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:".idea/x.xml"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:".worktreeinclude"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"&lt;x/&gt;\n"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"local.properties"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"sdk.dir=/sdk\n"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"task.cache"</ID>
-    <ID>NamedLiteralArgument:WorktreeFilesSpecData.kt:"worktree-files"</ID>
-    <ID>NoBlankLineBeforeRbrace:StartCommandSpec.kt:StartCommandSpec$ </ID>
     <ID>SpecDataContent:MarkersSpecData.kt:// Блок: `&lt;!-- &gt;&gt;&gt; &lt;префикс&gt;:&lt;имя&gt; --&gt;` + перевод строки + текст + `&lt;!-- &lt;&lt;&lt; &lt;префикс&gt;:&lt;имя&gt; --&gt;`; `\1` — то же имя. private val BLOCK = Regex( pattern = "&lt;!-- &gt;&gt;&gt; ([a-z]+:[a-z-]+) --&gt;\\n(.*?)&lt;!-- &lt;&lt;&lt; \\1 --&gt;", option = RegexOption.DOT_MATCHES_ALL, )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findMarkerMismatches: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findSourceMarkers: List&lt;String&gt;</ID>
@@ -258,26 +207,8 @@
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:PublisherSpec.kt:PublisherSpec$justRun { git.push(name = any()) }</ID>
     <ID>StubsInMockBlock:StageCommandSpec.kt:StageCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.copyPath(slug = "task-scripts") }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.isClean() }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.openedAt(branch = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { git.root() }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { files.copyInto(copy = any(), console = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.addBranchWorktree(path = any(), name = any(), base = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.addWorktreeOn(path = any(), name = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.createBranch(name = any(), base = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.fastForwardIn(path = any(), name = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.fetch() }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.push(name = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.setBase(branch = any(), base = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.switchIn(path = any(), name = any()) }</ID>
-    <ID>StubsInMockBlock:StartCommandSpec.kt:StartCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$every { command.usage }</ID>
     <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$justRun { console.error(text = any()) }</ID>
     <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:WorktreeFilesSpec.kt:WorktreeFilesSpec$justRun { console.line(text = any()) }</ID>
   </CurrentIssues>
 </SmellBaseline>
