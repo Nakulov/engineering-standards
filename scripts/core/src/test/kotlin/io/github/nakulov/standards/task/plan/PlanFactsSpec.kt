@@ -61,6 +61,21 @@ class PlanFactsSpec : BehaviorSpec({
             arg3 = makePlanRefusal(ISSUE_PARTS_UNKNOWN_MESSAGE),
         ),
         case(
+            arg1 = "нет плана и задача закрыта",
+            arg2 = makeNoPlanClosedFacts(),
+            arg3 = makePlanRefusal(PLAN_NO_PLAN_TEXT),
+        ),
+        case(
+            arg1 = "задача закрыта и ветка открыта в копии",
+            arg2 = makeClosedOpenedPlanFacts(),
+            arg3 = makePlanRefusal(PLAN_CLOSED_TEXT),
+        ),
+        case(
+            arg1 = "ветка только в origin",
+            arg2 = makeRemoteOnlyPlanFacts(),
+            arg3 = makeRemoteOnlyPlanDecision(),
+        ),
+        case(
             arg1 = "ветки нет, задача в Backlog",
             arg2 = makeNewPlanFacts(),
             arg3 = makeNewPlanDecision(),

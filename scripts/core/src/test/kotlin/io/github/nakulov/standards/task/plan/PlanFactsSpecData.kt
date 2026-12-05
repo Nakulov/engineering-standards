@@ -192,6 +192,77 @@ fun makeBehindGroomedPlanFacts(): PlanFacts {
     )
 }
 
+// Нет файла плана и задача закрыта: отказ по файлу идёт первым.
+fun makeNoPlanClosedFacts(): PlanFacts {
+    val task = makePlanTask(
+        isOpen = false,
+        isEpic = false,
+        status = Status.BACKLOG,
+    )
+    return makePlanFacts(
+        task = task,
+        branch = makeNewPlanBranch(),
+        plan = null,
+        parts = ISSUE_PARTS_PARTS,
+    )
+}
+
+// Задача закрыта и ветка открыта в копии: отказ по задаче идёт раньше отказа по ветке.
+fun makeClosedOpenedPlanFacts(): PlanFacts {
+    val task = makePlanTask(
+        isOpen = false,
+        isEpic = false,
+        status = Status.BACKLOG,
+    )
+    val branch = BranchFacts(
+        name = PLAN_BRANCH,
+        hasLocal = true,
+        hasRemote = true,
+        sync = Sync.SAME,
+        openedAt = PLAN_WORKTREE,
+    )
+    return makePlanFacts(
+        task = task,
+        branch = branch,
+        plan = PLAN_TEXT,
+        parts = ISSUE_PARTS_PARTS,
+    )
+}
+
+// Ветка только в origin, задача в Backlog.
+fun makeRemoteOnlyPlanFacts(): PlanFacts {
+    val branch = BranchFacts(
+        name = PLAN_BRANCH,
+        hasLocal = false,
+        hasRemote = true,
+    )
+    return makePlanFacts(
+        task = makeBacklogPlanTask(),
+        branch = branch,
+        plan = PLAN_TEXT,
+        parts = ISSUE_PARTS_PARTS,
+    )
+}
+
+fun makeRemoteOnlyPlanDecision(): Decision {
+    val save = GitAction.SavePlan(
+        branch = PLAN_BRANCH,
+        slug = PLAN_SLUG,
+        base = PLAN_REMOTE_BRANCH,
+        message = PLAN_UPDATE_MESSAGE,
+        isMovingLocal = false,
+    )
+    val move = GitHubAction.MoveCard(issue = PLAN_ISSUE, status = Status.GROOMED)
+    return Decision.Proceed(
+        actions = listOf(
+            save,
+            makePlanBodyEdit(),
+            makePlanFileDelete(),
+            move,
+        ),
+    )
+}
+
 fun makePlanRefusal(text: String): Decision {
     return Decision.Refused(text = text)
 }
