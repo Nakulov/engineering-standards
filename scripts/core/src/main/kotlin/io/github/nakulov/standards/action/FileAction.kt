@@ -123,4 +123,23 @@ sealed interface FileAction : Action {
             return "$SETTINGS: разрешение $rule добавлено — $COMMIT"
         }
     }
+
+    /**
+     * Удалить файл [path] от корня репозитория — локальный план после сохранения в ветку задачи. Не удаляющее: копия
+     * уже в ветке; признак нужен только режимам `setup`.
+     */
+    data class DeleteFile(
+        val path: String,
+    ) : FileAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "$path: удалить локальную копию"
+        }
+
+        override fun report(): String {
+            return "$path: локальная копия удалена"
+        }
+    }
 }
