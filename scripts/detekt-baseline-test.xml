@@ -20,8 +20,6 @@
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeNewParts: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeParts: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeTwoLabelsTemplate: String</ID>
     <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
@@ -87,8 +85,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
     <ID>NamedLiteralArgument:GroomingSpec.kt:GroomingSpec$"задача в Backlog"</ID>
-    <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в задаче нет раздела «Решено» — исправьте заголовок в файле частей"</ID>
-    <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в разделе «Отклонено» метка &lt;!-- план --&gt; без пары — поправьте тело задачи"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpec.kt:IssueTemplateSpec$"type:task"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:".github/ISSUE_TEMPLATE/$type.md"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:"task.repoRoot"</ID>

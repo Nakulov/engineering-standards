@@ -153,9 +153,9 @@
   - [x] Задача 3: Clikt-команда `groomed` вместо обёртки
   - [x] Приёмка
 - PR 2: ядро собирает тело задачи с частями плана
-  - [ ] Задача 4: `IssueParts` в ядре
-  - [ ] Задача 5: факт тела задачи
-  - [ ] Приёмка
+  - [x] Задача 4: `IssueParts` в ядре
+  - [x] Задача 5: факт тела задачи
+  - [x] Приёмка
 - PR 3: решение читает текст файла как факт
   - [ ] Задача 6: факт текста файла
   - [ ] Приёмка
@@ -614,7 +614,7 @@
 - Изменить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PlanCommand.kt:9`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt:11` — импорт `io.github.nakulov.standards.task.plan.IssueParts`, по алфавиту — после `…task.github.Issues`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/github/IssueParts.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/github/IssuePartsSpec.kt`, `IssuePartsSpecData.kt`; строки бейзлайнов
 
-- [ ] 1. Падающий тест: спека и данные в ядре
+- [x] 1. Падающий тест: спека и данные в ядре
   ```kotlin
   // IssuePartsSpecData.kt
   package io.github.nakulov.standards.task.plan
@@ -748,8 +748,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*IssuePartsSpec*'` — падает: `Unresolved reference: IssueParts`
-- [ ] 3. Минимальный код: перенос
+- [x] 2. Запустить `./gradlew :core:test --tests '*IssuePartsSpec*'` — падает: `Unresolved reference: IssueParts`
+- [x] 3. Минимальный код: перенос
   ```kotlin
   // IssueParts.kt
   package io.github.nakulov.standards.task.plan
@@ -858,16 +858,16 @@
   ```
   Импорт в `PlanCommand.kt` и `PlanCommandSpec.kt`: строку `import io.github.nakulov.standards.task.github.IssueParts` удалить, `import io.github.nakulov.standards.task.plan.IssueParts` поставить сразу после `import io.github.nakulov.standards.task.github.Issues` (ktlint: импорты по алфавиту, `task.plan` — после `task.github`).
   Удалить файлы `scripts/src/main/kotlin/io/github/nakulov/standards/task/github/IssueParts.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/github/IssuePartsSpec.kt`, `IssuePartsSpecData.kt`; из `scripts/detekt-baseline-main.xml` — `<ID>NamedLiteralArgument:IssueParts.kt:IssueParts$""</ID>`; из `scripts/detekt-baseline-test.xml` — две строки `FunctionOnlyReturningConstant:IssuePartsSpecData.kt` и две `NamedLiteralArgument:IssuePartsSpec.kt`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*IssuePartsSpec*'` и `./gradlew :scripts:test --tests '*PlanCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` и `grep -c IssueParts scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*IssuePartsSpec*'` и `./gradlew :scripts:test --tests '*PlanCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` и `grep -c IssueParts scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: факт тела задачи
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt:8` — `getIssueBody` после `getTask`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt:44` — реализация после `getTask`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`, `AdapterFactSourceSpec.kt` — случаи
 
-- [ ] 1. Падающий тест: тело задачи из `Issues.body`, делегирование в `AdapterFactSource`
+- [x] 1. Падающий тест: тело задачи из `Issues.body`, делегирование в `AdapterFactSource`
   `GitHubFactsSpecData.kt` — после `PART_OF_LINK`:
   ```kotlin
   const val GITHUB_FACTS_BODY = "## Проблема\nТекст.\n"
@@ -885,8 +885,8 @@
           source.getIssueBody(number)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getIssueBody`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — падает: `Unresolved reference: getIssueBody`
+- [x] 3. Минимальный код:
   `GitHubFactSource.kt` — после `getTask`:
   ```kotlin
       /** Тело задачи [number] — для частей плана. */
@@ -898,14 +898,14 @@
           return issues.body(number)
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Ядро собирает тело задачи с частями плана — `IssuePartsSpec` в `:core` зелёный, старая `PlanCommand` работает с `IssueParts` ядра (`PlanCommandSpec` зелёный)
-- [ ] Крайние случаи обработаны: повтор, `\r\n`, последний раздел, тело без заголовков, раздела нет, метка без пары
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Ядро собирает тело задачи с частями плана — `IssuePartsSpec` в `:core` зелёный, старая `PlanCommand` работает с `IssueParts` ядра (`PlanCommandSpec` зелёный)
+- [x] Крайние случаи обработаны: повтор, `\r\n`, последний раздел, тело без заголовков, раздела нет, метка без пары
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`
 
 ## PR 3: решение читает текст файла как факт
 **Объём:** метод `findFileText` порта `FileFactSource` и `FileFacts`, комментарии о пороге `TooManyFunctions`, спеки; 6 файлов

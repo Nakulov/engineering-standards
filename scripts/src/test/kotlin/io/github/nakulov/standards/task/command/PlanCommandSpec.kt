@@ -8,8 +8,8 @@ import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.Git
-import io.github.nakulov.standards.task.github.IssueParts
 import io.github.nakulov.standards.task.github.Issues
+import io.github.nakulov.standards.task.plan.IssueParts
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
