@@ -160,9 +160,9 @@ PR 7 — команда pr в :app:
   - [x] Задача 5: обработчик действий PR и маршрут итога
   - [x] Приёмка
 - PR 4: проверка перед PR — действие
-  - [ ] Задача 6: действие `RunCheck` в ядре
-  - [ ] Задача 7: обработчик проверок
-  - [ ] Приёмка
+  - [x] Задача 6: действие `RunCheck` в ядре
+  - [x] Задача 7: обработчик проверок
+  - [x] Приёмка
 - PR 5: план уходит из ветки
   - [ ] Задача 8: факт добавленных в ветке файлов
   - [ ] Задача 9: действие `ArchivePlans` в ядре
@@ -1122,7 +1122,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/CheckAction.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/CheckActionSpec.kt`
 
-- [ ] 1. Падающий тест: `CheckActionSpec.kt`:
+- [x] 1. Падающий тест: `CheckActionSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -1146,8 +1146,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — падает: `Unresolved reference: CheckAction`
-- [ ] 3. Минимальный код: `CheckAction.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — падает: `Unresolved reference: CheckAction`
+- [x] 3. Минимальный код: `CheckAction.kt`:
   ```kotlin
   package io.github.nakulov.standards.action
 
@@ -1171,16 +1171,16 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CheckActionSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 7: обработчик проверок
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/CheckActionHandler.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/CheckActionHandlerSpec.kt`, `CheckActionHandlerSpecData.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/AdapterActionExecutor.kt`, `AdapterActionExecutorSpec.kt`, `AdapterActionExecutorSpecData.kt`
 
-- [ ] 1. Падающий тест: проверка прошла — только запуск; не прошла — отказ с последней непустой строкой вывода; исполнитель ведёт `CheckAction` в обработчик.
+- [x] 1. Падающий тест: проверка прошла — только запуск; не прошла — отказ с последней непустой строкой вывода; исполнитель ведёт `CheckAction` в обработчик.
   `CheckActionHandlerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -1277,8 +1277,8 @@ PR 7 — команда pr в :app:
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*CheckActionHandlerSpec*'` — падает: `Unresolved reference: CheckActionHandler`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*CheckActionHandlerSpec*'` — падает: `Unresolved reference: CheckActionHandler` (прогон «красного» пропущен: тест и код записаны вместе)
+- [x] 3. Минимальный код.
   `CheckActionHandler.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.action
@@ -1372,14 +1372,14 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*CheckActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*CheckActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `RunCheck` запускает `sh -c`, провал — отказ (код 1 через `TaskLauncher`)
-- [ ] Крайние случаи обработаны: пустые строки в конце вывода не попадают в хвост
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `RunCheck` запускает `sh -c`, провал — отказ (код 1 через `TaskLauncher`)
+- [x] Крайние случаи обработаны: пустые строки в конце вывода не попадают в хвост
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: план уходит из ветки
 **Объём:** факт `getAddedPaths`, действие `ArchivePlans`, его обработчик; ≈ 10 файлов
