@@ -65,6 +65,57 @@ class DoneRequestSpec : BehaviorSpec({
         }
     }
 
+    given(name = "ветка long: не ветка final, long-ветку не ищем") {
+        every { source.getWorkspace() } returns makeLongBranchDoneWorkspace()
+        every { source.findPullRequest(DONE_LONG_BRANCH) } returns makeMergedDonePullRequest()
+        `when` {
+            val facts = DoneRequest.collectDoneFacts(source)
+            then {
+                facts shouldBe makeLongBranchDoneFacts()
+                verifySequence {
+                    source.getWorkspace()
+                    source.findPullRequest(DONE_LONG_BRANCH)
+                    source.getTask(DONE_ISSUE)
+                }
+            }
+        }
+    }
+
+    given(name = "ветка final в основной папке: long-ветка читается, копия нет") {
+        every { source.getWorkspace() } returns makeFinalDoneWorkspace()
+        `when` {
+            val facts = DoneRequest.collectDoneFacts(source)
+            then {
+                facts shouldBe makeFinalMainDoneFacts()
+                verifySequence {
+                    source.getWorkspace()
+                    source.findLongBranch(DONE_ISSUE)
+                    source.findPullRequest(DONE_FINAL_BRANCH)
+                    source.getTask(DONE_ISSUE)
+                }
+            }
+        }
+    }
+
+    given(name = "ветка final в копии без long-ветки: копия — по slug final") {
+        every { source.getWorkspace() } returns makeFinalCopyDoneWorkspace()
+        every { source.findLongBranch(DONE_ISSUE) } returns null
+        every { source.getCopy(DONE_FINAL_SLUG) } returns makeLongDoneCopy()
+        `when` {
+            val facts = DoneRequest.collectDoneFacts(source)
+            then {
+                facts shouldBe makeFinalCopyNoLongDoneFacts()
+                verifySequence {
+                    source.getWorkspace()
+                    source.findLongBranch(DONE_ISSUE)
+                    source.findPullRequest(DONE_FINAL_BRANCH)
+                    source.getTask(DONE_ISSUE)
+                    source.getCopy(DONE_FINAL_SLUG)
+                }
+            }
+        }
+    }
+
     given(name = "ветка final в копии long-ветки: копия — по slug long-ветки") {
         every { source.getWorkspace() } returns makeFinalCopyDoneWorkspace()
         `when` {

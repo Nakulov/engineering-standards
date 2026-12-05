@@ -35,6 +35,26 @@ class DoneFactsSpec : BehaviorSpec({
             arg3 = makeDoneRefusal(DONE_LONG_OPENED_TEXT),
         ),
         case(
+            arg1 = "правки в рабочей папке и PR не слит: первым отказ о правках",
+            arg2 = makeDirtyNotMergedDoneFacts(),
+            arg3 = makeDoneRefusal(DONE_DIRTY_TEXT),
+        ),
+        case(
+            arg1 = "правки в рабочей папке и нет PR: первым отказ о правках",
+            arg2 = makeDirtyNoPullRequestDoneFacts(),
+            arg3 = makeDoneRefusal(DONE_DIRTY_TEXT),
+        ),
+        case(
+            arg1 = "из final, long-ветка открыта в другой папке и PR не слит: первым отказ о PR",
+            arg2 = makeLongOpenedNotMergedDoneFacts(),
+            arg3 = makeDoneRefusal(DONE_NOT_MERGED_TEXT),
+        ),
+        case(
+            arg1 = "открытая задача уже в Done: статус остаётся",
+            arg2 = makeOpenDoneStatusDoneFacts(),
+            arg3 = makeOpenDoneStatusDoneDecision(),
+        ),
+        case(
             arg1 = "последний PR слит в основной папке",
             arg2 = makeLastDoneFacts(),
             arg3 = makeLastDoneDecision(),
