@@ -164,7 +164,7 @@ PR 7 — команда pr в :app:
   - [x] Задача 7: обработчик проверок
   - [x] Приёмка
 - PR 5: план уходит из ветки
-  - [ ] Задача 8: факт добавленных в ветке файлов
+  - [x] Задача 8: факт добавленных в ветке файлов
   - [ ] Задача 9: действие `ArchivePlans` в ядре
   - [ ] Задача 10: обработчик `ArchivePlans`
   - [ ] Приёмка
@@ -1388,7 +1388,7 @@ PR 7 — команда pr в :app:
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: `GitFactsSpecData.kt` — в конец:
+- [x] 1. Падающий тест: `GitFactsSpecData.kt` — в конец:
   ```kotlin
   const val ADDED_BASE = "origin/dev"
 
@@ -1403,8 +1403,8 @@ PR 7 — команда pr в :app:
           git.getAddedPaths(ADDED_BASE)
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getAddedPaths`
-- [ ] 3. Минимальный код. `GitFactSource.kt` — после `getIncludedFiles()`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getAddedPaths`
+- [x] 3. Минимальный код. `GitFactSource.kt` — после `getIncludedFiles()`:
   ```kotlin
 
       /** Файлы, добавленные в текущей ветке относительно общего предка с [base]: по ним `task pr` находит план ветки. */
@@ -1417,9 +1417,9 @@ PR 7 — команда pr в :app:
       }
   ```
   `AdapterFactSource` делегирует `GitFactSource by git` — правки не нужно.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: действие `ArchivePlans` в ядре
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt`, `GitActionSpec.kt`, `GitActionSpecData.kt`
