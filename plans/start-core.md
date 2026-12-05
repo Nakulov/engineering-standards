@@ -83,6 +83,7 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/LegacyCliModule.kt:23` — убрать строку `start`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt:42`, `WorkspaceComponentSpecData.kt:14` — `start` больше не прежняя команда
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — записи `StartCommand*`, `WorktreeFiles*` уходят
+- Создать: `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/CommandSpecData.kt` — общие помощники спек остающихся команд (`makeTaskInfo`, `makeClosedInfo`, `makeGroomedItem`, `makeInProgressItem`, `makeBacklogItem`, `makeDoneItem`, константа `DIRTY_MESSAGE`), перенесены из `StartCommandSpecData.kt`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/StartCommand.kt`, `WorktreeFiles.kt`; `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/StartCommandSpec.kt`, `StartCommandSpecData.kt`, `WorktreeFilesSpec.kt`, `WorktreeFilesSpecData.kt`
 
 Документ и порог:
@@ -154,8 +155,8 @@
   - [x] Задача 7: сбор фактов start
   - [x] Приёмка
 - PR 6: `task start` работает по схеме ядра
-  - [ ] Задача 8: Clikt-команда start вместо прежней
-  - [ ] Приёмка
+  - [x] Задача 8: Clikt-команда start вместо прежней
+  - [x] Приёмка
 - PR 7: документ start и порог покрытия `:app`
   - [ ] Задача 9: документ и порог по замеру
   - [ ] Приёмка
@@ -2638,7 +2639,7 @@
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — без записей `start`
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/StartCommand.kt`, `WorktreeFiles.kt`; `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/StartCommandSpec.kt`, `StartCommandSpecData.kt`, `WorktreeFilesSpec.kt`, `WorktreeFilesSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `StartCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -2967,8 +2968,8 @@
   ```
   `makeCommandDirectory()` — `GroomedCommandSpecData.kt:14` (Jimfs); папка в фактах не участвует — путь копии приходит из факта `getCopy`.
   `WorkspaceComponentSpec.kt` — убрать строку `case(arg1 = START_COMMAND),`; `WorkspaceComponentSpecData.kt` — убрать `const val START_COMMAND = "start"` и строку `START_COMMAND,` из `makeLegacyCommandNames()`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*'` — падает: `Unresolved reference 'StartCommand'`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*'` — падает: `Unresolved reference 'StartCommand'`.
+- [x] 3. Минимальный код.
   `StartCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -3068,17 +3069,19 @@
   - `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/WorktreeFilesSpec.kt`
   - `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/WorktreeFilesSpecData.kt`
 
+  Перед удалением `StartCommandSpecData.kt` перенести из него общие помощники, которые используют спеки остающихся команд (`DoneCommandSpec`, `FinalCommandSpec`, `NewCommandSpec`, `PrCommandSpec`, `PublisherSpec`), в новый `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/CommandSpecData.kt` (пакет `io.github.nakulov.standards.task.command`; подходящего общего файла в пакете не было): `makeTaskInfo`, `makeClosedInfo`, `makeGroomedItem`, `makeInProgressItem`, `makeBacklogItem`, `makeDoneItem` и приватный `makeItem` — тела без изменений (`git show HEAD:…/StartCommandSpecData.kt`); `makeDirtyMessage()` становится `const val DIRTY_MESSAGE` (detekt `FunctionOnlyReturningConstant` без записи в бейзлайне), вызовы в `PublisherSpec` и `DoneCommandSpec` заменяются на `DIRTY_MESSAGE`. Остальные помощники (`makeResearchInfo`, `makeEpicInfo`, `makeBlockedInfo`, `makeUsageMessage`, `makeNoLongBranchMessage`, `makeFastForwardLine`, `makeDivergedMessage`, `makeCopyPath`, `makeOpenedMessage`, `makeOccupiedMessage`, `makeExistingCopy`) использовала только спека start — удаляются вместе с файлом (проверено `grep` по `scripts/src/test` и `scripts/app/src/test`).
+
   Бейзлайны — Edit, по одной записи: в `scripts/detekt-baseline-main.xml` убрать все строки `<ID>…</ID>` с `StartCommand.kt:` или `WorktreeFiles.kt:` (сейчас строки 7, 25–32, 34–36, 41, 52); в `scripts/detekt-baseline-test.xml` — все строки с `StartCommandSpec.kt:`, `StartCommandSpecData.kt:`, `WorktreeFilesSpec.kt:`, `WorktreeFilesSpecData.kt:`. Строки `TaskSpecData.kt` (`makeStartUsage`, `makeStartHelpLine`) остаются — это другой файл.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*'`, `./gradlew :app:test --tests '*TaskComponentSpec*'`, `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -c -E 'StartCommand|WorktreeFiles' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` у обоих.
-- [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (`:scripts` без удалённых файлов, `:app` — порог 51).
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*'`, `./gradlew :app:test --tests '*TaskComponentSpec*'`, `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -c -E 'StartCommand|WorktreeFiles' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `0` у обоих.
+- [x] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (`:scripts` без удалённых файлов, `:app` — порог 51).
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] `task --help` — строка `start` прежняя (`TaskComponentSpec`)
-- [ ] Неверные аргументы — `UsageError` (код 2); slug — сбой `BranchName`
-- [ ] С `--worktree` путь копии — последняя строка; при отказе — не печатается
-- [ ] В бейзлайнах `:scripts` нет записей `start`
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] `task --help` — строка `start` прежняя (`TaskComponentSpec`)
+- [x] Неверные аргументы — `UsageError` (код 2); slug — сбой `BranchName`
+- [x] С `--worktree` путь копии — последняя строка; при отказе — не печатается
+- [x] В бейзлайнах `:scripts` нет записей `start`
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 7: документ start и порог покрытия `:app`
 **Объём:** `docs/commands/start.md` — поведение после перевода; порог `:app` по замеру; ≈ 3 файла
