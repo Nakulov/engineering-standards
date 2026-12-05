@@ -1,0 +1,44 @@
+package io.github.nakulov.standards.task.action
+
+import io.github.nakulov.standards.action.BranchAction
+
+const val START_HANDLER_BRANCH = "task/13-task-scripts"
+const val START_HANDLER_BASE = "origin/dev"
+const val START_HANDLER_COPY = "/repo/.worktrees/task-scripts"
+const val START_HANDLER_LONG = "long/5-big"
+
+fun makeHandlerBranchCreate(): BranchAction.CreateBranch {
+    return BranchAction.CreateBranch(branch = START_HANDLER_BRANCH, base = START_HANDLER_BASE)
+}
+
+fun makeHandlerCopyBranchCreate(): BranchAction.CreateBranch {
+    return BranchAction.CreateBranch(
+        branch = START_HANDLER_BRANCH,
+        base = START_HANDLER_BASE,
+        copy = START_HANDLER_COPY,
+    )
+}
+
+fun makeHandlerBranchSwitch(): BranchAction.SwitchBranch {
+    return BranchAction.SwitchBranch(branch = START_HANDLER_BRANCH)
+}
+
+fun makeHandlerFastForward(): BranchAction.FastForward {
+    return BranchAction.FastForward(branch = START_HANDLER_BRANCH)
+}
+
+fun makeHandlerCopyFastForward(): BranchAction.FastForward {
+    return BranchAction.FastForward(branch = START_HANDLER_BRANCH, copy = START_HANDLER_COPY)
+}
+
+fun makeHandlerCopyAdd(): BranchAction.AddCopy {
+    return BranchAction.AddCopy(copy = START_HANDLER_COPY, branch = START_HANDLER_BRANCH)
+}
+
+fun makeHandlerCopySwitch(): BranchAction.SwitchCopy {
+    return BranchAction.SwitchCopy(copy = START_HANDLER_COPY, branch = START_HANDLER_BRANCH)
+}
+
+fun makeHandlerBaseSet(): BranchAction.SetBase {
+    return BranchAction.SetBase(branch = START_HANDLER_BRANCH, base = START_HANDLER_LONG)
+}

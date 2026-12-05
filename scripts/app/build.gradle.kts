@@ -105,6 +105,7 @@ kover {
         filters {
             excludes {
                 classes("io.github.nakulov.standards.task.cli.MainKt")
+                classes("*_Factory")
             }
         }
     }
