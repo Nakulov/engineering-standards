@@ -33,6 +33,7 @@ class GitHubActionHandler
             is GitHubAction.CreateBranch -> createBranch(action)
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
             is GitHubAction.DeleteBranch -> deleteBranch(action)
+            is GitHubAction.EditIssueBody -> issues.editBody(action.issue, action.body)
             is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)
             is GitHubAction.BoardAction -> boardSetup.perform(action)
         }

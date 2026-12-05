@@ -160,7 +160,7 @@
   - [x] Задача 6: факт текста файла
   - [x] Приёмка
 - PR 4: исполнитель записывает тело задачи
-  - [ ] Задача 7: действие `EditIssueBody`
+  - [x] Задача 7: действие `EditIssueBody`
   - [ ] Приёмка
 - PR 5: исполнитель сохраняет план в ветку задачи
   - [ ] Задача 8: действие `SavePlan`
@@ -1007,7 +1007,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt:31` — ветка
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt` — выполнение
 
-- [ ] 1. Падающий тест: строки действия и вызов `Issues.editBody`
+- [x] 1. Падающий тест: строки действия и вызов `Issues.editBody`
   `GitHubActionSpecData.kt` — в конец:
   ```kotlin
   const val ISSUE_BODY_ACTION_TEXT = "## Проблема\nТекст.\n"
@@ -1042,8 +1042,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — оба падают: `Unresolved reference: EditIssueBody`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — оба падают: `Unresolved reference: EditIssueBody`
+- [x] 3. Минимальный код:
   `GitHubAction.kt` — после `DeleteBranch`:
   ```kotlin
       /** Записать тело задачи [issue] целиком: [body] — тело с частями плана между метками. */
@@ -1067,9 +1067,9 @@
   ```kotlin
               is GitHubAction.EditIssueBody -> issues.editBody(action.issue, action.body)
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Исполнитель записывает тело задачи — `GitHubActionHandlerSpec` зелёный

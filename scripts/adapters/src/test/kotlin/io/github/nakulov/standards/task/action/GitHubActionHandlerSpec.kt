@@ -46,6 +46,16 @@ class GitHubActionHandlerSpec : BehaviorSpec({
         }
     }
 
+    given(name = "правка тела задачи") {
+        justRun { issues.editBody(ISSUE, BODY_HANDLER_TEXT) }
+        `when` {
+            handler.perform(makeHandlerBodyEdit())
+            then {
+                verifySequence { issues.editBody(ISSUE, BODY_HANDLER_TEXT) }
+            }
+        }
+    }
+
     given(name = "создание ветки") {
         every { gitHub.read(makeMainRefArgs()) } returns BRANCH_HANDLER_REF_TEXT
         every { gitHub.write(makeDevRefCreateArgs()) } returns ""

@@ -38,6 +38,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeMyServiceBoardCopy(), arg2 = BOARD_ACTION_COPY_DESCRIPTION),
         case(arg1 = makeFreshBoardLink(), arg2 = BOARD_ACTION_LINK_DESCRIPTION),
         case(arg1 = makeMissingStatusesUpdate(), arg2 = BOARD_ACTION_STATUSES_DESCRIPTION),
+        case(arg1 = makeIssueBodyEdit(), arg2 = ISSUE_BODY_ACTION_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -60,6 +61,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeMyServiceBoardCopy(), arg2 = BOARD_ACTION_COPY_REPORT),
         case(arg1 = makeFreshBoardLink(), arg2 = BOARD_ACTION_LINK_REPORT),
         case(arg1 = makeMissingStatusesUpdate(), arg2 = BOARD_ACTION_STATUSES_REPORT),
+        case(arg1 = makeIssueBodyEdit(), arg2 = ISSUE_BODY_ACTION_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -83,6 +85,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makeMyServiceBoardCopy(), arg2 = false),
         case(arg1 = makeFreshBoardLink(), arg2 = false),
         case(arg1 = makeMissingStatusesUpdate(), arg2 = false),
+        case(arg1 = makeIssueBodyEdit(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive
