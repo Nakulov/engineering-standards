@@ -106,7 +106,7 @@
   - [x] Приёмка
 - PR 3: решение `done` в ядре
   - [x] Задача 4: правило «PR не слит»
-  - [ ] Задача 5: факты и решение `decideDone`
+  - [x] Задача 5: факты и решение `decideDone`
   - [ ] Задача 6: запрос и сбор фактов `collectDoneFacts`
   - [ ] Задача 7: `docs/commands/done.md` — доска читается всегда
   - [ ] Приёмка
@@ -497,7 +497,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/done/DoneFacts.kt` — факты и решение
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/done/DoneFactsSpec.kt`, `DoneFactsSpecData.kt` — случаи старой `DoneCommandSpec` как решения
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `DoneFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
@@ -988,8 +988,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — падает: `Unresolved reference: DoneFacts`
-- [ ] 3. Минимальный код — `DoneFacts.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — падает: `Unresolved reference: DoneFacts`
+- [x] 3. Минимальный код — `DoneFacts.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.done
 
@@ -1085,9 +1085,9 @@
       return BranchAction.RemoveCopy(copy = own.path)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*DoneFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: запрос и сбор фактов `collectDoneFacts`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/done/DoneRequest.kt` — запрос и сбор
