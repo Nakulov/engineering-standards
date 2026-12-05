@@ -41,13 +41,14 @@ sealed interface GitAction : Action {
     }
 
     /**
-     * Сохранить `plans/[slug].md` в ветку [branch] в `origin` коммитом [message] во временной копии от [base]: рабочая
-     * папка и ветка пользователя не трогаются. План не изменился — коммита нет. [isMovingLocal] — локальная ветка
-     * есть и переводится на результат.
+     * Сохранить план [planPath] — путь от корня проекта — в ветку [branch] в `origin` коммитом [message] во временной
+     * копии [slug] от [base]: рабочая папка и ветка пользователя не трогаются. План не изменился — коммита нет.
+     * [isMovingLocal] — локальная ветка есть и переводится на результат.
      */
     data class SavePlan(
         val branch: String,
         val slug: String,
+        val planPath: String,
         val base: String,
         val message: String,
         val isMovingLocal: Boolean,
@@ -56,11 +57,11 @@ sealed interface GitAction : Action {
         override val isDestructive: Boolean = false
 
         override fun describe(): String {
-            return "сохранить plans/$slug.md в $branch"
+            return "сохранить $planPath в $branch"
         }
 
         override fun report(): String {
-            return "plans/$slug.md → $branch"
+            return "$planPath → $branch"
         }
     }
 }

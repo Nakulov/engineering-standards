@@ -23,6 +23,7 @@ fun makeGitHandlerPush(): GitAction.PushBranch {
 
 const val PLAN_HANDLER_COMMON_DIR = "/repo/.git"
 const val PLAN_HANDLER_SLUG = "groomed-plan-core"
+const val PLAN_HANDLER_PLAN_PATH = "plans/groomed-plan-core.md"
 const val PLAN_HANDLER_BRANCH = "long/205-groomed-plan-core"
 const val PLAN_HANDLER_REMOTE = "origin/long/205-groomed-plan-core"
 const val PLAN_HANDLER_DEV = "origin/dev"
@@ -46,6 +47,7 @@ fun makeNewPlanSave(): GitAction.SavePlan {
     return GitAction.SavePlan(
         branch = PLAN_HANDLER_BRANCH,
         slug = PLAN_HANDLER_SLUG,
+        planPath = PLAN_HANDLER_PLAN_PATH,
         base = PLAN_HANDLER_DEV,
         message = PLAN_HANDLER_ADD_MESSAGE,
         isMovingLocal = false,
@@ -57,6 +59,7 @@ fun makeBehindPlanSave(): GitAction.SavePlan {
     return GitAction.SavePlan(
         branch = PLAN_HANDLER_BRANCH,
         slug = PLAN_HANDLER_SLUG,
+        planPath = PLAN_HANDLER_PLAN_PATH,
         base = PLAN_HANDLER_REMOTE,
         message = PLAN_HANDLER_UPDATE_MESSAGE,
         isMovingLocal = true,

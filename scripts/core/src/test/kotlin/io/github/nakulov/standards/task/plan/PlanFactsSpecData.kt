@@ -248,6 +248,7 @@ fun makeRemoteOnlyPlanDecision(): Decision {
     val save = GitAction.SavePlan(
         branch = PLAN_BRANCH,
         slug = PLAN_SLUG,
+        planPath = PLAN_PATH,
         base = PLAN_REMOTE_BRANCH,
         message = PLAN_UPDATE_MESSAGE,
         isMovingLocal = false,
@@ -271,6 +272,7 @@ fun makeNewPlanDecision(): Decision {
     val save = GitAction.SavePlan(
         branch = PLAN_BRANCH,
         slug = PLAN_SLUG,
+        planPath = PLAN_PATH,
         base = PLAN_DEV,
         message = PLAN_ADD_MESSAGE,
         isMovingLocal = false,
@@ -290,6 +292,7 @@ fun makeUpdatedPlanDecision(): Decision {
     val save = GitAction.SavePlan(
         branch = PLAN_BRANCH,
         slug = PLAN_SLUG,
+        planPath = PLAN_PATH,
         base = PLAN_REMOTE_BRANCH,
         message = PLAN_UPDATE_MESSAGE,
         isMovingLocal = true,

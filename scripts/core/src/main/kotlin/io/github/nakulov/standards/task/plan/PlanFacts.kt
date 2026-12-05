@@ -111,6 +111,7 @@ private fun PlanFacts.createSavePlan(request: PlanRequest): GitAction.SavePlan {
     return GitAction.SavePlan(
         branch = name,
         slug = request.branch.slug,
+        planPath = request.planPath,
         base = if (branch.hasRemote) "$ORIGIN$name" else BASE,
         message = "$verb план: ${findTitle().orEmpty()}",
         isMovingLocal = branch.hasLocal,

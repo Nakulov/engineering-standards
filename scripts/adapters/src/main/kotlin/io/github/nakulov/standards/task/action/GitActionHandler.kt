@@ -14,8 +14,6 @@ import kotlin.io.path.copyTo
 import kotlin.io.path.createDirectories
 
 private const val TEMP_FOLDER = "task-plan"
-private const val PLANS = "plans"
-private const val PLAN_EXTENSION = ".md"
 
 /** Выполнение действий области локального git. Новый тип [GitAction] — ветка здесь и случай в спеке. */
 class GitActionHandler
@@ -81,7 +79,7 @@ class GitActionHandler
 
     // План не изменился — коммита нет: локальная ветка догоняет базу копии.
     private fun commitPlan(action: GitAction.SavePlan, temp: String): String {
-        copyPlan(action.slug, temp)
+        copyPlan(action.planPath, temp)
         if (!commits.hasChanges(temp)) return action.base
         commits.commitAll(temp, action.message)
         remote.pushHead(temp, action.branch)
@@ -89,18 +87,9 @@ class GitActionHandler
     }
 
     // IOException — не RuntimeException: без перевода в TaskError она прошла бы мимо TaskLauncher со стектрейсом.
-    private fun copyPlan(slug: String, temp: String) {
-        val name = "$slug$PLAN_EXTENSION"
-        val source = fileSystem.getPath(
-            repository.root(),
-            PLANS,
-            name,
-        )
-        val target = fileSystem.getPath(
-            temp,
-            PLANS,
-            name,
-        )
+    private fun copyPlan(planPath: String, temp: String) {
+        val source = fileSystem.getPath(repository.root(), planPath)
+        val target = fileSystem.getPath(temp, planPath)
         try {
             target.parent
                 .createDirectories()

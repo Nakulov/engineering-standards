@@ -26,6 +26,7 @@ fun makeGroomedPlanSave(): GitAction.SavePlan {
     return GitAction.SavePlan(
         branch = "long/205-groomed-plan-core",
         slug = "groomed-plan-core",
+        planPath = "plans/groomed-plan-core.md",
         base = "origin/dev",
         message = "Добавить план: Команды groomed и plan по схеме ядра",
         isMovingLocal = false,
