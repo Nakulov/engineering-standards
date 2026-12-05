@@ -13,6 +13,8 @@ class AdapterFactSourceSpec : BehaviorSpec({
     val git = mockk<GitFacts> {
         every { getWorkspace() } returns makeCleanWorkspace()
         every { getBranch(BRANCH) } returns makeBranch(Sync.SAME)
+        every { getCopy(WORKTREE_SLUG) } returns makeCleanCopy()
+        every { getIncludedFiles() } returns makeListedIncludedFiles()
     }
     val gitHub = mockk<GitHubFacts> {
         every { getTask(ISSUE) } returns makeOpenTaskFacts()
@@ -109,5 +111,13 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = TEXT_FILE_PLAN_TEXT, input = TEXT_FILE_PLAN) { path ->
         source.findFileText(path)
+    }
+
+    shouldReturnTest(expected = makeCleanCopy(), input = WORKTREE_SLUG) { slug ->
+        source.getCopy(slug)
+    }
+
+    shouldReturnTest(expected = makeListedIncludedFiles()) {
+        source.getIncludedFiles()
     }
 })

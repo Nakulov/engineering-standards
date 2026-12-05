@@ -151,7 +151,7 @@
   - [x] Приёмка
 - PR 5: ядро читает факты копии задачи
   - [x] Задача 6: факты копий в адаптере
-  - [ ] Задача 7: сбор фактов start
+  - [x] Задача 7: сбор фактов start
   - [ ] Приёмка
 - PR 6: `task start` работает по схеме ядра
   - [ ] Задача 8: Clikt-команда start вместо прежней
@@ -2454,7 +2454,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/start/StartRequest.kt` — `collectStartFacts`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartRequestSpec.kt`
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `GitFactsSpec.kt` — импорт `io.github.nakulov.standards.task.git.GitWorktrees` убрать; мок `worktrees` заменить на:
   ```kotlin
       val worktree = mockk<WorktreeFacts> {
@@ -2563,8 +2563,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'` — падает: `Unresolved reference 'getCopy'` (в `FactSource` нет). Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'worktree' found`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'` — падает: `Unresolved reference 'getCopy'` (в `FactSource` нет). Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'worktree' found`.
+- [x] 3. Минимальный код.
   `GitFactSource.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -2614,9 +2614,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'`, `./gradlew :adapters:test --tests '*GitFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `GitFacts` с `WorktreeFacts`).
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StartRequestSpec*'`, `./gradlew :adapters:test --tests '*GitFactsSpec*'` и `./gradlew :adapters:test --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (граф Dagger собирает `GitFacts` с `WorktreeFacts`).
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
 - [ ] Копия: нет папки / чужая / своя чистая / своя с правками — факты различаются; правки ищутся только в своей копии
