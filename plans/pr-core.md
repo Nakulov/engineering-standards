@@ -169,11 +169,11 @@ PR 7 — команда pr в :app:
   - [x] Задача 10: обработчик `ArchivePlans`
   - [x] Приёмка
 - PR 6: решение pr в ядре
-  - [ ] Задача 11: план ветки `PlanFile`
-  - [ ] Задача 12: запрос и сбор фактов `pr`
-  - [ ] Задача 13: решение `decidePr`
-  - [ ] Задача 14: `docs/commands/pr.md` по решению
-  - [ ] Приёмка
+  - [x] Задача 11: план ветки `PlanFile`
+  - [x] Задача 12: запрос и сбор фактов `pr`
+  - [x] Задача 13: решение `decidePr`
+  - [x] Задача 14: `docs/commands/pr.md` по решению
+  - [x] Приёмка
 - PR 7: команда pr в :app
   - [ ] Задача 15: Clikt-команда `PrCommand`
   - [ ] Задача 16: `pr` в наборе команд, старая команда удалена
@@ -1572,7 +1572,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PlanFile.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/pr/PlanFileSpec.kt`
 
-- [ ] 1. Падающий тест: `PlanFileSpec.kt`:
+- [x] 1. Падающий тест: `PlanFileSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -1610,8 +1610,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — падает: `Unresolved reference: PlanFile`
-- [ ] 3. Минимальный код: `PlanFile.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — падает: `Unresolved reference: PlanFile`
+- [x] 3. Минимальный код: `PlanFile.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -1646,15 +1646,15 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: запрос и сбор фактов `pr`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PrRequest.kt`, `PrFacts.kt` (только класс фактов; решение — задача 13)
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/pr/PrRequestSpec.kt`, `PrFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: что читается при каждом запросе.
+- [x] 1. Падающий тест: что читается при каждом запросе.
   `PrFactsSpecData.kt` — общая для `PrRequestSpec` и `PrFactsSpec` (как `DoneFactsSpecData`); целиком, вместе с данными задачи 13:
   ```kotlin
   package io.github.nakulov.standards.task.pr
@@ -2165,8 +2165,8 @@ PR 7 — команда pr в :app:
   })
   ```
   Данные решения (`makeDirtyPrFacts` и ниже) в этой задаче не вызываются — их проверяет задача 13; файл данных пишется целиком сразу, чтобы задача 13 не правила его.
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PrRequestSpec*'` — падает: `Unresolved reference: PrRequest`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*PrRequestSpec*'` — падает: `Unresolved reference: PrRequest`
+- [x] 3. Минимальный код.
   `PrRequest.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
@@ -2271,15 +2271,15 @@ PR 7 — команда pr в :app:
       val body: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PrRequestSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`; покрытие `isClosingIssue` при `--part` и long-базе — сборкой `collectPublishFacts` в этих случаях
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PrRequestSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`; покрытие `isClosingIssue` при `--part` и long-базе — сборкой `collectPublishFacts` в этих случаях
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 13: решение `decidePr`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PrFacts.kt` — `decidePr`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/pr/PrFactsSpec.kt`
 
-- [ ] 1. Падающий тест: `PrFactsSpec.kt`:
+- [x] 1. Падающий тест: `PrFactsSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -2389,8 +2389,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PrFactsSpec*'` — падает: `Unresolved reference: decidePr`
-- [ ] 3. Минимальный код: `PrFacts.kt` — целиком:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PrFactsSpec*'` — падает: `Unresolved reference: decidePr`
+- [x] 3. Минимальный код: `PrFacts.kt` — целиком:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -2564,15 +2564,15 @@ PR 7 — команда pr в :app:
       return Decision.Proceed(actions = listOf<Action>(ready) + status.actions, notes = status.notes)
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (покрытие `:core` — 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 14: `docs/commands/pr.md` по решению
 - Изменить: `docs/commands/pr.md`
 
-- [ ] 1. Тест: не применим — документ без проверки формата; сверка — по пунктам ниже с `PrFacts.kt` и `PrRequest.kt`.
-- [ ] 2. Правка — `docs/commands/pr.md` после «Когда звать» и до конца:
+- [x] 1. Тест: не применим — документ без проверки формата; сверка — по пунктам ниже с `PrFacts.kt` и `PrRequest.kt`.
+- [x] 2. Правка — `docs/commands/pr.md` после «Когда звать» и до конца:
   - «Когда звать», первый абзац — дописать: «После строки о PR команда печатает ссылку на него.»
   - `--body-file` — «файл с текстом PR по шаблону; путь — от папки `-C`. Нет файла — отказ (код 1).»
   - «Что проверяет» — целиком:
@@ -2601,15 +2601,15 @@ PR 7 — команда pr в :app:
     | `#<N> не на доске — добавьте её на доску проекта` | `--ready`: задачи нет на доске | — |
     | `#<N> на нескольких досках` | `--ready`: задача на двух и более досках | убрать со всех досок, кроме доски репозитория |
     ```
-- [ ] 3. Проверить: каждый текст отказа таблицы есть в `PrFacts.kt`, `Rules.kt`, `PrBody.kt`, `CheckActionHandler.kt` или адаптере доски — `grep -rn "уже слит — task done\|нет файла\|не прошла — исправьте" scripts/core scripts/adapters` — все находятся
-- [ ] 4. Проверки языка: не применимы — Markdown
-- [ ] 5. Коммит
+- [x] 3. Проверить: каждый текст отказа таблицы есть в `PrFacts.kt`, `Rules.kt`, `PrBody.kt`, `CheckActionHandler.kt` или адаптере доски — `grep -rn "уже слит — task done\|нет файла\|не прошла — исправьте" scripts/core scripts/adapters` — все находятся
+- [x] 4. Проверки языка: не применимы — Markdown
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `decidePr` даёт действия и отказы по `docs/commands/pr.md`
-- [ ] Крайние случаи обработаны: пересекающиеся отказы (правки + слит), `--ready` с правками, план без заголовка, ветка от long-ветки
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Документация: `docs/commands/pr.md` — по решению
+- [x] Что даёт этот PR — проверено: `decidePr` даёт действия и отказы по `docs/commands/pr.md`
+- [x] Крайние случаи обработаны: пересекающиеся отказы (правки + слит), `--ready` с правками, план без заголовка, ветка от long-ветки
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Документация: `docs/commands/pr.md` — по решению
 
 ## PR 7: команда pr в :app
 **Объём:** Clikt-команда `PrCommand`, набор команд, удаление старой команды и её записей бейзлайна; ≈ 10 файлов (удаления не считаются)
