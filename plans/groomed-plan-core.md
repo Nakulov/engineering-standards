@@ -169,10 +169,10 @@
   - [x] Задача 9: действие `DeleteFile`
   - [x] Приёмка
 - PR 7: команда plan работает по схеме ядра
-  - [ ] Задача 10: решение `plan` в ядре
-  - [ ] Задача 11: сбор фактов `plan`
-  - [ ] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
-  - [ ] Приёмка
+  - [x] Задача 10: решение `plan` в ядре
+  - [x] Задача 11: сбор фактов `plan`
+  - [x] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
+  - [x] Приёмка
 - PR 8: документы описывают команды после перевода
   - [ ] Задача 13: документы `groomed` и `plan`
   - [ ] Задача 14: порог покрытия `:app` по замеру
@@ -1655,7 +1655,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/plan/PlanFacts.kt` — факты и решение
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/plan/PlanFactsSpec.kt`, `PlanFactsSpecData.kt` — отказы и действия; тело и части — из `IssuePartsSpecData.kt` того же пакета
 
-- [ ] 1. Падающий тест: отказы по файлам, задаче, ветке, частям; ветки нет; локальная отстала
+- [x] 1. Падающий тест: отказы по файлам, задаче, ветке, частям; ветки нет; локальная отстала
   ```kotlin
   // PlanFactsSpecData.kt
   package io.github.nakulov.standards.task.plan
@@ -2020,8 +2020,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — падает: `Unresolved reference: PlanRequest`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — падает: `Unresolved reference: PlanRequest`
+- [x] 3. Минимальный код:
   ```kotlin
   // PlanRequest.kt
   package io.github.nakulov.standards.task.plan
@@ -2081,7 +2081,6 @@
   }
 
   private fun PlanFacts.findFileRefusal(request: PlanRequest): String? {
-
       return when {
           plan == null -> "нет ${request.planPath} — сначала напишите план"
           findTitle() == null -> "в ${request.planPath} нет строки «# название»"
@@ -2102,11 +2101,15 @@
   private fun PlanFacts.findBranchRefusal(): String? {
       val name = branch.name
       return when {
-          branch.openedAt != null -> "ветка $name открыта в ${branch.openedAt} — выполнение начато, " +
-              "план правит исполнитель"
+          branch.openedAt != null ->
+              "ветка $name открыта в ${branch.openedAt} — выполнение начато, план правит исполнитель"
+
           branch.hasLocal && !branch.hasRemote -> "локальная $name не отправлена в origin — отправьте её или удалите"
+
           branch.sync == Sync.AHEAD -> "локальная $name впереди $ORIGIN$name — отправьте её: git push"
+
           branch.sync == Sync.DIVERGED -> "локальная $name расходится с $ORIGIN$name — сведите вручную"
+
           else -> null
       }
   }
@@ -2156,15 +2159,15 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 11: сбор фактов `plan`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/plan/PlanRequest.kt` — `collectPlanFacts`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/plan/PlanRequestSpec.kt` — порядок чтения; данные — `PlanFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: задача, тело, ветка, план, части — по порядку
+- [x] 1. Падающий тест: задача, тело, ветка, план, части — по порядку
   ```kotlin
   // PlanRequestSpec.kt
   package io.github.nakulov.standards.task.plan
@@ -2207,8 +2210,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — падает: `Unresolved reference: collectPlanFacts`
-- [ ] 3. Минимальный код — `PlanRequest.kt` после класса (импорт `io.github.nakulov.standards.fact.FactSource`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — падает: `Unresolved reference: collectPlanFacts`
+- [x] 3. Минимальный код — `PlanRequest.kt` после класса (импорт `io.github.nakulov.standards.fact.FactSource`):
   ```kotlin
   /** Факты решения [decidePlan] — все, без ветвлений: порядок отказов решает [decidePlan]. */
   fun PlanRequest.collectPlanFacts(source: FactSource): PlanFacts {
@@ -2221,9 +2224,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/PlanCommand.kt` — разбор, `runDecision`
@@ -2232,7 +2235,7 @@
 - Изменить (удаление): `LegacyCliModule.kt` (строки `"plan" to …`), `FlowCommandModule.kt` (`providePlan`, импорты `PlanCommand`, `TaskDirectory`, `java.nio.file.Path`), `WorkspaceComponentSpec.kt` (`case(arg1 = PLAN_COMMAND),`), `WorkspaceComponentSpecData.kt` (`PLAN_COMMAND` и `, PlanCommand` в комментарии к `makeWorkDirectory`), бейзлайны
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PlanCommand.kt`, `Grooming.kt`; `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`
 
-- [ ] 1. Падающий тест: аргументы доходят до фактов (ветка long, путь частей, путь плана); неверные — `UsageError`; неверный slug — сбой
+- [x] 1. Падающий тест: аргументы доходят до фактов (ветка long, путь частей, путь плана); неверные — `UsageError`; неверный slug — сбой
   ```kotlin
   // PlanCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -2423,8 +2426,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*'` — падает: `Unresolved reference: PlanCommand` (старая `PlanCommand` — в другом пакете, `task.command`)
-- [ ] 3. Минимальный код: команда, регистрация, удаления
+- [x] 2. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*'` — падает: `Unresolved reference: PlanCommand` (старая `PlanCommand` — в другом пакете, `task.command`)
+- [x] 3. Минимальный код: команда, регистрация, удаления
   ```kotlin
   // PlanCommand.kt
   package io.github.nakulov.standards.task.cli
@@ -2509,16 +2512,16 @@
   - файлы `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PlanCommand.kt`, `Grooming.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`;
   - `scripts/detekt-baseline-main.xml` — все строки `<ID>` с `PlanCommand.kt` (8 строк);
   - `scripts/detekt-baseline-test.xml` — все строки `<ID>` с `PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется)
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c -E 'GroomedCommand|PlanCommand|Grooming|IssueParts' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется)
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c -E 'GroomedCommand|PlanCommand|Grooming|IssueParts' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Команда plan работает по схеме ядра — `PlanFactsSpec`, `PlanRequestSpec`, `PlanCommandSpec` зелёные
-- [ ] Крайние случаи обработаны: нет плана, заголовка, частей; закрыта, эпик; ветка открыта, не отправлена, впереди, разошлась; раздела нет; повтор плана; путь частей абсолютный и от папки `-C`; неверные аргументы и slug
-- [ ] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`; упал `koverVerify` модуля `:scripts` — ⚠️ остановиться и спросить
-- [ ] Критерии цели из «Обзора» — по пунктам: `TaskComponentSpec` зелёный; `grep -c` по бейзлайнам — `0`; старые файлы удалены (`git ls-files scripts/src | grep -E 'GroomedCommand|PlanCommand|Grooming'` — пусто); `./gradlew check` зелёный
-- [ ] Документация: `docs/commands/plan.md` — в PR 8
+- [x] Команда plan работает по схеме ядра — `PlanFactsSpec`, `PlanRequestSpec`, `PlanCommandSpec` зелёные
+- [x] Крайние случаи обработаны: нет плана, заголовка, частей; закрыта, эпик; ветка открыта, не отправлена, впереди, разошлась; раздела нет; повтор плана; путь частей абсолютный и от папки `-C`; неверные аргументы и slug
+- [x] Полный набор тестов зелёный: `./gradlew check` — `BUILD SUCCESSFUL`; упал `koverVerify` модуля `:scripts` — ⚠️ остановиться и спросить
+- [x] Критерии цели из «Обзора» — по пунктам: `TaskComponentSpec` зелёный; `grep -c` по бейзлайнам — `0`; старые файлы удалены (`git ls-files scripts/src | grep -E 'GroomedCommand|PlanCommand|Grooming'` — пусто); `./gradlew check` зелёный
+- [x] Документация: `docs/commands/plan.md` — в PR 8
 
 ## PR 8: документы описывают команды после перевода
 **Объём:** `docs/commands/groomed.md`, `docs/commands/plan.md` — поведение команд; `scripts/app/build.gradle.kts`, `scripts/ARCHITECTURE.md` — порог покрытия `:app` по замеру; 4 файла

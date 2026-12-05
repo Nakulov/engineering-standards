@@ -37,7 +37,6 @@ class WorkspaceComponentSpec : BehaviorSpec({
         case(arg1 = DONE_COMMAND),
         case(arg1 = FINAL_COMMAND),
         case(arg1 = NEW_COMMAND),
-        case(arg1 = PLAN_COMMAND),
         case(arg1 = PR_COMMAND),
         case(arg1 = STAGE_COMMAND),
         case(arg1 = START_COMMAND),

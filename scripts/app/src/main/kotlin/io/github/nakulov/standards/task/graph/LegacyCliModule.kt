@@ -17,8 +17,6 @@ internal val LEGACY_USAGES = mapOf(
         "long/<N>-…",
     "new" to "<тип> --title «…» --body-file <файл> [--parent N] [--blocked-by N,N] — задача по шаблону типа в " +
         "Backlog",
-    "plan" to "<N> <slug> [--long] --issue-parts <файл> — план plans/<slug>.md в ветку задачи; задача из Backlog — " +
-        "в Groomed",
     "pr" to "--title «…» --body-file <файл> [--check «команда»]… [--part] | --ready — черновик PR по шаблону; " +
         "--ready — к ревью",
     "stage" to "create --title «…» --body-file <файл> [--due ГГГГ-ММ-ДД] — веха этапа по шаблону",
