@@ -146,4 +146,52 @@ sealed interface BranchAction : Action {
             return "worktree отсоединён на $DEV_BASE, dev не тронут"
         }
     }
+
+    /** Удалить локальную ветку [branch] — после слияния её PR; всегда удаляющее. */
+    data class DeleteBranch(
+        val branch: String,
+    ) : BranchAction {
+
+        override val isDestructive: Boolean = true
+
+        override fun describe(): String {
+            return "удалить локальную ветку $branch"
+        }
+
+        override fun report(): String {
+            return "ветка $branch удалена"
+        }
+    }
+
+    /** Удалить ветку [branch] в `origin` — long-ветку после итогового PR; всегда удаляющее. */
+    data class DeleteRemoteBranch(
+        val branch: String,
+    ) : BranchAction {
+
+        override val isDestructive: Boolean = true
+
+        override fun describe(): String {
+            return "удалить $branch в origin"
+        }
+
+        override fun report(): String {
+            return "ветка $branch удалена в origin"
+        }
+    }
+
+    /** Удалить свою копию [copy] — изнутри: после неё текущей папки нет; всегда удаляющее. */
+    data class RemoveCopy(
+        val copy: String,
+    ) : BranchAction {
+
+        override val isDestructive: Boolean = true
+
+        override fun describe(): String {
+            return "удалить копию $copy"
+        }
+
+        override fun report(): String {
+            return "копия $copy удалена — текущей папки больше нет"
+        }
+    }
 }

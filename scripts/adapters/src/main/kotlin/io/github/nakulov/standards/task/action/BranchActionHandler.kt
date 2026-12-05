@@ -8,7 +8,8 @@ import io.github.nakulov.standards.task.git.GitWorktrees
 import jakarta.inject.Inject
 
 /**
- * Обработчик области ветки задачи: каждое действие — свой вызов git, с копией — тот же вызов в копии.
+ * Обработчик области ветки задачи: каждое действие — свой вызов git, с копией — тот же вызов в копии;
+ * уход с ветки — после свежего `origin`.
  * Сбой git идёт дальше без обёртки.
  */
 class BranchActionHandler
@@ -29,6 +30,9 @@ class BranchActionHandler
             is BranchAction.SetBase -> branchBase.setBase(action.branch, action.base)
             BranchAction.UpdateDev -> updateDev()
             BranchAction.DetachCopy -> detachCopy()
+            is BranchAction.DeleteBranch -> branches.deleteBranch(action.branch)
+            is BranchAction.DeleteRemoteBranch -> remote.deleteRemoteBranch(action.branch)
+            is BranchAction.RemoveCopy -> worktrees.removeWorktree(action.copy)
         }
     }
 

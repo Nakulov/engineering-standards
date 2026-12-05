@@ -42,3 +42,15 @@ fun makeHandlerCopySwitch(): BranchAction.SwitchCopy {
 fun makeHandlerBaseSet(): BranchAction.SetBase {
     return BranchAction.SetBase(branch = START_HANDLER_BRANCH, base = START_HANDLER_LONG)
 }
+
+fun makeHandlerBranchDelete(): BranchAction.DeleteBranch {
+    return BranchAction.DeleteBranch(branch = START_HANDLER_BRANCH)
+}
+
+fun makeHandlerRemoteDelete(): BranchAction.DeleteRemoteBranch {
+    return BranchAction.DeleteRemoteBranch(branch = START_HANDLER_LONG)
+}
+
+fun makeHandlerCopyRemove(): BranchAction.RemoveCopy {
+    return BranchAction.RemoveCopy(copy = START_HANDLER_COPY)
+}

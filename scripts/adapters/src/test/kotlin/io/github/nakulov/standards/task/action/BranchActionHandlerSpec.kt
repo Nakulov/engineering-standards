@@ -146,4 +146,34 @@ class BranchActionHandlerSpec : BehaviorSpec({
             }
         }
     }
+
+    given(name = "удаление локальной ветки") {
+        justRun { branches.deleteBranch(START_HANDLER_BRANCH) }
+        `when` {
+            handler.perform(makeHandlerBranchDelete())
+            then {
+                verifySequence { branches.deleteBranch(START_HANDLER_BRANCH) }
+            }
+        }
+    }
+
+    given(name = "удаление ветки в origin") {
+        justRun { remote.deleteRemoteBranch(START_HANDLER_LONG) }
+        `when` {
+            handler.perform(makeHandlerRemoteDelete())
+            then {
+                verifySequence { remote.deleteRemoteBranch(START_HANDLER_LONG) }
+            }
+        }
+    }
+
+    given(name = "удаление своей копии") {
+        justRun { worktrees.removeWorktree(START_HANDLER_COPY) }
+        `when` {
+            handler.perform(makeHandlerCopyRemove())
+            then {
+                verifySequence { worktrees.removeWorktree(START_HANDLER_COPY) }
+            }
+        }
+    }
 })

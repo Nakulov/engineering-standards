@@ -99,8 +99,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: действия ухода с ветки и удаления в области ветки задачи
   - [x] Задача 1: уход с ветки — `UpdateDev`, `DetachCopy`
-  - [ ] Задача 2: удаление — `DeleteBranch`, `DeleteRemoteBranch`, `RemoveCopy`
-  - [ ] Приёмка
+  - [x] Задача 2: удаление — `DeleteBranch`, `DeleteRemoteBranch`, `RemoveCopy`
+  - [x] Приёмка
 - PR 2: факт long-ветки задачи в порту git
   - [ ] Задача 3: `findLongBranch(issue)`
   - [ ] Приёмка
@@ -244,7 +244,7 @@
 - Изменить: `BranchActionHandler.kt` — ветки `deleteBranch`, `deleteRemoteBranch`, `removeWorktree`
 - Изменить: `BranchActionHandlerSpec.kt`, `BranchActionHandlerSpecData.kt` — вызовы git
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
   `BranchActionSpecData.kt` — константы и функции:
   ```kotlin
   const val TASK_BRANCH_DELETE_DESCRIPTION = "удалить локальную ветку task/13-task-scripts"
@@ -328,8 +328,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` — падает: `Unresolved reference: DeleteBranch`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` — падает: `Unresolved reference: DeleteBranch`
+- [x] 3. Минимальный код.
   `BranchAction.kt` — в конец тела:
   ```kotlin
       /** Удалить локальную ветку [branch] — после слияния её PR; всегда удаляющее. */
@@ -387,14 +387,14 @@
               is BranchAction.RemoveCopy -> worktrees.removeWorktree(action.copy)
   ```
   KDoc класса: «…с копией — тот же вызов в копии; уход с ветки — после свежего `origin`.»
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` и `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*BranchActionSpec*'` и `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Новые действия выполняются своими вызовами git — `BranchActionHandlerSpec` зелёный
-- [ ] Крайние случаи: удаляющие — `true` у трёх удалений, `false` у ухода с ветки
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Новые действия выполняются своими вызовами git — `BranchActionHandlerSpec` зелёный
+- [x] Крайние случаи: удаляющие — `true` у трёх удалений, `false` у ухода с ветки
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: факт long-ветки задачи в порту git
 **Объём:** `GitFactSource.kt`, `GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt` — факт, без которого решение `done` не удалит long-ветку; ≈ 4 файла
