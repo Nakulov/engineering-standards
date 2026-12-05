@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.action
 import io.github.nakulov.standards.action.Action
 import io.github.nakulov.standards.action.ActionExecutor
 import io.github.nakulov.standards.action.BranchAction
+import io.github.nakulov.standards.action.CheckAction
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
@@ -19,6 +20,7 @@ class AdapterActionExecutor
     private val git: GitActionHandler,
     private val branch: BranchActionHandler,
     private val file: FileActionHandler,
+    private val check: CheckActionHandler,
 ) : ActionExecutor {
 
     // Action — не sealed (области в своих файлах, KT-NAME-3): тип без обработчика ловится здесь, а не компилятором.
@@ -31,6 +33,8 @@ class AdapterActionExecutor
             is BranchAction -> branch.perform(action)
 
             is FileAction -> file.perform(action)
+
+            is CheckAction -> check.perform(action)
 
             else -> throw TaskError.Failure(
                 message = "нет обработчика действия «${action.describe()}» — область без обработчика в " +

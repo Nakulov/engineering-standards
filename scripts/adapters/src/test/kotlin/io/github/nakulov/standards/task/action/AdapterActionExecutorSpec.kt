@@ -22,11 +22,13 @@ class AdapterActionExecutorSpec : BehaviorSpec({
     val git = mockk<GitActionHandler>()
     val branch = mockk<BranchActionHandler>()
     val file = mockk<FileActionHandler>()
+    val check = mockk<CheckActionHandler>()
     val executor = AdapterActionExecutor(
         gitHub = gitHub,
         git = git,
         branch = branch,
         file = file,
+        check = check,
     )
 
     given(name = "действие области GitHub") {
@@ -76,6 +78,16 @@ class AdapterActionExecutorSpec : BehaviorSpec({
             executor.perform(makeExecutorWrite())
             then {
                 verifySequence { file.perform(makeExecutorWrite()) }
+            }
+        }
+    }
+
+    given(name = "действие области проверок") {
+        justRun { check.perform(makeExecutorCheck()) }
+        `when` {
+            executor.perform(makeExecutorCheck())
+            then {
+                verifySequence { check.perform(makeExecutorCheck()) }
             }
         }
     }
