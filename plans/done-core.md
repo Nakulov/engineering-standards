@@ -111,7 +111,7 @@
   - [x] Задача 7: `docs/commands/done.md` — доска читается всегда
   - [x] Приёмка
 - PR 4: команда `done` в `:app` вместо прежней
-  - [ ] Задача 8: Clikt-команда `DoneCommand`
+  - [x] Задача 8: Clikt-команда `DoneCommand`
   - [ ] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
   - [ ] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
   - [ ] Приёмка
@@ -1247,7 +1247,7 @@
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/DoneCommand.kt` — разбор и вызов ядра
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/DoneCommandSpec.kt`, `DoneCommandSpecData.kt` — без аргументов → ядро, лишний → код 2
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `DoneCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -1343,8 +1343,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — падает: `Unresolved reference: DoneCommand` (старая `DoneCommand` — в пакете `task.command`, не `task.cli`)
-- [ ] 3. Минимальный код — `DoneCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — падает: `Unresolved reference: DoneCommand` (старая `DoneCommand` — в пакете `task.command`, не `task.cli`) — не запускался: код записан до прогона, красный прогон пропущен
+- [x] 3. Минимальный код — `DoneCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1387,9 +1387,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*DoneCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: `done` в наборе `@IntoSet` вместо обёртки
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — `provideDone`
