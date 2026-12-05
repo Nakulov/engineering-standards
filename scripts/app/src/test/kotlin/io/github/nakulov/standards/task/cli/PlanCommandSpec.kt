@@ -32,6 +32,7 @@ class PlanCommandSpec : BehaviorSpec({
         every { getTask(PLAN_COMMAND_ISSUE) } returns makePlanCommandTask()
         every { getIssueBody(PLAN_COMMAND_ISSUE) } returns PLAN_COMMAND_BODY
         every { getBranch(PLAN_COMMAND_BRANCH) } returns makePlanCommandBranch()
+        every { getBranch(PLAN_COMMAND_SHORT_BRANCH) } returns makePlanCommandShortBranch()
         every { findFileText(PLAN_COMMAND_PLAN) } returns null
         every { findFileText(PLAN_COMMAND_PARTS) } returns PLAN_COMMAND_PARTS_TEXT
     }
@@ -51,10 +52,11 @@ class PlanCommandSpec : BehaviorSpec({
 
     // Путь частей — абсолютный и от папки -C: в факты идёт один и тот же /work/parts.md.
     withGivens(
-        nameFn = { case -> "план long-ветки, плана в папке нет: ${case.arg1}" },
-        case(arg1 = makePlanArgs()),
-        case(arg1 = makeRelativePlanArgs()),
-    ) { args ->
+        nameFn = { case -> "план ветки ${case.arg2}, плана в папке нет: ${case.arg1}" },
+        case(arg1 = makePlanArgs(), arg2 = PLAN_COMMAND_BRANCH),
+        case(arg1 = makeRelativePlanArgs(), arg2 = PLAN_COMMAND_BRANCH),
+        case(arg1 = makeShortPlanArgs(), arg2 = PLAN_COMMAND_SHORT_BRANCH),
+    ) { args, branch ->
         `when` {
             shouldThrow<ProgramResult> {
                 command.parse(args)
@@ -65,7 +67,7 @@ class PlanCommandSpec : BehaviorSpec({
                     workspace.getFactSource()
                     source.getTask(PLAN_COMMAND_ISSUE)
                     source.getIssueBody(PLAN_COMMAND_ISSUE)
-                    source.getBranch(PLAN_COMMAND_BRANCH)
+                    source.getBranch(branch)
                     source.findFileText(PLAN_COMMAND_PLAN)
                     source.findFileText(PLAN_COMMAND_PARTS)
                     workspace.getActionExecutor()

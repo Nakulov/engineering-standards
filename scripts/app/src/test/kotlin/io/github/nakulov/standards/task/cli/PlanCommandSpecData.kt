@@ -6,6 +6,7 @@ import io.github.nakulov.standards.lifecycle.Status
 
 const val PLAN_COMMAND_ISSUE = 53
 const val PLAN_COMMAND_BRANCH = "long/53-commit-commands"
+const val PLAN_COMMAND_SHORT_BRANCH = "task/53-commit-commands"
 const val PLAN_COMMAND_PLAN = "plans/commit-commands.md"
 const val PLAN_COMMAND_PARTS = "/work/parts.md"
 const val PLAN_COMMAND_RELATIVE_PARTS = "parts.md"
@@ -31,6 +32,16 @@ fun makeRelativePlanArgs(): List<String> {
         "--long",
         "--issue-parts",
         PLAN_COMMAND_RELATIVE_PARTS,
+    )
+}
+
+// Без --long ветка task/<N>-<slug>.
+fun makeShortPlanArgs(): List<String> {
+    return listOf(
+        "53",
+        "commit-commands",
+        "--issue-parts",
+        PLAN_COMMAND_PARTS,
     )
 }
 
@@ -83,6 +94,14 @@ fun makePlanCommandTask(): TaskFacts {
 fun makePlanCommandBranch(): BranchFacts {
     return BranchFacts(
         name = PLAN_COMMAND_BRANCH,
+        hasLocal = false,
+        hasRemote = false,
+    )
+}
+
+fun makePlanCommandShortBranch(): BranchFacts {
+    return BranchFacts(
+        name = PLAN_COMMAND_SHORT_BRANCH,
         hasLocal = false,
         hasRemote = false,
     )
