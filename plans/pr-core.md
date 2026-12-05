@@ -169,7 +169,7 @@ PR 7 — команда pr в :app:
   - [x] Задача 10: обработчик `ArchivePlans`
   - [x] Приёмка
 - PR 6: решение pr в ядре
-  - [ ] Задача 11: план ветки `PlanFile`
+  - [x] Задача 11: план ветки `PlanFile`
   - [ ] Задача 12: запрос и сбор фактов `pr`
   - [ ] Задача 13: решение `decidePr`
   - [ ] Задача 14: `docs/commands/pr.md` по решению
@@ -1572,7 +1572,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PlanFile.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/pr/PlanFileSpec.kt`
 
-- [ ] 1. Падающий тест: `PlanFileSpec.kt`:
+- [x] 1. Падающий тест: `PlanFileSpec.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -1610,8 +1610,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — падает: `Unresolved reference: PlanFile`
-- [ ] 3. Минимальный код: `PlanFile.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — падает: `Unresolved reference: PlanFile`
+- [x] 3. Минимальный код: `PlanFile.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -1646,9 +1646,9 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*PlanFileSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: запрос и сбор фактов `pr`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/pr/PrRequest.kt`, `PrFacts.kt` (только класс фактов; решение — задача 13)
