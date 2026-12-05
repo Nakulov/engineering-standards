@@ -175,7 +175,7 @@ PR 7 — команда pr в :app:
   - [x] Задача 14: `docs/commands/pr.md` по решению
   - [x] Приёмка
 - PR 7: команда pr в :app
-  - [ ] Задача 15: Clikt-команда `PrCommand`
+  - [x] Задача 15: Clikt-команда `PrCommand`
   - [ ] Задача 16: `pr` в наборе команд, старая команда удалена
   - [ ] Приёмка
 
@@ -2618,7 +2618,7 @@ PR 7 — команда pr в :app:
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/PrCommand.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/PrCommandSpec.kt`, `PrCommandSpecData.kt`
 
-- [ ] 1. Падающий тест: аргументы → запрос (по чтениям фактов и действиям), неверные аргументы → `UsageError`.
+- [x] 1. Падающий тест: аргументы → запрос (по чтениям фактов и действиям), неверные аргументы → `UsageError`.
   `PrCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
@@ -2927,8 +2927,8 @@ PR 7 — команда pr в :app:
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — падает: `Unresolved reference: PrCommand` в пакете `task.cli` (старая `PrCommand` — в `task.command`, её спека в `:scripts`)
-- [ ] 3. Минимальный код: `PrCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — падает: `Unresolved reference: PrCommand` в пакете `task.cli` (старая `PrCommand` — в `task.command`, её спека в `:scripts`)
+- [x] 3. Минимальный код: `PrCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -3018,9 +3018,9 @@ PR 7 — команда pr в :app:
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — зелёный
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*cli.PrCommandSpec*'` — зелёный
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: `pr` в наборе команд, старая команда удалена
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt`, `FlowCommandModule.kt`, `LegacyCliModule.kt`
