@@ -146,7 +146,7 @@
   - [x] Задача 3: действие копирования файлов
   - [x] Приёмка
 - PR 4: ядро решает, что делает start
-  - [ ] Задача 4: действия ветки и копии для start
+  - [x] Задача 4: действия ветки и копии для start
   - [ ] Задача 5: решение start — отказы, исследование, статус
   - [ ] Приёмка
 - PR 5: ядро читает факты копии задачи
@@ -976,7 +976,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartFactsSpecData.kt` — общие данные (запросы, задача, папка, ветка, копия)
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartBranchDecisionSpec.kt`, `StartBranchDecisionSpecData.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `StartFactsSpecData.kt` (в этой задаче — общие данные; случаи `decideStart` добавит задача 5):
   ```kotlin
   package io.github.nakulov.standards.task.start
@@ -1570,8 +1570,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StartBranchDecisionSpec*'` — падает: `Unresolved reference 'StartBranchDecision'`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*StartBranchDecisionSpec*'` — падает: `Unresolved reference 'StartBranchDecision'`.
+- [x] 3. Минимальный код.
   `WorktreeCopy.kt`:
   ```kotlin
   package io.github.nakulov.standards.fact
@@ -1696,12 +1696,13 @@
               { Rules.findDivergedRefusal(facts.branch) },
           )
           val isExisting = facts.branch.hasLocal || facts.branch.hasRemote
+          val existsNote = "копия уже есть: ${copy.path}"
           return when {
               refusal != null -> refusal
 
               facts.branch.openedAt != null -> Decision.Proceed(
                   actions = createFastForward(facts, copy = copy.path),
-                  notes = listOf("копия уже есть: ${copy.path}"),
+                  notes = listOf(existsNote),
               )
 
               isExisting -> openCopy(facts, copy)
@@ -1795,9 +1796,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StartBranchDecisionSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StartBranchDecisionSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`, покрытие `:core` — 100.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Задача 5: решение start — отказы, исследование, статус
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/start/StartFacts.kt` — `decideStart`
