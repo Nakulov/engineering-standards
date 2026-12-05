@@ -113,7 +113,7 @@
 - PR 4: команда `done` в `:app` вместо прежней
   - [x] Задача 8: Clikt-команда `DoneCommand`
   - [x] Задача 9: `done` в наборе `@IntoSet` вместо обёртки
-  - [ ] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
+  - [x] Задача 10: удаление старой `DoneCommand` и записей бейзлайна
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -1421,12 +1421,12 @@
 - Удалить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/DoneCommandSpec.kt`, `DoneCommandSpecData.kt`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`
 
-- [ ] 1. Тест: не применим — удаление кода без вызовов; проверка — `grep` и `check` ниже.
-- [ ] 2. Удалить три файла: `git rm` по трём путям выше.
-- [ ] 3. Бейзлайны — удалить каждую строку `<ID>…</ID>`, где после `:` стоит `DoneCommand.kt:`, `DoneCommandSpec.kt:` или `DoneCommandSpecData.kt:`: в `detekt-baseline-main.xml` — 9 строк (`ArgumentListWrapping`, 4 × `FunctionSignature`, 2 × `MaxLineLength`, `MaximumLineLength`, `ThrowsCount`), в `detekt-baseline-test.xml` — 27 строк (5 × `FunctionOnlyReturningConstant`, 8 × `NamedLiteralArgument`, 14 × `StubsInMockBlock`); записи `FinalCommand*` не трогать.
-- [ ] 4. Запустить `grep -c DoneCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `:0` у обоих; `grep -rn "task.command.DoneCommand" scripts --include='*.kt'` — пусто
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 1. Тест: не применим — удаление кода без вызовов; проверка — `grep` и `check` ниже.
+- [x] 2. Удалить три файла: `git rm` по трём путям выше.
+- [x] 3. Бейзлайны — удалить каждую строку `<ID>…</ID>`, где после `:` стоит `DoneCommand.kt:`, `DoneCommandSpec.kt:` или `DoneCommandSpecData.kt:`: в `detekt-baseline-main.xml` — 9 строк (`ArgumentListWrapping`, 4 × `FunctionSignature`, 2 × `MaxLineLength`, `MaximumLineLength`, `ThrowsCount`), в `detekt-baseline-test.xml` — 27 строк (5 × `FunctionOnlyReturningConstant`, 8 × `NamedLiteralArgument`, 14 × `StubsInMockBlock`); записи `FinalCommand*` не трогать.
+- [x] 4. Запустить `grep -c DoneCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `:0` у обоих; `grep -rn "task.command.DoneCommand" scripts --include='*.kt'` — пусто
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] `task done` — Clikt-команда графа: `TaskComponentSpec` зелёный против `task --help`
