@@ -16,6 +16,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
 
@@ -50,6 +51,31 @@ class DoneCommandSpec : BehaviorSpec({
                     source.getWorkspace()
                     workspace.getActionExecutor()
                     console.error(DONE_COMMAND_NOT_TASK_TEXT)
+                }
+            }
+        }
+    }
+
+    given(name = "слитый PR ветки задачи: действия решения исполняются по порядку") {
+        val actions = makeDoneCommandActions()
+        every { source.getWorkspace() } returns makeTaskDoneCommandWorkspace()
+        every { source.findPullRequest(DONE_COMMAND_BRANCH) } returns makeMergedDoneCommandPullRequest()
+        every { source.getTask(DONE_COMMAND_ISSUE) } returns makeClosedDoneCommandTask()
+        justRun { executor.perform(any()) }
+        `when` {
+            command.parse(makeNoDoneArgs())
+            then {
+                verifySequence {
+                    component.createWorkspace(any())
+                    workspace.getFactSource()
+                    source.getWorkspace()
+                    source.findPullRequest(DONE_COMMAND_BRANCH)
+                    source.getTask(DONE_COMMAND_ISSUE)
+                    workspace.getActionExecutor()
+                    actions.forEach { action ->
+                        executor.perform(action)
+                        console.line(action.report())
+                    }
                 }
             }
         }
