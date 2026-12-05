@@ -5,7 +5,9 @@ import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoSet
 import io.github.nakulov.standards.task.cli.Console
+import io.github.nakulov.standards.task.cli.GroomedCommand
 import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.cli.PlanCommand
 import io.github.nakulov.standards.task.cli.SetupCommand
 import io.github.nakulov.standards.task.cli.TaskCommand
 import io.github.nakulov.standards.task.cli.TaskLauncher
@@ -23,6 +25,18 @@ object CliModule {
     @IntoSet
     fun provideSetup(component: TaskComponent): CoreCliktCommand {
         return SetupCommand(component)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideGroomed(component: TaskComponent, console: Console): CoreCliktCommand {
+        return GroomedCommand(component, console)
+    }
+
+    @Provides
+    @IntoSet
+    fun providePlan(component: TaskComponent, console: Console): CoreCliktCommand {
+        return PlanCommand(component, console)
     }
 
     @Provides

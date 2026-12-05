@@ -102,3 +102,13 @@ fun makeHandlerWrapperLink(): FileAction.LinkFile {
         isReplacingWrapper = true,
     )
 }
+
+const val HANDLER_PLAN = "plans/groomed-plan-core.md"
+const val HANDLER_PLAN_PATH = "/repo/plans/groomed-plan-core.md"
+const val HANDLER_PLAN_INNER_PATH = "/repo/plans/groomed-plan-core.md/inner.md"
+const val HANDLER_NEIGHBOR_PLAN_PATH = "/repo/plans/other-plan.md"
+const val PLAN_NOT_DELETED_MESSAGE = "/repo/plans/groomed-plan-core.md: не удалён — проверьте права на /repo/plans"
+
+fun makeHandlerPlanDelete(): FileAction.DeleteFile {
+    return FileAction.DeleteFile(path = HANDLER_PLAN)
+}

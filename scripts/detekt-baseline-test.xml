@@ -20,12 +20,9 @@
     <ID>FunctionOnlyReturningConstant:DoneCommandSpecData.kt:fun makeNotTaskBranchMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeNewParts: String</ID>
-    <ID>FunctionOnlyReturningConstant:IssuePartsSpecData.kt:fun makeParts: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeNoTypeLabelMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:IssueTemplateSpecData.kt:fun makeTwoLabelsTemplate: String</ID>
     <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:PlanCommandSpecData.kt:fun makePlanIssueBody: String</ID>
     <ID>FunctionOnlyReturningConstant:PrBodySpecData.kt:fun makeNoAutomaticMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:PrCommandSpecData.kt:fun makeNoPrMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
@@ -86,13 +83,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из long-ветки, final только в origin"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"13"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"x"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"использование: task groomed ${command.usage}"</ID>
-    <ID>NamedLiteralArgument:GroomedCommandSpec.kt:GroomedCommandSpec$"открытая задача в Backlog"</ID>
-    <ID>NamedLiteralArgument:GroomingSpec.kt:GroomingSpec$"задача в Backlog"</ID>
-    <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в задаче нет раздела «Решено» — исправьте заголовок в файле частей"</ID>
-    <ID>NamedLiteralArgument:IssuePartsSpec.kt:IssuePartsSpec$"в разделе «Отклонено» метка &lt;!-- план --&gt; без пары — поправьте тело задачи"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpec.kt:IssueTemplateSpec$"type:task"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:".github/ISSUE_TEMPLATE/$type.md"</ID>
     <ID>NamedLiteralArgument:IssueTemplateSpecData.kt:"task.repoRoot"</ID>
@@ -118,35 +108,6 @@
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"plans/commit-commands.md"</ID>
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:PlanArchiveSpecData.kt:"worktree"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"#53 закрыта"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"#53 — эпик: план — на подзадачу"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$".git"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"parts.md"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"plans/commit-commands.md"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"worktree не удалился"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"ветка $PLAN_BRANCH открыта в /work/wt — выполнение начато, план правит исполнитель"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"ветка есть, локальная отстала"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"ветки нет"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"задача в Backlog"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"использование: task plan ${command.usage}"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"коммит упал"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"локальная $PLAN_BRANCH не отправлена в origin — отправьте её или удалите"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"локальная $PLAN_BRANCH расходится с origin/$PLAN_BRANCH — сведите вручную"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"нет plans/other.md — сначала напишите план"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"план не изменился"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"план не изменился, локальная отстала"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"план сохранён, тело задачи — нет: повторите task plan (gh issue: сбой)"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"статус не сменился"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpec.kt:PlanCommandSpec$"статус не сменился: доска не переместила"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"# Команды коммита\n"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"## Отклонено\n- вариант — причина\n"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:".git"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"parts.md"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"plan"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"plans"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"plans/commit-commands.md"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"task-plan/commit-commands"</ID>
-    <ID>NamedLiteralArgument:PlanCommandSpecData.kt:"task.cache"</ID>
     <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"./gradlew :scripts:test"</ID>
     <ID>NamedLiteralArgument:PrBodySpec.kt:PrBodySpec$"Closes #13"</ID>
     <ID>NamedLiteralArgument:PrBodySpecData.kt:"./gradlew test"</ID>
@@ -276,12 +237,6 @@
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { board.item(issue = 13, nodeId = "I_issue13") }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:GroomedCommandSpec.kt:GroomedCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$every { issues.nodeId(number = 13) }</ID>
-    <ID>StubsInMockBlock:GroomingSpec.kt:GroomingSpec$justRun { board.move(item = any(), status = any()) }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.databaseId(number = 40) }</ID>
     <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.nodeId(number = 40) }</ID>
@@ -291,25 +246,6 @@
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$justRun { git.removeAndCommit(paths = any(), message = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { board.item(issue = 53, nodeId = "I_issue53") }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { git.commonDir() }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { git.hasChanges(path = temp) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { git.head(path = temp) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { git.openedAt(branch = PLAN_BRANCH) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { git.root() }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { issues.body(number = 53) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { issues.info(number = 53) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$every { issues.nodeId(number = 53) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { console.error(text = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.addWorktree(path = any(), ref = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.commitAll(path = any(), message = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.fetch() }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.moveBranch(branch = any(), commit = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.pushHead(path = any(), branch = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { git.removeWorktree(path = any()) }</ID>
-    <ID>StubsInMockBlock:PlanCommandSpec.kt:PlanCommandSpec$justRun { issues.editBody(number = any(), body = any()) }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { git.currentBranch() }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$every { issues.nodeId(number = 13) }</ID>
     <ID>StubsInMockBlock:PrCommandSpec.kt:PrCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>

@@ -61,3 +61,11 @@ fun makeWrapperLink(): FileAction.LinkFile {
         isReplacingWrapper = true,
     )
 }
+
+const val FILE_DELETE_PATH = "plans/groomed-plan-core.md"
+const val FILE_DELETE_DESCRIPTION = "plans/groomed-plan-core.md: удалить локальную копию"
+const val FILE_DELETE_REPORT = "plans/groomed-plan-core.md: локальная копия удалена"
+
+fun makePlanDelete(): FileAction.DeleteFile {
+    return FileAction.DeleteFile(path = FILE_DELETE_PATH)
+}

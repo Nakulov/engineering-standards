@@ -16,6 +16,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
     }
     val gitHub = mockk<GitHubFacts> {
         every { getTask(ISSUE) } returns makeOpenTaskFacts()
+        every { getIssueBody(ISSUE) } returns GITHUB_FACTS_BODY
         every { findPullRequest(BRANCH) } returns makeOpenClosingPullRequestFacts()
         every { getEnvironment() } returns makeTokenEnvironment()
     }
@@ -24,6 +25,7 @@ class AdapterFactSourceSpec : BehaviorSpec({
         every { getStandardFiles() } returns makeBareStandardFilesFacts()
         every { getPythonConfig() } returns makeNoPythonConfigFacts()
         every { getTaskLink() } returns makeNoBinTaskLinkFacts()
+        every { findFileText(TEXT_FILE_PLAN) } returns TEXT_FILE_PLAN_TEXT
     }
     val settings = mockk<SettingsFacts> {
         every { getPluginSettings() } returns makeConnectedPluginSettingsFacts()
@@ -55,6 +57,10 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeOpenTaskFacts(), input = ISSUE) { number ->
         source.getTask(number)
+    }
+
+    shouldReturnTest(expected = GITHUB_FACTS_BODY, input = ISSUE) { number ->
+        source.getIssueBody(number)
     }
 
     shouldReturnTest(expected = makeOpenClosingPullRequestFacts(), input = BRANCH) { branch ->
@@ -99,5 +105,9 @@ class AdapterFactSourceSpec : BehaviorSpec({
 
     shouldReturnTest(expected = makeLinkedBoardsFacts()) {
         source.getBoard()
+    }
+
+    shouldReturnTest(expected = TEXT_FILE_PLAN_TEXT, input = TEXT_FILE_PLAN) { path ->
+        source.findFileText(path)
     }
 })

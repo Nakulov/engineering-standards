@@ -181,3 +181,11 @@ fun makeMissingStatusesUpdate(): GitHubAction.BoardAction.UpdateStatusOptions {
         ),
     )
 }
+
+const val ISSUE_BODY_ACTION_TEXT = "## Проблема\nТекст.\n"
+const val ISSUE_BODY_ACTION_DESCRIPTION = "обновить тело #205: части плана"
+const val ISSUE_BODY_ACTION_REPORT = "#205: тело задачи обновлено"
+
+fun makeIssueBodyEdit(): GitHubAction.EditIssueBody {
+    return GitHubAction.EditIssueBody(issue = 205, body = ISSUE_BODY_ACTION_TEXT)
+}

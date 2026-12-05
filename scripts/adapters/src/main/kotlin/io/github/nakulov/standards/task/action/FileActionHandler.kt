@@ -17,9 +17,9 @@ import kotlin.io.path.deleteIfExists
 import kotlin.io.path.writeText
 
 /**
- * Выполнение действий области файлов: запись от корня репозитория папки `-C`, поле `.claude/settings.json` и ссылка на
- * машине. Сбой записи — [TaskError.Failure] (код 2): шаг останавливается, отката нет, повторный `setup` перечитывает
- * факты.
+ * Выполнение действий области файлов: запись и удаление от корня репозитория папки `-C`, поле
+ * `.claude/settings.json` и ссылка на машине. Сбой записи — [TaskError.Failure] (код 2): шаг останавливается, отката
+ * нет, повторный `setup` перечитывает факты.
  */
 class FileActionHandler
 @Inject constructor(
@@ -35,6 +35,7 @@ class FileActionHandler
             FileAction.AddMarketplace, is FileAction.ReplaceMarketplace -> setMarketplace()
             FileAction.EnablePlugin -> enablePlugin()
             is FileAction.AddAllow -> addAllow(action.rule)
+            is FileAction.DeleteFile -> deleteFile(action)
         }
     }
 
@@ -88,6 +89,16 @@ class FileActionHandler
             key = PluginSettingsFile.ALLOW,
             value = JsonArray(content = allow + JsonPrimitive(value = rule)),
         )
+    }
+
+    private fun deleteFile(action: FileAction.DeleteFile) {
+        val file = fileSystem.getPath(repository.root())
+            .resolve(action.path)
+        try {
+            file.deleteIfExists()
+        } catch (error: IOException) {
+            throw TaskError.Failure(message = "$file: не удалён — проверьте права на ${file.parent}", cause = error)
+        }
     }
 
     // Файл перечитывается на каждое действие: предыдущее действие прохода уже записало своё поле.

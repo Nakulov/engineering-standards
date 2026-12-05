@@ -47,11 +47,13 @@ private val PYTHON_SEEDS = listOf(
 )
 
 /**
- * Факты файлов для шагов `setup`: файлы проекта — от корня репозитория папки `-C`, эталоны — шаблоны папки
- * установки. Нет файла проекта — `null`; нет шаблона в установке или файл не читается — сбой: решать по неполным
- * фактам нельзя. Эталон читается на каждом проходе шага: файлы маленькие, кеш — лишнее состояние.
+ * Факты файлов для шагов `setup` и текст файла для решений команд: файлы проекта — от корня репозитория папки
+ * `-C`, эталоны — шаблоны папки установки. Нет файла проекта — `null`; нет шаблона в установке или файл не читается —
+ * сбой: решать по неполным фактам нельзя. Эталон читается на каждом проходе шага: файлы маленькие,
+ * кеш — лишнее состояние.
  */
-// Ссылку собирает LinkFacts: порт файлов один, а без неё в классе уже 10 функций — порог TooManyFunctions.
+// Ссылку собирает LinkFacts: порт файлов один, а в классе 11 функций — порог TooManyFunctions
+// (allowedFunctionsPerClass).
 class FileFacts
 @Inject constructor(
     private val repository: GitRepository,
@@ -101,6 +103,11 @@ class FileFacts
 
     override fun getTaskLink(): TaskLinkFacts {
         return links.getTaskLink()
+    }
+
+    // resolve оставляет абсолютный путь как есть: файл частей — от папки -C, его путь уже абсолютный.
+    override fun findFileText(path: String): String? {
+        return readOrNull(file = getRoot().resolve(path))
     }
 
     private fun getRoot(): Path {

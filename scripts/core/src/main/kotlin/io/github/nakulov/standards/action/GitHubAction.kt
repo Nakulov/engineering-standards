@@ -75,6 +75,23 @@ sealed interface GitHubAction : Action {
         }
     }
 
+    /** Записать тело задачи [issue] целиком: [body] — тело с частями плана между метками. */
+    data class EditIssueBody(
+        val issue: Int,
+        val body: String,
+    ) : GitHubAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "обновить тело #$issue: части плана"
+        }
+
+        override fun report(): String {
+            return "#$issue: тело задачи обновлено"
+        }
+    }
+
     /**
      * Действия шагов `setup` над репозиторием GitHub — свой обработчик: обработчик области GitHub не перерастает
      * порог `TooManyFunctions`.

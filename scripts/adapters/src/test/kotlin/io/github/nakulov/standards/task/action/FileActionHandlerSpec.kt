@@ -12,6 +12,7 @@ import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk
+import kotlin.io.path.exists
 import kotlin.io.path.readSymbolicLink
 import kotlin.io.path.readText
 
@@ -146,6 +147,47 @@ class FileActionHandlerSpec : BehaviorSpec({
             then {
                 makeHandlerPath(fileSystem, path = HANDLER_SETTINGS_PATH).readText() shouldBe HANDLER_ALLOWED_TEXT
             }
+        }
+    }
+
+    given(name = "локальный план есть") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_PLAN_PATH,
+            text = HANDLER_CONTENT,
+        )
+        `when` {
+            handler.perform(makeHandlerPlanDelete())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_PLAN_PATH).exists() shouldBe false
+            }
+        }
+    }
+
+    given(name = "локального плана уже нет, рядом другой план") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_NEIGHBOR_PLAN_PATH,
+            text = HANDLER_OLD_CONTENT,
+        )
+        `when` {
+            handler.perform(makeHandlerPlanDelete())
+            then {
+                makeHandlerPath(fileSystem, path = HANDLER_PLAN_PATH).exists() shouldBe false
+                makeHandlerPath(fileSystem, path = HANDLER_NEIGHBOR_PLAN_PATH).readText() shouldBe
+                    HANDLER_OLD_CONTENT
+            }
+        }
+    }
+
+    given(name = "на месте плана папка с файлом: не удалить") {
+        makeHandlerFile(
+            fileSystem,
+            path = HANDLER_PLAN_INNER_PATH,
+            text = HANDLER_CONTENT,
+        )
+        shouldThrowWithMessageTest<TaskError.Failure>(message = PLAN_NOT_DELETED_MESSAGE) {
+            handler.perform(makeHandlerPlanDelete())
         }
     }
 })
