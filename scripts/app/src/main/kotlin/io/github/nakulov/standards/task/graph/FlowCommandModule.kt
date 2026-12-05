@@ -10,7 +10,6 @@ import io.github.nakulov.standards.task.command.CheckRunner
 import io.github.nakulov.standards.task.command.DoneCommand
 import io.github.nakulov.standards.task.command.FinalCommand
 import io.github.nakulov.standards.task.command.PlanArchive
-import io.github.nakulov.standards.task.command.PlanCommand
 import io.github.nakulov.standards.task.command.PrCommand
 import io.github.nakulov.standards.task.command.Publisher
 import io.github.nakulov.standards.task.command.StartCommand
@@ -19,29 +18,10 @@ import io.github.nakulov.standards.task.git.Git
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.shell.Shell
-import io.github.nakulov.standards.task.shell.TaskDirectory
-import java.nio.file.Path
 
-/** Прежние команды цикла задачи — от groomed до final — по имени в рабочем графе. */
+/** Прежние команды цикла задачи — от start до final — по имени в рабочем графе. */
 @Module
 object FlowCommandModule {
-
-    @Provides
-    @IntoMap
-    @StringKey("plan")
-    fun providePlan(
-        git: Git,
-        issues: Issues,
-        board: Board,
-        @TaskDirectory directory: Path,
-    ): Command {
-        return PlanCommand(
-            git = git,
-            issues = issues,
-            board = board,
-            directory = directory.toFile(),
-        )
-    }
 
     @Provides
     @IntoMap

@@ -171,7 +171,7 @@
 - PR 7: команда plan работает по схеме ядра
   - [x] Задача 10: решение `plan` в ядре
   - [x] Задача 11: сбор фактов `plan`
-  - [ ] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
+  - [x] Задача 12: Clikt-команда `plan` вместо обёртки, `Grooming` удалён
   - [ ] Приёмка
 - PR 8: документы описывают команды после перевода
   - [ ] Задача 13: документы `groomed` и `plan`
@@ -2235,7 +2235,7 @@
 - Изменить (удаление): `LegacyCliModule.kt` (строки `"plan" to …`), `FlowCommandModule.kt` (`providePlan`, импорты `PlanCommand`, `TaskDirectory`, `java.nio.file.Path`), `WorkspaceComponentSpec.kt` (`case(arg1 = PLAN_COMMAND),`), `WorkspaceComponentSpecData.kt` (`PLAN_COMMAND` и `, PlanCommand` в комментарии к `makeWorkDirectory`), бейзлайны
 - Удалить: `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PlanCommand.kt`, `Grooming.kt`; `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`
 
-- [ ] 1. Падающий тест: аргументы доходят до фактов (ветка long, путь частей, путь плана); неверные — `UsageError`; неверный slug — сбой
+- [x] 1. Падающий тест: аргументы доходят до фактов (ветка long, путь частей, путь плана); неверные — `UsageError`; неверный slug — сбой
   ```kotlin
   // PlanCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -2426,8 +2426,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*'` — падает: `Unresolved reference: PlanCommand` (старая `PlanCommand` — в другом пакете, `task.command`)
-- [ ] 3. Минимальный код: команда, регистрация, удаления
+- [x] 2. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*'` — падает: `Unresolved reference: PlanCommand` (старая `PlanCommand` — в другом пакете, `task.command`)
+- [x] 3. Минимальный код: команда, регистрация, удаления
   ```kotlin
   // PlanCommand.kt
   package io.github.nakulov.standards.task.cli
@@ -2512,9 +2512,9 @@
   - файлы `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/PlanCommand.kt`, `Grooming.kt`, `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`;
   - `scripts/detekt-baseline-main.xml` — все строки `<ID>` с `PlanCommand.kt` (8 строк);
   - `scripts/detekt-baseline-test.xml` — все строки `<ID>` с `PlanCommandSpec.kt`, `PlanCommandSpecData.kt`, `GroomingSpec.kt`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется)
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c -E 'GroomedCommand|PlanCommand|Grooming|IssueParts' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*PlanCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL` (справка `TASK_HELP` не меняется)
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` и `grep -c -E 'GroomedCommand|PlanCommand|Grooming|IssueParts' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — `BUILD SUCCESSFUL`, `0` у обоих
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Команда plan работает по схеме ядра — `PlanFactsSpec`, `PlanRequestSpec`, `PlanCommandSpec` зелёные
