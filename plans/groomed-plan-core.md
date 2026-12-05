@@ -175,7 +175,7 @@
   - [x] Приёмка
 - PR 8: документы описывают команды после перевода
   - [x] Задача 13: документы `groomed` и `plan`
-  - [ ] Задача 14: порог покрытия `:app` по замеру
+  - [x] Задача 14: порог покрытия `:app` по замеру
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2574,12 +2574,12 @@
 - Изменить: `scripts/app/build.gradle.kts:98` — `coverageMinBound`
 - Изменить: `scripts/ARCHITECTURE.md:36` — порог `:app`
 
-- [ ] 1. Тест: порог — сам проверка `koverVerify`; новый случай не нужен
-- [ ] 2. Запустить `./gradlew :app:koverLog` — строка покрытия строк `:app` после перевода (замер `X`, процент)
-- [ ] 3. Порог — замер с округлением вниз (KT-TEST-7): `scripts/app/build.gradle.kts:98` было `coverageMinBound = 45`, стало `coverageMinBound = <⌊X⌋>`; `scripts/ARCHITECTURE.md:36` было «`:app` — 45, замер после корня Clikt; поднимается переводом команд;», стало «`:app` — <⌊X⌋>, замер после перевода `groomed` и `plan`; поднимается переводом команд;». Замер ниже 45 — ⚠️ остановиться и спросить: порог не снижается
-- [ ] 4. Запустить `./gradlew :app:koverVerify` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит
+- [x] 1. Тест: порог — сам проверка `koverVerify`; новый случай не нужен
+- [x] 2. Запустить `./gradlew :app:koverLog` — строка покрытия строк `:app` после перевода (замер `X`, процент)
+- [x] 3. Порог — замер с округлением вниз (KT-TEST-7): `scripts/app/build.gradle.kts:98` было `coverageMinBound = 45`, стало `coverageMinBound = <⌊X⌋>`; `scripts/ARCHITECTURE.md:36` было «`:app` — 45, замер после корня Clikt; поднимается переводом команд;», стало «`:app` — <⌊X⌋>, замер после перевода `groomed` и `plan`; поднимается переводом команд;». Замер ниже 45 — ⚠️ остановиться и спросить: порог не снижается
+- [x] 4. Запустить `./gradlew :app:koverVerify` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Документы описывают команды после перевода — `docs/commands/groomed.md`, `docs/commands/plan.md` совпадают со справкой и отказами (`PlanFacts.kt`)

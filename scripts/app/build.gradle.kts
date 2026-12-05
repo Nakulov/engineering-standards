@@ -96,7 +96,7 @@ extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
 
 // Порог — замер после корня Clikt и графа Dagger с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 45
+    coverageMinBound = 51
 }
 
 // Точки входа: exitProcess завершает JVM, в тестах их не вызвать (KT-TEST-7); проверяются запуском установленного task.
