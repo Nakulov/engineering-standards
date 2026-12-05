@@ -137,8 +137,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: задача знает, что она исследование
-  - [ ] Задача 1: признак исследования в фактах задачи
-  - [ ] Приёмка
+  - [x] Задача 1: признак исследования в фактах задачи
+  - [x] Приёмка
 - PR 2: исполнитель ведёт ветку задачи
   - [ ] Задача 2: область действий ветки задачи
   - [ ] Приёмка
@@ -172,7 +172,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt:35`, `GitHubFactsSpecData.kt` — случай исследования
 - Изменить: `RulesSpecData.kt:101`, `PlanFactsSpecData.kt:335`, `GroomedFactsSpecData.kt:73`, `GroomedCommandSpecData.kt:40`, `PlanCommandSpecData.kt` (`makePlanCommandTask`) — `isResearch = false`
 
-- [ ] 1. Падающий тест: задача с меткой `type:research` — `isResearch = true`. В `GitHubFactsSpec.kt` в первый `withGivens` (строки 34–44) третьей строкой:
+- [x] 1. Падающий тест: задача с меткой `type:research` — `isResearch = true`. В `GitHubFactsSpec.kt` в первый `withGivens` (строки 34–44) третьей строкой:
   ```kotlin
           case(
               arg1 = makeOpenResearchFacts(),
@@ -210,8 +210,8 @@
   }
   ```
   и в `makeOpenTaskFacts()`, `makeClosedEpicFacts()` после строки `isEpic = …,` — `isResearch = false,`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — падает: `No parameter with name 'isResearch' found`.
-- [ ] 3. Минимальный код. `TaskFacts.kt` целиком:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — падает: `No parameter with name 'isResearch' found`.
+- [x] 3. Минимальный код. `TaskFacts.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.fact
 
@@ -243,13 +243,13 @@
   - `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/groomed/GroomedFactsSpecData.kt:73`;
   - `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/GroomedCommandSpecData.kt:40`;
   - `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/PlanCommandSpecData.kt:88` — в `makePlanCommandTask()`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — тест и код вместе.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — тест и код вместе.
 
 ### Приёмка
-- [ ] Задача с меткой `type:research` — `isResearch = true`, остальные — `false`
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Задача с меткой `type:research` — `isResearch = true`, остальные — `false`
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 2: исполнитель ведёт ветку задачи
 **Объём:** область `BranchAction` — типы, обработчик, ветка в маршрутизаторе; спеки и данные; ≈ 9 файлов

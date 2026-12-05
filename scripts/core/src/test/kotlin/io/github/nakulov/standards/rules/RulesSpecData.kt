@@ -99,6 +99,7 @@ private fun makeTask(isOpen: Boolean, isEpic: Boolean): TaskFacts {
         number = 163,
         isOpen = isOpen,
         isEpic = isEpic,
+        isResearch = false,
         openBlockers = emptyList(),
         status = Status.GROOMED,
     )

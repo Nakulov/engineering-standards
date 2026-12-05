@@ -14,6 +14,7 @@ const val NODE_ID = "I_186"
 const val PULL_REQUEST = 210
 const val IN_PROGRESS = "In progress"
 const val DONE = "Done"
+const val GROOMED = "Groomed"
 const val NON_STANDARD_STATUS = "Ready"
 const val STANDARD_STATUSES = "Backlog, Groomed, In progress, In review, Done"
 const val NON_STANDARD_STATUS_MESSAGE = "на доске у #186 статус «Ready» — статусы по стандарту: $STANDARD_STATUSES"
@@ -42,11 +43,21 @@ fun makeClosedEpicInfo(): IssueInfo {
     )
 }
 
+fun makeOpenResearchInfo(): IssueInfo {
+    return IssueInfo(
+        number = ISSUE,
+        open = true,
+        type = "type:research",
+        openBlockers = emptyList(),
+    )
+}
+
 fun makeOpenTaskFacts(): TaskFacts {
     return TaskFacts(
         number = ISSUE,
         isOpen = true,
         isEpic = false,
+        isResearch = false,
         openBlockers = listOf(BLOCKER),
         status = Status.IN_PROGRESS,
     )
@@ -57,8 +68,20 @@ fun makeClosedEpicFacts(): TaskFacts {
         number = ISSUE,
         isOpen = false,
         isEpic = true,
+        isResearch = false,
         openBlockers = emptyList(),
         status = Status.DONE,
+    )
+}
+
+fun makeOpenResearchFacts(): TaskFacts {
+    return TaskFacts(
+        number = ISSUE,
+        isOpen = true,
+        isEpic = false,
+        isResearch = true,
+        openBlockers = emptyList(),
+        status = Status.GROOMED,
     )
 }
 

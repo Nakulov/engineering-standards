@@ -38,6 +38,7 @@ fun makeGroomedCommandTask(): TaskFacts {
         number = GROOMED_COMMAND_ISSUE,
         isOpen = true,
         isEpic = false,
+        isResearch = false,
         openBlockers = emptyList(),
         status = Status.GROOMED,
     )
