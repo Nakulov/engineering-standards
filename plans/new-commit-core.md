@@ -147,7 +147,7 @@
   - [x] Приёмка
 - PR 7: ядро решает `task new`
   - [x] Задача 9: факты запроса
-  - [ ] Задача 10: решение
+  - [x] Задача 10: решение
   - [ ] Приёмка
 - PR 8: `task new` работает по схеме ядра
   - [ ] Задача 11: Clikt-команда вместо старой
@@ -1707,7 +1707,7 @@
 - Изменить: `<core>/task/newtask/NewFacts.kt` — `decideNew`
 - Создать: `<coreTest>/task/newtask/NewFactsSpec.kt`, `NewFactsSpecData.kt`
 
-- [ ] 1. Падающий тест. `NewFactsSpecData.kt`:
+- [x] 1. Падающий тест. `NewFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1824,8 +1824,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*NewFactsSpec*'` — падает: `Unresolved reference 'decideNew'`
-- [ ] 3. Минимальный код. `NewFacts.kt` целиком:
+- [x] 2. Запустить `./gradlew :core:test --tests '*NewFactsSpec*'` — падает: `Unresolved reference 'decideNew'`
+- [x] 3. Минимальный код. `NewFacts.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1884,9 +1884,9 @@
       return Decision.Refused(text = "нет файла ${request.bodyPath} — $NO_BODY_HINT")
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*NewFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*NewFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Тексты отказов совпадают с таблицей `docs/commands/new.md`
