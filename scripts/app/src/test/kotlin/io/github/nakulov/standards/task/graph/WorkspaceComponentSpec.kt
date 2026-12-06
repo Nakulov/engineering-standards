@@ -34,7 +34,6 @@ class WorkspaceComponentSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "справка прежней команды: ${case.arg1}" },
         case(arg1 = FINAL_COMMAND),
-        case(arg1 = NEW_COMMAND),
         case(arg1 = STAGE_COMMAND),
         case(arg1 = UPDATE_COMMAND),
     ) { name ->

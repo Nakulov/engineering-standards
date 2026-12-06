@@ -150,8 +150,8 @@
   - [x] Задача 10: решение
   - [x] Приёмка
 - PR 8: `task new` работает по схеме ядра
-  - [ ] Задача 11: Clikt-команда вместо старой
-  - [ ] Приёмка
+  - [x] Задача 11: Clikt-команда вместо старой
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка `task new` и `task commit` на тестовой ветке
@@ -1900,7 +1900,7 @@
 - Изменить: `<app>/task/graph/CliModule.kt`, `ToolCommandModule.kt`, `LegacyCliModule.kt`; `<appTest>/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt`; бейзлайны
 - Удалить: `<scripts>/task/command/NewCommand.kt`; `<scriptsTest>/task/command/NewCommandSpec.kt`, `NewCommandSpecData.kt`
 
-- [ ] 1. Падающий тест. `NewCommandSpecData.kt`:
+- [x] 1. Падающий тест. `NewCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2103,8 +2103,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*NewCommandSpec*'` — падает: `Unresolved reference 'NewCommand'`
-- [ ] 3. Минимальный код. `NewCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*NewCommandSpec*'` — падает: `Unresolved reference 'NewCommand'`
+- [x] 3. Минимальный код. `NewCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2210,15 +2210,15 @@
   `LegacyCliModule.kt` — удалить из `LEGACY_USAGES` пару с ключом `"new"` (обе строки).
   `WorkspaceComponentSpec.kt` — удалить `case(arg1 = NEW_COMMAND),`. `WorkspaceComponentSpecData.kt` — удалить `const val NEW_COMMAND = "new"` и `NEW_COMMAND,` из `makeLegacyCommandNames`.
   Удалить три старых файла; из обоих бейзлайнов удалить все строки `<ID>` с `NewCommand`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*NewCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -c NewCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*NewCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -c NewCommand scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
-- [ ] `./gradlew :app:installDist`, затем `task new --help` показывает пять аргументов команды
-- [ ] Критерии цели из «Обзора» — по пунктам
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
+- [x] `./gradlew :app:installDist`, затем `task new --help` показывает пять аргументов команды
+- [x] Критерии цели из «Обзора» — по пунктам
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## Открыто
 - Порог `:scripts` (97) на черновом удалении проходит; всё же не прошёл в задаче 5, 7 или 11 — остановиться, порог не снижать — решает пользователь — до коммита задачи

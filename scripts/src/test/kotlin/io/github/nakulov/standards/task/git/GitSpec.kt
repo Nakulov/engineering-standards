@@ -82,11 +82,6 @@ class GitSpec : BehaviorSpec({
             arg3 = { commits.firstCommit(branch = "dev", message = "Стандарт", paths = listOf(element = ".github")) },
         ),
         case(
-            arg1 = "commitPaths",
-            arg2 = { facade: Git -> facade.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
-            arg3 = { commits.commitPaths(paths = listOf(element = "a.txt"), messageFile = "/tmp/m.txt") },
-        ),
-        case(
             arg1 = "removeAndCommit",
             arg2 = { facade: Git ->
                 facade.removeAndCommit(paths = listOf(element = "plans/p.md"), message = "Убрать план: П")

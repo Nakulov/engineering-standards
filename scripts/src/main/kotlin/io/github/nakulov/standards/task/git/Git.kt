@@ -90,10 +90,6 @@ class Git
 
     fun changedPaths(): List<String> = commits.changedPaths()
 
-    fun commitPaths(paths: List<String>, messageFile: String) {
-        commits.commitPaths(paths, messageFile)
-    }
-
     fun commonDir(): String = repository.commonDir()
 
     fun mainRoot(): String = repository.mainRoot()
