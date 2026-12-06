@@ -1,8 +1,10 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.kotest.core.spec.IsolationMode
@@ -121,6 +123,117 @@ class GitHubActionHandlerSpec : BehaviorSpec({
                 result shouldBe PR_HANDLER_URL
                 verifySequence { pullRequest.perform(makeHandlerCreate()) }
             }
+        }
+    }
+
+    given(name = "новая задача сразу в Backlog") {
+        every {
+            issues.create(
+                title = CREATED_TITLE,
+                body = CREATED_BODY,
+                label = CREATED_LABEL,
+                parent = null,
+                blockedBy = emptyList(),
+            )
+        } returns CREATED_ISSUE
+        every { issues.databaseId(CREATED_ISSUE) } returns CREATED_DATABASE_ID
+        every { issues.nodeId(CREATED_ISSUE) } returns CREATED_NODE_ID
+        every {
+            board.add(
+                issue = CREATED_ISSUE,
+                databaseId = CREATED_DATABASE_ID,
+                nodeId = CREATED_NODE_ID,
+            )
+        } returns makeCreatedBacklogItem()
+        `when` {
+            val result = handler.perform(makeHandlerTaskCreate())
+            then {
+                result shouldBe CREATED_RESULT
+                verifySequence {
+                    issues.create(
+                        title = CREATED_TITLE,
+                        body = CREATED_BODY,
+                        label = CREATED_LABEL,
+                        parent = null,
+                        blockedBy = emptyList(),
+                    )
+                    issues.databaseId(CREATED_ISSUE)
+                    issues.nodeId(CREATED_ISSUE)
+                    board.add(
+                        issue = CREATED_ISSUE,
+                        databaseId = CREATED_DATABASE_ID,
+                        nodeId = CREATED_NODE_ID,
+                    )
+                }
+            }
+        }
+    }
+
+    given(name = "подзадача с блокером: статус переводится в Backlog") {
+        every {
+            issues.create(
+                title = CREATED_TITLE,
+                body = CREATED_BODY,
+                label = CREATED_LABEL,
+                parent = CREATED_PARENT,
+                blockedBy = listOf(element = CREATED_BLOCKER),
+            )
+        } returns CREATED_ISSUE
+        every { issues.databaseId(CREATED_ISSUE) } returns CREATED_DATABASE_ID
+        every { issues.nodeId(CREATED_ISSUE) } returns CREATED_NODE_ID
+        every {
+            board.add(
+                issue = CREATED_ISSUE,
+                databaseId = CREATED_DATABASE_ID,
+                nodeId = CREATED_NODE_ID,
+            )
+        } returns makeCreatedGroomedItem()
+        justRun { board.move(makeCreatedGroomedItem(), status = BACKLOG) }
+        `when` {
+            handler.perform(makeHandlerSubtaskCreate())
+            then {
+                verifySequence {
+                    issues.create(
+                        title = CREATED_TITLE,
+                        body = CREATED_BODY,
+                        label = CREATED_LABEL,
+                        parent = CREATED_PARENT,
+                        blockedBy = listOf(element = CREATED_BLOCKER),
+                    )
+                    issues.databaseId(CREATED_ISSUE)
+                    issues.nodeId(CREATED_ISSUE)
+                    board.add(
+                        issue = CREATED_ISSUE,
+                        databaseId = CREATED_DATABASE_ID,
+                        nodeId = CREATED_NODE_ID,
+                    )
+                    board.move(makeCreatedGroomedItem(), status = BACKLOG)
+                }
+            }
+        }
+    }
+
+    given(name = "задача создана, доски нет") {
+        every {
+            issues.create(
+                title = CREATED_TITLE,
+                body = CREATED_BODY,
+                label = CREATED_LABEL,
+                parent = null,
+                blockedBy = emptyList(),
+            )
+        } returns CREATED_ISSUE
+        every { issues.databaseId(CREATED_ISSUE) } returns CREATED_DATABASE_ID
+        every { issues.nodeId(CREATED_ISSUE) } returns CREATED_NODE_ID
+        every {
+            board.add(
+                issue = CREATED_ISSUE,
+                databaseId = CREATED_DATABASE_ID,
+                nodeId = CREATED_NODE_ID,
+            )
+        } throws TaskError.Refusal(message = NO_BOARD_REFUSAL)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = NOT_IN_BACKLOG_MESSAGE) {
+            handler.perform(makeHandlerTaskCreate())
         }
     }
 })

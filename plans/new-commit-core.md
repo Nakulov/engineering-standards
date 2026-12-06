@@ -137,8 +137,8 @@
   - [x] Задача 5: Clikt-команда вместо старой
   - [x] Приёмка
 - PR 4: действие новой задачи выполняется
-  - [ ] Задача 6: `GitHubAction.CreateTask`
-  - [ ] Приёмка
+  - [x] Задача 6: `GitHubAction.CreateTask`
+  - [x] Приёмка
 - PR 5: метка типа шаблона разбирается в ядре
   - [ ] Задача 7: `IssueTemplate` переезжает в ядро
   - [ ] Приёмка
@@ -1011,7 +1011,7 @@
 - Изменить: `<core>/action/GitHubAction.kt`, `ActionExecutor.kt`, `<adapters>/task/action/GitHubActionHandler.kt`, `docs/commands/new.md`
 - Изменить: `<coreTest>/action/GitHubActionSpec.kt`, `GitHubActionSpecData.kt`, `<adaptersTest>/task/action/GitHubActionHandlerSpec.kt`, `GitHubActionHandlerSpecData.kt`
 
-- [ ] 1. Падающий тест. В `GitHubActionSpecData.kt` добавить:
+- [x] 1. Падающий тест. В `GitHubActionSpecData.kt` добавить:
   ```kotlin
   const val TASK_ACTION_LABEL = "type:task"
   const val TASK_ACTION_TITLE = "Новая задача"
@@ -1221,8 +1221,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*' --continue` — падают обе задачи: `Unresolved reference 'CreateTask'`
-- [ ] 3. Минимальный код. `GitHubAction.kt` — после `EditIssueBody`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*' --continue` — падают обе задачи: `Unresolved reference 'CreateTask'`
+- [x] 3. Минимальный код. `GitHubAction.kt` — после `EditIssueBody`:
   ```kotlin
       /**
        * Создать задачу с меткой типа [label], заголовком [title], телом [body], связями «blocked by» [blockedBy] и
@@ -1326,13 +1326,13 @@
 
   `#<N> создана, но не в Backlog: <причина>; поставьте на доску вручную, команду не повторяйте` — нет связанной доски или их несколько, задача не на доске, на нескольких досках или не видна в списке.
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и документ вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*' :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и документ вместе
 
 ### Приёмка
-- [ ] Сбой доски после создания называет номер задачи — случай спеки зелёный
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Сбой доски после создания называет номер задачи — случай спеки зелёный
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 5: метка типа шаблона разбирается в ядре
 **Объём:** перенос `IssueTemplate` в `:core`; ≈ 8 файлов
