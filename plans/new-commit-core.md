@@ -135,7 +135,7 @@
   - [x] Приёмка
 - PR 3: `task commit` работает по схеме ядра
   - [x] Задача 5: Clikt-команда вместо старой
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: действие новой задачи выполняется
   - [ ] Задача 6: `GitHubAction.CreateTask`
   - [ ] Приёмка
@@ -1000,9 +1000,9 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
-- [ ] `./gradlew :app:installDist`, затем `task commit --help` показывает `--message-file`
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
+- [x] `./gradlew :app:installDist`, затем `task commit --help` показывает `--message-file`
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 4: действие новой задачи выполняется
 **Объём:** действие в `:core`, ветка обработчика в `:adapters`, `docs/commands/new.md`; ≈ 8 файлов
