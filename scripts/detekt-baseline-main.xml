@@ -2,17 +2,11 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:FinalCommand.kt:FinalCommand$(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
-    <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
     <ID>FunctionSignature:Options.kt:Options$fun readFile: String</ID>
-    <ID>FunctionSignature:Publisher.kt:Publisher$fun publish</ID>
     <ID>FunctionSignature:StageBody.kt:StageBody$fun emptySections: List&lt;String&gt;</ID>
     <ID>FunctionSignature:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>FunctionSignature:Task.kt:Task$private fun report</ID>
-    <ID>LongParameterList:PullRequestDraft.kt:PullRequestDraft.Companion$fun of: PullRequestDraft</ID>
-    <ID>MaxLineLength:FinalCommand.kt:FinalCommand$throw TaskError.Refusal(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
-    <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
     <ID>UseOrEmpty:StageCommand.kt:StageCommand$due?.let { date -&gt; listOf("-f", "due_on=${date}T00:00:00Z") } ?: emptyList()</ID>

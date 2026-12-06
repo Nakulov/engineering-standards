@@ -18,6 +18,16 @@ fun makeHandlerCreate(): PullRequestAction.CreatePullRequest {
     )
 }
 
+fun makeHandlerCreateReady(): PullRequestAction.CreatePullRequest {
+    return PullRequestAction.CreatePullRequest(
+        base = PR_HANDLER_BASE,
+        head = PR_HANDLER_HEAD,
+        title = PR_HANDLER_TITLE,
+        body = PR_HANDLER_BODY,
+        isDraft = false,
+    )
+}
+
 fun makeHandlerUpdate(): PullRequestAction.UpdatePullRequest {
     return PullRequestAction.UpdatePullRequest(
         number = PR_HANDLER_NUMBER,

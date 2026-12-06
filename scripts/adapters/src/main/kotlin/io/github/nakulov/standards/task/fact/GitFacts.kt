@@ -72,6 +72,10 @@ class GitFacts
         return repository.addedPaths(base)
     }
 
+    override fun getBranchAddedPaths(branch: String, base: String): List<String> {
+        return repository.addedPathsIn(branch, base)
+    }
+
     private fun findSync(name: String): Sync {
         val remoteName = "$ORIGIN$name"
         val isRemoteAncestor = branchBase.isAncestor(ancestor = remoteName, descendant = name)

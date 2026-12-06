@@ -1,14 +1,17 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.standards.action.BranchAction
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitBranchBase
 import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitWorktrees
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
+import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verifySequence
@@ -67,6 +70,21 @@ class BranchActionHandlerSpec : BehaviorSpec({
                 verifySequence { branches.switchTo(START_HANDLER_BRANCH) }
             }
         }
+    }
+
+    given(name = "слияние long-ветки прошло") {
+        every { branches.merge(MERGE_HANDLER_REF) } returns true
+        `when` {
+            handler.perform(makeHandlerMerge())
+            then {
+                verifySequence { branches.merge(MERGE_HANDLER_REF) }
+            }
+        }
+    }
+
+    shouldThrowWithMessageTest<TaskError.Refusal>(message = MERGE_HANDLER_REFUSAL) {
+        every { branches.merge(MERGE_HANDLER_REF) } returns false
+        handler.perform(makeHandlerMerge())
     }
 
     given(name = "перемотка здесь") {

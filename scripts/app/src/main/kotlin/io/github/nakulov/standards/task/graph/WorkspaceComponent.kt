@@ -15,7 +15,6 @@ import io.github.nakulov.standards.task.setup.SetupRunner
         WorkspaceModule::class,
         AdapterModule::class,
         PortModule::class,
-        FlowCommandModule::class,
         ToolCommandModule::class,
         SetupModule::class,
     ],

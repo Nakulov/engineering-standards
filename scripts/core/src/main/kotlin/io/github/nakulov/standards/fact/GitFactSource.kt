@@ -22,4 +22,10 @@ interface GitFactSource {
 
     /** Файлы, добавленные в текущей ветке относительно общего предка с [base]: по ним `task pr` находит план ветки. */
     fun getAddedPaths(base: String): List<String>
+
+    /**
+     * Файлы, добавленные в [branch] — локальной ветке или `origin/…` — относительно общего предка с [base]: планы
+     * ветки, которой нет в рабочей папке, например итоговой ветки `task final`.
+     */
+    fun getBranchAddedPaths(branch: String, base: String): List<String>
 }

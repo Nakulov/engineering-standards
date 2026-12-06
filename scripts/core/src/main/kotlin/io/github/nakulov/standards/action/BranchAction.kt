@@ -1,8 +1,8 @@
 package io.github.nakulov.standards.action
 
 /**
- * Действия области ветки задачи в локальном git: создать, переключить, перемотать, открыть в копии, записать базу,
- * уйти с ветки, удалить ветку и копию.
+ * Действия области ветки задачи в локальном git: создать, переключить, влить, перемотать, открыть в копии,
+ * записать базу, уйти с ветки, удалить ветку и копию.
  * Выполняет `BranchActionHandler` в `:adapters`.
  */
 sealed interface BranchAction : Action {
@@ -44,6 +44,26 @@ sealed interface BranchAction : Action {
 
         override fun report(): String {
             return "переключился на $branch"
+        }
+    }
+
+    /**
+     * Влить [ref] в текущую ветку [branch]. Конфликт слияния — отказ обработчика; незавершённое слияние остаётся
+     * пользователю.
+     */
+    data class MergeInto(
+        val branch: String,
+        val ref: String,
+    ) : BranchAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "влить $ref в $branch"
+        }
+
+        override fun report(): String {
+            return "$ref влита в $branch"
         }
     }
 

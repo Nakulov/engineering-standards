@@ -27,7 +27,7 @@ class PullRequestActionHandler
             head = action.head,
             title = action.title,
             body = action.body,
-            draft = true,
+            draft = action.isDraft,
         )
     }
 
