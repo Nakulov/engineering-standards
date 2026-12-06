@@ -85,7 +85,7 @@
   - [x] Задача 2: обработчик `MergeInto` с отказом при конфликте
   - [x] Приёмка
 - PR 2: PR открывается не черновиком по флагу `isDraft`
-  - [ ] Задача 3: `isDraft` в `CreatePullRequest`
+  - [x] Задача 3: `isDraft` в `CreatePullRequest`
   - [ ] Задача 4: обработчик передаёт `isDraft` в `gh`
   - [ ] Приёмка
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
@@ -231,7 +231,7 @@
 - Изменить: `core/main/GitHubAction.kt:130-147` — поле и строки.
 - Изменить: `core/test/GitHubActionSpec.kt`, `GitHubActionSpecData.kt:193-211`.
 
-- [ ] 1. Падающий тест. В `GitHubActionSpecData.kt` после `PULL_REQUEST_ACTION_READY_REPORT`:
+- [x] 1. Падающий тест. В `GitHubActionSpecData.kt` после `PULL_REQUEST_ACTION_READY_REPORT`:
   ```kotlin
   const val PULL_REQUEST_ACTION_CREATE_READY_DESCRIPTION = "открыть PR из task/208-pr-core в dev"
   const val PULL_REQUEST_ACTION_CREATE_READY_REPORT = "PR из task/208-pr-core в dev открыт"
@@ -254,8 +254,8 @@
   case(arg1 = makePrCoreCreateReady(), arg2 = PULL_REQUEST_ACTION_CREATE_READY_REPORT),
   case(arg1 = makePrCoreCreateReady(), arg2 = false),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Cannot find a parameter with this name: isDraft`.
-- [ ] 3. Минимальный код. В `GitHubAction.kt` заменить блок `CreatePullRequest`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Cannot find a parameter with this name: isDraft`.
+- [x] 3. Минимальный код. В `GitHubAction.kt` заменить блок `CreatePullRequest`:
   ```kotlin
           /**
            * Открыть PR из [head] в [base] с заголовком [title] и телом [body]: [isDraft] — черновик, иначе сразу к
@@ -280,9 +280,9 @@
               }
           }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check` — зелёный.
-- [ ] 6. Коммит — `GitHubAction.kt`, `GitHubActionSpec.kt`, `GitHubActionSpecData.kt`.
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check` — зелёный.
+- [x] 6. Коммит — `GitHubAction.kt`, `GitHubActionSpec.kt`, `GitHubActionSpecData.kt`.
 
 ### Задача 4: обработчик передаёт `isDraft` в `gh`
 - Изменить: `adapters/main/PullRequestActionHandler.kt:24-32` — `draft = action.isDraft`.

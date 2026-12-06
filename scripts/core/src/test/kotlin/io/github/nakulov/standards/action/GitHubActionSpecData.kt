@@ -200,6 +200,8 @@ const val PULL_REQUEST_ACTION_UPDATE_DESCRIPTION = "обновить загол�
 const val PULL_REQUEST_ACTION_UPDATE_REPORT = "PR #318 обновлён"
 const val PULL_REQUEST_ACTION_READY_DESCRIPTION = "перевести PR #318 из черновика в ревью"
 const val PULL_REQUEST_ACTION_READY_REPORT = "PR #318 готов к ревью"
+const val PULL_REQUEST_ACTION_CREATE_READY_DESCRIPTION = "открыть PR из task/208-pr-core в dev"
+const val PULL_REQUEST_ACTION_CREATE_READY_REPORT = "PR из task/208-pr-core в dev открыт"
 
 fun makePrCoreCreate(): GitHubAction.PullRequestAction.CreatePullRequest {
     return GitHubAction.PullRequestAction.CreatePullRequest(
@@ -207,6 +209,16 @@ fun makePrCoreCreate(): GitHubAction.PullRequestAction.CreatePullRequest {
         head = PULL_REQUEST_ACTION_HEAD,
         title = PULL_REQUEST_ACTION_TITLE,
         body = PULL_REQUEST_ACTION_BODY,
+    )
+}
+
+fun makePrCoreCreateReady(): GitHubAction.PullRequestAction.CreatePullRequest {
+    return GitHubAction.PullRequestAction.CreatePullRequest(
+        base = "dev",
+        head = PULL_REQUEST_ACTION_HEAD,
+        title = PULL_REQUEST_ACTION_TITLE,
+        body = PULL_REQUEST_ACTION_BODY,
+        isDraft = false,
     )
 }
 
