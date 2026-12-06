@@ -3,6 +3,8 @@ package io.github.nakulov.standards.task.git
 import jakarta.inject.Inject
 import java.nio.file.FileSystem
 
+private const val HEAD = "HEAD"
+
 /**
  * Чтение репозитория: где он лежит, чистый ли, какая ветка открыта, какие файлы в нём.
  */
@@ -47,12 +49,17 @@ class GitRepository
 
     /** В репозитории есть хотя бы один коммит (`HEAD` указывает на коммит, а не на нерождённую ветку). */
     fun hasCommits(): Boolean {
-        return command.hasRef(ref = "HEAD")
+        return command.hasRef(ref = HEAD)
     }
 
     /** Файлы, добавленные в ветке относительно общего предка с [base]. */
     fun addedPaths(base: String): List<String> {
-        return command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "$base...HEAD"))
+        return addedPathsIn(branch = HEAD, base = base)
+    }
+
+    /** Файлы, добавленные в [branch] — любой ссылке git — относительно общего предка с [base]. */
+    fun addedPathsIn(branch: String, base: String): List<String> {
+        return command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "$base...$branch"))
     }
 
     /** Отслеживаемые файлы по шаблону [pattern] (`*` проходит и через папки) — по ним `setup` узнаёт язык проекта. */

@@ -89,7 +89,7 @@
   - [x] Задача 4: обработчик передаёт `isDraft` в `gh`
   - [x] Приёмка
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
-  - [ ] Задача 5: `GitRepository.addedPathsIn`
+  - [x] Задача 5: `GitRepository.addedPathsIn`
   - [ ] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
   - [ ] Приёмка
 - PR 4: Решение `final` в ядре на общей публикации PR
@@ -349,7 +349,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/git/GitRepository.kt:53-56`.
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitRepositorySpec.kt:71`.
 
-- [ ] 1. Падающий тест. В `GitRepositorySpec.kt` после теста `addedPaths` (стр. 70-75) — имя задаётся явно: ожидаемое значение совпадает с соседним тестом, Kotest не допускает одинаковые имена:
+- [x] 1. Падающий тест. В `GitRepositorySpec.kt` после теста `addedPaths` (стр. 70-75) — имя задаётся явно: ожидаемое значение совпадает с соседним тестом, Kotest не допускает одинаковые имена:
   ```kotlin
       shouldReturnTest(
           expected = listOf(element = "plans/p.md"),
@@ -369,8 +369,8 @@
       }
   ```
   Добавить импорт `io.github.nakulov.kotestkit.TestOptions`, если его нет.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference: addedPathsIn`.
-- [ ] 3. Минимальный код. В `GitRepository.kt` над классом (константы в файле нет; литерал `"HEAD"` сейчас в `hasCommits()`, стр. 50, — заменить на константу, чтобы значение не жило в двух местах, KT-CLASS-3):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — падает: `Unresolved reference: addedPathsIn`.
+- [x] 3. Минимальный код. В `GitRepository.kt` над классом (константы в файле нет; литерал `"HEAD"` сейчас в `hasCommits()`, стр. 50, — заменить на константу, чтобы значение не жило в двух местах, KT-CLASS-3):
   ```kotlin
   private const val HEAD = "HEAD"
   ```
@@ -386,9 +386,9 @@
           return command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "$base...$branch"))
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный (старый тест `addedPaths` проходит: та же команда `origin/dev...HEAD`).
-- [ ] 5. Запустить `./gradlew :adapters:check` — зелёный.
-- [ ] 6. Коммит — `GitRepository.kt`, `GitRepositorySpec.kt`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitRepositorySpec*'` — зелёный (старый тест `addedPaths` проходит: та же команда `origin/dev...HEAD`).
+- [x] 5. Запустить `./gradlew :adapters:check` — зелёный.
+- [x] 6. Коммит — `GitRepository.kt`, `GitRepositorySpec.kt`.
 
 ### Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt:24` — метод порта.
