@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.then
@@ -122,6 +123,14 @@ class GitFactsSpec : BehaviorSpec({
     shouldReturnTest(expected = makeAddedPaths()) {
         every { repository.addedPaths(ADDED_BASE) } returns makeAddedPaths()
         git.getAddedPaths(ADDED_BASE)
+    }
+
+    shouldReturnTest(
+        expected = makeAddedPaths(),
+        options = TestOptions(name = "файлы, добавленные в ветке: $ADDED_BRANCH"),
+    ) {
+        every { repository.addedPathsIn(ADDED_BRANCH, ADDED_BASE) } returns makeAddedPaths()
+        git.getBranchAddedPaths(ADDED_BRANCH, ADDED_BASE)
     }
 
     withGivens(

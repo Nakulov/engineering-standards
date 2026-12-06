@@ -2,6 +2,7 @@ package io.github.nakulov.standards.task.git
 
 import com.google.common.jimfs.Configuration
 import com.google.common.jimfs.Jimfs
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -72,6 +73,23 @@ class GitRepositorySpec : BehaviorSpec({
             command.readLines(args = listOf("diff", "--name-only", "--diff-filter=A", "origin/dev...HEAD"))
         } returns listOf(element = "plans/p.md")
         repository.addedPaths(base = "origin/dev")
+    }
+
+    shouldReturnTest(
+        expected = listOf(element = "plans/p.md"),
+        options = TestOptions(name = "добавленные файлы ветки: origin/task/13-final"),
+    ) {
+        every {
+            command.readLines(
+                args = listOf(
+                    "diff",
+                    "--name-only",
+                    "--diff-filter=A",
+                    "origin/dev...origin/task/13-final",
+                ),
+            )
+        } returns listOf(element = "plans/p.md")
+        repository.addedPathsIn(branch = "origin/task/13-final", base = "origin/dev")
     }
 
     shouldReturnTest(expected = listOf(element = "src/a.py")) {

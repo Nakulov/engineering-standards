@@ -14,6 +14,7 @@ const val CHANGED_FILE = "README.md"
 const val LONG_ISSUE = 9
 const val LONG_BRANCH = "long/9-big"
 const val ADDED_BASE = "origin/dev"
+const val ADDED_BRANCH = "origin/task/13-final"
 
 fun makeWorktreePaths(): List<String> {
     return listOf(ROOT, WORKTREE)
