@@ -7,7 +7,6 @@
     <ID>FunctionOnlyReturningConstant:CheckRunnerSpecData.kt:fun makeFailedCheckMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalDirtyMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:FinalCommandSpecData.kt:fun makeFinalWrongBranchMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:NewCommandSpecData.kt:fun makeUnknownTypeMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeCrashMessage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureMessage: String</ID>
@@ -19,9 +18,6 @@
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
     <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
-    <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$13</ID>
-    <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$40</ID>
-    <ID>MagicNumber:NewCommandSpec.kt:NewCommandSpec$8</ID>
     <ID>MaxLineLength:TemplatesSpec.kt:TemplatesSpec$shouldReturnTest</ID>
     <ID>MaximumLineLength:TemplatesSpec.kt:TemplatesSpec${</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"13"</ID>
@@ -30,11 +26,6 @@
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"повтор из ветки final"</ID>
     <ID>NamedLiteralArgument:FinalCommandSpec.kt:FinalCommandSpec$"у задачи #13 нет long-ветки — итоговый PR не из чего собрать"</ID>
     <ID>NamedLiteralArgument:MarkersSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"story"</ID>
-    <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"«x» — не номер задачи"</ID>
-    <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"задача сразу в Backlog"</ID>
-    <ID>NamedLiteralArgument:NewCommandSpec.kt:NewCommandSpec$"подзадача эпика с блокерами"</ID>
     <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"--title"</ID>
     <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"использование: task x"</ID>
     <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"нет файла no-such.md — сначала запишите текст"</ID>
@@ -111,11 +102,6 @@
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.fetch() }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { git.switchTo(name = any()) }</ID>
     <ID>StubsInMockBlock:FinalCommandSpec.kt:FinalCommandSpec$justRun { publisher.publish(draft = any(), console = console) }</ID>
-    <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { git.root() }</ID>
-    <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.databaseId(number = 40) }</ID>
-    <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$every { issues.nodeId(number = 40) }</ID>
-    <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$justRun { board.move(item = any(), status = any()) }</ID>
-    <ID>StubsInMockBlock:NewCommandSpec.kt:NewCommandSpec$justRun { console.line(text = any()) }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$every { git.mainRoot() }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$every { git.root() }</ID>
     <ID>StubsInMockBlock:PlanArchiveSpec.kt:PlanArchiveSpec$justRun { console.line(text = any()) }</ID>

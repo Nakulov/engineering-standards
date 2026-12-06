@@ -6,7 +6,6 @@ import kotlin.io.path.createTempDirectory
 
 const val WORK_DIRECTORY_PREFIX = "workspace-component-spec"
 const val FINAL_COMMAND = "final"
-const val NEW_COMMAND = "new"
 const val STAGE_COMMAND = "stage"
 const val UPDATE_COMMAND = "update"
 
@@ -29,7 +28,6 @@ fun makeLaunch(directory: Path): Launch {
 fun makeLegacyCommandNames(): Set<String> {
     return setOf(
         FINAL_COMMAND,
-        NEW_COMMAND,
         STAGE_COMMAND,
         UPDATE_COMMAND,
     )

@@ -9,6 +9,7 @@ import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.DoneCommand
 import io.github.nakulov.standards.task.cli.GroomedCommand
 import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.cli.NewCommand
 import io.github.nakulov.standards.task.cli.PlanCommand
 import io.github.nakulov.standards.task.cli.PrCommand
 import io.github.nakulov.standards.task.cli.SetupCommand
@@ -47,6 +48,12 @@ object CliModule {
     @IntoSet
     fun provideGroomed(component: TaskComponent, console: Console): CoreCliktCommand {
         return GroomedCommand(component, console)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideNew(component: TaskComponent, console: Console): CoreCliktCommand {
+        return NewCommand(component, console)
     }
 
     @Provides
