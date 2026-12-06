@@ -91,7 +91,7 @@
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
   - [x] Задача 5: `GitRepository.addedPathsIn`
   - [x] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: Решение `final` в ядре на общей публикации PR
   - [ ] Задача 7: `PullRequestPublication` вынесена из `decidePr`
   - [ ] Задача 8: `FinalRequest` и `collectFinalFacts`
@@ -432,9 +432,9 @@
 - [x] 6. Коммит — `GitFactSource.kt`, `GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt`.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: порт читает добавленные файлы произвольной ссылки, `getAddedPaths` не изменился.
-- [ ] Крайние случаи обработаны: `PrRequestSpec` и `GitRepositorySpec` (старый тест) зелёные.
-- [ ] Полный набор тестов зелёный: `./gradlew build`.
+- [x] Что даёт этот PR — проверено: порт читает добавленные файлы произвольной ссылки, `getAddedPaths` не изменился.
+- [x] Крайние случаи обработаны: `PrRequestSpec` и `GitRepositorySpec` (старый тест) зелёные.
+- [x] Полный набор тестов зелёный: `./gradlew build`.
 
 ---
 
