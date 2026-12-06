@@ -7,6 +7,7 @@ import dagger.multibindings.IntoSet
 import io.github.nakulov.standards.task.cli.CommitCommand
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.DoneCommand
+import io.github.nakulov.standards.task.cli.FinalCommand
 import io.github.nakulov.standards.task.cli.GroomedCommand
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.NewCommand
@@ -42,6 +43,12 @@ object CliModule {
     @IntoSet
     fun provideDone(component: TaskComponent, console: Console): CoreCliktCommand {
         return DoneCommand(component, console)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideFinal(component: TaskComponent, console: Console): CoreCliktCommand {
+        return FinalCommand(component, console)
     }
 
     @Provides

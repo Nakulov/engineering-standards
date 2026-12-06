@@ -99,7 +99,7 @@
   - [x] Приёмка
 - PR 5: Команда `final` на Clikt заменяет старую
   - [x] Задача 10: Clikt-команда `FinalCommand`
-  - [ ] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
+  - [x] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
   - [ ] Задача 12: `final.md`
   - [ ] Приёмка
 
@@ -1902,9 +1902,9 @@
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — убрать записи удалённых файлов.
 - Тест: набор команд против `task --help` — `TaskComponentSpec` и `WorkspaceComponentSpec` (уже есть); строка `final` в `TASK_HELP` (`TaskComponentSpecData.kt`) остаётся той же — текст `FINAL_HELP` совпадает с прежним `usage`.
 
-- [ ] 1. Падающий тест: в `WorkspaceComponentSpecData.kt` убрать константу `const val FINAL_COMMAND = "final"` (стр. 8) и строку `FINAL_COMMAND,` в `makeLegacyCommandNames()` (стр. 30; останутся `STAGE_COMMAND`, `UPDATE_COMMAND`); в `WorkspaceComponentSpec.kt` убрать `case(arg1 = FINAL_COMMAND),` (стр. 36).
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — падает: первый тест `WorkspaceComponentSpec` — набор команд графа `{final, stage, update}` не равен ожидаемому `{stage, update}` (`final` ещё в `LEGACY_USAGES` и в `FlowCommandModule`).
-- [ ] 3. Минимальный код.
+- [x] 1. Падающий тест: в `WorkspaceComponentSpecData.kt` убрать константу `const val FINAL_COMMAND = "final"` (стр. 8) и строку `FINAL_COMMAND,` в `makeLegacyCommandNames()` (стр. 30; останутся `STAGE_COMMAND`, `UPDATE_COMMAND`); в `WorkspaceComponentSpec.kt` убрать `case(arg1 = FINAL_COMMAND),` (стр. 36).
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — падает: первый тест `WorkspaceComponentSpec` — набор команд графа `{final, stage, update}` не равен ожидаемому `{stage, update}` (`final` ещё в `LEGACY_USAGES` и в `FlowCommandModule`).
+- [x] 3. Минимальный код.
   - `CliModule.kt`: импорт `io.github.nakulov.standards.task.cli.FinalCommand` (по алфавиту после `DoneCommand`) и после `provideDone`:
     ```kotlin
         @Provides
@@ -1917,9 +1917,9 @@
   - `WorkspaceComponent.kt`: удалить `FlowCommandModule::class,`.
   - Удалить файлы (`git rm`): `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/FlowCommandModule.kt`; в `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/`: `FinalCommand.kt`, `Publisher.kt`, `CheckRunner.kt`, `PlanArchive.kt`, `PullRequestDraft.kt`; в `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/`: `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`, `PublisherSpec.kt`, `PublisherSpecData.kt`, `CheckRunnerSpec.kt`, `PlanArchiveSpec.kt`, `PullRequestDraftSpec.kt`, `PullRequestDraftSpecData.kt`. Перед удалением — `grep -rln 'Publisher\|CheckRunner\|PlanArchive\|PullRequestDraft\|FinalCommand' scripts --include='*.kt'` (без `build/`): остаться должны только сами эти файлы и новая `FinalCommand` в `:app`; иначе остановиться и сообщить пользователю.
   - Бейзлайны: `grep -n 'FinalCommand\|Publisher\|CheckRunner\|PlanArchive\|PullRequestDraft' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` (34 строки на старте) и удалить каждую найденную строку `<ID>…</ID>` Edit-ом (смежные строки — одним Edit). Повторный `grep` — пусто.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*' --tests '*TaskCommandSpec*'` — зелёный (`task --help` содержит `final` с прежним текстом).
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — зелёный (detekt не жалуется на устаревшие записи; порог покрытия `:app` не ниже прежнего — не снижать).
-- [ ] 6. Коммит — все изменённые и удалённые файлы задачи.
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*' --tests '*TaskCommandSpec*'` — зелёный (`task --help` содержит `final` с прежним текстом).
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — зелёный (detekt не жалуется на устаревшие записи; порог покрытия `:app` не ниже прежнего — не снижать).
+- [x] 6. Коммит — все изменённые и удалённые файлы задачи.
 
 ### Задача 12: `final.md`
 - Изменить: `docs/commands/final.md` — тексты проверок и отказов по новой схеме.
