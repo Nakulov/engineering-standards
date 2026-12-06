@@ -143,8 +143,8 @@
   - [x] Задача 7: `IssueTemplate` переезжает в ядро
   - [x] Приёмка
 - PR 6: факт «типы шаблонов задач» читается
-  - [ ] Задача 8: факт «типы шаблонов задач»
-  - [ ] Приёмка
+  - [x] Задача 8: факт «типы шаблонов задач»
+  - [x] Приёмка
 - PR 7: ядро решает `task new`
   - [ ] Задача 9: факты запроса
   - [ ] Задача 10: решение
@@ -1483,7 +1483,7 @@
 - Создать: `<adapters>/task/fact/ListFileNames.kt` — имена файлов папки
 - Изменить: `<adaptersTest>/task/fact/FileFactsSpec.kt`, `FileFactsSpecData.kt`
 
-- [ ] 1. Падающий тест. В `FileFactsSpecData.kt` добавить:
+- [x] 1. Падающий тест. В `FileFactsSpecData.kt` добавить:
   ```kotlin
   fun makeIssueTypeProject(fileSystem: FileSystem): Path {
       makeFactsFile(
@@ -1520,8 +1520,8 @@
           facts.getIssueTemplateTypes()
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*'` — падает: `Unresolved reference 'getIssueTemplateTypes'`
-- [ ] 3. Минимальный код. `FileFactSource.kt` перед `findFileText`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*'` — падает: `Unresolved reference 'getIssueTemplateTypes'`
+- [x] 3. Минимальный код. `FileFactSource.kt` перед `findFileText`:
   ```kotlin
       /** Типы задач проекта — имена шаблонов `.github/ISSUE_TEMPLATE/<тип>.md` по алфавиту; шаблонов нет — пусто. */
       fun getIssueTemplateTypes(): List<String>
@@ -1557,13 +1557,13 @@
   ```
   В `FileFacts.kt` удалить импорты `kotlin.io.path.listDirectoryEntries`, `kotlin.io.path.name`; строку константы `ISSUE_TEMPLATES` заменить на `private const val ISSUE_TEMPLATES = IssueTemplate.FOLDER` (импорт `io.github.nakulov.standards.task.newtask.IssueTemplate`).
   Комментарий над классом стало: `// Ссылку собирает LinkFacts, список файлов папки — listFileNames: в классе 11 функций — порог TooManyFunctions` / `// (allowedFunctionsPerClass).`
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*FileFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Типы шаблонов читаются по алфавиту, не-`.md` пропускаются — спека зелёная
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Типы шаблонов читаются по алфавиту, не-`.md` пропускаются — спека зелёная
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 7: ядро решает `task new`
 **Объём:** запрос и решение со спеками; ≈ 6 файлов

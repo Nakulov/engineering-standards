@@ -112,6 +112,17 @@ class FileFactsSpec : BehaviorSpec({
         facts.getTaskLink()
     }
 
+    given(name = "шаблоны задач в проекте") {
+        makeIssueTypeProject(fileSystem)
+        shouldReturnTest(expected = makeIssueTypes()) {
+            facts.getIssueTemplateTypes()
+        }
+    }
+
+    shouldReturnTest(expected = emptyList<String>(), options = TestOptions(name = "шаблонов задач нет")) {
+        facts.getIssueTemplateTypes()
+    }
+
     shouldReturnTest(expected = null, options = TestOptions(name = "текста файла нет")) {
         facts.findFileText(TEXT_FILE_PLAN)
     }
