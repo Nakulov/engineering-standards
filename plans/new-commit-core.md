@@ -129,10 +129,10 @@
   - [x] Задача 1: `GitAction.CommitPaths`
   - [x] Приёмка
 - PR 2: ядро решает `task commit`
-  - [ ] Задача 2: разбор сообщения
-  - [ ] Задача 3: факты запроса
-  - [ ] Задача 4: решение
-  - [ ] Приёмка
+  - [x] Задача 2: разбор сообщения
+  - [x] Задача 3: факты запроса
+  - [x] Задача 4: решение
+  - [x] Приёмка
 - PR 3: `task commit` работает по схеме ядра
   - [ ] Задача 5: Clikt-команда вместо старой
   - [ ] Приёмка
@@ -252,7 +252,7 @@
 - Создать: `<core>/task/commit/CommitMessage.kt` — разбор текста сообщения
 - Создать: `<coreTest>/task/commit/CommitMessageSpec.kt`, `CommitMessageSpecData.kt`
 
-- [ ] 1. Падающий тест. `CommitMessageSpecData.kt`:
+- [x] 1. Падающий тест. `CommitMessageSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -337,8 +337,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CommitMessageSpec*'` — падает: `Unresolved reference 'CommitMessage'`
-- [ ] 3. Минимальный код. `CommitMessage.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CommitMessageSpec*'` — падает: `Unresolved reference 'CommitMessage'`
+- [x] 3. Минимальный код. `CommitMessage.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -391,15 +391,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CommitMessageSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CommitMessageSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: факты запроса
 - Создать: `<core>/task/commit/CommitRequest.kt`, `CommitFacts.kt` (data-класс фактов; решение — задача 4)
 - Создать: `<coreTest>/task/commit/CommitRequestSpec.kt`, `CommitRequestSpecData.kt`
 
-- [ ] 1. Падающий тест. `CommitRequestSpecData.kt`:
+- [x] 1. Падающий тест. `CommitRequestSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -496,8 +496,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CommitRequestSpec*'` — падает: `Unresolved reference 'CommitRequest'`
-- [ ] 3. Минимальный код. `CommitRequest.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CommitRequestSpec*'` — падает: `Unresolved reference 'CommitRequest'`
+- [x] 3. Минимальный код. `CommitRequest.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -535,16 +535,16 @@
       val message: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CommitRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CommitRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: решение
 - Изменить: `<core>/task/commit/CommitFacts.kt` — `decideCommit`
 - Создать: `<coreTest>/task/commit/CommitFactsSpec.kt`, `CommitFactsSpecData.kt`
 - Изменить: `docs/commands/commit.md`
 
-- [ ] 1. Падающий тест. `CommitFactsSpecData.kt`:
+- [x] 1. Падающий тест. `CommitFactsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -680,8 +680,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CommitFactsSpec*'` — падает: `Unresolved reference 'decideCommit'`
-- [ ] 3. Минимальный код. `CommitFacts.kt` целиком:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CommitFactsSpec*'` — падает: `Unresolved reference 'decideCommit'`
+- [x] 3. Минимальный код. `CommitFacts.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.task.commit
 
@@ -770,13 +770,13 @@
   ```
   | `нет файла сообщения <файл> — сначала запишите сообщение по шаблону задачи плана` | файла нет | записать сообщение в файл |
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CommitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест, код и документ вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CommitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест, код и документ вместе
 
 ### Приёмка
-- [ ] Все отказы старой команды есть в `CommitFactsSpec`
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Все отказы старой команды есть в `CommitFactsSpec`
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 3: `task commit` работает по схеме ядра
 **Объём:** Clikt-команда со спекой, граф, бейзлайны, удаление старой; ≈ 10 файлов
