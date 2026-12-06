@@ -90,7 +90,7 @@
   - [x] Приёмка
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
   - [x] Задача 5: `GitRepository.addedPathsIn`
-  - [ ] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
+  - [x] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
   - [ ] Приёмка
 - PR 4: Решение `final` в ядре на общей публикации PR
   - [ ] Задача 7: `PullRequestPublication` вынесена из `decidePr`
@@ -395,7 +395,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt:71-73` — реализация.
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt:122-125`, `GitFactsSpecData.kt:16`.
 
-- [ ] 1. Падающий тест. В `GitFactsSpecData.kt` после `ADDED_BASE`:
+- [x] 1. Падающий тест. В `GitFactsSpecData.kt` после `ADDED_BASE`:
   ```kotlin
   const val ADDED_BRANCH = "origin/task/13-final"
   ```
@@ -410,8 +410,8 @@
       }
   ```
   Импорт `io.github.nakulov.kotestkit.TestOptions`, если его нет.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getBranchAddedPaths`.
-- [ ] 3. Минимальный код. В `GitFactSource.kt` после `getAddedPaths`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `Unresolved reference: getBranchAddedPaths`.
+- [x] 3. Минимальный код. В `GitFactSource.kt` после `getAddedPaths`:
   ```kotlin
 
       /**
@@ -427,9 +427,9 @@
       }
   ```
   `AdapterFactSource` делегирует `GitFactSource by git` — правок не нужно.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — зелёный (`TooManyFunctions` для `GitFacts` — не превышен; если превысит — остановиться: новый порт области, не рост существующего).
-- [ ] 6. Коммит — `GitFactSource.kt`, `GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — зелёный (`TooManyFunctions` для `GitFacts` — не превышен; если превысит — остановиться: новый порт области, не рост существующего).
+- [x] 6. Коммит — `GitFactSource.kt`, `GitFacts.kt`, `GitFactsSpec.kt`, `GitFactsSpecData.kt`.
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: порт читает добавленные файлы произвольной ссылки, `getAddedPaths` не изменился.
