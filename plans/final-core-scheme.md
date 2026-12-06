@@ -93,7 +93,7 @@
   - [x] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
   - [x] Приёмка
 - PR 4: Решение `final` в ядре на общей публикации PR
-  - [ ] Задача 7: `PullRequestPublication` вынесена из `decidePr`
+  - [x] Задача 7: `PullRequestPublication` вынесена из `decidePr`
   - [ ] Задача 8: `FinalRequest` и `collectFinalFacts`
   - [ ] Задача 9: `FinalFacts` и `decideFinal`
   - [ ] Приёмка
@@ -448,7 +448,7 @@
 - Изменить: `main/pr/PrFacts.kt:17-20,86-143` — `decideBody` собирает `PullRequestPublication`; `createArchive`, `createPublish` и константы `DONE_FOLDER`, `TITLE_SEPARATOR` переезжают.
 - Создать: `test/pr/PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`.
 
-- [ ] 1. Падающий тест. `PullRequestPublicationSpecData.kt` (формат тела — как у `PR_TEXT`/`PR_CLOSES_BODY` в `PrFactsSpecData.kt`):
+- [x] 1. Падающий тест. `PullRequestPublicationSpecData.kt` (формат тела — как у `PR_TEXT`/`PR_CLOSES_BODY` в `PrFactsSpecData.kt`):
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -649,8 +649,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*'` — падает: `Unresolved reference: PullRequestPublication`.
-- [ ] 3. Минимальный код. Создать `PullRequestPublication.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*'` — падает: `Unresolved reference: PullRequestPublication`.
+- [x] 3. Минимальный код. Создать `PullRequestPublication.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -752,9 +752,9 @@
   }
   ```
   удалить из файла функции `createArchive`, `createPublish`, константы `DONE_FOLDER`, `TITLE_SEPARATOR` и ставшие неиспользуемыми импорты (`CheckAction`, `GitAction`, `PrBody`, `TaskError`, при необходимости `PullRequestAction` остаётся — используется в `decideReady`).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*' --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный (поведение `pr` не изменилось).
-- [ ] 5. Запустить `./gradlew :core:check` — зелёный (покрытие 100 %, `UnusedImports`).
-- [ ] 6. Коммит — `PullRequestPublication.kt`, `PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`, `PrFacts.kt`.
+- [x] 4. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*' --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный (поведение `pr` не изменилось).
+- [x] 5. Запустить `./gradlew :core:check` — зелёный (покрытие 100 %, `UnusedImports`).
+- [x] 6. Коммит — `PullRequestPublication.kt`, `PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`, `PrFacts.kt`.
 
 ### Задача 8: `FinalRequest` и `collectFinalFacts`
 - Создать: `main/finalpr/FinalRequest.kt` — запрос и сбор фактов; вход: `FinalRequest.collectFinalFacts(source: FactSource): FinalFacts`.

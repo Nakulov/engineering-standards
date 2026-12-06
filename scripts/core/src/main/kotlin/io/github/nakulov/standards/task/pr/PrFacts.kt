@@ -1,23 +1,17 @@
 package io.github.nakulov.standards.task.pr
 
 import io.github.nakulov.standards.action.Action
-import io.github.nakulov.standards.action.CheckAction
 import io.github.nakulov.standards.action.Decision
-import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction.PullRequestAction
 import io.github.nakulov.standards.fact.PullRequestFacts
 import io.github.nakulov.standards.fact.TaskFacts
 import io.github.nakulov.standards.fact.Workspace
 import io.github.nakulov.standards.lifecycle.TaskLifecycle
 import io.github.nakulov.standards.rules.Rules
-import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.BranchName
-import io.github.nakulov.standards.task.github.PrBody
 
 private const val BRANCH_HINT = "task pr запускается из task/<N>-…"
 private const val PULL_REQUEST_HINT = "сначала task pr --title … --body-file …"
-private const val DONE_FOLDER = "plans/done"
-private const val TITLE_SEPARATOR = "; "
 
 /**
  * Факты `task pr`: [workspace] — рабочая папка; не ветка задачи или long-ветка — других фактов нет. [plans] — планы
@@ -83,7 +77,7 @@ private fun PrFacts.findMissingBodyRefusal(request: PrRequest.Publish): Decision
     return Decision.Refused(text = "нет файла ${request.bodyPath} — сначала запишите текст PR по шаблону")
 }
 
-// Текст не по шаблону — отказ PrBody: строка «что не так — что делать» уже в нём.
+// Текст не по шаблону — отказ публикации: строка «что не так — что делать» уже в нём.
 private fun PrFacts.decideBody(
     request: PrRequest.Publish,
     text: String,
@@ -91,55 +85,18 @@ private fun PrFacts.decideBody(
 ): Decision {
     val issue = parseBranch().issue
     val link = if (request.isClosingIssue(prBase)) "Closes #$issue" else "Part of #$issue"
-    val composed = try {
-        PrBody.compose(
-            text = text,
-            link = link,
-            checks = request.checks,
-        )
-    } catch (error: TaskError.Refusal) {
-        return Decision.Refused(text = error.message.orEmpty())
-    }
-    val checks = request.checks.map { command -> CheckAction.RunCheck(command = command) }
-    val publish = createPublish(
-        request,
-        prBase,
-        composed,
-    )
-    val push = GitAction.PushBranch(branch = workspace.currentBranch)
-    val actions = listOfNotNull<Action>(createArchive()) + checks + listOf(push, publish)
-    return Decision.Proceed(actions = actions)
-}
-
-// Планы читались только для PR в dev с Closes: другие PR план не трогают.
-private fun PrFacts.createArchive(): GitAction.ArchivePlans? {
-    if (plans.isEmpty()) return null
-    val titles = plans.joinToString(separator = TITLE_SEPARATOR) { plan -> plan.findTitle() }
-    return GitAction.ArchivePlans(
-        paths = plans.map { plan -> plan.path },
-        doneFolder = "${workspace.mainRoot}/$DONE_FOLDER",
-        message = "Убрать план: $titles",
-    )
-}
-
-private fun PrFacts.createPublish(
-    request: PrRequest.Publish,
-    prBase: String,
-    composed: String,
-): PullRequestAction {
-    val head = workspace.currentBranch
-    val existing = pullRequest ?: return PullRequestAction.CreatePullRequest(
+    return PullRequestPublication(
+        head = workspace.currentBranch,
         base = prBase,
-        head = head,
         title = request.title,
-        body = composed,
-    )
-    return PullRequestAction.UpdatePullRequest(
-        number = existing.number,
-        head = head,
-        title = request.title,
-        body = composed,
-    )
+        text = text,
+        link = link,
+        checks = request.checks,
+        plans = plans,
+        pullRequest = pullRequest,
+        mainRoot = workspace.mainRoot,
+        isDraft = true,
+    ).decidePublication()
 }
 
 // Таблица pr --ready не отказывает: перевод в In review или заметка «PR не последний».
