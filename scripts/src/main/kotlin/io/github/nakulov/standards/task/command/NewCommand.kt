@@ -6,8 +6,8 @@ import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.Git
-import io.github.nakulov.standards.task.github.IssueTemplate
 import io.github.nakulov.standards.task.github.Issues
+import io.github.nakulov.standards.task.newtask.IssueTemplate
 import java.io.File
 
 /**
@@ -36,7 +36,9 @@ class NewCommand(
         )
         val parent = options[PARENT]?.let { value -> number(value = value) }
         val blockedBy = options[BLOCKED_BY]?.split(",")?.map { value -> number(value = value) } ?: emptyList()
-        val label = IssueTemplate.typeLabel(text = readTemplate(type = type), file = "$TEMPLATES/$type.md")
+        val file = "$TEMPLATES/$type.md"
+        val label = IssueTemplate.findTypeLabel(readTemplate(type = type))
+            ?: throw TaskError.Failure(message = "в заголовке $file нет метки типа — нужна строка labels: [type:…]")
         val body = Options.readFile(path = options.getValue(BODY_FILE), what = "тело задачи по шаблону")
         val issue = issues.create(
             title = options.getValue(TITLE),
