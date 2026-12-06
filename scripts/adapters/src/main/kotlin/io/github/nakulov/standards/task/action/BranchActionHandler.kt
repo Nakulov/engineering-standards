@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.BranchAction
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitBranchBase
 import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitRemote
@@ -8,9 +9,9 @@ import io.github.nakulov.standards.task.git.GitWorktrees
 import jakarta.inject.Inject
 
 /**
- * Обработчик области ветки задачи: каждое действие — свой вызов git, с копией — тот же вызов в копии;
- * уход с ветки — после свежего `origin`.
- * Сбой git идёт дальше без обёртки.
+ * Обработчик области ветки задачи: каждое действие (создать, переключить, влить, перемотать, …) — свой вызов git,
+ * с копией — тот же вызов в копии; уход с ветки — после свежего `origin`.
+ * Сбой git идёт дальше без обёртки, кроме конфликта слияния — это отказ.
  */
 class BranchActionHandler
 @Inject constructor(
@@ -24,6 +25,7 @@ class BranchActionHandler
         when (action) {
             is BranchAction.CreateBranch -> addBranch(action)
             is BranchAction.SwitchBranch -> branches.switchTo(action.branch)
+            is BranchAction.MergeInto -> mergeInto(action)
             is BranchAction.FastForward -> fastForward(action)
             is BranchAction.AddCopy -> worktrees.addWorktreeOn(action.copy, action.branch)
             is BranchAction.SwitchCopy -> worktrees.switchIn(action.copy, action.branch)
@@ -47,6 +49,15 @@ class BranchActionHandler
                 action.base,
             )
         }
+    }
+
+    // Конфликт — отказ (код 1): процесс не пускает, программа не сломалась; слияние остаётся пользователю.
+    private fun mergeInto(action: BranchAction.MergeInto) {
+        if (branches.merge(action.ref)) return
+        throw TaskError.Refusal(
+            message = "слияние ${action.ref} в ${action.branch} не прошло — разрешите конфликт и закоммитьте " +
+                "или проверьте, что ${action.ref} существует; затем повторите команду",
+        )
     }
 
     private fun fastForward(action: BranchAction.FastForward) {

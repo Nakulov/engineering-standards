@@ -82,8 +82,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Действие `MergeInto` — влить long-ветку в текущую
   - [x] Задача 1: `BranchAction.MergeInto`
-  - [ ] Задача 2: обработчик `MergeInto` с отказом при конфликте
-  - [ ] Приёмка
+  - [x] Задача 2: обработчик `MergeInto` с отказом при конфликте
+  - [x] Приёмка
 - PR 2: PR открывается не черновиком по флагу `isDraft`
   - [ ] Задача 3: `isDraft` в `CreatePullRequest`
   - [ ] Задача 4: обработчик передаёт `isDraft` в `gh`
@@ -169,7 +169,7 @@
 - Изменить: `adapters/main/BranchActionHandler.kt:23-37` — ветка `when` и приватная функция.
 - Изменить: `adapters/test/BranchActionHandlerSpec.kt`, `BranchActionHandlerSpecData.kt`.
 
-- [ ] 1. Падающий тест. В `BranchActionHandlerSpecData.kt`:
+- [x] 1. Падающий тест. В `BranchActionHandlerSpecData.kt`:
   ```kotlin
   const val MERGE_HANDLER_REF = "origin/long/5-big"
   const val MERGE_HANDLER_REFUSAL = "слияние origin/long/5-big в task/13-task-scripts не прошло — разрешите " +
@@ -196,8 +196,8 @@
           handler.perform(makeHandlerMerge())
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — падает: компиляция, `'when' expression must be exhaustive, add necessary 'is MergeInto' branch`.
-- [ ] 3. Минимальный код. В `BranchActionHandler.kt` импорт `io.github.nakulov.standards.task.cli.TaskError`, в `when` после `SwitchBranch`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — падает: компиляция, `'when' expression must be exhaustive, add necessary 'is MergeInto' branch`.
+- [x] 3. Минимальный код. В `BranchActionHandler.kt` импорт `io.github.nakulov.standards.task.cli.TaskError`, в `when` после `SwitchBranch`:
   ```kotlin
               is BranchAction.MergeInto -> mergeInto(action)
   ```
@@ -213,14 +213,14 @@
       }
   ```
   В KDoc класса (строки 11-15) в перечень действий добавить «влить», а последнюю строку «Сбой git идёт дальше без обёртки.» заменить на «Сбой git идёт дальше без обёртки, кроме конфликта слияния — это отказ.».
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :adapters:check :core:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `BranchActionHandler.kt`, `BranchActionHandlerSpec.kt`, `BranchActionHandlerSpecData.kt`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BranchActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :adapters:check :core:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `BranchActionHandler.kt`, `BranchActionHandlerSpec.kt`, `BranchActionHandlerSpecData.kt`.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `MergeInto` выполняется обработчиком, конфликт — `Refusal` с кодом 1.
-- [ ] Крайние случаи обработаны: слияние не прошло — отказ; прошло — без вывода.
-- [ ] Полный набор тестов зелёный: `./gradlew build`.
+- [x] Что даёт этот PR — проверено: `MergeInto` выполняется обработчиком, конфликт — `Refusal` с кодом 1.
+- [x] Крайние случаи обработаны: слияние не прошло — отказ; прошло — без вывода.
+- [x] Полный набор тестов зелёный: `./gradlew build`.
 
 ---
 
