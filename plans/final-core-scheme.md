@@ -98,10 +98,10 @@
   - [x] Задача 9: `FinalFacts` и `decideFinal`
   - [x] Приёмка
 - PR 5: Команда `final` на Clikt заменяет старую
-  - [ ] Задача 10: Clikt-команда `FinalCommand`
-  - [ ] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
-  - [ ] Задача 12: `final.md`
-  - [ ] Приёмка
+  - [x] Задача 10: Clikt-команда `FinalCommand`
+  - [x] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
+  - [x] Задача 12: `final.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - [ ] Ручная проверка `task final` на тестовой задаче с long-веткой: первый запуск и повтор из `task/<N>-final`.
@@ -1508,7 +1508,7 @@
 - Создать: `app/main/cli/FinalCommand.kt` — разбор аргументов в `FinalRequest` и вызов `runDecision`; вход: `task final <N> --title «…» --body-file <файл> [--check «команда»]…`.
 - Создать: `app/test/cli/FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
 
-- [ ] 1. Падающий тест. `FinalCommandSpecData.kt`:
+- [x] 1. Падающий тест. `FinalCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1810,8 +1810,8 @@
   })
   ```
   `makeCommandDirectory()` и `COMMAND_DIRECTORY` (= `"/work"`) уже есть в `PrCommandSpec`/`GroomedCommandSpecData.kt:9`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — падает: `Unresolved reference: FinalCommand`.
-- [ ] 3. Минимальный код. `FinalCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — падает: `Unresolved reference: FinalCommand`.
+- [x] 3. Минимальный код. `FinalCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1888,9 +1888,9 @@
   }
   ```
   Лишний аргумент (`extra`) Clikt отвергает сам: у команды один `argument`, второй позиционный — `UsageError`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — зелёный. Команда ещё не в графе: `CliModule` — задача 11.
-- [ ] 6. Коммит — `FinalCommand.kt`, `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
+- [x] 4. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — зелёный. Команда ещё не в графе: `CliModule` — задача 11.
+- [x] 6. Коммит — `FinalCommand.kt`, `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
 
 ### Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
 - Изменить: `app/main/graph/CliModule.kt` — `provideFinal` в `@IntoSet`.
@@ -1902,9 +1902,9 @@
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml` — убрать записи удалённых файлов.
 - Тест: набор команд против `task --help` — `TaskComponentSpec` и `WorkspaceComponentSpec` (уже есть); строка `final` в `TASK_HELP` (`TaskComponentSpecData.kt`) остаётся той же — текст `FINAL_HELP` совпадает с прежним `usage`.
 
-- [ ] 1. Падающий тест: в `WorkspaceComponentSpecData.kt` убрать константу `const val FINAL_COMMAND = "final"` (стр. 8) и строку `FINAL_COMMAND,` в `makeLegacyCommandNames()` (стр. 30; останутся `STAGE_COMMAND`, `UPDATE_COMMAND`); в `WorkspaceComponentSpec.kt` убрать `case(arg1 = FINAL_COMMAND),` (стр. 36).
-- [ ] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — падает: первый тест `WorkspaceComponentSpec` — набор команд графа `{final, stage, update}` не равен ожидаемому `{stage, update}` (`final` ещё в `LEGACY_USAGES` и в `FlowCommandModule`).
-- [ ] 3. Минимальный код.
+- [x] 1. Падающий тест: в `WorkspaceComponentSpecData.kt` убрать константу `const val FINAL_COMMAND = "final"` (стр. 8) и строку `FINAL_COMMAND,` в `makeLegacyCommandNames()` (стр. 30; останутся `STAGE_COMMAND`, `UPDATE_COMMAND`); в `WorkspaceComponentSpec.kt` убрать `case(arg1 = FINAL_COMMAND),` (стр. 36).
+- [x] 2. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — падает: первый тест `WorkspaceComponentSpec` — набор команд графа `{final, stage, update}` не равен ожидаемому `{stage, update}` (`final` ещё в `LEGACY_USAGES` и в `FlowCommandModule`).
+- [x] 3. Минимальный код.
   - `CliModule.kt`: импорт `io.github.nakulov.standards.task.cli.FinalCommand` (по алфавиту после `DoneCommand`) и после `provideDone`:
     ```kotlin
         @Provides
@@ -1917,17 +1917,17 @@
   - `WorkspaceComponent.kt`: удалить `FlowCommandModule::class,`.
   - Удалить файлы (`git rm`): `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/FlowCommandModule.kt`; в `scripts/src/main/kotlin/io/github/nakulov/standards/task/command/`: `FinalCommand.kt`, `Publisher.kt`, `CheckRunner.kt`, `PlanArchive.kt`, `PullRequestDraft.kt`; в `scripts/src/test/kotlin/io/github/nakulov/standards/task/command/`: `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`, `PublisherSpec.kt`, `PublisherSpecData.kt`, `CheckRunnerSpec.kt`, `PlanArchiveSpec.kt`, `PullRequestDraftSpec.kt`, `PullRequestDraftSpecData.kt`. Перед удалением — `grep -rln 'Publisher\|CheckRunner\|PlanArchive\|PullRequestDraft\|FinalCommand' scripts --include='*.kt'` (без `build/`): остаться должны только сами эти файлы и новая `FinalCommand` в `:app`; иначе остановиться и сообщить пользователю.
   - Бейзлайны: `grep -n 'FinalCommand\|Publisher\|CheckRunner\|PlanArchive\|PullRequestDraft' scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` (34 строки на старте) и удалить каждую найденную строку `<ID>…</ID>` Edit-ом (смежные строки — одним Edit). Повторный `grep` — пусто.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*' --tests '*TaskCommandSpec*'` — зелёный (`task --help` содержит `final` с прежним текстом).
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — зелёный (detekt не жалуется на устаревшие записи; порог покрытия `:app` не ниже прежнего — не снижать).
-- [ ] 6. Коммит — все изменённые и удалённые файлы задачи.
+- [x] 4. Запустить `./gradlew :app:test --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*' --tests '*TaskCommandSpec*'` — зелёный (`task --help` содержит `final` с прежним текстом).
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — зелёный (detekt не жалуется на устаревшие записи; порог покрытия `:app` не ниже прежнего — не снижать).
+- [x] 6. Коммит — все изменённые и удалённые файлы задачи.
 
 ### Задача 12: `final.md`
 - Изменить: `docs/commands/final.md` — тексты проверок и отказов по новой схеме.
 - Тест: не применим — документ; проверка формата — `./gradlew :repo-checks:test`.
 
-- [ ] 1. Тест: не применим — текст документа; есть проверка формата — она на шаге 4.
-- [ ] 2. Пропускается — нет кода.
-- [ ] 3. Правка текста. Раздел «Что проверяет» заменить на:
+- [x] 1. Тест: не применим — текст документа; есть проверка формата — она на шаге 4.
+- [x] 2. Пропускается — нет кода.
+- [x] 3. Правка текста. Раздел «Что проверяет» заменить на:
   ```markdown
   ## Что проверяет
   1. Аргументы: номер задачи, `--title`, `--body-file` (иначе ошибка разбора, код 2).
@@ -1941,16 +1941,16 @@
   9. Задача ровно на одной доске.
   ```
   В таблице «Отказы»: строку про конфликт слияния заменить текстом `слияние <long-ветка> в task/<N>-final не прошло — разрешите конфликт и закоммитьте или проверьте, что <long-ветка> существует; затем повторите команду`; добавить строки `нет файла <файл> — сначала запишите текст PR по шаблону` (причина — нет файла `--body-file`; что делать — записать текст по шаблону) и `в тексте PR нет строки «**Автоматически:**» — пишите тело по шаблону PR` (причина — текст не по шаблону PR). В описании «Когда звать» остаётся «сразу к ревью, не черновиком».
-- [ ] 4. Запустить `./gradlew :repo-checks:test` — зелёный.
-- [ ] 5. Проверки языка — не применимы (документ).
-- [ ] 6. Коммит — `docs/commands/final.md`.
+- [x] 4. Запустить `./gradlew :repo-checks:test` — зелёный.
+- [x] 5. Проверки языка — не применимы (документ).
+- [x] 6. Коммит — `docs/commands/final.md`.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task final` на Clikt и ядре; старый код и записи бейзлайнов удалены (`grep` по бейзлайнам — пусто).
-- [ ] Крайние случаи обработаны: неверный аргумент — код 2, конфликт слияния — код 1.
-- [ ] Полный набор тестов зелёный: `./gradlew build`.
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: тест набора команд против `task --help` зелёный; в бейзлайнах нет записей `final`; ручной прогон — в «После завершения».
-- [ ] Документация: `docs/commands/final.md` обновлён (задача 12); `scripts/ARCHITECTURE.md` — порог `:app` обновить, только если замер вырос (поднимается, не снижается).
+- [x] Что даёт этот PR — проверено: `task final` на Clikt и ядре; старый код и записи бейзлайнов удалены (`grep` по бейзлайнам — пусто).
+- [x] Крайние случаи обработаны: неверный аргумент — код 2, конфликт слияния — код 1.
+- [x] Полный набор тестов зелёный: `./gradlew build`.
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: тест набора команд против `task --help` зелёный; в бейзлайнах нет записей `final`; ручной прогон — в «После завершения».
+- [x] Документация: `docs/commands/final.md` обновлён (задача 12); `scripts/ARCHITECTURE.md` — порог `:app` обновить, только если замер вырос (поднимается, не снижается).
 
 ## Открыто
 - Нет.
