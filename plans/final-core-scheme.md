@@ -93,10 +93,10 @@
   - [x] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
   - [x] Приёмка
 - PR 4: Решение `final` в ядре на общей публикации PR
-  - [ ] Задача 7: `PullRequestPublication` вынесена из `decidePr`
-  - [ ] Задача 8: `FinalRequest` и `collectFinalFacts`
-  - [ ] Задача 9: `FinalFacts` и `decideFinal`
-  - [ ] Приёмка
+  - [x] Задача 7: `PullRequestPublication` вынесена из `decidePr`
+  - [x] Задача 8: `FinalRequest` и `collectFinalFacts`
+  - [x] Задача 9: `FinalFacts` и `decideFinal`
+  - [x] Приёмка
 - PR 5: Команда `final` на Clikt заменяет старую
   - [ ] Задача 10: Clikt-команда `FinalCommand`
   - [ ] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
@@ -448,7 +448,7 @@
 - Изменить: `main/pr/PrFacts.kt:17-20,86-143` — `decideBody` собирает `PullRequestPublication`; `createArchive`, `createPublish` и константы `DONE_FOLDER`, `TITLE_SEPARATOR` переезжают.
 - Создать: `test/pr/PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`.
 
-- [ ] 1. Падающий тест. `PullRequestPublicationSpecData.kt` (формат тела — как у `PR_TEXT`/`PR_CLOSES_BODY` в `PrFactsSpecData.kt`):
+- [x] 1. Падающий тест. `PullRequestPublicationSpecData.kt` (формат тела — как у `PR_TEXT`/`PR_CLOSES_BODY` в `PrFactsSpecData.kt`):
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -649,8 +649,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*'` — падает: `Unresolved reference: PullRequestPublication`.
-- [ ] 3. Минимальный код. Создать `PullRequestPublication.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*'` — падает: `Unresolved reference: PullRequestPublication`.
+- [x] 3. Минимальный код. Создать `PullRequestPublication.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.pr
 
@@ -752,16 +752,16 @@
   }
   ```
   удалить из файла функции `createArchive`, `createPublish`, константы `DONE_FOLDER`, `TITLE_SEPARATOR` и ставшие неиспользуемыми импорты (`CheckAction`, `GitAction`, `PrBody`, `TaskError`, при необходимости `PullRequestAction` остаётся — используется в `decideReady`).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*' --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный (поведение `pr` не изменилось).
-- [ ] 5. Запустить `./gradlew :core:check` — зелёный (покрытие 100 %, `UnusedImports`).
-- [ ] 6. Коммит — `PullRequestPublication.kt`, `PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`, `PrFacts.kt`.
+- [x] 4. Запустить `./gradlew :core:test --tests '*PullRequestPublicationSpec*' --tests '*PrFactsSpec*' --tests '*PrRequestSpec*'` — зелёный (поведение `pr` не изменилось).
+- [x] 5. Запустить `./gradlew :core:check` — зелёный (покрытие 100 %, `UnusedImports`).
+- [x] 6. Коммит — `PullRequestPublication.kt`, `PullRequestPublicationSpec.kt`, `PullRequestPublicationSpecData.kt`, `PrFacts.kt`.
 
 ### Задача 8: `FinalRequest` и `collectFinalFacts`
 - Создать: `main/finalpr/FinalRequest.kt` — запрос и сбор фактов; вход: `FinalRequest.collectFinalFacts(source: FactSource): FinalFacts`.
 - Создать: `test/finalpr/FinalRequestSpec.kt`, `FinalRequestSpecData.kt` (использует фикстуры `FinalFactsSpecData.kt` из задачи 9 — тот же пакет).
 - Порядок: `FinalFacts` нужен для компиляции `FinalRequest.kt`, поэтому в этой задаче сначала создаётся только класс данных `FinalFacts` (без `decideFinal`) — шаг 3; `decideFinal` и его спека — задача 9.
 
-- [ ] 1. Падающий тест. `FinalFactsSpecData.kt` — фикстуры для обеих спек (создаётся в этой задаче, дополняется в задаче 9):
+- [x] 1. Падающий тест. `FinalFactsSpecData.kt` — фикстуры для обеих спек (создаётся в этой задаче, дополняется в задаче 9):
   ```kotlin
   package io.github.nakulov.standards.task.finalpr
 
@@ -1034,8 +1034,8 @@
   })
   ```
   Файл PR не найден — `findFileText(FINAL_BODY_PATH)` вернёт `null` в `FinalFacts.body`; случай покрывает спека решения (задача 9, «нет файла PR») и `null`-ветка не требует отдельного перехода в `collect`.
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FinalRequestSpec*'` — падает: `Unresolved reference: FinalRequest` (и `FinalFacts`).
-- [ ] 3. Минимальный код. `FinalFacts.kt` (пока только данные; `decideFinal` — задача 9):
+- [x] 2. Запустить `./gradlew :core:test --tests '*FinalRequestSpec*'` — падает: `Unresolved reference: FinalRequest` (и `FinalFacts`).
+- [x] 3. Минимальный код. `FinalFacts.kt` (пока только данные; `decideFinal` — задача 9):
   ```kotlin
   package io.github.nakulov.standards.task.finalpr
 
@@ -1139,15 +1139,15 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FinalRequestSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:detekt` — зелёный. Порог покрытия (`:core:check`) здесь не проверяется: ветки `isLaunchBranch` «чужая long» и «ветка задачи, но не final» покрывает спека решения из задачи 9; `:core:check` — на шаге 5 задачи 9. Коммит задачи 8 без полного `:core:check` — осознанно: блок мёржится целиком, а проверка модуля на нём — в конце задачи 9.
-- [ ] 6. Коммит — `FinalRequest.kt`, `FinalFacts.kt`, `FinalRequestSpec.kt`, `FinalRequestSpecData.kt`, `FinalFactsSpecData.kt`.
+- [x] 4. Запустить `./gradlew :core:test --tests '*FinalRequestSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :core:detekt` — зелёный. Порог покрытия (`:core:check`) здесь не проверяется: ветки `isLaunchBranch` «чужая long» и «ветка задачи, но не final» покрывает спека решения из задачи 9; `:core:check` — на шаге 5 задачи 9. Коммит задачи 8 без полного `:core:check` — осознанно: блок мёржится целиком, а проверка модуля на нём — в конце задачи 9.
+- [x] 6. Коммит — `FinalRequest.kt`, `FinalFacts.kt`, `FinalRequestSpec.kt`, `FinalRequestSpecData.kt`, `FinalFactsSpecData.kt`.
 
 ### Задача 9: `FinalFacts` и `decideFinal`
 - Изменить: `main/finalpr/FinalFacts.kt` — добавить `decideFinal(request)` и приватные функции.
 - Создать: `test/finalpr/FinalFactsSpec.kt`; дополнить `FinalFactsSpecData.kt`.
 
-- [ ] 1. Падающий тест. В `FinalFactsSpecData.kt` к импортам добавить:
+- [x] 1. Падающий тест. В `FinalFactsSpecData.kt` к импортам добавить:
   ```kotlin
   import io.github.nakulov.standards.action.Action
   import io.github.nakulov.standards.action.BranchAction
@@ -1395,8 +1395,8 @@
   })
   ```
   Случай «final только в origin»: в `makeRemoteSwitchFinalFacts` PR открыт — решение `UpdatePullRequest`, как в `makeRemoteSwitchFinalDecision`.
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FinalFactsSpec*'` — падает: `Unresolved reference: decideFinal`.
-- [ ] 3. Минимальный код. В `FinalFacts.kt`: приватную константу `DETACHED` — над `data class FinalFacts` (KT-CLASS-1); к существующим импортам добавить полные:
+- [x] 2. Запустить `./gradlew :core:test --tests '*FinalFactsSpec*'` — падает: `Unresolved reference: decideFinal`.
+- [x] 3. Минимальный код. В `FinalFacts.kt`: приватную константу `DETACHED` — над `data class FinalFacts` (KT-CLASS-1); к существующим импортам добавить полные:
   ```kotlin
   import io.github.nakulov.standards.action.Action
   import io.github.nakulov.standards.action.BranchAction
@@ -1488,14 +1488,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FinalFactsSpec*' --tests '*FinalRequestSpec*' --tests '*PullRequestPublicationSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :core:check` — зелёный (покрытие `:core` 100 %: все ветки `isLaunchBranch`, `findPlansRef`, `createBranchActions` покрыты спеками). Не хватает строки — добавить случай, не снижать порог (KT-TEST-7).
-- [ ] 6. Коммит — `FinalFacts.kt`, `FinalFactsSpec.kt`, `FinalFactsSpecData.kt`.
+- [x] 4. Запустить `./gradlew :core:test --tests '*FinalFactsSpec*' --tests '*FinalRequestSpec*' --tests '*PullRequestPublicationSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :core:check` — зелёный (покрытие `:core` 100 %: все ветки `isLaunchBranch`, `findPlansRef`, `createBranchActions` покрыты спеками). Не хватает строки — добавить случай, не снижать порог (KT-TEST-7).
+- [x] 6. Коммит — `FinalFacts.kt`, `FinalFactsSpec.kt`, `FinalFactsSpecData.kt`.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `decideFinal` покрывает все ветки прежней `FinalCommand` (из long, из final, повтор, конфликт — на стороне обработчика), `decidePr` не изменился.
-- [ ] Крайние случаи обработаны: отсоединённый HEAD, long другой задачи, final только в origin, слитый PR.
-- [ ] Полный набор тестов зелёный: `./gradlew build`.
+- [x] Что даёт этот PR — проверено: `decideFinal` покрывает все ветки прежней `FinalCommand` (из long, из final, повтор, конфликт — на стороне обработчика), `decidePr` не изменился.
+- [x] Крайние случаи обработаны: отсоединённый HEAD, long другой задачи, final только в origin, слитый PR.
+- [x] Полный набор тестов зелёный: `./gradlew build`.
 
 ---
 
