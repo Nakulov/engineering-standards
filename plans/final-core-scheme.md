@@ -86,7 +86,7 @@
   - [x] Приёмка
 - PR 2: PR открывается не черновиком по флагу `isDraft`
   - [x] Задача 3: `isDraft` в `CreatePullRequest`
-  - [ ] Задача 4: обработчик передаёт `isDraft` в `gh`
+  - [x] Задача 4: обработчик передаёт `isDraft` в `gh`
   - [ ] Приёмка
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
   - [ ] Задача 5: `GitRepository.addedPathsIn`
@@ -288,7 +288,7 @@
 - Изменить: `adapters/main/PullRequestActionHandler.kt:24-32` — `draft = action.isDraft`.
 - Изменить: `adapters/test/PullRequestActionHandlerSpec.kt`, `PullRequestActionHandlerSpecData.kt`.
 
-- [ ] 1. Падающий тест. В `PullRequestActionHandlerSpecData.kt`:
+- [x] 1. Падающий тест. В `PullRequestActionHandlerSpecData.kt`:
   ```kotlin
   fun makeHandlerCreateReady(): PullRequestAction.CreatePullRequest {
       return PullRequestAction.CreatePullRequest(
@@ -329,11 +329,11 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — падает: мок `pullRequests.create(… draft = false)` не вызывался, вызван с `draft = true` (`verifySequence` / `no answer found`).
-- [ ] 3. Минимальный код. В `PullRequestActionHandler.kt` заменить `draft = true,` на `draft = action.isDraft,`.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :adapters:check :core:check` — зелёный.
-- [ ] 6. Коммит — `PullRequestActionHandler.kt`, `PullRequestActionHandlerSpec.kt`, `PullRequestActionHandlerSpecData.kt`.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — падает: мок `pullRequests.create(… draft = false)` не вызывался, вызван с `draft = true` (`verifySequence` / `no answer found`).
+- [x] 3. Минимальный код. В `PullRequestActionHandler.kt` заменить `draft = true,` на `draft = action.isDraft,`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestActionHandlerSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :adapters:check :core:check` — зелёный.
+- [x] 6. Коммит — `PullRequestActionHandler.kt`, `PullRequestActionHandlerSpec.kt`, `PullRequestActionHandlerSpecData.kt`.
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `task pr` по-прежнему открывает черновик (значение по умолчанию), `isDraft = false` доходит до `gh`.
