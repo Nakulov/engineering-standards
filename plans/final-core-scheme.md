@@ -87,7 +87,7 @@
 - PR 2: PR открывается не черновиком по флагу `isDraft`
   - [x] Задача 3: `isDraft` в `CreatePullRequest`
   - [x] Задача 4: обработчик передаёт `isDraft` в `gh`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: Порт читает файлы, добавленные в произвольной ветке
   - [ ] Задача 5: `GitRepository.addedPathsIn`
   - [ ] Задача 6: `getBranchAddedPaths` в порту и `GitFacts`
@@ -336,9 +336,9 @@
 - [x] 6. Коммит — `PullRequestActionHandler.kt`, `PullRequestActionHandlerSpec.kt`, `PullRequestActionHandlerSpecData.kt`.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task pr` по-прежнему открывает черновик (значение по умолчанию), `isDraft = false` доходит до `gh`.
-- [ ] Крайние случаи обработаны: `PrFactsSpec` и `PrCommandSpec` зелёные без правок.
-- [ ] Полный набор тестов зелёный: `./gradlew build`.
+- [x] Что даёт этот PR — проверено: `task pr` по-прежнему открывает черновик (значение по умолчанию), `isDraft = false` доходит до `gh`.
+- [x] Крайние случаи обработаны: `PrFactsSpec` и `PrCommandSpec` зелёные без правок.
+- [x] Полный набор тестов зелёный: `./gradlew build`.
 
 ---
 
