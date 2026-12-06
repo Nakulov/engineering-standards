@@ -1,7 +1,9 @@
 package io.github.nakulov.standards.task.action
 
 import io.github.nakulov.standards.action.GitHubAction
+import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.board.Board
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
@@ -29,10 +31,12 @@ class GitHubActionHandler
     private val pullRequest: PullRequestActionHandler,
 ) {
 
-    /** Итог — только у действий над PR: ссылка на PR от `gh`; у остальных — `null`. */
+    /** Итог — ссылка на PR у действий над PR и «#N создана → Backlog» у новой задачи; у остальных — `null`. */
     fun perform(action: GitHubAction): String? {
+        var result: String? = null
         when (action) {
-            is GitHubAction.PullRequestAction -> return pullRequest.perform(action)
+            is GitHubAction.PullRequestAction -> result = pullRequest.perform(action)
+            is GitHubAction.CreateTask -> result = createTask(action)
             is GitHubAction.MoveCard -> moveCard(action)
             is GitHubAction.CreateBranch -> createBranch(action)
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
@@ -41,7 +45,39 @@ class GitHubActionHandler
             is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)
             is GitHubAction.BoardAction -> boardSetup.perform(action)
         }
-        return null
+        return result
+    }
+
+    // Задача уже создана: сбой доски называет её номер — повтор команды завёл бы вторую.
+    private fun createTask(action: GitHubAction.CreateTask): String {
+        val issue = issues.create(
+            title = action.title,
+            body = action.body,
+            label = action.label,
+            parent = action.parent,
+            blockedBy = action.blockedBy,
+        )
+        try {
+            addToBacklog(issue)
+        } catch (error: TaskError) {
+            throw TaskError.Failure(
+                message = "#$issue создана, но не в ${Status.BACKLOG.title}: ${error.message}; поставьте на доску " +
+                    "вручную, команду не повторяйте",
+                cause = error,
+            )
+        }
+        return "#$issue создана → ${Status.BACKLOG.title}"
+    }
+
+    private fun addToBacklog(issue: Int) {
+        val item = board.add(
+            issue = issue,
+            databaseId = issues.databaseId(issue),
+            nodeId = issues.nodeId(issue),
+        )
+        if (item.status != Status.BACKLOG.title) {
+            board.move(item, status = Status.BACKLOG.title)
+        }
     }
 
     private fun moveCard(action: GitHubAction.MoveCard) {

@@ -218,6 +218,28 @@ fun makeProjectPythonConfigFacts(): PythonConfigFacts {
     )
 }
 
+fun makeIssueTypeProject(fileSystem: FileSystem): Path {
+    makeFactsFile(
+        fileSystem,
+        path = "/repo/.github/ISSUE_TEMPLATE/task.md",
+        text = FACTS_TEMPLATE,
+    )
+    makeFactsFile(
+        fileSystem,
+        path = "/repo/.github/ISSUE_TEMPLATE/bug.md",
+        text = FACTS_TEMPLATE,
+    )
+    return makeFactsFile(
+        fileSystem,
+        path = "/repo/.github/ISSUE_TEMPLATE/config.yml",
+        text = FACTS_TEMPLATE,
+    )
+}
+
+fun makeIssueTypes(): List<String> {
+    return listOf("bug", "task")
+}
+
 const val TEXT_FILE_PLAN = "plans/groomed-plan-core.md"
 const val TEXT_FILE_PLAN_PATH = "/repo/plans/groomed-plan-core.md"
 const val TEXT_FILE_PLAN_TEXT = "# Команды groomed и plan по схеме ядра\n"

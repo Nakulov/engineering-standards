@@ -4,10 +4,12 @@ import com.github.ajalt.clikt.core.CoreCliktCommand
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoSet
+import io.github.nakulov.standards.task.cli.CommitCommand
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.DoneCommand
 import io.github.nakulov.standards.task.cli.GroomedCommand
 import io.github.nakulov.standards.task.cli.Launch
+import io.github.nakulov.standards.task.cli.NewCommand
 import io.github.nakulov.standards.task.cli.PlanCommand
 import io.github.nakulov.standards.task.cli.PrCommand
 import io.github.nakulov.standards.task.cli.SetupCommand
@@ -32,6 +34,12 @@ object CliModule {
 
     @Provides
     @IntoSet
+    fun provideCommit(component: TaskComponent, console: Console): CoreCliktCommand {
+        return CommitCommand(component, console)
+    }
+
+    @Provides
+    @IntoSet
     fun provideDone(component: TaskComponent, console: Console): CoreCliktCommand {
         return DoneCommand(component, console)
     }
@@ -40,6 +48,12 @@ object CliModule {
     @IntoSet
     fun provideGroomed(component: TaskComponent, console: Console): CoreCliktCommand {
         return GroomedCommand(component, console)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideNew(component: TaskComponent, console: Console): CoreCliktCommand {
+        return NewCommand(component, console)
     }
 
     @Provides

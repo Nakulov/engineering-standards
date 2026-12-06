@@ -40,6 +40,24 @@ sealed interface GitAction : Action {
         }
     }
 
+    /** Коммит только [paths] — пути от корня репозитория — с сообщением из [messageFile]; [title] — для строк. */
+    data class CommitPaths(
+        val title: String,
+        val paths: List<String>,
+        val messageFile: String,
+    ) : GitAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "закоммитить «$title»: ${paths.joinToString()}"
+        }
+
+        override fun report(): String {
+            return "коммит: $title"
+        }
+    }
+
     /**
      * Сохранить план [planPath] — путь от корня проекта — в ветку [branch] в `origin` коммитом [message] во временной
      * копии [slug] от [base]: рабочая папка и ветка пользователя не трогаются. План не изменился — коммита нет.

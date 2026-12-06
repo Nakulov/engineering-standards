@@ -23,6 +23,9 @@ interface FileFactSource {
     /** Ссылка `~/.local/bin/task` на установленный task и `PATH`. */
     fun getTaskLink(): TaskLinkFacts
 
+    /** Типы задач проекта — имена шаблонов `.github/ISSUE_TEMPLATE/<тип>.md` по алфавиту; шаблонов нет — пусто. */
+    fun getIssueTemplateTypes(): List<String>
+
     /** Текст файла [path]: относительный — от корня репозитория папки `-C`, абсолютный — как есть; нет — `null`. */
     fun findFileText(path: String): String?
 }

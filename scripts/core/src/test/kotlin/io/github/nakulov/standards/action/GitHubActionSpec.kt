@@ -42,6 +42,8 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makePrCoreCreate(), arg2 = PULL_REQUEST_ACTION_CREATE_DESCRIPTION),
         case(arg1 = makePrCoreUpdate(), arg2 = PULL_REQUEST_ACTION_UPDATE_DESCRIPTION),
         case(arg1 = makePrCoreReady(), arg2 = PULL_REQUEST_ACTION_READY_DESCRIPTION),
+        case(arg1 = makeTaskCreate(), arg2 = TASK_ACTION_DESCRIPTION),
+        case(arg1 = makeSubtaskCreate(), arg2 = SUBTASK_ACTION_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -68,6 +70,8 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makePrCoreCreate(), arg2 = PULL_REQUEST_ACTION_CREATE_REPORT),
         case(arg1 = makePrCoreUpdate(), arg2 = PULL_REQUEST_ACTION_UPDATE_REPORT),
         case(arg1 = makePrCoreReady(), arg2 = PULL_REQUEST_ACTION_READY_REPORT),
+        case(arg1 = makeTaskCreate(), arg2 = TASK_ACTION_REPORT),
+        case(arg1 = makeSubtaskCreate(), arg2 = SUBTASK_ACTION_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -95,6 +99,7 @@ class GitHubActionSpec : BehaviorSpec({
         case(arg1 = makePrCoreCreate(), arg2 = false),
         case(arg1 = makePrCoreUpdate(), arg2 = false),
         case(arg1 = makePrCoreReady(), arg2 = false),
+        case(arg1 = makeTaskCreate(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

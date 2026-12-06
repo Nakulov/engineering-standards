@@ -93,7 +93,36 @@ sealed interface GitHubAction : Action {
     }
 
     /**
-     * Действия над PR ветки — свой обработчик: только у них есть итог, ссылка на PR от `gh`; печатает его оболочка
+     * Создать задачу с меткой типа [label], заголовком [title], телом [body], связями «blocked by» [blockedBy] и
+     * «подзадача» [parent], добавить на доску репозитория и поставить Backlog. Одно действие: номер задачи известен
+     * только обработчику — он даёт его итогом.
+     */
+    data class CreateTask(
+        val label: String,
+        val title: String,
+        val body: String,
+        val blockedBy: List<Int>,
+        val parent: Int? = null,
+    ) : GitHubAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "создать задачу «$title»: ${formatKind()}"
+        }
+
+        override fun report(): String {
+            return "задача создана: ${formatKind()}"
+        }
+
+        private fun formatKind(): String {
+            if (parent == null) return label
+            return "$label, подзадача #$parent"
+        }
+    }
+
+    /**
+     * Действия над PR ветки — свой обработчик: их итог — ссылка на PR от `gh`; печатает его оболочка
      * решения после `report()`.
      */
     sealed interface PullRequestAction : GitHubAction {

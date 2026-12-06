@@ -225,3 +225,31 @@ fun makePrCoreReady(): GitHubAction.PullRequestAction.MarkPullRequestReady {
         head = PULL_REQUEST_ACTION_HEAD,
     )
 }
+
+const val TASK_ACTION_LABEL = "type:task"
+const val TASK_ACTION_TITLE = "Новая задача"
+const val TASK_ACTION_BODY = "## Проблема\n"
+const val TASK_ACTION_DESCRIPTION = "создать задачу «$TASK_ACTION_TITLE»: $TASK_ACTION_LABEL"
+const val SUBTASK_ACTION_DESCRIPTION = "создать задачу «$TASK_ACTION_TITLE»: $TASK_ACTION_LABEL, подзадача #14"
+const val TASK_ACTION_REPORT = "задача создана: $TASK_ACTION_LABEL"
+const val SUBTASK_ACTION_REPORT = "задача создана: $TASK_ACTION_LABEL, подзадача #14"
+const val TASK_ACTION_PARENT = 14
+
+fun makeTaskCreate(): GitHubAction.CreateTask {
+    return GitHubAction.CreateTask(
+        label = TASK_ACTION_LABEL,
+        title = TASK_ACTION_TITLE,
+        body = TASK_ACTION_BODY,
+        blockedBy = emptyList(),
+    )
+}
+
+fun makeSubtaskCreate(): GitHubAction.CreateTask {
+    return GitHubAction.CreateTask(
+        label = TASK_ACTION_LABEL,
+        title = TASK_ACTION_TITLE,
+        body = TASK_ACTION_BODY,
+        blockedBy = emptyList(),
+        parent = TASK_ACTION_PARENT,
+    )
+}

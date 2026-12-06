@@ -84,3 +84,54 @@ fun makeMainDeleteArgs(): List<String> {
         "repos/{owner}/{repo}/git/refs/heads/main",
     )
 }
+
+const val CREATED_ISSUE = 40
+const val CREATED_DATABASE_ID = "9040"
+const val CREATED_NODE_ID = "I_40"
+const val CREATED_TITLE = "Новая задача"
+const val CREATED_BODY = "## Проблема\n"
+const val CREATED_LABEL = "type:task"
+const val CREATED_PARENT = 14
+const val CREATED_BLOCKER = 13
+const val CREATED_RESULT = "#40 создана → Backlog"
+const val BACKLOG = "Backlog"
+const val NO_BOARD_REFUSAL = "у репозитория нет связанной доски — свяжите с репозиторием одну доску"
+const val NOT_IN_BACKLOG_MESSAGE = "#40 создана, но не в Backlog: у репозитория нет связанной доски — свяжите с " +
+    "репозиторием одну доску; поставьте на доску вручную, команду не повторяйте"
+
+fun makeHandlerTaskCreate(): GitHubAction.CreateTask {
+    return GitHubAction.CreateTask(
+        label = CREATED_LABEL,
+        title = CREATED_TITLE,
+        body = CREATED_BODY,
+        blockedBy = emptyList(),
+    )
+}
+
+fun makeHandlerSubtaskCreate(): GitHubAction.CreateTask {
+    return GitHubAction.CreateTask(
+        label = CREATED_LABEL,
+        title = CREATED_TITLE,
+        body = CREATED_BODY,
+        blockedBy = listOf(element = CREATED_BLOCKER),
+        parent = CREATED_PARENT,
+    )
+}
+
+fun makeCreatedBacklogItem(): BoardItem {
+    return makeCreatedItem(status = BACKLOG)
+}
+
+fun makeCreatedGroomedItem(): BoardItem {
+    return makeCreatedItem(status = "Groomed")
+}
+
+private fun makeCreatedItem(status: String): BoardItem {
+    return BoardItem(
+        id = "PVTI_40",
+        projectId = "PVT_10",
+        fieldId = "PVTSSF_status",
+        status = status,
+        options = mapOf(BACKLOG to "p0"),
+    )
+}
