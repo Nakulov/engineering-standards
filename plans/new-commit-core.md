@@ -146,7 +146,7 @@
   - [x] Задача 8: факт «типы шаблонов задач»
   - [x] Приёмка
 - PR 7: ядро решает `task new`
-  - [ ] Задача 9: факты запроса
+  - [x] Задача 9: факты запроса
   - [ ] Задача 10: решение
   - [ ] Приёмка
 - PR 8: `task new` работает по схеме ядра
@@ -1572,7 +1572,7 @@
 - Создать: `<core>/task/newtask/NewRequest.kt`, `NewFacts.kt` (data-класс фактов; решение — задача 10)
 - Создать: `<coreTest>/task/newtask/NewRequestSpec.kt`, `NewRequestSpecData.kt`
 
-- [ ] 1. Падающий тест. `NewRequestSpecData.kt`:
+- [x] 1. Падающий тест. `NewRequestSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1654,8 +1654,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*NewRequestSpec*'` — падает: `Unresolved reference 'NewRequest'`
-- [ ] 3. Минимальный код. `NewRequest.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*NewRequestSpec*'` — падает: `Unresolved reference 'NewRequest'`
+- [x] 3. Минимальный код. `NewRequest.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1699,9 +1699,9 @@
       val body: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*NewRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*NewRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: решение
 - Изменить: `<core>/task/newtask/NewFacts.kt` — `decideNew`
