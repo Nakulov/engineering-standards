@@ -11,7 +11,6 @@ import io.github.nakulov.standards.task.cli.LegacyCommand
 // её строку и добавляет свою Clikt-команду @IntoSet. Копию с Command.usage сверяет WorkspaceComponentSpec — отсюда
 // internal.
 internal val LEGACY_USAGES = mapOf(
-    "commit" to "--message-file <файл> — коммит по шаблону задачи плана: файлы — из раздела «Файлы:»",
     "final" to "<N> --title «…» --body-file <файл> [--check «команда»]… — итоговый PR task/<N>-final → dev из " +
         "long/<N>-…",
     "new" to "<тип> --title «…» --body-file <файл> [--parent N] [--blocked-by N,N] — задача по шаблону типа в " +

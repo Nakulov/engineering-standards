@@ -4,6 +4,7 @@ import com.github.ajalt.clikt.core.CoreCliktCommand
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoSet
+import io.github.nakulov.standards.task.cli.CommitCommand
 import io.github.nakulov.standards.task.cli.Console
 import io.github.nakulov.standards.task.cli.DoneCommand
 import io.github.nakulov.standards.task.cli.GroomedCommand
@@ -28,6 +29,12 @@ object CliModule {
     @IntoSet
     fun provideSetup(component: TaskComponent): CoreCliktCommand {
         return SetupCommand(component)
+    }
+
+    @Provides
+    @IntoSet
+    fun provideCommit(component: TaskComponent, console: Console): CoreCliktCommand {
+        return CommitCommand(component, console)
     }
 
     @Provides

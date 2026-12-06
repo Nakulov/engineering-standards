@@ -4,8 +4,6 @@
   <CurrentIssues>
     <ID>ArgumentListWrapping:FinalCommand.kt:FinalCommand$(message = "task final $issue запускается из long/$issue-… или $final, сейчас «$current»")</ID>
     <ID>FunctionSignature:Command.kt:Command$fun run</ID>
-    <ID>FunctionSignature:CommitCommand.kt:CommitCommand$override fun run</ID>
-    <ID>FunctionSignature:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
     <ID>FunctionSignature:FinalCommand.kt:FinalCommand$override fun run</ID>
     <ID>FunctionSignature:IssueTemplate.kt:IssueTemplate$fun typeLabel: String</ID>
     <ID>FunctionSignature:NewCommand.kt:NewCommand$override fun run</ID>
@@ -19,8 +17,6 @@
     <ID>MaximumLineLength:FinalCommand.kt:FinalCommand$)</ID>
     <ID>NamedLiteralArgument:IssueTemplate.kt:IssueTemplate$1</ID>
     <ID>NamedLiteralArgument:NewCommand.kt:NewCommand$"$type.md"</ID>
-    <ID>ThrowsCount:CommitCommand.kt:CommitCommand$override fun run</ID>
-    <ID>ThrowsCount:CommitMessage.kt:CommitMessage.Companion$fun parse: CommitMessage</ID>
     <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
     <ID>UseOrEmpty:NewCommand.kt:NewCommand$options[BLOCKED_BY]?.split(",")?.map { value -&gt; number(value = value) } ?: emptyList()</ID>

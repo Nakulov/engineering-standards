@@ -7,7 +7,6 @@ import dagger.multibindings.StringKey
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Launch
-import io.github.nakulov.standards.task.command.CommitCommand
 import io.github.nakulov.standards.task.command.NewCommand
 import io.github.nakulov.standards.task.command.StageCommand
 import io.github.nakulov.standards.task.git.Git
@@ -18,12 +17,10 @@ import io.github.nakulov.standards.task.install.GitHubToken
 import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.install.UpdateCommand
 import io.github.nakulov.standards.task.shell.Shell
-import io.github.nakulov.standards.task.shell.TaskDirectory
-import java.nio.file.Path
 
 private const val STAGE_TEMPLATE = "templates/github/stage.md"
 
-/** Прежние служебные команды — задачи, вехи, коммиты, обновление — по имени в рабочем графе. */
+/** Прежние служебные команды — задачи, вехи, обновление — по имени в рабочем графе. */
 @Module
 object ToolCommandModule {
 
@@ -40,13 +37,6 @@ object ToolCommandModule {
             issues = issues,
             board = board,
         )
-    }
-
-    @Provides
-    @IntoMap
-    @StringKey("commit")
-    fun provideCommit(git: Git, @TaskDirectory directory: Path): Command {
-        return CommitCommand(git, directory.toFile())
     }
 
     @Provides

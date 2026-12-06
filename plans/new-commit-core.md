@@ -134,8 +134,8 @@
   - [x] Задача 4: решение
   - [x] Приёмка
 - PR 3: `task commit` работает по схеме ядра
-  - [ ] Задача 5: Clikt-команда вместо старой
-  - [ ] Приёмка
+  - [x] Задача 5: Clikt-команда вместо старой
+  - [x] Приёмка
 - PR 4: действие новой задачи выполняется
   - [ ] Задача 6: `GitHubAction.CreateTask`
   - [ ] Приёмка
@@ -786,7 +786,7 @@
 - Изменить: `<app>/task/graph/CliModule.kt`, `ToolCommandModule.kt`, `LegacyCliModule.kt`; `<appTest>/task/graph/WorkspaceComponentSpec.kt`, `WorkspaceComponentSpecData.kt`; бейзлайны
 - Удалить: шесть файлов `commit` из `:scripts` («Структура файлов»)
 
-- [ ] 1. Падающий тест. `CommitCommandSpecData.kt`:
+- [x] 1. Падающий тест. `CommitCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -929,8 +929,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*CommitCommandSpec*'` — падает: `Unresolved reference 'CommitCommand'`
-- [ ] 3. Минимальный код. `CommitCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*CommitCommandSpec*'` — падает: `Unresolved reference 'CommitCommand'`
+- [x] 3. Минимальный код. `CommitCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -995,14 +995,14 @@
   `LegacyCliModule.kt` — удалить из `LEGACY_USAGES` строку с ключом `"commit"`.
   `WorkspaceComponentSpec.kt` — удалить `case(arg1 = COMMIT_COMMAND),`. `WorkspaceComponentSpecData.kt` — удалить `const val COMMIT_COMMAND = "commit"` и `COMMIT_COMMAND,` из `makeLegacyCommandNames`; комментарий над `makeWorkDirectory` стало: `// Папка на диске, а не Jimfs: прежние команды переводят пути в File (StageCommand).`
   Удалить шесть файлов `commit` из `:scripts`. Из обоих бейзлайнов удалить все строки `<ID>` с `CommitCommand` или `CommitMessage`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*CommitCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -cE "CommitCommand|CommitMessage" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*CommitCommandSpec*' --tests '*TaskComponentSpec*' --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`; `grep -cE "CommitCommand|CommitMessage" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
-- [ ] `./gradlew :app:installDist`, затем `task commit --help` показывает `--message-file`
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `TASK_HELP` не менялся, `TaskComponentSpec` зелёный
+- [x] `./gradlew :app:installDist`, затем `task commit --help` показывает `--message-file`
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 4: действие новой задачи выполняется
 **Объём:** действие в `:core`, ветка обработчика в `:adapters`, `docs/commands/new.md`; ≈ 8 файлов
