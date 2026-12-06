@@ -127,22 +127,26 @@ sealed interface GitHubAction : Action {
      */
     sealed interface PullRequestAction : GitHubAction {
 
-        /** Открыть черновик PR из [head] в [base] с заголовком [title] и телом [body]. */
+        /**
+         * Открыть PR из [head] в [base] с заголовком [title] и телом [body]: [isDraft] — черновик, иначе сразу к
+         * ревью.
+         */
         data class CreatePullRequest(
             val base: String,
             val head: String,
             val title: String,
             val body: String,
+            val isDraft: Boolean = true,
         ) : PullRequestAction {
 
             override val isDestructive: Boolean = false
 
             override fun describe(): String {
-                return "открыть черновик PR из $head в $base"
+                return if (isDraft) "открыть черновик PR из $head в $base" else "открыть PR из $head в $base"
             }
 
             override fun report(): String {
-                return "PR (черновик) из $head в $base открыт"
+                return if (isDraft) "PR (черновик) из $head в $base открыт" else "PR из $head в $base открыт"
             }
         }
 

@@ -44,6 +44,33 @@ class PullRequestActionHandlerSpec : BehaviorSpec({
         }
     }
 
+    given(name = "открыть PR сразу к ревью: итог — ссылка из gh") {
+        every {
+            pullRequests.create(
+                base = PR_HANDLER_BASE,
+                head = PR_HANDLER_HEAD,
+                title = PR_HANDLER_TITLE,
+                body = PR_HANDLER_BODY,
+                draft = false,
+            )
+        } returns PR_HANDLER_URL
+        `when` {
+            val result = handler.perform(makeHandlerCreateReady())
+            then {
+                result shouldBe PR_HANDLER_URL
+                verifySequence {
+                    pullRequests.create(
+                        base = PR_HANDLER_BASE,
+                        head = PR_HANDLER_HEAD,
+                        title = PR_HANDLER_TITLE,
+                        body = PR_HANDLER_BODY,
+                        draft = false,
+                    )
+                }
+            }
+        }
+    }
+
     given(name = "обновить PR: итог — ссылка из gh") {
         every {
             pullRequests.edit(
