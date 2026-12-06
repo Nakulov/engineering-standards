@@ -12,6 +12,9 @@ const val TASK_BRANCH_CREATE_COPY_REPORT = "ветка task/13-task-scripts от
     "/repo/.worktrees/task-scripts"
 const val TASK_BRANCH_SWITCH_DESCRIPTION = "переключиться на task/13-task-scripts"
 const val TASK_BRANCH_SWITCH_REPORT = "переключился на task/13-task-scripts"
+const val TASK_BRANCH_MERGE_REF = "origin/long/5-big"
+const val TASK_BRANCH_MERGE_DESCRIPTION = "влить origin/long/5-big в task/13-task-scripts"
+const val TASK_BRANCH_MERGE_REPORT = "origin/long/5-big влита в task/13-task-scripts"
 const val TASK_BRANCH_FAST_FORWARD_DESCRIPTION = "перемотать task/13-task-scripts до origin/task/13-task-scripts"
 const val TASK_BRANCH_FAST_FORWARD_REPORT = "task/13-task-scripts перемотана до origin/task/13-task-scripts"
 const val TASK_BRANCH_FAST_FORWARD_COPY_DESCRIPTION = "перемотать task/13-task-scripts до " +
@@ -50,6 +53,10 @@ fun makeCopyBranchCreate(): BranchAction.CreateBranch {
 
 fun makeTaskBranchSwitch(): BranchAction.SwitchBranch {
     return BranchAction.SwitchBranch(branch = TASK_BRANCH_NAME)
+}
+
+fun makeTaskMerge(): BranchAction.MergeInto {
+    return BranchAction.MergeInto(branch = TASK_BRANCH_NAME, ref = TASK_BRANCH_MERGE_REF)
 }
 
 fun makeTaskFastForward(): BranchAction.FastForward {

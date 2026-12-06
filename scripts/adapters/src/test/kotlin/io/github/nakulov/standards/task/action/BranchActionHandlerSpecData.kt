@@ -6,6 +6,13 @@ const val START_HANDLER_BRANCH = "task/13-task-scripts"
 const val START_HANDLER_BASE = "origin/dev"
 const val START_HANDLER_COPY = "/repo/.worktrees/task-scripts"
 const val START_HANDLER_LONG = "long/5-big"
+const val MERGE_HANDLER_REF = "origin/long/5-big"
+const val MERGE_HANDLER_REFUSAL = "слияние origin/long/5-big в task/13-task-scripts не прошло — разрешите " +
+    "конфликт и закоммитьте или проверьте, что origin/long/5-big существует; затем повторите команду"
+
+fun makeHandlerMerge(): BranchAction.MergeInto {
+    return BranchAction.MergeInto(branch = START_HANDLER_BRANCH, ref = MERGE_HANDLER_REF)
+}
 
 fun makeHandlerBranchCreate(): BranchAction.CreateBranch {
     return BranchAction.CreateBranch(branch = START_HANDLER_BRANCH, base = START_HANDLER_BASE)
