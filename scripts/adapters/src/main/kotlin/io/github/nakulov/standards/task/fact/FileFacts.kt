@@ -9,21 +9,21 @@ import io.github.nakulov.standards.setup.TaskLinkFacts
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.newtask.IssueTemplate
 import jakarta.inject.Inject
 import java.io.IOException
 import java.nio.file.FileSystem
 import java.nio.file.Path
 import kotlin.io.path.isDirectory
 import kotlin.io.path.isRegularFile
-import kotlin.io.path.listDirectoryEntries
-import kotlin.io.path.name
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
 
 private const val NOT_INSTALLED = "нет в установке task — переустановите"
 private const val GITIGNORE = ".gitignore"
 private const val GITIGNORE_TEMPLATE = "templates/project/gitignore"
-private const val ISSUE_TEMPLATES = ".github/ISSUE_TEMPLATE"
+private const val ISSUE_TEMPLATES = IssueTemplate.FOLDER
+private const val MARKDOWN = ".md"
 private const val ISSUE_TEMPLATES_SOURCE = "templates/github/ISSUE_TEMPLATE"
 
 // Пары «шаблон установки → файл проекта»: копии стандарта проект не правит.
@@ -52,7 +52,7 @@ private val PYTHON_SEEDS = listOf(
  * сбой: решать по неполным фактам нельзя. Эталон читается на каждом проходе шага: файлы маленькие,
  * кеш — лишнее состояние.
  */
-// Ссылку собирает LinkFacts: порт файлов один, а в классе 11 функций — порог TooManyFunctions
+// Ссылку собирает LinkFacts, список файлов папки — listFileNames: в классе 11 функций — порог TooManyFunctions
 // (allowedFunctionsPerClass).
 class FileFacts
 @Inject constructor(
@@ -105,6 +105,14 @@ class FileFacts
         return links.getTaskLink()
     }
 
+    override fun getIssueTemplateTypes(): List<String> {
+        val folder = getRoot()
+            .resolve(ISSUE_TEMPLATES)
+        return listFileNames(folder)
+            .filter { name -> name.endsWith(MARKDOWN) }
+            .map { name -> name.removeSuffix(MARKDOWN) }
+    }
+
     // resolve оставляет абсолютный путь как есть: файл частей — от папки -C, его путь уже абсолютный.
     override fun findFileText(path: String): String? {
         return readOrNull(file = getRoot().resolve(path))
@@ -129,14 +137,6 @@ class FileFacts
             .resolve(path)
         if (!folder.isDirectory()) throw TaskError.Failure(message = "$path: $NOT_INSTALLED")
         return listFileNames(folder)
-    }
-
-    private fun listFileNames(folder: Path): List<String> {
-        if (!folder.isDirectory()) return emptyList()
-        return folder.listDirectoryEntries()
-            .filter { file -> file.isRegularFile() }
-            .map { file -> file.name }
-            .sorted()
     }
 
     private fun readTemplate(path: String): String {
