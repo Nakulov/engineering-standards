@@ -141,7 +141,7 @@
   - [x] Приёмка
 - PR 5: метка типа шаблона разбирается в ядре
   - [x] Задача 7: `IssueTemplate` переезжает в ядро
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: факт «типы шаблонов задач» читается
   - [ ] Задача 8: факт «типы шаблонов задач»
   - [ ] Приёмка
@@ -1472,8 +1472,8 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `grep -c IssueTemplate scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `grep -c IssueTemplate scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 6: факт «типы шаблонов задач» читается
 **Объём:** метод порта фактов и его реализация; ≈ 5 файлов
