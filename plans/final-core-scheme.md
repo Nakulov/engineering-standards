@@ -98,7 +98,7 @@
   - [x] Задача 9: `FinalFacts` и `decideFinal`
   - [x] Приёмка
 - PR 5: Команда `final` на Clikt заменяет старую
-  - [ ] Задача 10: Clikt-команда `FinalCommand`
+  - [x] Задача 10: Clikt-команда `FinalCommand`
   - [ ] Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
   - [ ] Задача 12: `final.md`
   - [ ] Приёмка
@@ -1508,7 +1508,7 @@
 - Создать: `app/main/cli/FinalCommand.kt` — разбор аргументов в `FinalRequest` и вызов `runDecision`; вход: `task final <N> --title «…» --body-file <файл> [--check «команда»]…`.
 - Создать: `app/test/cli/FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
 
-- [ ] 1. Падающий тест. `FinalCommandSpecData.kt`:
+- [x] 1. Падающий тест. `FinalCommandSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1810,8 +1810,8 @@
   })
   ```
   `makeCommandDirectory()` и `COMMAND_DIRECTORY` (= `"/work"`) уже есть в `PrCommandSpec`/`GroomedCommandSpecData.kt:9`.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — падает: `Unresolved reference: FinalCommand`.
-- [ ] 3. Минимальный код. `FinalCommand.kt`:
+- [x] 2. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — падает: `Unresolved reference: FinalCommand`.
+- [x] 3. Минимальный код. `FinalCommand.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1888,9 +1888,9 @@
   }
   ```
   Лишний аргумент (`extra`) Clikt отвергает сам: у команды один `argument`, второй позиционный — `UsageError`.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — зелёный.
-- [ ] 5. Запустить `./gradlew :app:check` — зелёный. Команда ещё не в графе: `CliModule` — задача 11.
-- [ ] 6. Коммит — `FinalCommand.kt`, `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
+- [x] 4. Запустить `./gradlew :app:test --tests '*FinalCommandSpec*'` — зелёный.
+- [x] 5. Запустить `./gradlew :app:check` — зелёный. Команда ещё не в графе: `CliModule` — задача 11.
+- [x] 6. Коммит — `FinalCommand.kt`, `FinalCommandSpec.kt`, `FinalCommandSpecData.kt`.
 
 ### Задача 11: подключение и удаление старой команды, `Publisher` и бейзлайнов
 - Изменить: `app/main/graph/CliModule.kt` — `provideFinal` в `@IntoSet`.
