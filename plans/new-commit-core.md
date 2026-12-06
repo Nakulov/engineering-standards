@@ -140,8 +140,8 @@
   - [x] Задача 6: `GitHubAction.CreateTask`
   - [x] Приёмка
 - PR 5: метка типа шаблона разбирается в ядре
-  - [ ] Задача 7: `IssueTemplate` переезжает в ядро
-  - [ ] Приёмка
+  - [x] Задача 7: `IssueTemplate` переезжает в ядро
+  - [x] Приёмка
 - PR 6: факт «типы шаблонов задач» читается
   - [ ] Задача 8: факт «типы шаблонов задач»
   - [ ] Приёмка
@@ -1344,7 +1344,7 @@
 
 Спека ядра файлов не читает; проверка меток настоящих шаблонов `.github/ISSUE_TEMPLATE/` из удаляемой `IssueTemplateSpec` переезжает в `TemplatesSpec`.
 
-- [ ] 1. Падающий тест. `IssueTemplateSpecData.kt`:
+- [x] 1. Падающий тест. `IssueTemplateSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1399,8 +1399,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*IssueTemplateSpec*'` — падает: `Unresolved reference 'IssueTemplate'`
-- [ ] 3. Минимальный код. `IssueTemplate.kt`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*IssueTemplateSpec*'` — падает: `Unresolved reference 'IssueTemplate'`
+- [x] 3. Минимальный код. `IssueTemplate.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.newtask
 
@@ -1467,13 +1467,13 @@
           }
   ```
   Удалить три старых файла; из обоих бейзлайнов удалить все строки `<ID>` с `IssueTemplate`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*IssueTemplateSpec*' :scripts:test --tests '*TemplatesSpec*' --tests '*NewCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*IssueTemplateSpec*' :scripts:test --tests '*TemplatesSpec*' --tests '*NewCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `grep -c IssueTemplate scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
-- [ ] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `grep -c IssueTemplate scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — по `0`
+- [x] Полный набор: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 6: факт «типы шаблонов задач» читается
 **Объём:** метод порта фактов и его реализация; ≈ 5 файлов

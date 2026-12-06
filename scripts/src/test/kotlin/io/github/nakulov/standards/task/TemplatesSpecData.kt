@@ -1,7 +1,7 @@
 package io.github.nakulov.standards.task
 
 import io.github.nakulov.standards.setup.LabelFacts
-import io.github.nakulov.standards.task.github.IssueTemplate
+import io.github.nakulov.standards.task.newtask.IssueTemplate
 import java.io.File
 
 private val COMMENT = Regex(pattern = "<!--.*?-->", option = RegexOption.DOT_MATCHES_ALL)
@@ -25,6 +25,15 @@ fun findTemplatesWithoutLabel(): List<String> {
     val names = labels.map { label -> label.name }
     val templates = File(github, "ISSUE_TEMPLATE").listFiles { file -> file.extension == "md" }.orEmpty()
         .sortedBy { file -> file.name }
-    return templates.filter { file -> IssueTemplate.typeLabel(text = file.readText(), file = file.name) !in names }
+    return templates.filter { file -> IssueTemplate.findTypeLabel(file.readText()) !in names }
         .map { file -> file.name }
+}
+
+private const val REPOSITORY_ROOT = "task.repoRoot"
+
+/** Настоящий шаблон задачи типа [type] этого репозитория. */
+fun makeProjectTemplateText(type: String): String {
+    val root = System.getProperty(REPOSITORY_ROOT)
+    val path = "${IssueTemplate.FOLDER}/$type.md"
+    return File(root, path).readText()
 }
