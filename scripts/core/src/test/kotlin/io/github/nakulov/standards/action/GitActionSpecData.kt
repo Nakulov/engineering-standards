@@ -43,3 +43,15 @@ fun makePrCoreArchive(): GitAction.ArchivePlans {
         message = "Убрать план: task pr работает по схеме ядра",
     )
 }
+
+const val GIT_ACTION_PATHS_TITLE = "Добавить task commit"
+const val GIT_ACTION_PATHS_DESCRIPTION = "закоммитить «$GIT_ACTION_PATHS_TITLE»: scripts/a.kt, scripts/b.kt"
+const val GIT_ACTION_PATHS_REPORT = "коммит: $GIT_ACTION_PATHS_TITLE"
+
+fun makeTaskCommit(): GitAction.CommitPaths {
+    return GitAction.CommitPaths(
+        title = GIT_ACTION_PATHS_TITLE,
+        paths = listOf("scripts/a.kt", "scripts/b.kt"),
+        messageFile = "/work/message.txt",
+    )
+}

@@ -12,6 +12,7 @@ class GitActionSpec : BehaviorSpec({
         case(arg1 = makeDevPush(), arg2 = GIT_ACTION_PUSH_DESCRIPTION),
         case(arg1 = makeGroomedPlanSave(), arg2 = GIT_ACTION_PLAN_DESCRIPTION),
         case(arg1 = makePrCoreArchive(), arg2 = GIT_ACTION_ARCHIVE_DESCRIPTION),
+        case(arg1 = makeTaskCommit(), arg2 = GIT_ACTION_PATHS_DESCRIPTION),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.describe()
@@ -24,6 +25,7 @@ class GitActionSpec : BehaviorSpec({
         case(arg1 = makeDevPush(), arg2 = GIT_ACTION_PUSH_REPORT),
         case(arg1 = makeGroomedPlanSave(), arg2 = GIT_ACTION_PLAN_REPORT),
         case(arg1 = makePrCoreArchive(), arg2 = GIT_ACTION_ARCHIVE_REPORT),
+        case(arg1 = makeTaskCommit(), arg2 = GIT_ACTION_PATHS_REPORT),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.report()
@@ -36,6 +38,7 @@ class GitActionSpec : BehaviorSpec({
         case(arg1 = makeDevPush(), arg2 = false),
         case(arg1 = makeGroomedPlanSave(), arg2 = false),
         case(arg1 = makePrCoreArchive(), arg2 = false),
+        case(arg1 = makeTaskCommit(), arg2 = false),
     ) { action, expected ->
         shouldReturnTest(expected) {
             action.isDestructive

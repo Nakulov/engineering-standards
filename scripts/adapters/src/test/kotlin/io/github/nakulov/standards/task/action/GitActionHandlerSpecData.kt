@@ -65,3 +65,14 @@ fun makeBehindPlanSave(): GitAction.SavePlan {
         isMovingLocal = true,
     )
 }
+
+const val GIT_HANDLER_COMMIT_TITLE = "Добавить task commit"
+const val GIT_HANDLER_MESSAGE_FILE = "/work/message.txt"
+
+fun makeGitHandlerCommit(): GitAction.CommitPaths {
+    return GitAction.CommitPaths(
+        title = GIT_HANDLER_COMMIT_TITLE,
+        paths = makeGitHandlerPaths(),
+        messageFile = GIT_HANDLER_MESSAGE_FILE,
+    )
+}
