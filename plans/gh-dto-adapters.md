@@ -144,7 +144,7 @@
   - [x] Задача 19: Board.item на DTO
   - [x] Приёмка
 - PR 9: Board находит доску репозитория через DTO — ≈ 9 файлов
-  - [ ] Задача 20: ProjectsDto и вложенные
+  - [x] Задача 20: ProjectsDto и вложенные
   - [ ] Задача 21: Board.itemsPath читает доски через DTO
   - [ ] Приёмка
 - PR 10: Board читает репозиторий через DTO, `listGraphql` удалён — ≈ 10 файлов
@@ -1361,7 +1361,7 @@
 - Создать: `T/task/github/ProjectsDtoSpec.kt`, `R/dto/github/repository_projects.json`
 - Переиспользуется: `NodesDto`, `GraphqlResponse`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/repository_projects.json`:
   ```json
   {
@@ -1399,8 +1399,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — падает: `Unresolved reference: ProjectsDto`
-- [ ] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — падает: `Unresolved reference: ProjectsDto`
+- [x] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
   `ProjectsDto.kt`:
   ```kotlin
   /** Поля запроса досок, связанных с репозиторием. */
@@ -1441,9 +1441,9 @@
       val login: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 21: Board.itemsPath читает доски через DTO
 - Изменить: `M/task/board/Board.kt:12,18-19,109-124` — убрать `PROJECTS_JQ`; доски страницами, путь собирается по `__typename`
