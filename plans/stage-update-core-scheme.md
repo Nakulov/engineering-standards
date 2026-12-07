@@ -145,7 +145,7 @@
   - [x] Приёмка
 - PR 5: установка task лежит в `:adapters`
   - [x] Задача 7: `TaskInstallation` переезжает в `:adapters`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 6: версии task читаются из GitHub Packages
   - [ ] Задача 8: факты версий — порт, адаптер, проводка
   - [ ] Приёмка
@@ -1246,9 +1246,9 @@
 - [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `TaskInstallation` в `:adapters`, `task update` работает как раньше (`./gradlew :scripts:test --tests '*UpdateCommandSpec*'`)
-- [ ] Крайние случаи обработаны: те же, что в перенесённой спеке (первая установка, замена, битый архив, пустой архив)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `TaskInstallation` в `:adapters`, `task update` работает как раньше (`./gradlew :scripts:test --tests '*UpdateCommandSpec*'`)
+- [x] Крайние случаи обработаны: те же, что в перенесённой спеке (первая установка, замена, битый архив, пустой архив)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 6: версии task читаются из GitHub Packages
 **Объём:** `scripts/core/…/task/update/UpdateFacts.kt`, `fact/ReleaseFactSource.kt`, `FactSource.kt`; `scripts/adapters/…/fact/PackageReleaseFacts.kt`, `AdapterFactSource.kt`, спеки и данные; ≈ 8 файлов
