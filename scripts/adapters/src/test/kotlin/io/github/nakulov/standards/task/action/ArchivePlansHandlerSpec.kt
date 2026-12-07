@@ -4,11 +4,8 @@ import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.standards.task.cli.TaskError
-import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitCommits
-import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
-import io.github.nakulov.standards.task.git.GitWorktrees
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.kotest.matchers.shouldBe
@@ -26,12 +23,9 @@ class ArchivePlansHandlerSpec : BehaviorSpec({
     val repository = mockk<GitRepository> {
         every { root() } returns HANDLER_ROOT
     }
-    val handler = GitActionHandler(
+    val handler = ArchivePlansHandler(
         commits = commits,
-        remote = mockk<GitRemote>(),
         repository = repository,
-        worktrees = mockk<GitWorktrees>(),
-        branches = mockk<GitBranches>(),
         fileSystem = fileSystem,
     )
 
