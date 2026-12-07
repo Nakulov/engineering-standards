@@ -9,7 +9,7 @@ import io.kotest.core.spec.style.BehaviorSpec
 // `execute:*` — `skills/execute/SKILL.md` и `agents/plan-executor.md`,
 // `rules:<правило>` — `rules/<правило>.md` и агенты, которым оно нужно: правила плагина грузятся только
 // основной сессии,
-// `agents:*` — `agents/plan-executor.md` и 3 ревьюера.
+// `agents:*` — `agents/plan-executor.md`, 3 ревьюера и `agents/review-fixer.md`.
 // Пары файлов — в FindRepoMarkerCopies, чтение блоков — в ReadMarkerBlocks, сравнение — в FindMarkerMismatches.
 class MarkersSpec : BehaviorSpec({
     shouldReturnTest(

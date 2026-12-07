@@ -27,6 +27,8 @@ const val START_BLOCKED_TEXT = "#13 заблокирована: #3, #4 откр�
 const val START_RESEARCH_NOTE = "#13 — исследование: ветка не нужна"
 const val START_RESEARCH_COPY_TEXT = "#13 — исследование: ветка и копия не нужны"
 const val START_ALREADY_NOTE = "#13 уже In progress"
+const val START_REVIEW_TEXT = "#13 в статусе «In review» — сначала груминг"
+const val START_REVIEW_NOTE = "#13 уже In review"
 
 fun makeHereStartRequest(): StartRequest {
     return StartRequest(
@@ -172,6 +174,23 @@ fun makeInProgressStartFacts(): StartFacts {
     )
 }
 
+fun makeReviewStartFacts(): StartFacts {
+    return makeHereStartFacts(workspace = makeCleanStartWorkspace(), task = makeReviewStartTask())
+}
+
+// Ветка задачи уже в origin: на ней правки по ревью PR.
+fun makeReviewFixStartFacts(): StartFacts {
+    return StartFacts(
+        workspace = makeCleanStartWorkspace(),
+        task = makeReviewStartTask(),
+        branch = BranchFacts(
+            name = START_BRANCH,
+            hasLocal = true,
+            hasRemote = true,
+        ),
+    )
+}
+
 fun makeCopyResearchStartFacts(): StartFacts {
     return makeCopyStartFacts(workspace = makeCleanStartWorkspace(), task = makeResearchStartTask())
 }
@@ -187,6 +206,13 @@ fun makeNewStartDecision(): Decision.Proceed {
 
 fun makeInProgressStartDecision(): Decision.Proceed {
     return Decision.Proceed(actions = listOf(makeStartBranchCreate()), notes = listOf(START_ALREADY_NOTE))
+}
+
+fun makeReviewFixStartDecision(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(BranchAction.SwitchBranch(branch = START_BRANCH)),
+        notes = listOf(START_REVIEW_NOTE),
+    )
 }
 
 fun makeResearchStartDecision(): Decision.Proceed {
@@ -227,6 +253,16 @@ private fun makeClosedStartTask(): TaskFacts {
         isResearch = false,
         openBlockers = emptyList(),
         status = Status.GROOMED,
+    )
+}
+
+private fun makeReviewStartTask(): TaskFacts {
+    return makeStartTask(
+        isOpen = true,
+        isEpic = false,
+        isResearch = false,
+        openBlockers = emptyList(),
+        status = Status.IN_REVIEW,
     )
 }
 

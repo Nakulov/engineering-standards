@@ -54,6 +54,16 @@ class StartFactsSpec : BehaviorSpec({
             arg2 = makeInProgressStartFacts(),
             arg3 = makeInProgressStartDecision(),
         ),
+        case(
+            arg1 = "ветки нет, задача In review",
+            arg2 = makeReviewStartFacts(),
+            arg3 = makeStartRefusal(START_REVIEW_TEXT),
+        ),
+        case(
+            arg1 = "ветка в origin, задача In review",
+            arg2 = makeReviewFixStartFacts(),
+            arg3 = makeReviewFixStartDecision(),
+        ),
     ) { name, facts, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             facts.decideStart(makeHereStartRequest())
