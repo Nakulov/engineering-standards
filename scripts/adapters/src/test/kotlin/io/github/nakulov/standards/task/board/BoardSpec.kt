@@ -20,7 +20,7 @@ class BoardSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val gitHub = mockk<GitHub> {
-        every { read(makeRepoArgs()) } returns "owner\trepo"
+        every { read(makeRepoArgs()) } returns REPO_JSON
         every { read(makeProjectsArgs()) } returns PROJECTS_JSON
     }
     val pause = mockk<Pause> {

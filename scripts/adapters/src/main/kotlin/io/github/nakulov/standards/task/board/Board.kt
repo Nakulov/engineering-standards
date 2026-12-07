@@ -10,6 +10,7 @@ import io.github.nakulov.standards.task.github.IssueItemsDto
 import io.github.nakulov.standards.task.github.ItemNodeDto
 import io.github.nakulov.standards.task.github.ProjectRefDto
 import io.github.nakulov.standards.task.github.ProjectsDto
+import io.github.nakulov.standards.task.github.RepositoryNameResponse
 import io.github.nakulov.standards.task.github.readGraphqlPages
 import io.github.nakulov.standards.task.pause.Pause
 import jakarta.inject.Inject
@@ -17,8 +18,6 @@ import kotlinx.serialization.builtins.ListSerializer
 
 private const val VISIBILITY_CHECKS = 3
 private const val VISIBILITY_PAUSE_MS = 2000L
-private const val TAB = "\t"
-private const val REPO_JQ = ".owner.login + \"\\t\" + .name"
 private const val PROJECTS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
     "repository(owner:\$owner,name:\$name){projectsV2(first:20,after:\$endCursor){nodes{number " +
     "owner{__typename ... on User{login} ... on Organization{login}}} pageInfo{hasNextPage endCursor}}}}"
@@ -125,14 +124,15 @@ class Board
     }
 
     private fun itemsPath(): String {
-        val repository = gitHub.read(
-            listOf(
-                "repo",
-                "view",
-                "--json",
-                "owner,name",
-                "--jq",
-                REPO_JQ,
+        val repository = GitHubJson.decode(
+            RepositoryNameResponse.serializer(),
+            gitHub.read(
+                listOf(
+                    "repo",
+                    "view",
+                    "--json",
+                    "owner,name",
+                ),
             ),
         )
         val project = readProject(repository)
@@ -140,9 +140,8 @@ class Board
         return "$kind/${project.owner.login}/projectsV2/${project.number}/items"
     }
 
-    private fun readProject(repository: String): ProjectRefDto {
-        val (owner, name) = repository.split(TAB)
-        val variables = mapOf("owner" to owner, "name" to name)
+    private fun readProject(repository: RepositoryNameResponse): ProjectRefDto {
+        val variables = mapOf("owner" to repository.owner.login, "name" to repository.name)
         val pages = GitHubJson.decode(PROJECT_PAGES, gitHub.readGraphqlPages(PROJECTS_QUERY, variables))
         val projects = pages.flatMap { page ->
             page.data

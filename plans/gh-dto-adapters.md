@@ -149,8 +149,8 @@
   - [x] Приёмка
 - PR 10: Board читает репозиторий через DTO, `listGraphql` удалён — ≈ 10 файлов
   - [x] Задача 22: RepositoryNameResponse
-  - [ ] Задача 23: Board читает репозиторий на DTO, удалить GitHub.listGraphql
-  - [ ] Приёмка
+  - [x] Задача 23: Board читает репозиторий на DTO, удалить GitHub.listGraphql
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - [ ] Ручная проверка на тестовой задаче: `task new` (читает id и node-id задачи, доски репозитория, видимость элемента) и `task start` (читает состояние, метки, блокеры, статус на доске) — те же результаты и тексты, что до задачи.
@@ -1629,7 +1629,7 @@
 - Изменить: `M/task/github/GitHub.kt:20-24,139-161,182-185` — удалить `listGraphql` и `lines`, поправить KDoc
 - Изменить: `T/task/github/GitHubSpec.kt:129-146`, `GitHubSpecData.kt:8-9,125-152` — убрать тесты и данные `listGraphql`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/board/BoardSpecData.kt` (заменить существующую `makeRepoArgs()`):
   ```kotlin
   const val REPO_JSON = """{"name":"repo","owner":{"login":"owner"}}"""
@@ -1645,8 +1645,8 @@
   ```
   `T/task/board/BoardSpec.kt:24-27`: `every { read(makeRepoArgs()) } returns REPO_JSON`.
   `T/task/github/GitHubSpec.kt`: удалить блок `given(name = "GraphQL-список") { … }` (`:129-142`) и случай `shouldThrowWithMessageTest<IllegalArgumentException>(message = UNPAGED_QUERY_MESSAGE) { … listGraphql … }` (`:144-146`); `GitHubSpecData.kt` — `UNPAGED_QUERY`, `UNPAGED_QUERY_MESSAGE`, `makePagedQuery()`, `makeGraphqlListCommand()`, `makeIdsResult()`, `makeIds()`, если после этого их нет в файлах (`grep -rn` по именам в `scripts/adapters/src/test` — пусто; импорты `IllegalArgumentException`-случая — убрать, если не нужны).
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([repo, view, --json, owner,name, --jq, …])`
-- [ ] 3. Минимальный код
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([repo, view, --json, owner,name, --jq, …])`
+- [x] 3. Минимальный код
   `M/task/board/Board.kt` (удалить `TAB`, `REPO_JQ`; `readProject` берёт `RepositoryNameResponse`):
   ```kotlin
   private fun itemsPath(): String {
@@ -1690,20 +1690,20 @@
    * `gh … list` по умолчанию 30.
    */
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`; `grep -rn -e '"--jq"' -e '@tsv' -e 'split(TAB)' -e 'listRest' -e 'listGraphql' -e 'LINK_JQ' scripts/adapters/src` — пусто
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 98)
-- [ ] 6. Коммит — код и тесты вместе
+- [x] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`; `grep -rn -e '"--jq"' -e '@tsv' -e 'split(TAB)' -e 'listRest' -e 'listGraphql' -e 'LINK_JQ' scripts/adapters/src` — пусто
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 98)
+- [x] 6. Коммит — код и тесты вместе
 
 ### Приёмка PR 10
-- [ ] Что даёт этот PR — проверено: из `:adapters` ушли последние `--jq` и оба `list…`-помощника
-- [ ] Крайние случаи: репозиторий с владельцем-организацией разбирается так же (поле `login`)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Критерии цели из «Обзора» — по пунктам:
+- [x] Что даёт этот PR — проверено: из `:adapters` ушли последние `--jq` и оба `list…`-помощника
+- [x] Крайние случаи: репозиторий с владельцем-организацией разбирается так же (поле `login`)
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Критерии цели из «Обзора» — по пунктам:
   - `grep` из шага 4 — пусто;
   - случаи с табуляцией и переводом строки в теле (`IssuesSpec`, `IssueBodyResponseSpec`), запятой в имени метки (`IssuesSpec`, `IssueStateResponseSpec`), `;`/`=` в имени варианта статуса (задача 19: вариант разбирается списком) — зелёные;
   - ответ не по формату — `TaskError.Failure` (`IssuesSpec`);
   - покрытие `:adapters` ≥ 98.
-- [ ] Документация: `scripts/ARCHITECTURE.md` не меняется — зависимостей и модулей не прибавилось
+- [x] Документация: `scripts/ARCHITECTURE.md` не меняется — зависимостей и модулей не прибавилось
 
 ## Открыто
 - Нет.
