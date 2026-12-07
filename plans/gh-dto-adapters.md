@@ -125,7 +125,7 @@
 - PR 4: PullRequests.link находит связь с задачей в Kotlin — ≈ 6 файлов
   - [x] Задача 9: PullRequestBodyResponse
   - [x] Задача 10: PullRequests.link на DTO
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: GitHubFacts читает права на репозиторий через DTO — ≈ 7 файлов
   - [ ] Задача 11: RepositoryPermissionsResponse
   - [ ] Задача 12: GitHubFacts.getEnvironment на DTO
@@ -769,9 +769,9 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 4
-- [ ] Что даёт этот PR — проверено: ни одного `jq` в `PullRequests.kt`; результат для каждого случая совпадает с прежним jq
-- [ ] Крайние случаи: CRLF, одиночный `\r`, ссылка в середине предложения, нет ссылки
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: ни одного `jq` в `PullRequests.kt`; результат для каждого случая совпадает с прежним jq
+- [x] Крайние случаи: CRLF, одиночный `\r`, ссылка в середине предложения, нет ссылки
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 5: GitHubFacts читает права на репозиторий через DTO
 **Объём:** `M/task/github/RepositoryPermissionsResponse.kt`, `PermissionsDto.kt`, спека и образец, `GitHubFacts.kt` и его спека с данными; ≈ 7 файлов
