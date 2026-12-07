@@ -140,7 +140,7 @@
   - [x] Задача 17: удалить GitHub.listRest
   - [x] Приёмка
 - PR 8: Board.item читает элементы доски задачи через DTO — ≈ 10 файлов
-  - [ ] Задача 18: IssueItemsDto и вложенные
+  - [x] Задача 18: IssueItemsDto и вложенные
   - [ ] Задача 19: Board.item на DTO
   - [ ] Приёмка
 - PR 9: Board находит доску репозитория через DTO — ≈ 9 файлов
@@ -1083,7 +1083,7 @@
 - Создать: `T/task/github/IssueItemsDtoSpec.kt`, `R/dto/github/issue_board_items.json`
 - Переиспользуются: `NodesDto`, `StatusFieldDto`, `StatusOptionDto`, `GraphqlResponse`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_board_items.json` (одна страница `--slurp`, значения абстрактные):
   ```json
   {
@@ -1156,8 +1156,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueItemsDtoSpec*'` — падает: `Unresolved reference: IssueItemsDto`
-- [ ] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueItemsDtoSpec*'` — падает: `Unresolved reference: IssueItemsDto`
+- [x] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
   `IssueItemsDto.kt`:
   ```kotlin
   /** Поля запроса элементов доски задачи. */
@@ -1209,9 +1209,9 @@
       val name: String? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueItemsDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueItemsDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 19: Board.item на DTO
 - Изменить: `M/task/board/Board.kt:9-13,24-25,42-60,138-143` — запрос с `color description`, чтение страницами, `toBoardItem`; убрать `ITEM_IDS`, `OPTION_SEPARATOR`, `ITEMS_JQ`, `parseOptions`
