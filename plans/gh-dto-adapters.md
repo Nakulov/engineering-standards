@@ -123,7 +123,7 @@
   - [x] Задача 8: Issues.pullRequest на DTO
   - [x] Приёмка
 - PR 4: PullRequests.link находит связь с задачей в Kotlin — ≈ 6 файлов
-  - [ ] Задача 9: PullRequestBodyResponse
+  - [x] Задача 9: PullRequestBodyResponse
   - [ ] Задача 10: PullRequests.link на DTO
   - [ ] Приёмка
 - PR 5: GitHubFacts читает права на репозиторий через DTO — ≈ 7 файлов
@@ -658,7 +658,7 @@
 - Создать: `M/task/github/PullRequestBodyResponse.kt` — ответ `gh pr view --json body`
 - Создать: `T/task/github/PullRequestBodyResponseSpec.kt`, `R/dto/github/pull_request_body.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/pull_request_body.json`:
   ```json
   {"body": "Closes #13\n\nОписание\r\nс табуляцией:\tтут"}
@@ -674,8 +674,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestBodyResponseSpec*'` — падает: `Unresolved reference: PullRequestBodyResponse`
-- [ ] 3. Минимальный код `M/task/github/PullRequestBodyResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestBodyResponseSpec*'` — падает: `Unresolved reference: PullRequestBodyResponse`
+- [x] 3. Минимальный код `M/task/github/PullRequestBodyResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -689,9 +689,9 @@
       val body: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestBodyResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestBodyResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: PullRequests.link на DTO
 - Изменить: `M/task/github/PullRequests.kt:5-6,39-45` — `LINK_JQ` → регулярное выражение и разбор строк в Kotlin
