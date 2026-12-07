@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import java.io.File
 
@@ -10,7 +10,9 @@ private const val LINK_PATTERN = "\\]\\(([^)#\\s]+)[^)]*\\)"
 // Ошибки оглавления `docs/README.md`: ссылка на несуществующий файл и раздел банка без ссылки на его `README.md`.
 // Внешние ссылки (`http…`) не проверяются.
 fun findBankIndexErrors(): List<String> {
-    val docs = File(System.getProperty(/* key = */ "task.repoRoot"), /* child = */ "docs")
+    val docs = RepoRoot.path
+        .resolve(/* other = */ "docs")
+        .toFile()
     val links = Regex(pattern = LINK_PATTERN).findAll(input = File(docs, /* child = */ "README.md").readText())
         .map { match -> match.groupValues[1] }
         .filterNot { link -> link.startsWith(prefix = "http") }

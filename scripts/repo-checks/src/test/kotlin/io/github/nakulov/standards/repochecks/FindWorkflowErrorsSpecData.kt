@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 const val WORKFLOW_WITH_ALL_SKILLS = "1. `/groom <N>` — груминг. 2. `/decompose <N>` — план."
 const val WORKFLOW_WITH_UNKNOWN_COMMAND = "1. `/groom <N>`. 2. `/decompose <N>`. 3. `/plan <N>`."

@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import java.io.File
 
@@ -6,7 +6,9 @@ import java.io.File
 // проверяются файлы, а не код.
 // Разделы банка — папки `docs/` со своим `README.md`, кроме самого `docs/`; пути от `docs/`, по алфавиту.
 fun findBankSections(): List<String> {
-    val docs = File(System.getProperty(/* key = */ "task.repoRoot"), /* child = */ "docs")
+    val docs = RepoRoot.path
+        .resolve(/* other = */ "docs")
+        .toFile()
     return docs.walkTopDown()
         .filter { dir -> dir != docs && File(dir, /* child = */ "README.md").isFile }
         .map { dir ->

@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import java.io.File
 
@@ -6,7 +6,8 @@ import java.io.File
 // проверяются файлы, а не код.
 // Ошибки памятки `docs/workflow.md` репозитория; скиллы — папки `skills/` со своим `SKILL.md`, по алфавиту.
 fun findRepoWorkflowErrors(): List<String> {
-    val root = File(System.getProperty(/* key = */ "task.repoRoot"))
+    val root = RepoRoot.path
+        .toFile()
     val skills = File(root, /* child = */ "skills").listFiles()
         .orEmpty()
         .filter { dir -> File(dir, /* child = */ "SKILL.md").isFile }

@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 // Команда скилла — `/<имя>` в начале кода в обратных кавычках: группа 1 — имя.
 private const val COMMAND_PATTERN = "`/([a-z][a-z-]*)"
