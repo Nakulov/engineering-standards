@@ -129,8 +129,8 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: веха создаётся действием
-  - [ ] Задача 1: действие `CreateStage` и его обработчик
-  - [ ] Приёмка
+  - [x] Задача 1: действие `CreateStage` и его обработчик
+  - [x] Приёмка
 - PR 2: описание этапа проверяет ядро
   - [ ] Задача 2: `StageBody` переезжает в `:core`
   - [ ] Задача 3: запрос и сбор фактов `stage`
@@ -177,7 +177,7 @@
 
 Действие и обработчик — одним коммитом: новый тип `GitHubAction` без ветки в `when` обработчика не собирает `:adapters`.
 
-- [ ] 1. Падающие тесты. В `GitHubActionSpecData.kt` добавить данные, в `GitHubActionSpec.kt` — три теста в корне спеки (после последнего `shouldReturnTest`, перед закрывающей `})`):
+- [x] 1. Падающие тесты. В `GitHubActionSpecData.kt` добавить данные, в `GitHubActionSpec.kt` — три теста в корне спеки (после последнего `shouldReturnTest`, перед закрывающей `})`):
   ```kotlin
   // GitHubActionSpecData.kt
   const val STAGE_ACTION_TITLE = "Этап 1"
@@ -286,8 +286,8 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: CreateStage`. Затем `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает: `Unresolved reference: CreateStage` (`:adapters` собирается против `:core`, где типа ещё нет).
-- [ ] 3. Минимальный код. В `GitHubAction.kt` после `EditIssueBody`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` — падает: `Unresolved reference: CreateStage`. Затем `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает: `Unresolved reference: CreateStage` (`:adapters` собирается против `:core`, где типа ещё нет).
+- [x] 3. Минимальный код. В `GitHubAction.kt` после `EditIssueBody`:
   ```kotlin
   /**
    * Создать веху [title] с описанием [description]; [due] — срок `ГГГГ-ММ-ДД`, `null` — без срока. Итог — ссылка на
@@ -340,14 +340,14 @@
       return gitHub.write(create + fields + listOf(JQ, HTML_URL))
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — `task commit --message-file <файл>`: тест и код вместе.
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitHubActionSpec*'` и `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — `task commit --message-file <файл>`: тест и код вместе.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `CreateStage` создаёт `POST …/milestones`, возвращает ссылку; поведение команд не менялось
-- [ ] Крайние случаи обработаны: срок есть и нет
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `CreateStage` создаёт `POST …/milestones`, возвращает ссылку; поведение команд не менялось
+- [x] Крайние случаи обработаны: срок есть и нет
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 2: описание этапа проверяет ядро
 **Объём:** `scripts/core/…/task/github/StageBody.kt` и спека; `scripts/core/…/task/stage/` — запрос, факты, спеки; ≈ 9 файлов
