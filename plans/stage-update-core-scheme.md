@@ -147,7 +147,7 @@
   - [x] Задача 7: `TaskInstallation` переезжает в `:adapters`
   - [x] Приёмка
 - PR 6: версии task читаются из GitHub Packages
-  - [ ] Задача 8: факты версий — порт, адаптер, проводка
+  - [x] Задача 8: факты версий — порт, адаптер, проводка
   - [ ] Приёмка
 - PR 7: архив task ставится действием
   - [ ] Задача 9: действие `InstallRelease`, обработчик, исполнитель
@@ -1254,15 +1254,16 @@
 **Объём:** `scripts/core/…/task/update/UpdateFacts.kt`, `fact/ReleaseFactSource.kt`, `FactSource.kt`; `scripts/adapters/…/fact/PackageReleaseFacts.kt`, `AdapterFactSource.kt`, спеки и данные; ≈ 8 файлов
 
 ### Задача 8: факты версий — порт, адаптер, проводка
-- Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt`, `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/ReleaseFactSource.kt`
+- Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt`, `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/ReleaseFactSource.kt`, `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpec.kt`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/FactSource.kt:8-15`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/PackageReleaseFacts.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/PackageReleaseFactsSpec.kt`, `PackageReleaseFactsSpecData.kt`
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositoryFacts.kt`, `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositoryFactsSpec.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSource.kt:14-29`, `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/AdapterFactSourceSpec.kt`
 
 Всё одним коммитом: порт в `FactSource` без реализации в `AdapterFactSource` не собирает `:adapters`.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // PackageReleaseFactsSpecData.kt
   package io.github.nakulov.standards.task.fact
@@ -1276,13 +1277,15 @@
   const val NO_RELEASES_MESSAGE = "в GitHub Packages нет версий task — опубликуйте: слияние в dev"
 
   fun makeReleaseMetadata(): ByteArray {
-      return ("<metadata><versioning><versions>" +
+      val xml = "<metadata><versioning><versions>" +
           "<version>1.0.9</version><version>1.0.10</version><version>1.0.5</version>" +
-          "</versions></versioning></metadata>").toByteArray()
+          "</versions></versioning></metadata>"
+      return xml.toByteArray()
   }
 
   fun makeEmptyReleaseMetadata(): ByteArray {
-      return "<metadata><versioning><versions></versions></versioning></metadata>".toByteArray()
+      val xml = "<metadata><versioning><versions></versions></versioning></metadata>"
+      return xml.toByteArray()
   }
 
   fun makeInstalledUpdateFacts(): UpdateFacts {
@@ -1378,8 +1381,8 @@
       source.getUpdateFacts()
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PackageReleaseFactsSpec*'` — падает: `Unresolved reference: PackageReleaseFacts`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PackageReleaseFactsSpec*'` — падает: `Unresolved reference: PackageReleaseFacts`.
+- [x] 3. Минимальный код.
   ```kotlin
   // core: task/update/UpdateFacts.kt (решение — задача 10)
   package io.github.nakulov.standards.task.update
@@ -1404,6 +1407,35 @@
 
       fun getUpdateFacts(): UpdateFacts
   }
+  ```
+  ```kotlin
+  // core test: task/update/UpdateFactsSpec.kt (покрытие `:core` 100%; решение — задача 10 добавит свои тесты)
+  package io.github.nakulov.standards.task.update
+
+  import io.github.nakulov.kotestkit.TestOptions
+  import io.github.nakulov.kotestkit.shouldReturnTest
+  import io.kotest.core.spec.style.BehaviorSpec
+
+  private const val INSTALLED = "1.0.5"
+  private const val FIRST = "1.0.9"
+  private const val SECOND = "1.0.10"
+
+  class UpdateFactsSpec : BehaviorSpec({
+      shouldReturnTest(expected = INSTALLED, options = TestOptions(name = "установленная версия")) {
+          UpdateFacts(installed = INSTALLED, versions = listOf(FIRST)).installed
+      }
+
+      shouldReturnTest(expected = null, options = TestOptions(name = "task не установлен")) {
+          UpdateFacts(installed = null, versions = listOf(FIRST)).installed
+      }
+
+      shouldReturnTest(
+          expected = UpdateFacts(installed = INSTALLED, versions = listOf(FIRST, SECOND)),
+          options = TestOptions(name = "copy заменяет версии"),
+      ) {
+          UpdateFacts(installed = INSTALLED, versions = listOf(FIRST)).copy(versions = listOf(FIRST, SECOND))
+      }
+  })
   ```
   В `FactSource.kt` — `ReleaseFactSource` после `BoardSetupFactSource` (запятая у предыдущей строки):
   ```kotlin
@@ -1454,18 +1486,22 @@
       }
   }
   ```
-  `AdapterFactSource.kt` — параметр `release: PackageReleaseFacts` и `ReleaseFactSource by release` (импорт `ReleaseFactSource`):
+  Ещё один параметр сверх шести упёрся бы в `LongParameterList`, поэтому зависимости настройки репозитория группирует новый адаптер:
   ```kotlin
+  // adapters: task/fact/RepositoryFacts.kt
+  /** Факты о настройке репозитория: начальная ветка, установка, доска. */
+  class RepositoryFacts
+  @Inject constructor(
+      initialBranch: RepositoryBranchFacts,
       setup: SetupFacts,
-      release: PackageReleaseFacts,
-  ) : FactSource,
-      …
-      BoardSetupFactSource by setup,
-      ReleaseFactSource by release
+  ) : InitialBranchFactSource by initialBranch,
+      RepositorySetupFactSource by setup,
+      BoardSetupFactSource by setup
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PackageReleaseFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:compileKotlin` — `BUILD SUCCESSFUL`. `:app` собирается: Dagger находит `PackageReleaseFacts` через `@Inject`.
-- [ ] 6. Коммит.
+  `AdapterFactSource.kt` — параметры `repository: RepositoryFacts` (вместо `initialBranch` и `setup`) и `release: PackageReleaseFacts`; `InitialBranchFactSource`, `RepositorySetupFactSource`, `BoardSetupFactSource` — `by repository`, плюс `ReleaseFactSource by release` (импорт `ReleaseFactSource`). `AdapterFactSourceSpec` мокает `RepositoryFacts` вместо `RepositoryBranchFacts` и `SetupFacts`; `RepositoryFactsSpec` проверяет делегирование четырёх методов. `PortModule` и Dagger-проводка не меняются: `RepositoryFacts` строится через `@Inject`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PackageReleaseFactsSpec*' --tests '*AdapterFactSourceSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:compileKotlin` — `BUILD SUCCESSFUL`. `:app` собирается: Dagger находит `RepositoryFacts` и `PackageReleaseFacts` через `@Inject`.
+- [x] 6. Коммит.
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `FactSource.getUpdateFacts()` отдаёт установленную версию и список версий; команда `update` по-прежнему старая
