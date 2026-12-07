@@ -100,9 +100,9 @@ PR 3 — проверка стандарта в каждом блоке:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task start` берёт ветку задачи с PR в ревью
-  - [ ] Задача 1: `task start` в In review — на ветку из `origin`
-  - [ ] Задача 2: документ `task start` — In review с веткой
-  - [ ] Приёмка
+  - [x] Задача 1: `task start` в In review — на ветку из `origin`
+  - [x] Задача 2: документ `task start` — In review с веткой
+  - [x] Приёмка
 - PR 2: правки по ревью PR через `/execute --fixes`
   - [ ] Задача 3: агент `review-fixer` и копии маркеров
   - [ ] Задача 4: шаги режима `--fixes` — `fixes.md`
@@ -125,7 +125,7 @@ PR 3 — проверка стандарта в каждом блоке:
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpec.kt:22–34` — случаи с веткой и без
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartFactsSpec.kt:52–56`, `StartFactsSpecData.kt` — случаи In review
 
-- [ ] 1. Падающий тест: `start` с веткой и без; In review с веткой — заметка, без ветки — отказ.
+- [x] 1. Падающий тест: `start` с веткой и без; In review с веткой — заметка, без ветки — отказ.
   В `TaskLifecycleSpec.kt` вызов в блоке `start из …` (`:30–32`) — с `hasBranch = false`:
   ```kotlin
           shouldReturnTest(expected) {
@@ -213,8 +213,8 @@ PR 3 — проверка стандарта в каждом блоке:
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: компиляция тестов `:core`, `No parameter with name 'hasBranch' found.` (`NAMED_PARAMETER_NOT_FOUND`, `TaskLifecycleSpec.kt`).
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: компиляция тестов `:core`, `No parameter with name 'hasBranch' found.` (`NAMED_PARAMETER_NOT_FOUND`, `TaskLifecycleSpec.kt`).
+- [x] 3. Минимальный код.
   `TaskLifecycle.kt:6` — константа:
   ```kotlin
   private const val ALREADY_STARTED = "#<N> уже <статус>"
@@ -262,30 +262,30 @@ PR 3 — проверка стандарта в каждом блоке:
           hasBranch = branch.hasRemote,
       )
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` и `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` и `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: документ `task start` — In review с веткой
 - Изменить: `docs/commands/start.md:14,16,24,37` — In review с веткой в `origin`
 
 Тест: не применим — текст документа команды, проверки формата нет; проверки языка не применимы.
-- [ ] 1. `start.md:14` — в конец абзаца «Ветка уже есть — …» дописать:
+- [x] 1. `start.md:14` — в конец абзаца «Ветка уже есть — …» дописать:
   ```
    Задача в In review — только на ветку, которая уже есть в `origin`: правки по ревью её PR; статус остаётся, заметка «#<N> уже In review».
   ```
-- [ ] 2. `start.md:16` — `«#<N> уже In progress»,` заменить на `«#<N> уже In progress», «#<N> уже In review»,`
-- [ ] 3. `start.md:24` — `6. Статус Groomed или In progress.` заменить на:
+- [x] 2. `start.md:16` — `«#<N> уже In progress»,` заменить на `«#<N> уже In progress», «#<N> уже In review»,`
+- [x] 3. `start.md:24` — `6. Статус Groomed или In progress.` заменить на:
   ```
   6. Статус Groomed или In progress; In review — только если ветка уже есть в `origin`.
   ```
-- [ ] 4. `start.md:37` — в строке отказа «сначала груминг» причину `статус не Groomed и не In progress` заменить на `статус не Groomed и не In progress; In review — без ветки в `origin``
-- [ ] 5. Коммит
+- [x] 4. `start.md:37` — в строке отказа «сначала груминг» причину `статус не Groomed и не In progress` заменить на `статус не Groomed и не In progress; In review — без ветки в `origin``
+- [x] 5. Коммит
 
 ### Приёмка
-- [ ] `task start` в In review с веткой в `origin` — заметка «#<N> уже In review», ветка берётся (случай `StartFactsSpec`)
-- [ ] Крайние случаи: In review без ветки, Done с веткой — отказ «сначала груминг» (случаи спек)
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `task start` в In review с веткой в `origin` — заметка «#<N> уже In review», ветка берётся (случай `StartFactsSpec`)
+- [x] Крайние случаи: In review без ветки, Done с веткой — отказ «сначала груминг» (случаи спек)
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: правки по ревью PR через `/execute --fixes`
 **Объём:** `agents/review-fixer.md`, `FindRepoMarkerCopies.kt`, `MarkersSpec.kt` — агент правок и его маркеры; `skills/execute/fixes.md`, `skills/execute/SKILL.md`, `docs/workflow.md` — режим `--fixes`; ≈ 6 файлов
