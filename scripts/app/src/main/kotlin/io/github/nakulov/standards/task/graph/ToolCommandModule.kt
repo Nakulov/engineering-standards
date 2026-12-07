@@ -6,29 +6,15 @@ import dagger.multibindings.IntoMap
 import dagger.multibindings.StringKey
 import io.github.nakulov.standards.task.cli.Command
 import io.github.nakulov.standards.task.cli.Launch
-import io.github.nakulov.standards.task.command.StageCommand
-import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.install.Download
 import io.github.nakulov.standards.task.install.GitHubToken
 import io.github.nakulov.standards.task.install.TaskInstallation
 import io.github.nakulov.standards.task.install.UpdateCommand
 import io.github.nakulov.standards.task.shell.Shell
 
-private const val STAGE_TEMPLATE = "templates/github/stage.md"
-
 /** Прежние служебные команды — вехи, обновление — по имени в рабочем графе. */
 @Module
 object ToolCommandModule {
-
-    @Provides
-    @IntoMap
-    @StringKey("stage")
-    fun provideStage(gitHub: GitHub, launch: Launch): Command {
-        val template = launch.pluginRoot
-            .resolve(STAGE_TEMPLATE)
-            .toFile()
-        return StageCommand(gitHub, template)
-    }
 
     @Provides
     @IntoMap

@@ -11,7 +11,6 @@ import io.github.nakulov.standards.task.cli.LegacyCommand
 // её строку и добавляет свою Clikt-команду @IntoSet. Копию с Command.usage сверяет WorkspaceComponentSpec — отсюда
 // internal.
 internal val LEGACY_USAGES = mapOf(
-    "stage" to "create --title «…» --body-file <файл> [--due ГГГГ-ММ-ДД] — веха этапа по шаблону",
     "update" to "— поставить последнюю версию task из GitHub Packages",
 )
 
