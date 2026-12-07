@@ -157,7 +157,7 @@
   - [x] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
   - [x] Приёмка
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
-  - [ ] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
+  - [x] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
   - [ ] Задача 13: сверка шаблона этапа в `:repo-checks`
   - [ ] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
   - [ ] Приёмка
@@ -2084,11 +2084,11 @@
 
 Тест не нужен: код не вызывается и не имеет поведения — «тест: не применим — удаление мёртвого кода»; проверка — сборка.
 
-- [ ] 1. Убедиться, что удаляемое мертво: `grep -rnE "\bTask\b|\bCommand\b|WorkingDirectory|Options\.(parse|readFile)" scripts --include='*.kt' --exclude-dir=build` — совпадения только в удаляемых файлах (`Command` как часть имени, например `CoreCliktCommand`, словом не считается). Совпадение в другом файле — остановиться и сообщить пользователю.
-- [ ] 2. `git rm` перечисленных файлов. В `WorkspaceComponentSpecData.kt` удалить `UPDATE_COMMAND`, `makeLegacyCommandNames()` и комментарий над `makeWorkDirectory()` про `StageCommand` (причина — прежние команды, которым нужна папка на диске, — ушла); `makeWorkDirectory()` и `makeLaunch()` остаются.
-- [ ] 3. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит.
+- [x] 1. Убедиться, что удаляемое мертво: `grep -rnE "\bTask\b|\bCommand\b|WorkingDirectory|Options\.(parse|readFile)" scripts --include='*.kt' --exclude-dir=build` — совпадения только в удаляемых файлах (`Command` как часть имени, например `CoreCliktCommand`, словом не считается). Совпадение в другом файле — остановиться и сообщить пользователю.
+- [x] 2. `git rm` перечисленных файлов. В `WorkspaceComponentSpecData.kt` удалить `UPDATE_COMMAND`, `makeLegacyCommandNames()` и комментарий над `makeWorkDirectory()` про `StageCommand` (причина — прежние команды, которым нужна папка на диске, — ушла); `makeWorkDirectory()` и `makeLaunch()` остаются.
+- [x] 3. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит.
 
 ### Задача 13: сверка шаблона этапа в `:repo-checks`
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/ReadStageTemplate.kt`, `StageTemplateSpec.kt`
