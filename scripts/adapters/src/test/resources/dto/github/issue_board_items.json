@@ -11,7 +11,8 @@
                 "id": "PVTSSF_status",
                 "options": [
                   {"id": "b1", "name": "Backlog", "color": "GRAY", "description": ""},
-                  {"id": "g1", "name": "Groomed", "color": "BLUE", "description": ""}
+                  {"id": "g1", "name": "Groomed", "color": "BLUE", "description": ""},
+                  {"id": "s1", "name": "A=b;c", "color": "RED", "description": ""}
                 ]
               }
             },
