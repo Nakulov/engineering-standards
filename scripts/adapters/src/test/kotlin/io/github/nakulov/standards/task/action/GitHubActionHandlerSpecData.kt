@@ -140,6 +140,7 @@ const val STAGE_HANDLER_TITLE = "Этап 1"
 const val STAGE_HANDLER_DESCRIPTION = "## Цель\nПилот."
 const val STAGE_HANDLER_DUE = "2026-12-01"
 const val STAGE_HANDLER_URL = "https://github.com/o/r/milestone/1"
+const val STAGE_HANDLER_RESPONSE = """{"number":1,"html_url":"https://github.com/o/r/milestone/1"}"""
 
 fun makeHandlerStageCreate(): GitHubAction.CreateStage {
     return GitHubAction.CreateStage(
@@ -167,8 +168,6 @@ fun makeStageCreateArgs(): List<String> {
         "title=$STAGE_HANDLER_TITLE",
         "-f",
         "description=$STAGE_HANDLER_DESCRIPTION",
-        "--jq",
-        ".html_url",
     )
 }
 
@@ -184,7 +183,5 @@ fun makeStageCreateWithDueArgs(): List<String> {
         "description=$STAGE_HANDLER_DESCRIPTION",
         "-f",
         "due_on=${STAGE_HANDLER_DUE}T00:00:00Z",
-        "--jq",
-        ".html_url",
     )
 }

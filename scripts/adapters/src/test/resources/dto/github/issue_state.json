@@ -1,0 +1,7 @@
+{
+  "labels": [
+    {"color": "FBCA04", "description": null, "id": "LA_1", "name": "area: a,b"},
+    {"color": "0E8A16", "description": "Тип: задача", "id": "LA_2", "name": "type:task"}
+  ],
+  "state": "OPEN"
+}

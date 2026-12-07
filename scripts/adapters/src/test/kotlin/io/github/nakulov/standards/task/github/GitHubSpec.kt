@@ -104,17 +104,6 @@ class GitHubSpec : BehaviorSpec({
         }
     }
 
-    given(name = "REST-список") {
-        every { shell.run(command = makeRestListCommand()) } returns makeIdsResult()
-        `when` {
-            val ids = gitHub.listRest(path = OPEN_ISSUES_PATH, jq = NUMBERS_JQ)
-            then {
-                ids shouldBe makeIds()
-                verifySequence { shell.run(command = makeRestListCommand()) }
-            }
-        }
-    }
-
     withGivens(
         nameFn = { case -> "все страницы: ${case.arg1}" },
         case(arg1 = LABELS_PATH, arg2 = makeLabelsPagesCommand()),
@@ -124,30 +113,6 @@ class GitHubSpec : BehaviorSpec({
             every { shell.run(command) } returns makePagesResult()
             gitHub.readPages(path)
         }
-    }
-
-    given(name = "GraphQL-список") {
-        every { shell.run(command = makeGraphqlListCommand()) } returns makeIdsResult()
-        `when` {
-            val ids = gitHub.listGraphql(
-                query = makePagedQuery(),
-                jq = ".data.user.projectV2.items.nodes[].id",
-                variables = mapOf("n" to "10"),
-            )
-            then {
-                ids shouldBe makeIds()
-                verifySequence { shell.run(command = makeGraphqlListCommand()) }
-            }
-        }
-    }
-
-    shouldThrowWithMessageTest<IllegalArgumentException>(message = UNPAGED_QUERY_MESSAGE) {
-        gitHub.listGraphql(query = UNPAGED_QUERY, jq = ".", variables = emptyMap())
-    }
-
-    shouldReturnTest(emptyList<String>()) {
-        every { shell.run(command = makeRestListCommand()) } returns makeEmptyResult()
-        gitHub.listRest(path = OPEN_ISSUES_PATH, jq = NUMBERS_JQ)
     }
 
     withGivens(

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "repository": {
+      "projectsV2": {
+        "nodes": [{"number": 10, "owner": {"__typename": "User", "login": "owner"}}],
+        "pageInfo": {"hasNextPage": false, "endCursor": "MQ"}
+      }
+    }
+  }
+}

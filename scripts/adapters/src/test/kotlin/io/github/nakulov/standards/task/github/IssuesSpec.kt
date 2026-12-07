@@ -1,7 +1,9 @@
 package io.github.nakulov.standards.task.github
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.cli.TaskError
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -14,15 +16,20 @@ class IssuesSpec : BehaviorSpec({
     val gitHub = mockk<GitHub>()
     val issues = Issues(gitHub)
 
-    shouldReturnTest(makeOpenTaskInfo()) {
-        every { gitHub.read(makeStateArgs()) } returns "OPEN\tprocess,type:task"
-        every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns listOf("3", "8")
-        issues.info(number = ISSUE)
+    withGivens(
+        nameFn = { case -> "задача: ${case.arg2}" },
+        case(arg1 = makeOpenTaskInfo(), arg2 = OPEN_STATE_JSON, arg3 = BLOCKERS_JSON),
+        case(arg1 = makeClosedUntypedInfo(), arg2 = CLOSED_STATE_JSON, arg3 = NO_BLOCKERS_JSON),
+    ) { expected, state, blockers ->
+        shouldReturnTest(expected) {
+            every { gitHub.read(makeStateArgs()) } returns state
+            every { gitHub.readPages(BLOCKERS_PATH) } returns blockers
+            issues.info(number = ISSUE)
+        }
     }
 
-    shouldReturnTest(makeClosedUntypedInfo()) {
-        every { gitHub.read(makeStateArgs()) } returns "CLOSED\t"
-        every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns emptyList()
+    shouldThrowWithMessageTest<TaskError.Failure>(message = BROKEN_STATE_MESSAGE) {
+        every { gitHub.read(makeStateArgs()) } returns BROKEN_STATE_JSON
         issues.info(number = ISSUE)
     }
 
@@ -49,17 +56,17 @@ class IssuesSpec : BehaviorSpec({
     }
 
     shouldReturnTest(expected = "9013") {
-        every { gitHub.read(makeDatabaseIdArgs()) } returns "9013"
+        every { gitHub.read(makeDatabaseIdArgs()) } returns ISSUE_ID_JSON
         issues.databaseId(number = ISSUE)
     }
 
     shouldReturnTest(expected = "I_kwDOissue13") {
-        every { gitHub.read(makeNodeIdArgs()) } returns "I_kwDOissue13"
+        every { gitHub.read(makeNodeIdArgs()) } returns NODE_ID_JSON
         issues.nodeId(number = ISSUE)
     }
 
-    shouldReturnTest(expected = "Тело задачи") {
-        every { gitHub.read(makeBodyArgs()) } returns "Тело задачи"
+    shouldReturnTest(expected = TAB_NEWLINE_BODY) {
+        every { gitHub.read(makeBodyArgs()) } returns BODY_JSON
         issues.body(number = ISSUE)
     }
 
@@ -68,14 +75,15 @@ class IssuesSpec : BehaviorSpec({
         issues.editBody(number = ISSUE, body = "Новое тело")
     }
 
-    shouldReturnTest(PullRequest(number = 30, merged = true)) {
-        every { gitHub.read(makePullRequestArgs()) } returns "30\tMERGED"
-        issues.pullRequest(BRANCH)
-    }
-
-    shouldReturnTest(PullRequest(number = 31, merged = false)) {
-        every { gitHub.read(makePullRequestArgs()) } returns "31\tOPEN"
-        issues.pullRequest(BRANCH)
+    withGivens(
+        nameFn = { case -> "PR: ${case.arg2}" },
+        case(arg1 = PullRequest(number = 30, merged = true), arg2 = MERGED_PR_JSON),
+        case(arg1 = PullRequest(number = 31, merged = false), arg2 = OPEN_PR_JSON),
+    ) { expected, json ->
+        shouldReturnTest(expected) {
+            every { gitHub.read(makePullRequestArgs()) } returns json
+            issues.pullRequest(BRANCH)
+        }
     }
 
     shouldReturnTest(expected = null) {

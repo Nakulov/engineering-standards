@@ -2,11 +2,14 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
 import jakarta.inject.Inject
+import kotlinx.serialization.builtins.ListSerializer
 
-private const val STATE_AND_LABELS = "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
-private const val NUMBER_AND_STATE = "[.number, .state] | @tsv"
+private const val OPEN = "OPEN"
+private const val BLOCKER_OPEN = "open"
+private const val TYPE_PREFIX = "type:"
+private val BLOCKER_PAGES = ListSerializer(ListSerializer(BlockerDto.serializer()))
+private const val MERGED = "MERGED"
 private const val NO_PR = "no pull requests found"
-private const val TAB = "\t"
 
 /**
  * Чтение задач и PR текущего репозитория через `gh` (`{owner}/{repo}` подставляет сам `gh`).
@@ -17,21 +20,23 @@ class Issues
 ) {
 
     fun info(number: Int): IssueInfo {
-        val fields = gitHub.read(
-            args = listOf("issue", "view", "$number", "--json", "state,labels", "--jq", STATE_AND_LABELS),
-        ).split(TAB)
-        val blockers = gitHub.listRest(
-            path = "repos/{owner}/{repo}/issues/$number/dependencies/blocked_by",
-            jq = ".[] | select(.state == \"open\") | .number",
+        val issue = GitHubJson.decode(
+            IssueStateResponse.serializer(),
+            gitHub.read(viewArgs(number, fields = "state,labels")),
         )
-        val type = fields.last()
-            .split(",")
-            .firstOrNull { label -> label.startsWith(prefix = "type:") }
+        val pages = gitHub.readPages(path = "repos/{owner}/{repo}/issues/$number/dependencies/blocked_by")
+        val blockers = GitHubJson.decode(BLOCKER_PAGES, pages)
+            .flatten()
+            .filter { blocker -> blocker.state == BLOCKER_OPEN }
+            .map { blocker -> blocker.number }
+        val type = issue.labels
+            .map { label -> label.name }
+            .firstOrNull { name -> name.startsWith(prefix = TYPE_PREFIX) }
         return IssueInfo(
             number = number,
-            open = fields.first() == "OPEN",
+            open = issue.state == OPEN,
             type = type,
-            openBlockers = blockers.map { blocker -> blocker.toInt() },
+            openBlockers = blockers,
         )
     }
 
@@ -59,17 +64,29 @@ class Issues
 
     /** Числовой id задачи — для REST-добавления на доску. */
     fun databaseId(number: Int): String {
-        return gitHub.read(args = listOf("api", "repos/{owner}/{repo}/issues/$number", "--jq", ".id"))
+        val issue = GitHubJson.decode(
+            IssueIdResponse.serializer(),
+            gitHub.read(listOf("api", "repos/{owner}/{repo}/issues/$number")),
+        )
+        return issue.id.toString()
     }
 
     /** Глобальный id задачи — для GraphQL-запросов доски. */
     fun nodeId(number: Int): String {
-        return gitHub.read(args = listOf("issue", "view", "$number", "--json", "id", "--jq", ".id"))
+        val issue = GitHubJson.decode(
+            NodeIdDto.serializer(),
+            gitHub.read(viewArgs(number, fields = "id")),
+        )
+        return issue.id
     }
 
     /** Тело задачи — для частей плана. */
     fun body(number: Int): String {
-        return gitHub.read(args = listOf("issue", "view", "$number", "--json", "body", "--jq", ".body"))
+        val issue = GitHubJson.decode(
+            IssueBodyResponse.serializer(),
+            gitHub.read(viewArgs(number, fields = "body")),
+        )
+        return issue.body.trim()
     }
 
     fun editBody(number: Int, body: String) {
@@ -78,18 +95,34 @@ class Issues
 
     /** Последний PR ветки или `null`, если PR нет. */
     fun pullRequest(branch: String): PullRequest? {
-        val fields = readPullRequest(branch) ?: return null
-        return PullRequest(number = fields.first().toInt(), merged = fields.last() == "MERGED")
+        val text = readPullRequest(branch) ?: return null
+        val pullRequest = GitHubJson.decode(PullRequestStateResponse.serializer(), text)
+        return PullRequest(number = pullRequest.number, merged = pullRequest.state == MERGED)
     }
 
-    private fun readPullRequest(branch: String): List<String>? {
-        val args = listOf("pr", "view", branch, "--json", "number,state", "--jq", NUMBER_AND_STATE)
+    private fun readPullRequest(branch: String): String? {
+        val args = listOf(
+            "pr",
+            "view",
+            branch,
+            "--json",
+            "number,state",
+        )
         return try {
             gitHub.read(args)
-                .split(TAB)
         } catch (error: TaskError.Failure) {
             if (NO_PR !in error.message.orEmpty()) throw error
             null
         }
+    }
+
+    private fun viewArgs(number: Int, fields: String): List<String> {
+        return listOf(
+            "issue",
+            "view",
+            "$number",
+            "--json",
+            fields,
+        )
     }
 }

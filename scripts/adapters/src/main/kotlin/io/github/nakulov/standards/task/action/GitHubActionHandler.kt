@@ -9,6 +9,7 @@ import io.github.nakulov.standards.task.github.GitHub.Companion.API
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.Issues
+import io.github.nakulov.standards.task.github.MilestoneResponse
 import io.github.nakulov.standards.task.github.RefResponse
 import jakarta.inject.Inject
 
@@ -17,8 +18,6 @@ private const val FIELD = "-f"
 private const val REFS = "$REPOSITORY/git/refs"
 private const val POST = "POST"
 private const val MILESTONES = "$REPOSITORY/milestones"
-private const val JQ = "--jq"
-private const val HTML_URL = ".html_url"
 
 /**
  * Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке; действия шагов
@@ -128,7 +127,8 @@ class GitHubActionHandler
             POST,
             MILESTONES,
         )
-        return gitHub.write(create + fields + listOf(JQ, HTML_URL))
+        val milestone = GitHubJson.decode(MilestoneResponse.serializer(), gitHub.write(create + fields))
+        return milestone.url
     }
 
     private fun setDefaultBranch(action: GitHubAction.SetDefaultBranch) {

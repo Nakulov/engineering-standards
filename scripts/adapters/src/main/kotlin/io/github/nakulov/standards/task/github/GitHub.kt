@@ -19,7 +19,7 @@ private val TRANSIENT = Regex(
 
 /**
  * Вызовы `gh`. Чтение при временном сбое (`5xx`, сеть) повторяется один раз, запись — нет: она могла пройти. Списки
- * читаются только [listRest] и [listGraphql] — целиком, постранично: доска бывает больше 100 элементов, а у
+ * читаются только [readPages] и [readGraphqlPages] — целиком, постранично: доска бывает больше 100 элементов, а у
  * `gh … list` по умолчанию 30.
  */
 class GitHub
@@ -92,10 +92,7 @@ class GitHub
         return output(code = result.code, out = result.out, err = result.err)
     }
 
-    /**
-     * Все страницы REST-списка [path] одним JSON — массив страниц (`--paginate --slurp`), для разбора в DTO. `--jq` с
-     * `--slurp` `gh` не сочетает: построчный список — [listRest].
-     */
+    /** Все страницы REST-списка [path] одним JSON — массив страниц (`--paginate --slurp`), для разбора в DTO. */
     fun readPages(path: String): String {
         val separator = if ("?" in path) "&" else "?"
         val args = listOf(
@@ -120,46 +117,6 @@ class GitHub
         }
     }
 
-    /** Строки `--jq` по всем страницам REST-списка [path]. */
-    fun listRest(path: String, jq: String): List<String> {
-        val separator = if ("?" in path) "&" else "?"
-        return lines(
-            text = read(
-                args = listOf(
-                    API,
-                    PAGINATE,
-                    "$path$separator$PAGE",
-                    "--jq",
-                    jq,
-                ),
-            ),
-        )
-    }
-
-    /**
-     * Строки `--jq` по всем страницам GraphQL-списка. [query] обязан принимать `$endCursor` и запрашивать `pageInfo`:
-     * иначе `--paginate` прочитает только первую страницу.
-     */
-    fun listGraphql(
-        query: String,
-        jq: String,
-        variables: Map<String, String>,
-    ): List<String> {
-        require("\$endCursor" in query && "pageInfo" in query) {
-            "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
-        }
-        val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
-        val queryArgs = listOf(
-            API,
-            "graphql",
-            PAGINATE,
-            "-f",
-            "query=$query",
-        )
-        val args = queryArgs + fields + listOf("--jq", jq)
-        return lines(text = read(args))
-    }
-
     private fun output(
         code: Int,
         out: String,
@@ -177,10 +134,5 @@ class GitHub
 
     private fun isTransient(err: String): Boolean {
         return TRANSIENT.containsMatchIn(input = err)
-    }
-
-    private fun lines(text: String): List<String> {
-        return text.lines()
-            .filter { line -> line.isNotBlank() }
     }
 }

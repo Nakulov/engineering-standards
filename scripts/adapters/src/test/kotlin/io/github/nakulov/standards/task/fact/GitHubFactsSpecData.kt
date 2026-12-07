@@ -127,8 +127,9 @@ private fun makePullRequestFacts(isMerged: Boolean, isClosingIssue: Boolean): Pu
     )
 }
 
-const val ADMIN = "true"
-const val NOT_ADMIN = "false"
+const val ADMIN = """{"permissions":{"admin":true}}"""
+const val NOT_ADMIN = """{"permissions":{"admin":false}}"""
+const val NO_PERMISSIONS = "{}"
 
 // Ответы gh api user --include: заголовки, пустая строка, тело. Имя заголовка gh пишет в разном регистре.
 const val USER_HEADERS = "HTTP/2.0 200 OK\nX-Oauth-Scopes: gist, project, read:org, repo\n\n{}"
@@ -140,7 +141,7 @@ fun makeUserArgs(): List<String> {
 }
 
 fun makeAdminArgs(): List<String> {
-    return listOf("api", "repos/{owner}/{repo}", "--jq", ".permissions.admin")
+    return listOf("api", "repos/{owner}/{repo}")
 }
 
 fun makeTokenEnvironment(): EnvironmentFacts {
