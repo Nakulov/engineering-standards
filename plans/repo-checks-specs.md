@@ -128,8 +128,8 @@
   - [x] Задача 6: перенести спеку хука `session-start`
   - [x] Приёмка
 - PR 6: Python-шаблоны в `repo-checks` — ≈ 7 файлов
-  - [ ] Задача 7: перенести спеки Python-шаблонов
-  - [ ] Приёмка
+  - [x] Задача 7: перенести спеки Python-шаблонов
+  - [x] Приёмка
 - PR 7: раздел «Доска» и сверка статусов — ≈ 5 файлов
   - [ ] Задача 8: раздел «Доска» и `FindBoardErrors`
   - [ ] Приёмка
@@ -651,9 +651,9 @@
 - Перенести: `S/plugin/{PythonTemplatesSpec,PythonTemplatesSpecData,FindRuffOutput,FindPytestFailure,HasRuffSeedExtend,WriteProjectFile}.kt` → `R/`
 - Изменить: `scripts/repo-checks/build.gradle.kts` — тестовые зависимости
 
-- [ ] 1. Падающий тест: `git mv` `PythonTemplatesSpec.kt`, `PythonTemplatesSpecData.kt`, пакет → `io.github.nakulov.standards.repochecks`
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*PythonTemplatesSpec*'` — падает: `Unresolved reference: findRuffOutput`
-- [ ] 3. Перенести `WriteProjectFile.kt` и `FindRuffOutput.kt`, `FindPytestFailure.kt`, `HasRuffSeedExtend.kt` (`git mv`, пакет). Код чтения шаблонов:
+- [x] 1. Падающий тест: `git mv` `PythonTemplatesSpec.kt`, `PythonTemplatesSpecData.kt`, пакет → `io.github.nakulov.standards.repochecks`
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*PythonTemplatesSpec*'` — падает: `Unresolved reference: findRuffOutput`
+- [x] 3. Перенести `WriteProjectFile.kt` и `FindRuffOutput.kt`, `FindPytestFailure.kt`, `HasRuffSeedExtend.kt` (`git mv`, пакет). Код чтения шаблонов:
   - `FindRuffOutput.kt`: `val template = File(System.getProperty(/* key = */ "task.repoRoot"), TEMPLATE)` →
     ```kotlin
         val template = RepoRoot.path
@@ -685,22 +685,22 @@
     ```
     импорт `java.io.File` убрать, добавить `kotlin.io.path.readLines`
   - `makeTempDir` берётся из `R/SessionStartHookSpecData.kt` (PR 5)
-- [ ] 3а. Удалить временную копию из задачи 6, шаг 6: `git rm scripts/src/test/kotlin/io/github/nakulov/standards/plugin/MakeTempDir.kt` (`FindPytestFailure.kt` и `FindRuffOutput.kt` уже в `R/`, берут `makeTempDir` из `SessionStartHookSpecData.kt`)
-- [ ] 4. `scripts/repo-checks/build.gradle.kts`, блок `dependencies` — после `testImplementation(projects.core)`:
+- [x] 3а. Удалить временную копию из задачи 6, шаг 6: `git rm scripts/src/test/kotlin/io/github/nakulov/standards/plugin/MakeTempDir.kt` (`FindPytestFailure.kt` и `FindRuffOutput.kt` уже в `R/`, берут `makeTempDir` из `SessionStartHookSpecData.kt`)
+- [x] 4. `scripts/repo-checks/build.gradle.kts`, блок `dependencies` — после `testImplementation(projects.core)`:
   ```kotlin
       // Спеки Python-шаблонов запускают ruff и pytest через ProcessShell.
       testImplementation(projects.adapters)
       // Аннотации конструктора ProcessShell (`@Inject`) — как у :scripts, где спеки запускали тот же ProcessShell.
       testImplementation(libs.jakarta.inject)
   ```
-- [ ] 5. Запустить `./gradlew :repo-checks:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL` (нужны `uv`, сеть; нет `uv` — `не найдена команда uv` → вернуться к пользователю, «Запасной»)
-- [ ] 6. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — `task commit --message-file <файл>`
+- [x] 5. Запустить `./gradlew :repo-checks:test --tests '*PythonTemplatesSpec*'` — `BUILD SUCCESSFUL` (нужны `uv`, сеть; нет `uv` — `не найдена команда uv` → вернуться к пользователю, «Запасной»)
+- [x] 6. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `PythonTemplatesSpec` в `:repo-checks` зелёная, 10 случаев как в `:scripts`
-- [ ] Крайние случаи: `./gradlew :repo-checks:dependencies --configuration testRuntimeClasspath` — `:adapters` в тестовом пути; `scripts/ARCHITECTURE.md` не менялся и сверка зелёная
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: `PythonTemplatesSpec` в `:repo-checks` зелёная, 10 случаев как в `:scripts`
+- [x] Крайние случаи: `./gradlew :repo-checks:dependencies --configuration testRuntimeClasspath` — `:adapters` в тестовом пути; `scripts/ARCHITECTURE.md` не менялся и сверка зелёная
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 7: раздел «Доска» и сверка статусов
 **Объём:** `docs/workflow.md`, `FindBoardErrors`, `FindRepoBoardErrors`, `FindBoardErrorsSpec`, `FindBoardErrorsSpecData`; ≈ 5 файлов

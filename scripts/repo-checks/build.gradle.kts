@@ -6,6 +6,10 @@ plugins {
 dependencies {
     // Спека шаблона PR собирает тело тем же PrBody, что и task pr.
     testImplementation(projects.core)
+    // Спеки Python-шаблонов запускают ruff и pytest через ProcessShell.
+    testImplementation(projects.adapters)
+    // Аннотации конструктора ProcessShell (`@Inject`) — как у :scripts, где спеки запускали тот же ProcessShell.
+    testImplementation(libs.jakarta.inject)
     testImplementation(libs.kotestkit)
 }
 
