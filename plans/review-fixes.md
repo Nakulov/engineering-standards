@@ -104,10 +104,10 @@ PR 3 — проверка стандарта в каждом блоке:
   - [x] Задача 2: документ `task start` — In review с веткой
   - [x] Приёмка
 - PR 2: правки по ревью PR через `/execute --fixes`
-  - [ ] Задача 3: агент `review-fixer` и копии маркеров
-  - [ ] Задача 4: шаги режима `--fixes` — `fixes.md`
-  - [ ] Задача 5: флаг `--fixes` в `execute` и памятке
-  - [ ] Приёмка
+  - [x] Задача 3: агент `review-fixer` и копии маркеров
+  - [x] Задача 4: шаги режима `--fixes` — `fixes.md`
+  - [x] Задача 5: флаг `--fixes` в `execute` и памятке
+  - [x] Приёмка
 - PR 3: проверка стандарта в каждом блоке
   - [ ] Задача 6: стандарты в каждом блоке
   - [ ] Приёмка
@@ -295,7 +295,7 @@ PR 3 — проверка стандарта в каждом блоке:
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindRepoMarkerCopies.kt:5–19,44–55` — `review-fixer` в парах
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/MarkersSpec.kt:12` — комментарий
 
-- [ ] 1. Падающий тест: копии маркеров в `agents/review-fixer.md`.
+- [x] 1. Падающий тест: копии маркеров в `agents/review-fixer.md`.
   `FindRepoMarkerCopies.kt:5–19` — `findRuleAgents`:
   ```kotlin
   private fun findRuleAgents(): Map<String, List<String>> {
@@ -336,8 +336,8 @@ PR 3 — проверка стандарта в каждом блоке:
   ```kotlin
   // `agents:*` — `agents/plan-executor.md`, 3 ревьюера и `agents/review-fixer.md`.
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `NoSuchFileException` — `agents/review-fixer.md`
-- [ ] 3. Минимальный код: `agents/review-fixer.md`. Три маркерных блока — копии 1 в 1, от строки `<!-- >>> …` до `<!-- <<< … -->` включительно: `rules:bash-commands` и `rules:bank` — из `rules/bash-commands.md`, `rules/bank.md`; `agents:working-folder` — из `agents/plan-executor.md:34–37`. Файл:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `NoSuchFileException` — `agents/review-fixer.md`
+- [x] 3. Минимальный код: `agents/review-fixer.md`. Три маркерных блока — копии 1 в 1, от строки `<!-- >>> …` до `<!-- <<< … -->` включительно: `rules:bash-commands` и `rules:bank` — из `rules/bash-commands.md`, `rules/bank.md`; `agents:working-folder` — из `agents/plan-executor.md:34–37`. Файл:
   ````markdown
   ---
   name: review-fixer
@@ -416,15 +416,15 @@ PR 3 — проверка стандарта в каждом блоке:
   Вне задачи: <нет | что упало — где>
   ```
   ````
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и агент вместе
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и агент вместе
 
 ### Задача 4: шаги режима `--fixes` — `fixes.md`
 - Создать: `skills/execute/fixes.md` — шаги режима правок по ревью
 
 Тест: не применим — текст скилла без маркеров; проверки языка не применимы.
-- [ ] 1. Создать `skills/execute/fixes.md`:
+- [x] 1. Создать `skills/execute/fixes.md`:
   ````markdown
   # Правки по ревью PR
 
@@ -489,7 +489,7 @@ PR 3 — проверка стандарта в каждом блоке:
   ```
   Группы «Спор» и «Не исправлено» без пунктов не выводи.
   ````
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Задача 5: флаг `--fixes` в `execute` и памятке
 - Изменить: `skills/execute/SKILL.md:2–4,16–20,24–50` — вход, шаг 0, развилка после шага 1
@@ -497,36 +497,36 @@ PR 3 — проверка стандарта в каждом блоке:
 
 Тест: не применим — текст скилла, маркер `execute:unit` не меняется; проверки языка не применимы.
 Номера строк — по файлу до правок этой задачи: предыдущие шаги сдвигают строки, место ищи по цитате.
-- [ ] 1. `SKILL.md:3` — в `description` `или следующий блок плана; вход — `<N> <slug>`.` заменить на `или следующий блок плана, или внести правки по ревью PR блока; вход — `<N> <slug>`, правки — `<N> <slug> --fixes`.`; `SKILL.md:4` — `argument-hint: "<N> <slug> [--fixes]"`.
-- [ ] 2. `SKILL.md` — после строки `:20` («Готовность задачи проверяет `task start` …») добавить:
+- [x] 1. `SKILL.md:3` — в `description` `или следующий блок плана; вход — `<N> <slug>`.` заменить на `или следующий блок плана, или внести правки по ревью PR блока; вход — `<N> <slug>`, правки — `<N> <slug> --fixes`.`; `SKILL.md:4` — `argument-hint: "<N> <slug> [--fixes]"`.
+- [x] 2. `SKILL.md` — после строки `:20` («Готовность задачи проверяет `task start` …») добавить:
   ```
   - `--fixes` — режим правок по ревью PR блока или итогового PR: шаг 0 — с пометками «Режим `--fixes`», шаг 1 — как есть, затем шаги `fixes.md` рядом со скиллом; шаги 2–7 не выполняются.
   ```
-- [ ] 3. `SKILL.md` — после строки `:25` («Сначала — сессия в основной папке …») добавить:
+- [x] 3. `SKILL.md` — после строки `:25` («Сначала — сессия в основной папке …») добавить:
   ```
      Режим `--fixes` — план не нужен, нужна ветка PR: сначала п. 2, затем п. 1 и 3; п. 4–5 не выполняются.
   ```
-- [ ] 4. `SKILL.md:34` — в конец строки «Копия `.worktrees/<slug>` … уже есть — не спрашивай …» дописать: ` Режим `--fixes` — та же копия `.worktrees/<slug>` (slug плана из входа): ветки блоков и итоговая ветка живут в ней; slug ветки (п. 2) — только для `task start`.`
-- [ ] 5. `SKILL.md` — после строки `:35` (п. 2 «Какая ветка есть») добавить:
+- [x] 4. `SKILL.md:34` — в конец строки «Копия `.worktrees/<slug>` … уже есть — не спрашивай …» дописать: ` Режим `--fixes` — та же копия `.worktrees/<slug>` (slug плана из входа): ветки блоков и итоговая ветка живут в ней; slug ветки (п. 2) — только для `task start`.`
+- [x] 5. `SKILL.md` — после строки `:35` (п. 2 «Какая ветка есть») добавить:
   ```
         Режим `--fixes` — `git ls-remote --heads origin task/<N>-<slug> 'task/<N>-<slug>-pr*' task/<N>-final`; ветка PR — первая из: `task/<N>-final`, `task/<N>-<slug>-pr<k>` с наибольшим k, `task/<N>-<slug>`. Slug ветки — имя после `task/<N>-`: `final`, `<slug>-pr<k>` или `<slug>`. Нет ни одной — «у задачи нет PR — сначала `/execute <N> <slug>`» и остановись.
   ```
-- [ ] 6. `SKILL.md` — после строки `:36` (п. 3 «Здесь» / «Ворктри») добавить:
+- [x] 6. `SKILL.md` — после строки `:36` (п. 3 «Здесь» / «Ворктри») добавить:
   ```
         Режим `--fixes` — вместо `<slug>` slug ветки, без `--long`; копия `.worktrees/<slug>` уже есть — `task -C <основная>/.worktrees/<slug> start <N> <slug ветки>` без скилла `worktree`: ветка блока живёт в той же копии (шаг 3). Задача в In review — не помеха: на ветку из `origin` `task start` пускает.
   ```
-- [ ] 7. `SKILL.md` — после строки `:50` («Дальше „рабочая папка“ …») добавить:
+- [x] 7. `SKILL.md` — после строки `:50` («Дальше „рабочая папка“ …») добавить:
   ```
      Режим `--fixes` — в строке «Где» вместо плана `PR: <ветка>`; дальше прочитай `fixes.md` рядом с этим скиллом и выполни его шаги. Шаги 2–7 не выполняются.
   ```
-- [ ] 8. `docs/workflow.md:9` — в конец пункта 3 дописать: ` Комментарии к PR и находки ревью — `/execute <N> <slug> --fixes`: Claude соберёт их списком, ты выберешь, что исправить, PR обновится; на комментарии отвечаешь ты.`
-- [ ] 9. Коммит
+- [x] 8. `docs/workflow.md:9` — в конец пункта 3 дописать: ` Комментарии к PR и находки ревью — `/execute <N> <slug> --fixes`: Claude соберёт их списком, ты выберешь, что исправить, PR обновится; на комментарии отвечаешь ты.`
+- [x] 9. Коммит
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `/execute <N> <slug> --fixes` описан от шага 0 до итога — ветка PR, копия `.worktrees/<slug>`, список, выбор, агент, повтор `task pr` / `task final`
-- [ ] Крайние случаи обработаны: нет PR, пустой список, ничего не выбрано, 3 провала, «⚠️ спор», отказ `task pr` / `task final` — каждый с исходом в `fixes.md`
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
-- [ ] Документация: `docs/workflow.md` — строка про `--fixes` (задача 5)
+- [x] Что даёт этот PR — проверено: `/execute <N> <slug> --fixes` описан от шага 0 до итога — ветка PR, копия `.worktrees/<slug>`, список, выбор, агент, повтор `task pr` / `task final`
+- [x] Крайние случаи обработаны: нет PR, пустой список, ничего не выбрано, 3 провала, «⚠️ спор», отказ `task pr` / `task final` — каждый с исходом в `fixes.md`
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] Документация: `docs/workflow.md` — строка про `--fixes` (задача 5)
 
 ## PR 3: проверка стандарта в каждом блоке
 **Объём:** `skills/execute/SKILL.md`, `skills/execute/review.md`, `agents/standards-reviewer.md` — `standards-reviewer` в каждом блоке с базой блока; ≈ 3 файла
