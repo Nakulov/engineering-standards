@@ -58,7 +58,8 @@
 **Блок 3 — команда `task stage` по схеме ядра (10):**
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/StageCommand.kt` — корень `stage` с подкомандой; `StageCreateCommand.kt` — `create` (`internal`)
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/StageCommandSpec.kt`, `StageCommandSpecData.kt`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt:78` — `provideStage`; `LegacyCliModule.kt:13` — строка `stage`; `ToolCommandModule.kt:23` — `provideStage`
+- Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/WorkflowCliModule.kt` — подкоманды рабочего цикла задачи (`commit`, `done`, `final`, `pr`, `start`), вынесенные из `CliModule`: с `provideStage` в нём стало бы 12 функций при пределе detekt `TooManyFunctions` 11
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — `provideStage`, без перенесённых провайдеров; `TaskComponent.kt:11` — `WorkflowCliModule` в `modules`; `LegacyCliModule.kt:13` — строка `stage`; `ToolCommandModule.kt:23` — `provideStage`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt:34`, `WorkspaceComponentSpecData.kt:8,27`
 - Изменить: `docs/commands/stage.md`
 - Удалить (не считаются): `scripts/src/main/…/command/StageCommand.kt`, `scripts/src/test/…/command/StageCommandSpec.kt`, `StageCommandSpecData.kt`, ресурсы `scripts/src/test/resources/stage/`, `scripts/src/main/…/github/StageBody.kt`, спека и данные `StageBodySpec*.kt`
@@ -87,7 +88,7 @@
 **Блок 8 — команда `task update` по схеме ядра (10):**
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt` — `decideUpdate`; создать тесты `UpdateFactsSpec.kt`, `UpdateFactsSpecData.kt`
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/UpdateCommand.kt`; тесты `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — `provideUpdate`; `WorkspaceComponent.kt` — без `getCommands()` и `ToolCommandModule`; `TaskComponent.kt:10` — без `LegacyCliModule`; `…/test/…/graph/WorkspaceComponentSpec.kt` — без тестов обёртки
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` — `provideUpdate`; `WorkspaceComponent.kt` — без `getCommands()` и `ToolCommandModule`; `TaskComponent.kt:11` — без `LegacyCliModule` (остаются `LaunchModule`, `CliModule`, `WorkflowCliModule`); `…/test/…/graph/WorkspaceComponentSpec.kt` — без тестов обёртки
 - Удалить (не считаются): `LegacyCommand.kt`, `LegacyCommandSpec.kt`, `LegacyCliModule.kt`, `ToolCommandModule.kt`, `scripts/src/main/…/install/UpdateCommand.kt`, `scripts/src/test/…/install/UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`; копии данных в `:scripts`: `GitHubTokenSpecData.kt`, `TaskInstallationSpecData.kt`, ресурсы `scripts/src/test/resources/install/` и `scripts/src/test/resources/update/`
 
 **Блок 9 — старый разбор удалён, порог и бейзлайны обновлены (8):**
@@ -137,8 +138,8 @@
   - [x] Задача 4: решение `decideStage`
   - [x] Приёмка
 - PR 3: команда `task stage` по схеме ядра
-  - [ ] Задача 5: Clikt-команда `stage create`, проводка и документ
-  - [ ] Приёмка
+  - [x] Задача 5: Clikt-команда `stage create`, проводка и документ
+  - [x] Приёмка
 - PR 4: токен task лежит в `:adapters`
   - [ ] Задача 6: `GitHubToken` переезжает в `:adapters`
   - [ ] Приёмка
@@ -749,19 +750,20 @@
 - [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: команда `task stage` по схеме ядра
-**Объём:** `scripts/app/…/cli/StageCommand.kt`, `StageCreateCommand.kt`, спека и данные; проводка `CliModule`, `LegacyCliModule`, `ToolCommandModule`; спека графа; `docs/commands/stage.md`; ≈ 10 файлов
+**Объём:** `scripts/app/…/cli/StageCommand.kt`, `StageCreateCommand.kt`, спека и данные; проводка `CliModule`, новый `WorkflowCliModule`, `TaskComponent`, `LegacyCliModule`, `ToolCommandModule`; спека графа; `docs/commands/stage.md`; ≈ 11 файлов
 
 ### Задача 5: Clikt-команда `stage create`, проводка и документ
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/StageCommand.kt`, `StageCreateCommand.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/StageCommandSpec.kt`, `StageCommandSpecData.kt`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt:78-82`, `LegacyCliModule.kt:13-16`, `ToolCommandModule.kt:17-31`
+- Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/WorkflowCliModule.kt`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt:78-82`, `TaskComponent.kt:11`, `LegacyCliModule.kt:13-16`, `ToolCommandModule.kt:17-31`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt:34-44`, `WorkspaceComponentSpecData.kt:8,27-32`
 - Изменить: `docs/commands/stage.md`
 - Удалить: `scripts/src/main/…/command/StageCommand.kt`, `scripts/src/test/…/command/StageCommandSpec.kt`, `StageCommandSpecData.kt`, `scripts/src/test/resources/stage/`
 
 Подкоманда `create` — `internal` класс, его ветки проходят через спеку корня `stage` (KT-CLASS-6); отдельной спеки у него нет.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -967,8 +969,8 @@
   })
   ```
   Порядок в `verifySequence` — как в `run()` ниже: факты собираются до того, как граф отдаёт исполнитель.
-- [ ] 2. Запустить `./gradlew :app:test --tests '*StageCommandSpec*'` — падает: `Unresolved reference: StageCommand`.
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :app:test --tests '*StageCommandSpec*'` — падает: `Unresolved reference: StageCommand`.
+- [x] 3. Минимальный код.
   ```kotlin
   // StageCommand.kt
   package io.github.nakulov.standards.task.cli
@@ -1083,11 +1085,16 @@
       }
   }
   ```
-  `CliModule.kt` — после `providePr`:
+  Предел detekt `TooManyFunctions` — 11 функций в объекте, а с `provideStage` в `CliModule` их стало бы 12. Поэтому новый `WorkflowCliModule.kt` (пакет `graph`, `@Module object`, KDoc «Подкоманды рабочего цикла задачи: от старта до слияния») получает провайдеры `provideCommit`, `provideDone`, `provideFinal`, `providePr`, `provideStart` — перенос из `CliModule` как есть, вместе с импортами `CommitCommand`, `DoneCommand`, `FinalCommand`, `PrCommand`, `StartCommand`, `Console`; из `CliModule` они и ставшие лишними импорты удаляются. `TaskComponent.kt:11` — `@Component(modules = [LaunchModule::class, CliModule::class, WorkflowCliModule::class, LegacyCliModule::class])`.
+  `CliModule.kt` — после `providePlan`:
   ```kotlin
   @Provides
   @IntoSet
-  fun provideStage(component: TaskComponent, console: Console, launch: Launch): CoreCliktCommand {
+  fun provideStage(
+      component: TaskComponent,
+      console: Console,
+      launch: Launch,
+  ): CoreCliktCommand {
       return StageCommand(
           component,
           console,
@@ -1128,14 +1135,14 @@
   ```
   Там же в разделе «Когда звать» (строка 8) заменить «печатает «этап «<название>»: <ссылка>»» на «печатает «веха «<название>» создана» и ссылку на веху».
   Перед правкой проверить, что потребителей прежней строки «этап «…»: ссылка» нет: `grep -rn 'этап «' skills agents hooks docs templates` — найдено только в `docs/commands/stage.md` (строка 8 «Когда звать»).
-- [ ] 4. Запустить `./gradlew :app:test --tests '*StageCommandSpec*'` и `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL` (порог `:app` — 74; упал — добавить случай, не снижать).
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :app:test --tests '*StageCommandSpec*'` и `./gradlew :app:test --tests '*WorkspaceComponentSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :app:check :scripts:check` — `BUILD SUCCESSFUL` (порог `:app` — 74; упал — добавить случай, не снижать).
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task stage create …` идёт через ядро; в `task --help` строка `stage` есть, `./gradlew :app:test --tests '*TaskComponentSpec*'` (сверка справки с настоящим графом, `TASK_HELP`) зелёный
-- [ ] Крайние случаи обработаны: срок, нет шаблона, нет файла, пустые разделы
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `task stage create …` идёт через ядро; в `task --help` строка `stage` есть, `./gradlew :app:test --tests '*TaskComponentSpec*'` (сверка справки с настоящим графом, `TASK_HELP`) зелёный
+- [x] Крайние случаи обработаны: срок, нет шаблона, нет файла, пустые разделы
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 4: токен task лежит в `:adapters`
 **Объём:** `scripts/adapters/…/install/GitHubToken.kt`, спека и данные; `ToolCommandModule.kt`; старые `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt` в `:scripts`; ≈ 6 файлов
@@ -1838,7 +1845,7 @@
 ### Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/UpdateCommand.kt`
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`
-- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt`, `WorkspaceComponent.kt:13-31`, `TaskComponent.kt:10`
+- Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt` (`provideUpdate`), `WorkspaceComponent.kt:13-31`, `TaskComponent.kt:11`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`
 - Удалить: `scripts/app/src/main/…/cli/LegacyCommand.kt`, `scripts/app/src/test/…/cli/LegacyCommandSpec.kt`, `…/graph/LegacyCliModule.kt`, `…/graph/ToolCommandModule.kt`, `scripts/src/main/…/install/UpdateCommand.kt`, `scripts/src/test/…/install/UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`; копии данных, оставленные PR 4 и PR 5: `scripts/src/test/…/install/GitHubTokenSpecData.kt`, `TaskInstallationSpecData.kt`, ресурсы `scripts/src/test/resources/install/` (два `.zip`) и `scripts/src/test/resources/update/` (`maven-metadata.xml`, `maven-metadata-later.xml` — их читал только `UpdateCommandSpecData.kt`)
 
@@ -1992,7 +1999,7 @@
       }
   }
   ```
-  `CliModule.kt` — после `providePr` (в алфавите `final`, `groomed`, `new`, `plan`, `pr`, `stage`, `start`, `update` — порядок значения не имеет):
+  `CliModule.kt` — после `provideStage` (после PR 3 в `CliModule` остались `provideTaskCommand`, `provideSetup`, `provideGroomed`, `provideNew`, `providePlan`, `provideStage`, `provideLauncher` — с `provideUpdate` восемь функций, предел 11 не превышен; `WorkflowCliModule` не трогать; порядок значения не имеет):
   ```kotlin
   @Provides
   @IntoSet
@@ -2000,7 +2007,7 @@
       return UpdateCommand(component, console)
   }
   ```
-  `WorkspaceComponent.kt` — убрать `ToolCommandModule::class` из `modules`, функцию `getCommands()` и импорт `Command`; KDoc: «Прежние команды — по имени…» заменить на «Рабочий граф папки `-C`: адаптеры с этой папкой и порты ядра». Удалить (`git rm`): `LegacyCommand.kt`, `LegacyCommandSpec.kt`, `LegacyCliModule.kt`, `ToolCommandModule.kt`, старые `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt` в `:scripts`. `TaskComponent.kt:10` — `@Component(modules = [LaunchModule::class, CliModule::class])`. Остальные упоминания найти командой `grep -rn "LegacyCliModule\|ToolCommandModule\|getCommands\|LEGACY_USAGES" scripts --include='*.kt'` — остаться должны только `WorkspaceComponentSpecData.kt` (чистится в блоке 9). `WorkspaceComponentSpec.kt` — удалить три теста про `getCommands()` и справку обёрток и импорты `TestOptions`, `case`, `withGivens`, `UPDATE_COMMAND`, `LEGACY_USAGES`, которые стали лишними. `WorkspaceComponentSpecData.kt` в этом блоке не правится: его чистка (`UPDATE_COMMAND`, `makeLegacyCommandNames()`, комментарий про `StageCommand`) — в блоке 9, задача 12.
+  `WorkspaceComponent.kt` — убрать `ToolCommandModule::class` из `modules`, функцию `getCommands()` и импорт `Command`; KDoc: «Прежние команды — по имени…» заменить на «Рабочий граф папки `-C`: адаптеры с этой папкой и порты ядра». Удалить (`git rm`): `LegacyCommand.kt`, `LegacyCommandSpec.kt`, `LegacyCliModule.kt`, `ToolCommandModule.kt`, старые `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt` в `:scripts`. `TaskComponent.kt:11` — `@Component(modules = [LaunchModule::class, CliModule::class, WorkflowCliModule::class])`. Остальные упоминания найти командой `grep -rn "LegacyCliModule\|ToolCommandModule\|getCommands\|LEGACY_USAGES" scripts --include='*.kt'` — остаться должны только `WorkspaceComponentSpecData.kt` (чистится в блоке 9). `WorkspaceComponentSpec.kt` — удалить три теста про `getCommands()` и справку обёрток и импорты `TestOptions`, `case`, `withGivens`, `UPDATE_COMMAND`, `LEGACY_USAGES`, которые стали лишними. `WorkspaceComponentSpecData.kt` в этом блоке не правится: его чистка (`UPDATE_COMMAND`, `makeLegacyCommandNames()`, комментарий про `StageCommand`) — в блоке 9, задача 12.
 - [ ] 4. Запустить `./gradlew :app:test --tests '*UpdateCommandSpec*' --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`.
 - [ ] 5. Запустить `./gradlew :app:check :scripts:check :core:check :adapters:check` — `BUILD SUCCESSFUL`.
 - [ ] 6. Коммит.

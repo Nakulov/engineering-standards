@@ -1,9 +1,7 @@
 package io.github.nakulov.standards.task.graph
 
 import io.github.nakulov.kotestkit.TestOptions
-import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
-import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.action.AdapterActionExecutor
 import io.github.nakulov.standards.task.fact.AdapterFactSource
 import io.github.nakulov.standards.task.setup.SetupRunner
@@ -31,16 +29,13 @@ class WorkspaceComponentSpec : BehaviorSpec({
             .keys
     }
 
-    withGivens(
-        nameFn = { case -> "справка прежней команды: ${case.arg1}" },
-        case(arg1 = STAGE_COMMAND),
-        case(arg1 = UPDATE_COMMAND),
-    ) { name ->
-        shouldReturnTest(expected = LEGACY_USAGES.getValue(name)) {
-            workspace.getCommands()
-                .getValue(name)
-                .usage
-        }
+    shouldReturnTest(
+        expected = LEGACY_USAGES.getValue(UPDATE_COMMAND),
+        options = TestOptions(name = "справка прежней команды: update"),
+    ) {
+        workspace.getCommands()
+            .getValue(UPDATE_COMMAND)
+            .usage
     }
 
     shouldReturnTest(expected = AdapterFactSource::class) {
