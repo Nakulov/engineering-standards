@@ -1,8 +1,9 @@
 package io.github.nakulov.standards.task.install
 
+import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.shell.Shell
-import java.nio.file.Path
+import jakarta.inject.Inject
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.readLines
 
@@ -14,8 +15,9 @@ private const val NO_TOKEN = "нет токена GitHub — gh auth login ил�
  * Токен GitHub для GitHub Packages: `gpr.key` из `~/.gradle/gradle.properties` — тот же, что берёт сборка Gradle,
  * иначе токен `gh auth token`. Нет ни того, ни другого — [TaskError.Failure] с подсказкой.
  */
-class GitHubToken(
-    private val home: Path,
+class GitHubToken
+@Inject constructor(
+    private val launch: Launch,
     private val shell: Shell,
 ) {
 
@@ -33,7 +35,7 @@ class GitHubToken(
 
     // Формат .properties допускает пробелы вокруг «=»; пустой gpr.key — как нет ключа: дальше токен gh.
     private fun findGradleKey(): String? {
-        val properties = home.resolve(GRADLE_PROPERTIES)
+        val properties = launch.home.resolve(GRADLE_PROPERTIES)
         if (!properties.isRegularFile()) {
             return null
         }

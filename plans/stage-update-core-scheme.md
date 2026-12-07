@@ -141,8 +141,8 @@
   - [x] Задача 5: Clikt-команда `stage create`, проводка и документ
   - [x] Приёмка
 - PR 4: токен task лежит в `:adapters`
-  - [ ] Задача 6: `GitHubToken` переезжает в `:adapters`
-  - [ ] Приёмка
+  - [x] Задача 6: `GitHubToken` переезжает в `:adapters`
+  - [x] Приёмка
 - PR 5: установка task лежит в `:adapters`
   - [ ] Задача 7: `TaskInstallation` переезжает в `:adapters`
   - [ ] Приёмка
@@ -1156,7 +1156,7 @@
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UpdateCommandSpec.kt:32`, `UpdateCommandSpecData.kt` — токен от `Launch`
 - Удалить: `scripts/src/main/…/install/GitHubToken.kt`, `scripts/src/test/…/install/GitHubTokenSpec.kt`; `GitHubTokenSpecData.kt` в `:scripts` остаётся копией до PR 8
 
-- [ ] 1. Падающий тест: `git mv` `GitHubTokenSpec.kt` из `scripts/src/test/…/install/` в `scripts/adapters/src/test/…/install/`; `GitHubTokenSpecData.kt` — копия (`cp`), оригинал остаётся в `:scripts`. Копия в `:adapters` зависит от `HOME` из `TaskInstallationSpecData.kt` (его переносит PR 5) — в ней `HOME` объявить самой (`const val HOME = "/home/u"`), а в PR 5 убрать этот дубль из копии `TaskInstallationSpecData.kt` в `:adapters`. Заменить создание токена на `Launch`:
+- [x] 1. Падающий тест: `git mv` `GitHubTokenSpec.kt` из `scripts/src/test/…/install/` в `scripts/adapters/src/test/…/install/`; `GitHubTokenSpecData.kt` — копия (`cp`), оригинал остаётся в `:scripts`. Копия в `:adapters` зависит от `HOME` из `TaskInstallationSpecData.kt` (его переносит PR 5) — в ней `HOME` объявить самой (`const val HOME = "/home/u"`), а в PR 5 убрать этот дубль из копии `TaskInstallationSpecData.kt` в `:adapters`. Заменить создание токена на `Launch`:
   ```kotlin
   // GitHubTokenSpecData.kt — добавить
   fun makeTokenLaunch(home: Path): Launch {
@@ -1171,8 +1171,8 @@
   }
   ```
   В `GitHubTokenSpec.kt`: `GitHubToken(homeSupplier(), shell).find()` → `GitHubToken(makeTokenLaunch(homeSupplier()), shell).find()`; `GitHubToken(makeHome(fileSystem), shell).find()` → `GitHubToken(makeTokenLaunch(makeHome(fileSystem)), shell).find()`. Импорт `io.github.nakulov.standards.task.cli.Launch` в данные.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference: GitHubToken` (в `:adapters` его ещё нет).
-- [ ] 3. Минимальный код: `git mv` `GitHubToken.kt` в `scripts/adapters/src/main/…/install/`; конструктор:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubTokenSpec*'` — падает: `Unresolved reference: GitHubToken` (в `:adapters` его ещё нет).
+- [x] 3. Минимальный код: `git mv` `GitHubToken.kt` в `scripts/adapters/src/main/…/install/`; конструктор:
   ```kotlin
   class GitHubToken
   @Inject constructor(
@@ -1194,14 +1194,14 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubTokenSpec*'` и `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :adapters:check :scripts:check :app:compileKotlin` — `BUILD SUCCESSFUL`. Detekt назвал правило в перенесённых файлах — исправить по банку; файла бейзлайна у `:adapters` нет.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubTokenSpec*'` и `./gradlew :scripts:test --tests '*UpdateCommandSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :adapters:check :scripts:check :app:compileKotlin` — `BUILD SUCCESSFUL`. Detekt назвал правило в перенесённых файлах — исправить по банку; файла бейзлайна у `:adapters` нет.
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `GitHubToken` в `:adapters`, `task update` работает как раньше (`./gradlew :scripts:test --tests '*UpdateCommandSpec*'`)
-- [ ] Крайние случаи обработаны: те же, что в перенесённой спеке (ключ в `gradle.properties`, `gh auth token`, пустой токен)
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `GitHubToken` в `:adapters`, `task update` работает как раньше (`./gradlew :scripts:test --tests '*UpdateCommandSpec*'`)
+- [x] Крайние случаи обработаны: те же, что в перенесённой спеке (ключ в `gradle.properties`, `gh auth token`, пустой токен)
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 5: установка task лежит в `:adapters`
 **Объём:** `scripts/adapters/…/install/TaskInstallation.kt`, спека, данные, два ресурса; `ToolCommandModule.kt`; старая `UpdateCommandSpec.kt` в `:scripts`; ≈ 7 файлов
