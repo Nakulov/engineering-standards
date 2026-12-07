@@ -8,7 +8,7 @@ dependencies {
     testImplementation(projects.core)
     // Спеки Python-шаблонов запускают ruff и pytest через ProcessShell.
     testImplementation(projects.adapters)
-    // Аннотации конструктора ProcessShell (`@Inject`) — как у :scripts, где спеки запускали тот же ProcessShell.
+    // Аннотации конструктора ProcessShell (`@Inject`).
     testImplementation(libs.jakarta.inject)
     testImplementation(libs.kotestkit)
 }
@@ -34,7 +34,7 @@ tasks.test {
             "hooks/session-start", "modules.settings.gradle.kts",
         ),
         rootProject.fileTree(/* baseDir = */ "scripts") {
-            include("ARCHITECTURE.md", "build.gradle.kts", "*/build.gradle.kts")
+            include("ARCHITECTURE.md", "*/build.gradle.kts")
         },
     )
         .withPropertyName(/* propertyName = */ "repoFiles")
