@@ -114,10 +114,10 @@
   - [x] Задача 3: Issues.info на DTO
   - [x] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
-  - [ ] Задача 4: IssueIdResponse
-  - [ ] Задача 5: IssueBodyResponse
-  - [ ] Задача 6: Issues.databaseId, nodeId, body на DTO
-  - [ ] Приёмка
+  - [x] Задача 4: IssueIdResponse
+  - [x] Задача 5: IssueBodyResponse
+  - [x] Задача 6: Issues.databaseId, nodeId, body на DTO
+  - [x] Приёмка
 - PR 3: Issues.pullRequest читает номер и статус PR через DTO — ≈ 6 файлов
   - [ ] Задача 7: PullRequestStateResponse
   - [ ] Задача 8: Issues.pullRequest на DTO
@@ -371,7 +371,7 @@
 - Создать: `M/task/github/IssueIdResponse.kt` — ответ `gh api repos/{owner}/{repo}/issues/N`
 - Создать: `T/task/github/IssueIdResponseSpec.kt`, `R/dto/github/issue_id.json` — разбор образца
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_id.json`:
   ```json
   {"id": 6746433345, "number": 13, "state": "open"}
@@ -387,8 +387,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — падает: `Unresolved reference: IssueIdResponse`
-- [ ] 3. Минимальный код `M/task/github/IssueIdResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — падает: `Unresolved reference: IssueIdResponse`
+- [x] 3. Минимальный код `M/task/github/IssueIdResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -402,15 +402,15 @@
       val id: Long,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: IssueBodyResponse — тело задачи
 - Создать: `M/task/github/IssueBodyResponse.kt` — ответ `gh issue view --json body`
 - Создать: `T/task/github/IssueBodyResponseSpec.kt`, `R/dto/github/issue_body.json` — разбор образца с табуляцией и переводами строки
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_body.json`:
   ```json
   {"body": "## Проблема\nСтрока с табуляцией:\tтут\r\nи перевод строки"}
@@ -426,8 +426,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — падает: `Unresolved reference: IssueBodyResponse`
-- [ ] 3. Минимальный код `M/task/github/IssueBodyResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — падает: `Unresolved reference: IssueBodyResponse`
+- [x] 3. Минимальный код `M/task/github/IssueBodyResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -441,15 +441,15 @@
       val body: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Issues.databaseId, nodeId, body на DTO
 - Изменить: `M/task/github/Issues.kt:60-73` — три чтения без `--jq`
 - Изменить: `T/task/github/IssuesSpec.kt:46-57`, `IssuesSpecData.kt:21-27,70-72` — JSON вместо голых значений
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/IssuesSpecData.kt`: заменить существующие `makeNodeIdArgs()`, `makeDatabaseIdArgs()`, `makeBodyArgs()` (аргументы без `--jq`) и добавить данные. Тело приходит из JSON без обрезки, а прежний `GitHub.read` делал `trim()` — поведение сохраняем (`.trim()` в `Issues.body`), образец тела — с пустыми строками по краям:
   ```kotlin
   const val ISSUE_ID_JSON = """{"id":9013,"number":13}"""
@@ -498,8 +498,8 @@
       issues.body(number = ISSUE)
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}/issues/13, --jq, .id])`
-- [ ] 3. Минимальный код `M/task/github/Issues.kt` (`nodeId` берёт готовый `NodeIdDto`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}/issues/13, --jq, .id])`
+- [x] 3. Минимальный код `M/task/github/Issues.kt` (`nodeId` берёт готовый `NodeIdDto`):
   ```kotlin
   /** Числовой id задачи — для REST-добавления на доску. */
   fun databaseId(number: Int): String {
@@ -528,14 +528,14 @@
       return issue.body.trim()
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 2
-- [ ] Что даёт этот PR — проверено: id, node-id и тело читаются без `--jq`; тело с табуляцией и переводом строки не искажается
-- [ ] Крайние случаи: `id` больше `Int` (образец); тело с пустыми строками по краям возвращается обрезанным, как раньше (`BODY_JSON`)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: id, node-id и тело читаются без `--jq`; тело с табуляцией и переводом строки не искажается
+- [x] Крайние случаи: `id` больше `Int` (образец); тело с пустыми строками по краям возвращается обрезанным, как раньше (`BODY_JSON`)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 3: Issues.pullRequest читает номер и статус PR через DTO
 **Объём:** `M/task/github/PullRequestStateResponse.kt`, спека и образец, `Issues.kt` и его спека с данными; ≈ 6 файлов

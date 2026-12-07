@@ -21,6 +21,10 @@ const val BROKEN_STATE_MESSAGE =
 const val BLOCKERS_JSON =
     """[[{"number":3,"state":"open"},{"number":5,"state":"closed"}],[{"number":8,"state":"open"}]]"""
 const val NO_BLOCKERS_JSON = "[[]]"
+const val ISSUE_ID_JSON = """{"id":9013,"number":13}"""
+const val NODE_ID_JSON = """{"id":"I_kwDOissue13"}"""
+const val TAB_NEWLINE_BODY = "Тело\tс табуляцией\nи строкой"
+const val BODY_JSON = """{"body":"\nТело\tс табуляцией\nи строкой\n\n"}"""
 
 fun makeStateArgs(): List<String> {
     return listOf(
@@ -33,11 +37,17 @@ fun makeStateArgs(): List<String> {
 }
 
 fun makeNodeIdArgs(): List<String> {
-    return listOf("issue", "view", "13", "--json", "id", "--jq", ".id")
+    return listOf(
+        "issue",
+        "view",
+        "13",
+        "--json",
+        "id",
+    )
 }
 
 fun makeDatabaseIdArgs(): List<String> {
-    return listOf("api", "repos/{owner}/{repo}/issues/13", "--jq", ".id")
+    return listOf("api", "repos/{owner}/{repo}/issues/13")
 }
 
 fun makePullRequestArgs(): List<String> {
@@ -86,7 +96,13 @@ fun makeCreatePlainIssueArgs(): List<String> {
 }
 
 fun makeBodyArgs(): List<String> {
-    return listOf("issue", "view", "13", "--json", "body", "--jq", ".body")
+    return listOf(
+        "issue",
+        "view",
+        "13",
+        "--json",
+        "body",
+    )
 }
 
 fun makeEditBodyArgs(): List<String> {
