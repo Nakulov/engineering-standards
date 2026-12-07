@@ -1,0 +1,25 @@
+{
+  "data": {
+    "node": {
+      "projectItems": {
+        "nodes": [
+          {
+            "id": "PVTI_13",
+            "project": {
+              "id": "PVT_10",
+              "field": {
+                "id": "PVTSSF_status",
+                "options": [
+                  {"id": "b1", "name": "Backlog", "color": "GRAY", "description": ""},
+                  {"id": "g1", "name": "Groomed", "color": "BLUE", "description": ""}
+                ]
+              }
+            },
+            "fieldValueByName": {"name": "Groomed"}
+          }
+        ],
+        "pageInfo": {"hasNextPage": false, "endCursor": "MQ"}
+      }
+    }
+  }
+}

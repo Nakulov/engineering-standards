@@ -29,17 +29,22 @@ class BoardSpec : BehaviorSpec({
     val board = Board(gitHub, pause)
 
     shouldReturnTest(makeItem()) {
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
+        every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON
+        board.item(issue = ISSUE, nodeId = NODE_ID)
+    }
+
+    shouldReturnTest(makeItemWithoutStatus()) {
+        every { gitHub.read(makeItemArgs()) } returns NO_STATUS_ITEMS_JSON
         board.item(issue = ISSUE, nodeId = NODE_ID)
     }
 
     shouldThrowWithMessageTest<TaskError.Refusal>(message = NOT_ON_BOARD_MESSAGE) {
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns emptyList()
+        every { gitHub.read(makeItemArgs()) } returns NO_ITEMS_JSON
         board.item(issue = ISSUE, nodeId = NODE_ID)
     }
 
     shouldThrowWithMessageTest<TaskError.Refusal>(message = SEVERAL_BOARDS_MESSAGE) {
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeTwoRows()
+        every { gitHub.read(makeItemArgs()) } returns TWO_ITEMS_JSON
         board.item(issue = ISSUE, nodeId = NODE_ID)
     }
 
@@ -55,7 +60,7 @@ class BoardSpec : BehaviorSpec({
 
     given(name = "добавление: видна с первой проверки") {
         every { gitHub.write(makeAddArgs()) } returns ""
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
+        every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON
         every { gitHub.readPages(ITEMS_PATH) } returns VISIBLE_NODES_JSON
         `when` {
             val item = board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
@@ -65,7 +70,7 @@ class BoardSpec : BehaviorSpec({
                     gitHub.read(makeRepoArgs())
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
                     gitHub.write(makeAddArgs())
-                    gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
+                    gitHub.read(makeItemArgs())
                     gitHub.readPages(ITEMS_PATH)
                 }
             }
@@ -74,7 +79,7 @@ class BoardSpec : BehaviorSpec({
 
     given(name = "добавление: задача уже на доске, видна с третьей проверки") {
         every { gitHub.write(makeAddArgs()) } throws TaskError.Failure(message = "gh: HTTP 422")
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
+        every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON
         every {
             gitHub.readPages(ITEMS_PATH)
         } returnsMany listOf(
@@ -90,7 +95,7 @@ class BoardSpec : BehaviorSpec({
                     gitHub.read(makeRepoArgs())
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
                     gitHub.write(makeAddArgs())
-                    gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
+                    gitHub.read(makeItemArgs())
                     gitHub.readPages(ITEMS_PATH)
                     pause.sleep(millis = VISIBILITY_PAUSE)
                     gitHub.readPages(ITEMS_PATH)
@@ -103,14 +108,14 @@ class BoardSpec : BehaviorSpec({
 
     shouldThrowWithMessageTest<TaskError.Failure>(message = INVISIBLE_MESSAGE) {
         every { gitHub.write(makeAddArgs()) } returns ""
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
+        every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON
         every { gitHub.readPages(ITEMS_PATH) } returns HIDDEN_NODES_JSON
         board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
     }
 
     shouldThrowWithMessageTest<TaskError.Failure>(message = FORBIDDEN_MESSAGE) {
         every { gitHub.write(makeAddArgs()) } throws TaskError.Failure(message = FORBIDDEN_MESSAGE)
-        every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns emptyList()
+        every { gitHub.read(makeItemArgs()) } returns NO_ITEMS_JSON
         board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
     }
 
