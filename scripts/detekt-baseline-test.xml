@@ -4,52 +4,15 @@
   <CurrentIssues>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(emptyMap&lt;String, List&lt;String&gt;&gt;(), options = TestOptions(name = "нет дат и #N вне комментариев"))</ID>
     <ID>ArgumentListWrapping:TemplatesSpec.kt:TemplatesSpec$(name = "нет дат и #N вне комментариев")</ID>
-    <ID>FunctionOnlyReturningConstant:StageCommandSpecData.kt:fun makeStageUsageMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeCrashMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeFailureTraceStart: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeHelpTitle: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeNoCommandsLine: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeRefusalMessage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartHelpLine: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeStartUsage: String</ID>
-    <ID>FunctionOnlyReturningConstant:TaskSpecData.kt:fun makeUnknownCommandError: String</ID>
     <ID>LargeClass:GitSpec.kt:GitSpec : BehaviorSpec</ID>
     <ID>MaxLineLength:TemplatesSpec.kt:TemplatesSpec$shouldReturnTest</ID>
     <ID>MaximumLineLength:TemplatesSpec.kt:TemplatesSpec${</ID>
     <ID>NamedLiteralArgument:MarkersSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"--title"</ID>
-    <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"использование: task x"</ID>
-    <ID>NamedLiteralArgument:OptionsSpec.kt:OptionsSpec$"нет файла no-such.md — сначала запишите текст"</ID>
-    <ID>NamedLiteralArgument:StageBodySpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:StageBodySpecData.kt:"templates/github/stage.md"</ID>
-    <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"list"</ID>
-    <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"все разделы заполнены, со сроком"</ID>
-    <ID>NamedLiteralArgument:StageCommandSpec.kt:StageCommandSpec$"срок «1 декабря» — в формате ГГГГ-ММ-ДД"</ID>
-    <ID>NamedLiteralArgument:StageCommandSpecData.kt:"task.repoRoot"</ID>
-    <ID>NamedLiteralArgument:StageCommandSpecData.kt:"templates/github/stage.md"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"--help"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"nope"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"команда отказывает"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"команда падает с непредвиденной ошибкой"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"команда получает аргументы без своего имени"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"неизвестная команда"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"нет ответа"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"сбой с TASK_DEBUG=1"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"справка без команд"</ID>
-    <ID>NamedLiteralArgument:TaskSpec.kt:TaskSpec$"справка с командой"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"ISSUE_TEMPLATE"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"labels.yml"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"task.repoRoot"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"templates"</ID>
     <ID>NamedLiteralArgument:TemplatesSpecData.kt:"templates/github"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpec.kt:WorkingDirectorySpec$"-C missing: нет такой папки — проверьте путь"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpec.kt:WorkingDirectorySpec$"-C без папки — task -C &lt;папка&gt; &lt;команда&gt;"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpec.kt:WorkingDirectorySpec$"-C"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpec.kt:WorkingDirectorySpec$"copy"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"cli"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"copy"</ID>
-    <ID>NamedLiteralArgument:WorkingDirectorySpecData.kt:"task.cache"</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:// Блок: `&lt;!-- &gt;&gt;&gt; &lt;префикс&gt;:&lt;имя&gt; --&gt;` + перевод строки + текст + `&lt;!-- &lt;&lt;&lt; &lt;префикс&gt;:&lt;имя&gt; --&gt;`; `\1` — то же имя. private val BLOCK = Regex( pattern = "&lt;!-- &gt;&gt;&gt; ([a-z]+:[a-z-]+) --&gt;\\n(.*?)&lt;!-- &lt;&lt;&lt; \\1 --&gt;", option = RegexOption.DOT_MATCHES_ALL, )</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findMarkerMismatches: List&lt;String&gt;</ID>
     <ID>SpecDataContent:MarkersSpecData.kt:fun findSourceMarkers: List&lt;String&gt;</ID>
@@ -58,9 +21,5 @@
     <ID>SpecDataContent:TemplatesSpecData.kt:fun findTemplatesWithoutLabel: List&lt;String&gt;</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val COMMENT = Regex(pattern = "&lt;!--.*?--&gt;", option = RegexOption.DOT_MATCHES_ALL)</ID>
     <ID>SpecDataContent:TemplatesSpecData.kt:private val CONCRETE = Regex(pattern = "[0-9]{4}-[0-9]{2}-[0-9]{2}|#[0-9]+")</ID>
-    <ID>StubsInMockBlock:StageCommandSpec.kt:StageCommandSpec$justRun { console.line(text = any()) }</ID>
-    <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$every { command.usage }</ID>
-    <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$justRun { console.error(text = any()) }</ID>
-    <ID>StubsInMockBlock:TaskSpec.kt:TaskSpec$justRun { console.line(text = any()) }</ID>
   </CurrentIssues>
 </SmellBaseline>

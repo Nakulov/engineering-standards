@@ -2,13 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>FunctionSignature:Command.kt:Command$fun run</ID>
-    <ID>FunctionSignature:Options.kt:Options$fun readFile: String</ID>
-    <ID>FunctionSignature:StageBody.kt:StageBody$fun emptySections: List&lt;String&gt;</ID>
-    <ID>FunctionSignature:StageCommand.kt:StageCommand$override fun run</ID>
-    <ID>FunctionSignature:Task.kt:Task$private fun report</ID>
-    <ID>ThrowsCount:StageCommand.kt:StageCommand$override fun run</ID>
     <ID>TooManyFunctions:Git.kt:Git</ID>
-    <ID>UseOrEmpty:StageCommand.kt:StageCommand$due?.let { date -&gt; listOf("-f", "due_on=${date}T00:00:00Z") } ?: emptyList()</ID>
   </CurrentIssues>
 </SmellBaseline>

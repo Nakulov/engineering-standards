@@ -159,7 +159,7 @@
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
   - [x] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
   - [x] Задача 13: сверка шаблона этапа в `:repo-checks`
-  - [ ] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
+  - [x] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2155,12 +2155,12 @@
 
 Без логики — «тест: не применим — конфиги и документ»; проверка формата — `./gradlew check` и `FindArchitectureErrorsSpec`.
 
-- [ ] 1. Убрать записи удалённых файлов: `grep -nE "StageBody|StageCommand|UpdateCommand|Options|Task\.kt|Command\.kt|WorkingDirectory|TaskSpec|OptionsSpec|CommandSpecData" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — удалить каждую найденную строку `<ID>…</ID>` (Edit). Строка с совпадением вне перечня (например, `TestOptions` в `TemplatesSpec`) — оставить: проверять по имени файла в записи.
-- [ ] 2. Запустить `./gradlew check` — `BUILD SUCCESSFUL`: detekt не ругается ни на лишнее в бейзлайне, ни на новое.
-- [ ] 3. Замерить покрытие `:app`: `./gradlew :app:test :app:koverHtmlReport`, значение «Total» — в `scripts/app/build/reports/kover/html/index.html`.
-- [ ] 4. Порог — замер с округлением вниз, не ниже прежних 74: `scripts/app/build.gradle.kts:99` `coverageMinBound = <замер>`; в `scripts/ARCHITECTURE.md:36-37` строку про `:app` заменить на `:app` — `<замер>`, замер после перевода `stage` и `update`; поднимается переводом команд.
-- [ ] 5. Запустить `./gradlew :app:check :repo-checks:check` — `BUILD SUCCESSFUL`: `FindArchitectureErrorsSpec` и `koverVerify` зелёные.
-- [ ] 6. Коммит.
+- [x] 1. Убрать записи удалённых файлов: `grep -nE "StageBody|StageCommand|UpdateCommand|Options|Task\.kt|Command\.kt|WorkingDirectory|TaskSpec|OptionsSpec|CommandSpecData" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — удалить каждую найденную строку `<ID>…</ID>` (Edit). Строка с совпадением вне перечня (например, `TestOptions` в `TemplatesSpec`) — оставить: проверять по имени файла в записи.
+- [x] 2. Запустить `./gradlew check` — `BUILD SUCCESSFUL`: detekt не ругается ни на лишнее в бейзлайне, ни на новое.
+- [x] 3. Замерить покрытие `:app`: `./gradlew :app:test :app:koverHtmlReport`, значение «Total» — в `scripts/app/build/reports/kover/html/index.html`.
+- [x] 4. Порог — замер с округлением вниз, не ниже прежних 74: `scripts/app/build.gradle.kts:99` `coverageMinBound = <замер>`; в `scripts/ARCHITECTURE.md:36-37` строку про `:app` заменить на `:app` — `<замер>`, замер после перевода `stage` и `update`; поднимается переводом команд.
+- [x] 5. Запустить `./gradlew :app:check :repo-checks:check` — `BUILD SUCCESSFUL`: `FindArchitectureErrorsSpec` и `koverVerify` зелёные.
+- [x] 6. Коммит.
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: в `:scripts` нет `Task`, `Command`, `WorkingDirectory`, `Options`; в бейзлайнах нет записей файлов `stage`, `update`, удалённого разбора
