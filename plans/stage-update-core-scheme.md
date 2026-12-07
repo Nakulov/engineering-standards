@@ -158,7 +158,7 @@
   - [x] Приёмка
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
   - [x] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
-  - [ ] Задача 13: сверка шаблона этапа в `:repo-checks`
+  - [x] Задача 13: сверка шаблона этапа в `:repo-checks`
   - [ ] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
   - [ ] Приёмка
 
@@ -2096,7 +2096,7 @@
 
 Прежняя `StageBodySpec` читала настоящий шаблон и ловила расхождение шаблона и `StageBody`; в `:core` это читать нельзя, проверка переезжает в `:repo-checks` — по образцу `PullRequestTemplateSpec`.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageTemplateSpec.kt
   package io.github.nakulov.standards.repochecks
@@ -2123,8 +2123,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — падает: `Unresolved reference: readStageTemplate`.
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — падает: `Unresolved reference: readStageTemplate`.
+- [x] 3. Минимальный код:
   ```kotlin
   // ReadStageTemplate.kt
   package io.github.nakulov.standards.repochecks
@@ -2145,10 +2145,10 @@
           rootProject.file(/* path = */ "templates/github/pull_request_template.md"),
           rootProject.file(/* path = */ "templates/github/stage.md"),
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверить, что вход работает: дописать в `templates/github/stage.md` пустую строку, запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — задача выполняется заново, а не `UP-TO-DATE`; откатить правку `git checkout templates/github/stage.md`.
-- [ ] 6. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит.
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверить, что вход работает: дописать в `templates/github/stage.md` пустую строку, запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — задача выполняется заново, а не `UP-TO-DATE`; откатить правку `git checkout templates/github/stage.md`.
+- [x] 6. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит.
 
 ### Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`, `scripts/app/build.gradle.kts:99`, `scripts/ARCHITECTURE.md:35-37`
