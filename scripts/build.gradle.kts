@@ -19,6 +19,11 @@ standards {
     coverageMinBound = 97
 }
 
+// Основной код :scripts переехал по слоям: без src/main jar пуст, и detekt с анализом типов падает на его classpath.
+tasks.named("detektTest") {
+    enabled = layout.projectDirectory.dir("src/main").asFile.exists()
+}
+
 tasks.test {
     useJUnitPlatform()
     systemProperty("task.repoRoot", rootProject.projectDir.absolutePath)

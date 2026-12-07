@@ -9,7 +9,7 @@ private const val DEBUG_ON = "1"
 
 /**
  * Точка входа `task`: окружение — [readLaunch], разбор, команды и коды выхода — [TaskLauncher] из графа Dagger.
- * Шаблоны плагина — от папки установки ([findPluginRoot]).
+ * Шаблоны плагина — от папки установки: jar программы лежит в её `lib/`, шаблоны — в её `templates/`.
  */
 fun main(args: Array<String>) {
     val component = DaggerTaskComponent.builder()
@@ -34,6 +34,7 @@ private fun readLaunch(): Launch {
         path = System.getenv(/* name = */ "PATH")
             .orEmpty(),
         tempDirectory = Path.of(System.getProperty(/* key = */ "java.io.tmpdir")),
-        pluginRoot = Path.of(findPluginRoot(jarPath.toString())),
+        pluginRoot = jarPath.parent
+            .parent,
     )
 }

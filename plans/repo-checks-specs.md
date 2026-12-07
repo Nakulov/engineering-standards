@@ -113,7 +113,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убрать мёртвый код и `findPluginRoot` — ≈ 4 файла
   - [x] Задача 1: удалить фасад `Git` и неиспользуемое
-  - [ ] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
+  - [x] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
   - [ ] Приёмка
 - PR 2: спеки банка и памятки в `repo-checks` — ≈ 8 файлов
   - [ ] Задача 3: перенести спеки банка и памятки
@@ -175,14 +175,14 @@
 
 Тест: не применим — `main` вызывает `exitProcess`, тест его не вызовет (KT-TEST-7); `PluginRootSpec` проверял одну строку из двух `parent`, а не поведение программы. Проверка — сборка и ручной запуск (приёмка).
 
-- [ ] 1. Сначала сломать таблицу: в `scripts/ARCHITECTURE.md:12` ячейка модулей `:app` — `` `:core`, `:adapters`, `:scripts` `` → `` `:core`, `:adapters` ``
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:app зависит от :scripts в сборке, нет в scripts/ARCHITECTURE.md`
-- [ ] 3. `scripts/app/build.gradle.kts` — удалить две строки (76–77):
+- [x] 1. Сначала сломать таблицу: в `scripts/ARCHITECTURE.md:12` ячейка модулей `:app` — `` `:core`, `:adapters`, `:scripts` `` → `` `:core`, `:adapters` ``
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:app зависит от :scripts в сборке, нет в scripts/ARCHITECTURE.md`
+- [x] 3. `scripts/app/build.gradle.kts` — удалить две строки (76–77):
   ```kotlin
       // Прежний код до переноса по слоям: команды и setup, которые собирает граф Dagger.
       implementation(projects.scripts)
   ```
-- [ ] 4. `Main.kt` — KDoc, строка 12:
+- [x] 4. `Main.kt` — KDoc, строка 12:
   было: ` * Шаблоны плагина — от папки установки ([findPluginRoot]).`
   стало: ` * Шаблоны плагина — от папки установки: jar программы лежит в её `lib/`, шаблоны — в её `templates/`.`
   и строка 37:
@@ -192,10 +192,16 @@
           pluginRoot = jarPath.parent
               .parent,
   ```
-- [ ] 5. Удалить `PluginRoot.kt` и `PluginRootSpec.kt` — `git rm` по одному
-- [ ] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :app:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`. Здесь в `:scripts` не остаётся основного кода: упал `koverVerify` порогом 97 — остановиться и спросить пользователя, порог не снижать (KT-TEST-7, «Открыто»)
-- [ ] 8. Коммит — `task commit --message-file <файл>`
+- [x] 5. Удалить `PluginRoot.kt` и `PluginRootSpec.kt` — `git rm` по одному
+- [x] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6а. (по решению пользователя) `scripts/build.gradle.kts` — для модуля без `src/main` отключить `detektTest` по условию наличия `src/main`, без `@Suppress` и без снижения порога 97:
+  ```kotlin
+  tasks.named("detektTest") {
+      enabled = layout.projectDirectory.dir("src/main").asFile.exists()
+  }
+  ```
+- [x] 7. Запустить `./gradlew :app:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`. Здесь в `:scripts` не остаётся основного кода: упал `koverVerify` порогом 97 — остановиться и спросить пользователя, порог не снижать (KT-TEST-7, «Открыто»)
+- [x] 8. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `grep -rn "findPluginRoot\|task.git.Git" scripts` пусто
