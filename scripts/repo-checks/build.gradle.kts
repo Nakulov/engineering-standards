@@ -18,6 +18,11 @@ tasks.test {
     useJUnitPlatform()
     // Корень репозитория для спек: читает его только RepoRoot.
     systemProperty(/* name = */ "task.repoRoot", rootProject.projectDir.absolutePath)
+    // Папка временных проектов и плагинов спек: внутри build/, чистится вместе со сборкой.
+    systemProperty(
+        /* name = */ "task.cache",
+        layout.buildDirectory.dir(/* path = */ "test-cache").get().asFile.absolutePath,
+    )
     // Спеки читают эти файлы через RepoRoot: без входов правка только в них оставляет тест UP-TO-DATE.
     inputs.files(
         rootProject.files(

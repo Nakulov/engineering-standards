@@ -1,11 +1,13 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import java.io.File
 import java.nio.file.Files
 
 // Пустая папка в кеше тестов модуля.
 fun makeTempDir(prefix: String): File {
-    val base = File(System.getProperty(/* key = */ "task.cache"), /* child = */ "plugin")
+    val base = RepoRoot.cache
+        .resolve(/* other = */ "plugin")
+        .toFile()
     base.mkdirs()
     return Files.createTempDirectory(/* dir = */ base.toPath(), /* prefix = */ prefix)
         .toFile()
@@ -15,7 +17,10 @@ fun makeTempDir(prefix: String): File {
 fun makeHookPlugin(rules: Map<String, String>): File {
     val plugin = makeTempDir(prefix = "plugin")
     val hook = File(plugin, /* child = */ "hooks/session-start")
-    File(System.getProperty(/* key = */ "task.repoRoot"), /* child = */ "hooks/session-start").copyTo(target = hook)
+    RepoRoot.path
+        .resolve(/* other = */ "hooks/session-start")
+        .toFile()
+        .copyTo(target = hook)
     hook.setExecutable(/* executable = */ true)
     rules.forEach { (name, text) ->
         val rule = File(plugin, /* child = */ "rules/$name")
