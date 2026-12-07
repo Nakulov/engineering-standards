@@ -119,7 +119,7 @@
   - [x] Задача 3: перенести спеки банка и памятки
   - [x] Приёмка
 - PR 3: спека маркеров в `repo-checks` без логики в данных — ≈ 6 файлов
-  - [ ] Задача 4: переписать и перенести спеку маркеров
+  - [x] Задача 4: переписать и перенести спеку маркеров
   - [ ] Приёмка
 - PR 4: спека шаблонов в `repo-checks` без логики в данных — ≈ 4 файла
   - [ ] Задача 5: переписать и перенести спеку шаблонов
@@ -268,7 +268,7 @@
 - Создать: `R/MarkerCopies.kt`, `R/FindRepoMarkerCopies.kt`, `R/ReadMarkerBlocks.kt`, `R/FindMarkerMismatches.kt`, `R/FindSourceMarkers.kt`
 - Удалить: `S/task/MarkersSpecData.kt`
 
-- [ ] 1. Падающий тест: `git mv` спеки; пакет → `io.github.nakulov.standards.repochecks`; комментарий над классом и тело спеки:
+- [x] 1. Падающий тест: `git mv` спеки; пакет → `io.github.nakulov.standards.repochecks`; комментарий над классом и тело спеки:
   ```kotlin
   // Вне стандарта: спека проверяет не класс, а пары файлов — блоки между маркерами в них копии 1 в 1:
   // `plan:*` — `skills/decompose/SKILL.md` и `agents/plan-reviewer.md`,
@@ -307,8 +307,8 @@
   })
   ```
   Перенос — `git mv` старой `MarkersSpec.kt`, затем правка; `class … : BehaviorSpec({` в одну строку (без `ktlint_official` переноса)
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `Unresolved reference: findRepoMarkerCopies`
-- [ ] 3. Код. `R/MarkerCopies.kt`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `Unresolved reference: findRepoMarkerCopies`
+- [x] 3. Код. `R/MarkerCopies.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -427,9 +427,9 @@
   }
   ```
   Удалить `S/task/MarkersSpecData.kt` (`git rm`)
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL` (нарушения — исправить в коде, `@Suppress` не писать)
-- [ ] 6. Коммит — `task commit --message-file <файл>`
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL` (нарушения — исправить в коде, `@Suppress` не писать)
+- [x] 6. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `MarkersSpec` в `:repo-checks` зелёная; тот же результат, что в `:scripts` до переноса (два теста, 9 блоков)
