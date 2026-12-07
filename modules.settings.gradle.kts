@@ -1,6 +1,3 @@
-// Прежний код до переноса по слоям — в папке scripts/.
-include("scripts")
-
 // Модули по слоям — в папках scripts/<модуль>, пути Gradle — :<модуль>.
 fun includeModule(name: String) {
     include(name)
