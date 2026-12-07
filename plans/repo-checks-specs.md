@@ -122,8 +122,8 @@
   - [x] Задача 4: переписать и перенести спеку маркеров
   - [x] Приёмка
 - PR 4: спека шаблонов в `repo-checks` без логики в данных — ≈ 4 файла
-  - [ ] Задача 5: переписать и перенести спеку шаблонов
-  - [ ] Приёмка
+  - [x] Задача 5: переписать и перенести спеку шаблонов
+  - [x] Приёмка
 - PR 5: спека хука сессии в `repo-checks` — ≈ 5 файлов
   - [ ] Задача 6: перенести спеку хука `session-start`
   - [ ] Приёмка
@@ -444,7 +444,7 @@
 - Создать: `R/FindConcreteContent.kt`, `R/FindTemplatesWithoutLabel.kt`, `R/ReadProjectTemplate.kt`
 - Удалить: `S/task/TemplatesSpecData.kt`
 
-- [ ] 1. Падающий тест: `git mv` спеки; файл целиком (вызов длиннее 120 символов — аргументы по строкам, KT-FMT-11):
+- [x] 1. Падающий тест: `git mv` спеки; файл целиком (вызов длиннее 120 символов — аргументы по строкам, KT-FMT-11):
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -488,8 +488,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*TemplatesSpec*'` — падает: `Unresolved reference: findConcreteContent`
-- [ ] 3. Код. `R/FindConcreteContent.kt`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*TemplatesSpec*'` — падает: `Unresolved reference: findConcreteContent`
+- [x] 3. Код. `R/FindConcreteContent.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -563,14 +563,14 @@
   }
   ```
   Удалить `S/task/TemplatesSpecData.kt` (`git rm`)
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — `task commit --message-file <файл>`
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*TemplatesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `TemplatesSpec` в `:repo-checks` зелёная, четыре метки шаблонов и два поиска — как в `:scripts`
-- [ ] Крайние случаи: правка файла в `templates/` без правки кода перезапускает тест (входы `repoFiles`)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: `TemplatesSpec` в `:repo-checks` зелёная, четыре метки шаблонов и два поиска — как в `:scripts`
+- [x] Крайние случаи: правка файла в `templates/` без правки кода перезапускает тест (входы `repoFiles`)
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 5: спека хука сессии в `repo-checks`
 **Объём:** `SessionStartHookSpec`, `SessionStartHookSpecData`, `HookRun`, `RepoRoot`, `build.gradle.kts`; ≈ 5 файлов
