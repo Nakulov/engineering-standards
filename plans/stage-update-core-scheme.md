@@ -133,7 +133,7 @@
   - [x] Приёмка
 - PR 2: описание этапа проверяет ядро
   - [x] Задача 2: `StageBody` переезжает в `:core`
-  - [ ] Задача 3: запрос и сбор фактов `stage`
+  - [x] Задача 3: запрос и сбор фактов `stage`
   - [ ] Задача 4: решение `decideStage`
   - [ ] Приёмка
 - PR 3: команда `task stage` по схеме ядра
@@ -471,7 +471,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/stage/StageRequestSpec.kt`, `StageRequestSpecData.kt`
 - Создать (пустой тип нужен для компиляции): `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageFacts.kt` — только `data class StageFacts`; решение — задача 4
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageRequestSpecData.kt
   package io.github.nakulov.standards.task.stage
@@ -537,8 +537,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — падает: `Unresolved reference: StageRequest`.
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — падает: `Unresolved reference: StageRequest`.
+- [x] 3. Минимальный код:
   ```kotlin
   // StageFacts.kt (решение дописывается в задаче 4)
   package io.github.nakulov.standards.task.stage
@@ -576,9 +576,9 @@
   }
   ```
   Упоминание `[decideStage]` в KDoc до задачи 4 — не ссылка компилятора; детект на KDoc не ругается.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит.
 
 ### Задача 4: решение `decideStage`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageFacts.kt` — `decideStage`
