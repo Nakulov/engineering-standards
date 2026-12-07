@@ -17,7 +17,7 @@ class TaskInstallationSpec : BehaviorSpec({
 
     val fileSystem = makeInstallFileSystem()
     val directory = fileSystem.getPath(INSTALL_DIRECTORY)
-    val installation = TaskInstallation(directory)
+    val installation = TaskInstallation(makeInstallLaunch(fileSystem))
 
     shouldReturnTest(expected = null, options = TestOptions(name = "версия: task не установлен")) {
         installation.readVersion()

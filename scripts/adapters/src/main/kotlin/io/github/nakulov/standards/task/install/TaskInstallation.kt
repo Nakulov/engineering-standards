@@ -1,6 +1,8 @@
 package io.github.nakulov.standards.task.install
 
+import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.TaskError
+import jakarta.inject.Inject
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.nio.file.Path
@@ -29,8 +31,9 @@ private const val NOT_REPLACED = "task не заменён — повторит�
  * Новая версия распаковывается рядом и проверяется; прежняя уходит в сторону и удаляется, только когда новая встала
  * на место. Пустой или битый архив — [TaskError.Failure], прежняя установка не тронута.
  */
-class TaskInstallation(
-    private val directory: Path,
+class TaskInstallation
+@Inject constructor(
+    launch: Launch,
 ) {
 
     companion object {
@@ -38,6 +41,8 @@ class TaskInstallation(
         // Папка установки от домашней папки; ссылка ~/.local/bin/task ведёт в её bin/task.
         const val DIRECTORY = ".local/share/engineering-standards/task"
     }
+
+    private val directory: Path = launch.home.resolve(DIRECTORY)
 
     fun readVersion(): String? {
         val file = directory.resolve(VERSION_FILE)

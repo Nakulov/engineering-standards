@@ -21,7 +21,7 @@ class UpdateCommandSpec : BehaviorSpec({
 
     val fileSystem = makeInstallFileSystem()
     val home = makeHomeWithGradleKey(fileSystem)
-    val installation = TaskInstallation(home.resolve(TaskInstallation.DIRECTORY))
+    val installation = TaskInstallation(makeUpdateLaunch(home))
     val download = mockk<Download> {
         every { read(METADATA_URL, GRADLE_TOKEN) } returns makeMetadata()
         every { read(ARCHIVE_URL, GRADLE_TOKEN) } returns makeArchive()
