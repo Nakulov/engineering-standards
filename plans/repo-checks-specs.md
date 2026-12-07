@@ -134,7 +134,7 @@
   - [x] Задача 8: раздел «Доска» и `FindBoardErrors`
   - [x] Приёмка
 - PR 8: `:scripts` удалён — ≈ 5 файлов
-  - [ ] Задача 9: удалить модуль `:scripts` и бейзлайны
+  - [x] Задача 9: удалить модуль `:scripts` и бейзлайны
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -904,19 +904,19 @@
 - Изменить: `modules.settings.gradle.kts:1-2`; `scripts/ARCHITECTURE.md` (строки таблицы `:repo-checks` и `:scripts`); `R/FindRepoArchitectureErrors.kt`; `R/FindArchitectureErrorsSpecData.kt`; `scripts/repo-checks/build.gradle.kts`
 - Удалить: `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml`, `scripts/src/` (остатки)
 
-- [ ] 1. Падающий тест: `modules.settings.gradle.kts` — удалить две первые строки:
+- [x] 1. Падающий тест: `modules.settings.gradle.kts` — удалить две первые строки:
   ```kotlin
   // Прежний код до переноса по слоям — в папке scripts/.
   include("scripts")
   ```
   (пустая строка после них остаётся одной, перед `// Модули по слоям`)
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `модуль :scripts есть в scripts/ARCHITECTURE.md, нет в modules.settings.gradle.kts`
-- [ ] 3. `scripts/ARCHITECTURE.md`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `модуль :scripts есть в scripts/ARCHITECTURE.md, нет в modules.settings.gradle.kts`
+- [x] 3. `scripts/ARCHITECTURE.md`:
   - удалить строку таблицы `:scripts` (14);
   - строку `:repo-checks` (13) заменить на
     `| `:repo-checks` | спеки содержимого репозитория: банк, скиллы, шаблоны, хук сессии, шаблоны Python, доска, эта таблица | — | — |`;
   - в абзаце про порог покрытия слова про `:scripts` не встречаются — менять нечего (проверить `grep -n "scripts" scripts/ARCHITECTURE.md`: остаются только пути `scripts/…`)
-- [ ] 4. `R/FindRepoArchitectureErrors.kt` — убрать чтение `scripts/build.gradle.kts` и пару `:scripts`; функция целиком:
+- [x] 4. `R/FindRepoArchitectureErrors.kt` — убрать чтение `scripts/build.gradle.kts` и пару `:scripts`; функция целиком:
   ```kotlin
   fun findRepoArchitectureErrors(): List<String> {
       val root = RepoRoot.path
@@ -940,12 +940,12 @@
   }
   ```
   комментарий над функцией: `// Сборка модуля: scripts/<папка>/build.gradle.kts — у :<папка>.`
-- [ ] 5. `R/FindArchitectureErrorsSpecData.kt` — образцы с `:scripts` становятся образцами с `:adapters` (замены `replace_all`): `` `:scripts` | прежний код | — | — `` → `` `:adapters` | внешний мир | — | — ``; `include(\"scripts\")` → `include(\"adapters\")`; `SCRIPTS_BUILD` → `ADAPTERS_BUILD`; `":scripts" to` → `":adapters" to`
-- [ ] 6. `scripts/repo-checks/build.gradle.kts` — в `fileTree("scripts")` убрать `"build.gradle.kts"`: `include("ARCHITECTURE.md", "*/build.gradle.kts")`
-- [ ] 7. Удалить `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml` и всё, что осталось в `scripts/src/` (`git rm -r scripts/src` — перед этим `git ls-files scripts/src`: только перенесённое и удалённое; остался файл — вернуться, это ошибка плана)
-- [ ] 8. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (все модули, без `:scripts`)
-- [ ] 10. Коммит — `task commit --message-file <файл>`
+- [x] 5. `R/FindArchitectureErrorsSpecData.kt` — образцы с `:scripts` становятся образцами с `:adapters` (замены `replace_all`): `` `:scripts` | прежний код | — | — `` → `` `:adapters` | внешний мир | — | — ``; `include(\"scripts\")` → `include(\"adapters\")`; `SCRIPTS_BUILD` → `ADAPTERS_BUILD`; `":scripts" to` → `":adapters" to`
+- [x] 6. `scripts/repo-checks/build.gradle.kts` — в `fileTree("scripts")` убрать `"build.gradle.kts"`: `include("ARCHITECTURE.md", "*/build.gradle.kts")`
+- [x] 7. Удалить `scripts/build.gradle.kts`, `scripts/detekt-baseline-test.xml` и всё, что осталось в `scripts/src/` (`git rm -r scripts/src` — перед этим `git ls-files scripts/src`: только перенесённое и удалённое; остался файл — вернуться, это ошибка плана)
+- [x] 8. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 9. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (все модули, без `:scripts`)
+- [x] 10. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `ls scripts` — нет `build.gradle.kts`, `src`, `detekt-baseline-*.xml`

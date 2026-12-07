@@ -2,16 +2,16 @@ package io.github.nakulov.standards.repochecks
 
 const val MODULE_TABLE = "| Модуль | Назначение | Модули | Библиотеки |\n" +
     "|--------|------------|--------|------------|\n" +
-    "| `:scripts` | прежний код | — | — |\n" +
+    "| `:adapters` | внешний мир | — | — |\n" +
     "| `:core` | ядро | — | — |\n" +
     "| `:app` | команды | `:core` | `libs.dagger`, `libs.dagger.compiler` |\n"
 const val MODULE_TABLE_WITHOUT_CORE = "| Модуль | Назначение | Модули | Библиотеки |\n" +
     "|--------|------------|--------|------------|\n" +
-    "| `:scripts` | прежний код | — | — |\n" +
+    "| `:adapters` | внешний мир | — | — |\n" +
     "| `:app` | команды | `:core` | `libs.dagger`, `libs.dagger.compiler` |\n"
-const val SETTINGS = "include(\"scripts\")\nincludeModule(name = \"core\")\nincludeModule(name = \"app\")\n"
-const val SETTINGS_WITHOUT_APP = "include(\"scripts\")\nincludeModule(name = \"core\")\n"
-const val SCRIPTS_BUILD = "plugins {\n    alias(libs.plugins.standards.kotlin)\n}\n"
+const val SETTINGS = "include(\"adapters\")\nincludeModule(name = \"core\")\nincludeModule(name = \"app\")\n"
+const val SETTINGS_WITHOUT_APP = "include(\"adapters\")\nincludeModule(name = \"core\")\n"
+const val ADAPTERS_BUILD = "plugins {\n    alias(libs.plugins.standards.kotlin)\n}\n"
 const val CORE_BUILD = "dependencies {\n    testImplementation(libs.kotestkit)\n}\n"
 const val APP_BUILD = "dependencies {\n" +
     "    implementation(projects.core)\n" +
@@ -38,7 +38,7 @@ const val UNBUILT_DAGGER_COMPILER_ERROR = ":app зависит от libs.dagger.
 
 fun makeBuilds(): Map<String, String> {
     return mapOf(
-        ":scripts" to SCRIPTS_BUILD,
+        ":adapters" to ADAPTERS_BUILD,
         ":core" to CORE_BUILD,
         ":app" to APP_BUILD,
     )
@@ -46,7 +46,7 @@ fun makeBuilds(): Map<String, String> {
 
 fun makeBuildsWithRepoChecks(): Map<String, String> {
     return mapOf(
-        ":scripts" to SCRIPTS_BUILD,
+        ":adapters" to ADAPTERS_BUILD,
         ":core" to CORE_BUILD,
         ":app" to APP_BUILD_WITH_REPO_CHECKS,
     )
@@ -54,14 +54,14 @@ fun makeBuildsWithRepoChecks(): Map<String, String> {
 
 fun makeBuildsWithoutDaggerCompiler(): Map<String, String> {
     return mapOf(
-        ":scripts" to SCRIPTS_BUILD,
+        ":adapters" to ADAPTERS_BUILD,
         ":core" to CORE_BUILD,
         ":app" to APP_BUILD_WITHOUT_DAGGER_COMPILER,
     )
 }
 
 fun makeBuildsWithoutApp(): Map<String, String> {
-    return mapOf(":scripts" to SCRIPTS_BUILD, ":core" to CORE_BUILD)
+    return mapOf(":adapters" to ADAPTERS_BUILD, ":core" to CORE_BUILD)
 }
 
 fun makeCoreWithoutRowErrors(): List<String> {
