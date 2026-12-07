@@ -127,7 +127,7 @@
   - [x] Задача 10: PullRequests.link на DTO
   - [x] Приёмка
 - PR 5: GitHubFacts читает права на репозиторий через DTO — ≈ 7 файлов
-  - [ ] Задача 11: RepositoryPermissionsResponse
+  - [x] Задача 11: RepositoryPermissionsResponse
   - [ ] Задача 12: GitHubFacts.getEnvironment на DTO
   - [ ] Приёмка
 - PR 6: Создание вехи читает ссылку через DTO — ≈ 6 файлов
@@ -780,7 +780,7 @@
 - Создать: `M/task/github/RepositoryPermissionsResponse.kt`, `M/task/github/PermissionsDto.kt` — права текущего пользователя в ответе `gh api repos/{owner}/{repo}`
 - Создать: `T/task/github/RepositoryPermissionsResponseSpec.kt`, `R/dto/github/repository_permissions.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/repository_permissions.json`:
   ```json
   {
@@ -800,8 +800,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryPermissionsResponseSpec*'` — падает: `Unresolved reference: RepositoryPermissionsResponse`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryPermissionsResponseSpec*'` — падает: `Unresolved reference: RepositoryPermissionsResponse`
+- [x] 3. Минимальный код:
   `M/task/github/PermissionsDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
@@ -830,9 +830,9 @@
       val permissions: PermissionsDto? = null,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryPermissionsResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryPermissionsResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 12: GitHubFacts.getEnvironment на DTO
 - Изменить: `M/task/fact/GitHubFacts.kt:8-21,63-67` — права из DTO
