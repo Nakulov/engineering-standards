@@ -2,8 +2,12 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
 import jakarta.inject.Inject
+import kotlinx.serialization.builtins.ListSerializer
 
-private const val STATE_AND_LABELS = "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
+private const val OPEN = "OPEN"
+private const val BLOCKER_OPEN = "open"
+private const val TYPE_PREFIX = "type:"
+private val BLOCKER_PAGES = ListSerializer(ListSerializer(BlockerDto.serializer()))
 private const val NUMBER_AND_STATE = "[.number, .state] | @tsv"
 private const val NO_PR = "no pull requests found"
 private const val TAB = "\t"
@@ -17,21 +21,23 @@ class Issues
 ) {
 
     fun info(number: Int): IssueInfo {
-        val fields = gitHub.read(
-            args = listOf("issue", "view", "$number", "--json", "state,labels", "--jq", STATE_AND_LABELS),
-        ).split(TAB)
-        val blockers = gitHub.listRest(
-            path = "repos/{owner}/{repo}/issues/$number/dependencies/blocked_by",
-            jq = ".[] | select(.state == \"open\") | .number",
+        val issue = GitHubJson.decode(
+            IssueStateResponse.serializer(),
+            gitHub.read(viewArgs(number, fields = "state,labels")),
         )
-        val type = fields.last()
-            .split(",")
-            .firstOrNull { label -> label.startsWith(prefix = "type:") }
+        val pages = gitHub.readPages(path = "repos/{owner}/{repo}/issues/$number/dependencies/blocked_by")
+        val blockers = GitHubJson.decode(BLOCKER_PAGES, pages)
+            .flatten()
+            .filter { blocker -> blocker.state == BLOCKER_OPEN }
+            .map { blocker -> blocker.number }
+        val type = issue.labels
+            .map { label -> label.name }
+            .firstOrNull { name -> name.startsWith(prefix = TYPE_PREFIX) }
         return IssueInfo(
             number = number,
-            open = fields.first() == "OPEN",
+            open = issue.state == OPEN,
             type = type,
-            openBlockers = blockers.map { blocker -> blocker.toInt() },
+            openBlockers = blockers,
         )
     }
 
@@ -91,5 +97,15 @@ class Issues
             if (NO_PR !in error.message.orEmpty()) throw error
             null
         }
+    }
+
+    private fun viewArgs(number: Int, fields: String): List<String> {
+        return listOf(
+            "issue",
+            "view",
+            "$number",
+            "--json",
+            fields,
+        )
     }
 }

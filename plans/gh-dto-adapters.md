@@ -109,10 +109,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе; long-ветка `long/219-gh-dto-adapters`):
 - PR 1: Issues.info читает состояние, метки и блокеры через DTO — ≈ 9 файлов
-  - [ ] Задача 1: IssueStateResponse
-  - [ ] Задача 2: BlockerDto
-  - [ ] Задача 3: Issues.info на DTO
-  - [ ] Приёмка
+  - [x] Задача 1: IssueStateResponse
+  - [x] Задача 2: BlockerDto
+  - [x] Задача 3: Issues.info на DTO
+  - [x] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
   - [ ] Задача 4: IssueIdResponse
   - [ ] Задача 5: IssueBodyResponse
@@ -163,7 +163,7 @@
 - Создать: `M/task/github/IssueStateResponse.kt` — ответ `gh issue view --json state,labels`
 - Создать: `T/task/github/IssueStateResponseSpec.kt`, `R/dto/github/issue_state.json` — разбор образца
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_state.json`:
   ```json
   {
@@ -200,8 +200,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueStateResponseSpec*'` — падает: `Unresolved reference: IssueStateResponse`
-- [ ] 3. Минимальный код `M/task/github/IssueStateResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueStateResponseSpec*'` — падает: `Unresolved reference: IssueStateResponse`
+- [x] 3. Минимальный код `M/task/github/IssueStateResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -217,15 +217,15 @@
       val labels: List<LabelDto>,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueStateResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueStateResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: BlockerDto — блокер задачи
 - Создать: `M/task/github/BlockerDto.kt` — элемент `…/dependencies/blocked_by`
 - Создать: `T/task/github/BlockerDtoSpec.kt`, `R/dto/github/issue_blocker.json` — разбор образца
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_blocker.json`:
   ```json
   {"id": 7, "number": 8, "state": "open", "title": "Блокер"}
@@ -241,8 +241,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — падает: `Unresolved reference: BlockerDto`
-- [ ] 3. Минимальный код `M/task/github/BlockerDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — падает: `Unresolved reference: BlockerDto`
+- [x] 3. Минимальный код `M/task/github/BlockerDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -258,15 +258,15 @@
       val state: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Issues.info на DTO
 - Изменить: `M/task/github/Issues.kt:6,19-36` — состояние и метки из `IssueStateResponse`, блокеры из `readPages`
 - Изменить: `T/task/github/IssuesSpec.kt:15-24`, `IssuesSpecData.kt:11-12,16-18` — JSON вместо строк с табуляцией
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/IssuesSpecData.kt`: удалить `STATE_JQ`, `BLOCKERS_JQ`; `makeStateArgs()` — без `--jq`; добавить данные:
   ```kotlin
   const val OPEN_STATE_JSON =
@@ -311,8 +311,8 @@
   }
   ```
   Сообщение — префикс «gh: ответ не по формату» (критерий цели) и текст kotlinx; текст зависит от версии библиотеки — при расхождении на шаге 4 взять точную строку из отчёта упавшего теста и записать в `BROKEN_STATE_MESSAGE`; префикс не меняется.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([issue, view, 13, --json, state,labels, --jq, …])` (код ещё зовёт `read` с `--jq`)
-- [ ] 3. Минимальный код `M/task/github/Issues.kt`: удалить `STATE_AND_LABELS`; константы и импорт; тело `info`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([issue, view, 13, --json, state,labels, --jq, …])` (код ещё зовёт `read` с `--jq`)
+- [x] 3. Минимальный код `M/task/github/Issues.kt`: удалить `STATE_AND_LABELS`; константы и импорт; тело `info`:
   ```kotlin
   import kotlinx.serialization.builtins.ListSerializer
 
@@ -355,14 +355,14 @@
   }
   ```
   `NUMBER_AND_STATE`, `NO_PR`, `TAB` остаются — их убирает задача 8.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 1
-- [ ] Что даёт этот PR — проверено: `info` не содержит `--jq` и `split`; метка с запятой в имени не сдвигает тип
-- [ ] Крайние случаи: пустые метки, пустые блокеры (`[[]]`), две страницы блокеров, закрытый блокер отфильтрован, ответ без `labels` — `Failure`
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: `info` не содержит `--jq` и `split`; метка с запятой в имени не сдвигает тип
+- [x] Крайние случаи: пустые метки, пустые блокеры (`[[]]`), две страницы блокеров, закрытый блокер отфильтрован, ответ без `labels` — `Failure`
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 2: Issues читает id и тело задачи через DTO
 **Объём:** `M/task/github/IssueIdResponse.kt`, `IssueBodyResponse.kt`, их спеки и образцы, `Issues.kt` и его спека с данными; ≈ 9 файлов
