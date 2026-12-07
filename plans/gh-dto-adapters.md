@@ -110,7 +110,7 @@
 **Шаги реализации** (в этой кодовой базе; long-ветка `long/219-gh-dto-adapters`):
 - PR 1: Issues.info читает состояние, метки и блокеры через DTO — ≈ 9 файлов
   - [x] Задача 1: IssueStateResponse
-  - [ ] Задача 2: BlockerDto
+  - [x] Задача 2: BlockerDto
   - [ ] Задача 3: Issues.info на DTO
   - [ ] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
@@ -225,7 +225,7 @@
 - Создать: `M/task/github/BlockerDto.kt` — элемент `…/dependencies/blocked_by`
 - Создать: `T/task/github/BlockerDtoSpec.kt`, `R/dto/github/issue_blocker.json` — разбор образца
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_blocker.json`:
   ```json
   {"id": 7, "number": 8, "state": "open", "title": "Блокер"}
@@ -241,8 +241,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — падает: `Unresolved reference: BlockerDto`
-- [ ] 3. Минимальный код `M/task/github/BlockerDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — падает: `Unresolved reference: BlockerDto`
+- [x] 3. Минимальный код `M/task/github/BlockerDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -258,9 +258,9 @@
       val state: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BlockerDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: Issues.info на DTO
 - Изменить: `M/task/github/Issues.kt:6,19-36` — состояние и метки из `IssueStateResponse`, блокеры из `readPages`
