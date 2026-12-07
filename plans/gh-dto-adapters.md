@@ -131,9 +131,9 @@
   - [x] Задача 12: GitHubFacts.getEnvironment на DTO
   - [x] Приёмка
 - PR 6: Создание вехи читает ссылку через DTO — ≈ 6 файлов
-  - [ ] Задача 13: MilestoneResponse
-  - [ ] Задача 14: GitHubActionHandler.createStage на DTO
-  - [ ] Приёмка
+  - [x] Задача 13: MilestoneResponse
+  - [x] Задача 14: GitHubActionHandler.createStage на DTO
+  - [x] Приёмка
 - PR 7: Board проверяет видимость элемента через DTO, `listRest` удалён — ≈ 9 файлов
   - [ ] Задача 15: ItemNodeDto
   - [ ] Задача 16: Board.isVisible на DTO
@@ -881,7 +881,7 @@
 - Создать: `M/task/github/MilestoneResponse.kt` — ответ `POST …/milestones`
 - Создать: `T/task/github/MilestoneResponseSpec.kt`, `R/dto/github/milestone.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/milestone.json`:
   ```json
   {"number": 1, "title": "Этап 1", "html_url": "https://github.com/o/r/milestone/1"}
@@ -897,8 +897,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*MilestoneResponseSpec*'` — падает: `Unresolved reference: MilestoneResponse`
-- [ ] 3. Минимальный код `M/task/github/MilestoneResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*MilestoneResponseSpec*'` — падает: `Unresolved reference: MilestoneResponse`
+- [x] 3. Минимальный код `M/task/github/MilestoneResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -912,22 +912,22 @@
       val url: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*MilestoneResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*MilestoneResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 14: GitHubActionHandler.createStage на DTO
 - Изменить: `M/task/action/GitHubActionHandler.kt:20-21,116-132` — убрать `JQ`, `HTML_URL`; ссылка из DTO
 - Изменить: `T/task/action/GitHubActionHandlerSpecData.kt:142,160-190`, `GitHubActionHandlerSpec.kt:255` — ответ вехи JSON-ом
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/action/GitHubActionHandlerSpecData.kt`: в `makeStageCreateArgs()` и `makeStageCreateWithDueArgs()` удалить две последние строки списка (`"--jq"`, `".html_url"`); добавить:
   ```kotlin
   const val STAGE_HANDLER_RESPONSE = """{"number":1,"html_url":"https://github.com/o/r/milestone/1"}"""
   ```
   `T/task/action/GitHubActionHandlerSpec.kt:255`: `every { gitHub.write(args) } returns STAGE_HANDLER_RESPONSE` (ожидание `result shouldBe STAGE_HANDLER_URL` остаётся).
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).write([api, --method, POST, repos/{owner}/{repo}/milestones, …, --jq, .html_url])`
-- [ ] 3. Минимальный код `M/task/action/GitHubActionHandler.kt` (импорт `MilestoneResponse`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).write([api, --method, POST, repos/{owner}/{repo}/milestones, …, --jq, .html_url])`
+- [x] 3. Минимальный код `M/task/action/GitHubActionHandler.kt` (импорт `MilestoneResponse`):
   ```kotlin
   private fun createStage(action: GitHubAction.CreateStage): String {
       val due = action.due?.let { date -> listOf(FIELD, "due_on=${date}T00:00:00Z") }
@@ -948,14 +948,14 @@
       return milestone.url
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 6
-- [ ] Что даёт этот PR — проверено: в `GitHubActionHandler.kt` нет `--jq`
-- [ ] Крайние случаи: веха с датой и без — оба аргумента без `--jq` (случаи спеки)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: в `GitHubActionHandler.kt` нет `--jq`
+- [x] Крайние случаи: веха с датой и без — оба аргумента без `--jq` (случаи спеки)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 7: Board проверяет видимость элемента через DTO, `listRest` удалён
 **Объём:** `M/task/github/ItemNodeDto.kt`, спека и образец, `Board.kt` и его спека с данными, `GitHub.kt` и его спека с данными; ≈ 9 файлов

@@ -252,7 +252,7 @@ class GitHubActionHandlerSpec : BehaviorSpec({
             arg3 = makeStageCreateWithDueArgs(),
         ),
     ) { _, action, args ->
-        every { gitHub.write(args) } returns STAGE_HANDLER_URL
+        every { gitHub.write(args) } returns STAGE_HANDLER_RESPONSE
         `when` {
             val result = handler.perform(action)
             then {
