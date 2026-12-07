@@ -135,7 +135,7 @@
   - [x] Приёмка
 - PR 8: `:scripts` удалён — ≈ 5 файлов
   - [x] Задача 9: удалить модуль `:scripts` и бейзлайны
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - [ ] установленный `task` находит шаблоны плагина (`./gradlew :app:installDist`, затем `task setup --check`)
@@ -948,11 +948,11 @@
 - [x] 10. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `ls scripts` — нет `build.gradle.kts`, `src`, `detekt-baseline-*.xml`
-- [ ] Крайние случаи: `grep -rn ":scripts\|projects.scripts\|include(\"scripts\")" . --include=*.kts --include=*.md --include=*.yml` — пусто (кроме истории `plans/`)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `scripts/ARCHITECTURE.md`, `docs/workflow.md` обновлены
+- [x] Что даёт этот PR — проверено: `ls scripts` — нет `build.gradle.kts`, `src`, `detekt-baseline-*.xml`
+- [x] Крайние случаи: `grep -rn ":scripts\|projects.scripts\|include(\"scripts\")" . --include=*.kts --include=*.md --include=*.yml` — пусто (кроме истории `plans/`)
+- [x] Полный набор тестов зелёный: `./gradlew check`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `scripts/ARCHITECTURE.md`, `docs/workflow.md` обновлены
 
 ## Открыто
 - Порог покрытия `:scripts` 97 (`scripts/build.gradle.kts`), когда в модуле нет основного кода (после задачи 2, PR 1): упадёт ли `:scripts:check` на `koverVerify` — предполагаю, что нет (нечего считать). Упадёт — решает пользователь: порог без согласия не снижать (KT-TEST-7); варианты — удалить модуль раньше или поставить `0` — задача 2, шаг 7.
