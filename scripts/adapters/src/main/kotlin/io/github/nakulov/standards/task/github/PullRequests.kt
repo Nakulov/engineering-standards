@@ -2,8 +2,7 @@ package io.github.nakulov.standards.task.github
 
 import jakarta.inject.Inject
 
-private const val LINK_JQ = ".body | split(\"\\n\") | map(sub(\"\\r$\"; \"\")) | " +
-    "map(select(test(\"^(Closes|Part of) #[0-9]+$\"))) | .[0] // \"\""
+private val LINK = Regex(pattern = "^(Closes|Part of) #[0-9]+\$")
 
 /**
  * Запись PR через `gh`: создать, обновить, перевести из черновика. Ссылку на PR `gh` печатает сам.
@@ -41,7 +40,23 @@ class PullRequests
      * комментарий шаблона, тело правят и в вебе; нет связи — пустая строка.
      */
     fun link(head: String): String {
-        return gitHub.read(args = listOf("pr", "view", head, "--json", "body", "--jq", LINK_JQ))
+        val pullRequest = GitHubJson.decode(
+            PullRequestBodyResponse.serializer(),
+            gitHub.read(
+                listOf(
+                    "pr",
+                    "view",
+                    head,
+                    "--json",
+                    "body",
+                ),
+            ),
+        )
+        return pullRequest.body
+            .split("\n")
+            .map { line -> line.removeSuffix(suffix = "\r") }
+            .firstOrNull { line -> LINK.matches(input = line) }
+            .orEmpty()
     }
 
     private fun url(output: String): String {

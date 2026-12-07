@@ -1,8 +1,12 @@
 package io.github.nakulov.standards.task.github
 
 const val PULL_URL = "https://github.com/owner/repo/pull/32"
-const val PR_LINK_JQ = ".body | split(\"\\n\") | map(sub(\"\\r$\"; \"\")) | " +
-    "map(select(test(\"^(Closes|Part of) #[0-9]+$\"))) | .[0] // \"\""
+const val LINK_FIRST_JSON = """{"body":"Closes #13\n\nОписание"}"""
+const val LINK_AFTER_COMMENT_JSON = """{"body":"<!-- шаблон -->\nPart of #13\nТекст"}"""
+const val LINK_CRLF_JSON = """{"body":"Текст\r\nCloses #13\r\n"}"""
+const val LINK_LONE_CR_JSON = """{"body":"Closes #13\rТекст"}"""
+const val LINK_INLINE_JSON = """{"body":"Смотри Closes #13 здесь"}"""
+const val LINK_NONE_JSON = """{"body":"Без связи"}"""
 
 /** `gh pr create` перед ссылкой может напечатать служебные строки. */
 const val CREATE_OUTPUT = "Warning: 1 uncommitted change\nhttps://github.com/owner/repo/pull/32"
@@ -36,5 +40,11 @@ fun makeReadyArgs(): List<String> {
 }
 
 fun makeLinkArgs(): List<String> {
-    return listOf("pr", "view", "task/13-x", "--json", "body", "--jq", PR_LINK_JQ)
+    return listOf(
+        "pr",
+        "view",
+        "task/13-x",
+        "--json",
+        "body",
+    )
 }
