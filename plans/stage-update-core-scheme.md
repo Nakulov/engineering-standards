@@ -144,7 +144,7 @@
   - [x] Задача 6: `GitHubToken` переезжает в `:adapters`
   - [x] Приёмка
 - PR 5: установка task лежит в `:adapters`
-  - [ ] Задача 7: `TaskInstallation` переезжает в `:adapters`
+  - [x] Задача 7: `TaskInstallation` переезжает в `:adapters`
   - [ ] Приёмка
 - PR 6: версии task читаются из GitHub Packages
   - [ ] Задача 8: факты версий — порт, адаптер, проводка
@@ -1215,7 +1215,7 @@
 - Изменить: `scripts/src/test/kotlin/io/github/nakulov/standards/task/install/UpdateCommandSpec.kt:24` — установка от `Launch`
 - Удалить: `scripts/src/main/…/install/TaskInstallation.kt`, `scripts/src/test/…/install/TaskInstallationSpec.kt`; `TaskInstallationSpecData.kt` и ресурсы `scripts/src/test/resources/install/` в `:scripts` остаются копией до PR 8
 
-- [ ] 1. Падающий тест: `git mv` `TaskInstallationSpec.kt`; `TaskInstallationSpecData.kt` и два `.zip` (`scripts/src/test/resources/install/`) — копии (`cp`), оригиналы остаются в `:scripts`. В копии `TaskInstallationSpecData.kt` в `:adapters` убрать `const val HOME` (он в `GitHubTokenSpecData.kt` из PR 4, тот же пакет) и добавить:
+- [x] 1. Падающий тест: `git mv` `TaskInstallationSpec.kt`; `TaskInstallationSpecData.kt` и два `.zip` (`scripts/src/test/resources/install/`) — копии (`cp`), оригиналы остаются в `:scripts`. В копии `TaskInstallationSpecData.kt` в `:adapters` убрать `const val HOME` (он в `GitHubTokenSpecData.kt` из PR 4, тот же пакет) и добавить:
   ```kotlin
   fun makeInstallLaunch(fileSystem: FileSystem): Launch {
       val home = fileSystem.getPath(HOME)
@@ -1223,8 +1223,8 @@
   }
   ```
   В `TaskInstallationSpec.kt:20`: `val installation = TaskInstallation(directory)` → `val installation = TaskInstallation(makeInstallLaunch(fileSystem))` (`INSTALL_DIRECTORY = "$HOME/.local/share/engineering-standards/task"` совпадает с `launch.home` + `TaskInstallation.DIRECTORY`).
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*TaskInstallationSpec*'` — падает: `Unresolved reference: TaskInstallation`.
-- [ ] 3. Минимальный код: `git mv` `TaskInstallation.kt` в `:adapters`; конструктор и папка:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*TaskInstallationSpec*'` — падает: `Unresolved reference: TaskInstallation`.
+- [x] 3. Минимальный код: `git mv` `TaskInstallation.kt` в `:adapters`; конструктор и папка:
   ```kotlin
   class TaskInstallation
   @Inject constructor(
@@ -1241,9 +1241,9 @@
   ```
   Импорты `Launch`, `jakarta.inject.Inject`. Старый `provideUpdate` в `ToolCommandModule.kt`: `TaskInstallation(launch)` вместо `TaskInstallation(launch.home.resolve(TaskInstallation.DIRECTORY))`.
   Старая `UpdateCommandSpec.kt:24`: `val installation = TaskInstallation(home.resolve(TaskInstallation.DIRECTORY))` → `val installation = TaskInstallation(makeUpdateLaunch(home))` (`makeUpdateLaunch` — из PR 4).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*TaskInstallationSpec*'` и `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :adapters:check :app:check :scripts:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*TaskInstallationSpec*'` и `./gradlew :scripts:test` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :adapters:check :app:check :scripts:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит.
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `TaskInstallation` в `:adapters`, `task update` работает как раньше (`./gradlew :scripts:test --tests '*UpdateCommandSpec*'`)

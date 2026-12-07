@@ -25,7 +25,7 @@ object ToolCommandModule {
         download: Download,
     ): Command {
         return UpdateCommand(
-            installation = TaskInstallation(launch.home.resolve(TaskInstallation.DIRECTORY)),
+            installation = TaskInstallation(launch),
             token = GitHubToken(launch, shell),
             download = download,
         )
