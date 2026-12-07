@@ -134,8 +134,8 @@
 - PR 2: описание этапа проверяет ядро
   - [x] Задача 2: `StageBody` переезжает в `:core`
   - [x] Задача 3: запрос и сбор фактов `stage`
-  - [ ] Задача 4: решение `decideStage`
-  - [ ] Приёмка
+  - [x] Задача 4: решение `decideStage`
+  - [x] Приёмка
 - PR 3: команда `task stage` по схеме ядра
   - [ ] Задача 5: Clikt-команда `stage create`, проводка и документ
   - [ ] Приёмка
@@ -584,7 +584,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageFacts.kt` — `decideStage`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/stage/StageFactsSpec.kt`, `StageFactsSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageFactsSpecData.kt
   package io.github.nakulov.standards.task.stage
@@ -698,8 +698,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — падает: `Unresolved reference: decideStage`.
-- [ ] 3. Минимальный код — в `StageFacts.kt` (импорты `Decision`, `GitHubAction`, `Rules`, `StageBody`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — падает: `Unresolved reference: decideStage`.
+- [x] 3. Минимальный код — в `StageFacts.kt` (импорты `Decision`, `GitHubAction`, `Rules`, `StageBody`):
   ```kotlin
   /**
    * Решение `task stage create`. Отказ: нет шаблона этапа, нет файла описания, в описании пусты разделы шаблона.
@@ -739,14 +739,14 @@
   }
   ```
   Импорт `io.github.nakulov.standards.task.github.StageBody`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: ядро умеет проверить описание этапа и выдать `CreateStage`; команда `stage` по-прежнему старая и работает
-- [ ] Крайние случаи обработаны: нет шаблона, нет файла, пустые разделы (один и все), срока нет
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: ядро умеет проверить описание этапа и выдать `CreateStage`; команда `stage` по-прежнему старая и работает
+- [x] Крайние случаи обработаны: нет шаблона, нет файла, пустые разделы (один и все), срока нет
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: команда `task stage` по схеме ядра
 **Объём:** `scripts/app/…/cli/StageCommand.kt`, `StageCreateCommand.kt`, спека и данные; проводка `CliModule`, `LegacyCliModule`, `ToolCommandModule`; спека графа; `docs/commands/stage.md`; ≈ 10 файлов
