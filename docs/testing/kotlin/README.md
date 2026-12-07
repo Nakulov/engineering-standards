@@ -14,7 +14,7 @@
 | `KT-KIT` | [kotest-kit.md](kotest-kit.md) | формы тестов Kotest и KotestKit: спека, моки, проверки вызовов, параметры, результат, исключение, JSON |
 | `KT-TEST` | [organization.md](organization.md) | организация тестов: спека по файлу, тестовые данные, без логики в тестах |
 
-`kotest-kit.md` написан по KotestKit `v2.2.0` и переедет в README KotestKit; здесь останется ссылка.
+`kotest-kit.md` написан по KotestKit `v2.2.0`.
 
 ## Формат правила
 
