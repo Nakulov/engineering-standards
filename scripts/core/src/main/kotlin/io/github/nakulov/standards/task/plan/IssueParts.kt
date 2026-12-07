@@ -8,13 +8,14 @@ private const val HEADING = "## "
 private const val BODY_START = "начало тела"
 private const val NEW_LINE = "\n"
 private const val WINDOWS_NEW_LINE = "\r\n"
-private val BOLD = Regex(pattern = "^\\*\\*[^*]+:\\*\\*$")
+private val BOLD = Regex(pattern = "^\\*\\*([^*]+):\\*\\*$")
 
 /**
  * Части плана в теле задачи: каждая — между метками `<!-- план -->` … `<!-- /план -->` в своём разделе. Повтор
  * заменяет содержимое меток; строки вне меток (груминг, ручные правки) не трогаются. Тело из веб-интерфейса GitHub
- * приходит с `\r\n` — переводы строк приводятся к `\n`, иначе метки не найдутся и блок задвоится. Раздела нет или
- * метка без пары — отказ [TaskError.Refusal].
+ * приходит с `\r\n` — переводы строк приводятся к `\n`, иначе метки не найдутся и блок задвоится. Раздела нет, метка
+ * без пары или подраздел `**…:**` в файле частей — отказ [TaskError.Refusal]: подраздел внутри блока оборвал бы раздел
+ * тела на повторе, его пишут разделом `## …`.
  */
 internal object IssueParts {
 
@@ -35,6 +36,7 @@ internal object IssueParts {
             name = BODY_START,
         )
         findSections(text = parts).forEach { (name, content) ->
+            refuseSubheadings(content)
             val heading = lines.indexOfFirst { line -> line.trim() == "$HEADING$name" || line.trim() == "**$name:**" }
             if (heading < 0) {
                 throw TaskError.Refusal(message = "в задаче нет раздела «$name» — исправьте заголовок в файле частей")
@@ -50,6 +52,12 @@ internal object IssueParts {
             )
         }
         return lines.joinToString(separator = NEW_LINE)
+    }
+
+    private fun refuseSubheadings(content: List<String>) {
+        val subheading = content.firstNotNullOfOrNull { line -> BOLD.matchEntire(input = line.trim()) } ?: return
+        val (line, name) = subheading.groupValues
+        throw TaskError.Refusal(message = "в файле частей строка «$line» — пишите раздел «$HEADING$name»")
     }
 
     private fun makePlacedLines(

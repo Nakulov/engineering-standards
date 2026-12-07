@@ -42,6 +42,12 @@ class IssuePartsSpec : BehaviorSpec({
             arg4 = ISSUE_PARTS_LAST_MERGED,
         ),
         case(
+            arg1 = "жирный текст в строке — не подраздел",
+            arg2 = ISSUE_PARTS_BODY,
+            arg3 = ISSUE_PARTS_BOLD_TEXT_PARTS,
+            arg4 = ISSUE_PARTS_BOLD_TEXT_MERGED,
+        ),
+        case(
             arg1 = "тело без заголовков, частей нет",
             arg2 = ISSUE_PARTS_PLAIN_BODY,
             arg3 = "",
@@ -68,6 +74,11 @@ class IssuePartsSpec : BehaviorSpec({
             arg1 = ISSUE_PARTS_UNPAIRED_MESSAGE,
             arg2 = ISSUE_PARTS_BROKEN,
             arg3 = ISSUE_PARTS_PARTS,
+        ),
+        case(
+            arg1 = ISSUE_PARTS_SUBHEADING_MESSAGE,
+            arg2 = ISSUE_PARTS_BODY,
+            arg3 = ISSUE_PARTS_SUBHEADING_PARTS,
         ),
     ) { message, body, parts ->
         shouldThrowWithMessageTest<TaskError.Refusal>(message) {
