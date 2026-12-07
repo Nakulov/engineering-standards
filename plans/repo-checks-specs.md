@@ -116,7 +116,7 @@
   - [x] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
   - [x] Приёмка
 - PR 2: спеки банка и памятки в `repo-checks` — ≈ 8 файлов
-  - [ ] Задача 3: перенести спеки банка и памятки
+  - [x] Задача 3: перенести спеки банка и памятки
   - [ ] Приёмка
 - PR 3: спека маркеров в `repo-checks` без логики в данных — ≈ 6 файлов
   - [ ] Задача 4: переписать и перенести спеку маркеров
@@ -216,9 +216,9 @@
 - Перенести: `S/plugin/BankIndexSpec.kt`, `FindBankIndexErrors.kt`, `FindBankSections.kt`, `FindWorkflowErrors.kt`, `FindWorkflowErrorsSpec.kt`, `FindWorkflowErrorsSpecData.kt`, `FindRepoWorkflowErrors.kt` → `R/`
 - Изменить: `scripts/repo-checks/build.gradle.kts` — входы теста
 
-- [ ] 1. Падающий тест: перенести спеки и данные без логики — по одному вызову `git mv scripts/src/test/kotlin/io/github/nakulov/standards/plugin/<файл> scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/<файл>` для `BankIndexSpec.kt`, `FindWorkflowErrorsSpec.kt`, `FindWorkflowErrorsSpecData.kt`; в каждом заменить первую строку на `package io.github.nakulov.standards.repochecks`
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --tests '*FindWorkflowErrorsSpec*'` — падает: `Unresolved reference: findBankIndexErrors`
-- [ ] 3. Перенести остальные четыре файла (`git mv`, смена пакета на `io.github.nakulov.standards.repochecks`). `FindWorkflowErrors.kt` — без других правок. В `FindBankSections.kt`, `FindBankIndexErrors.kt`, `FindRepoWorkflowErrors.kt` корень читается через `RepoRoot`:
+- [x] 1. Падающий тест: перенести спеки и данные без логики — по одному вызову `git mv scripts/src/test/kotlin/io/github/nakulov/standards/plugin/<файл> scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/<файл>` для `BankIndexSpec.kt`, `FindWorkflowErrorsSpec.kt`, `FindWorkflowErrorsSpecData.kt`; в каждом заменить первую строку на `package io.github.nakulov.standards.repochecks`
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --tests '*FindWorkflowErrorsSpec*'` — падает: `Unresolved reference: findBankIndexErrors`
+- [x] 3. Перенести остальные четыре файла (`git mv`, смена пакета на `io.github.nakulov.standards.repochecks`). `FindWorkflowErrors.kt` — без других правок. В `FindBankSections.kt`, `FindBankIndexErrors.kt`, `FindRepoWorkflowErrors.kt` корень читается через `RepoRoot`:
   - `FindBankSections.kt` и `FindBankIndexErrors.kt` — строка `val docs = File(System.getProperty(/* key = */ "task.repoRoot"), /* child = */ "docs")` заменяется на
     ```kotlin
         val docs = RepoRoot.path
@@ -232,7 +232,7 @@
     ```
     остальное — как было
   - комментарии «Вне стандарта…» остаются как есть
-- [ ] 4. `scripts/repo-checks/build.gradle.kts` — блок `tasks.test` целиком:
+- [x] 4. `scripts/repo-checks/build.gradle.kts` — блок `tasks.test` целиком:
   ```kotlin
   tasks.test {
       useJUnitPlatform()
@@ -251,9 +251,9 @@
           .withPropertyName(/* propertyName = */ "repoFiles")
   }
   ```
-- [ ] 5. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --tests '*FindWorkflowErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — `task commit --message-file <файл>`
+- [x] 5. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --tests '*FindWorkflowErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 7. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: в `:scripts` нет `BankIndexSpec` и `FindWorkflowErrorsSpec`, в `:repo-checks` — есть и зелёные
