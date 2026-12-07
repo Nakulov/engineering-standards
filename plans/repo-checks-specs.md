@@ -117,7 +117,7 @@
   - [x] Приёмка
 - PR 2: спеки банка и памятки в `repo-checks` — ≈ 8 файлов
   - [x] Задача 3: перенести спеки банка и памятки
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: спека маркеров в `repo-checks` без логики в данных — ≈ 6 файлов
   - [ ] Задача 4: переписать и перенести спеку маркеров
   - [ ] Приёмка
@@ -256,9 +256,9 @@
 - [x] 7. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: в `:scripts` нет `BankIndexSpec` и `FindWorkflowErrorsSpec`, в `:repo-checks` — есть и зелёные
-- [ ] Крайние случаи: правка `docs/README.md` без правки кода перезапускает тест (входы `repoFiles`)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: в `:scripts` нет `BankIndexSpec` и `FindWorkflowErrorsSpec`, в `:repo-checks` — есть и зелёные
+- [x] Крайние случаи: правка `docs/README.md` без правки кода перезапускает тест (входы `repoFiles`)
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 3: спека маркеров в `repo-checks` без логики в данных
 **Объём:** `MarkersSpec`, `MarkerCopies`, `FindRepoMarkerCopies`, `ReadMarkerBlocks`, `FindMarkerMismatches`, `FindSourceMarkers`; ≈ 6 файлов (`MarkersSpecData` удаляется)
