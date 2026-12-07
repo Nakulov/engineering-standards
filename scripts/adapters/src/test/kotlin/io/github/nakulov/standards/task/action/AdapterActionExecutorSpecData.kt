@@ -5,6 +5,7 @@ import io.github.nakulov.standards.action.CheckAction
 import io.github.nakulov.standards.action.FileAction
 import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.action.GitHubAction
+import io.github.nakulov.standards.action.ReleaseAction
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 
@@ -39,4 +40,8 @@ fun makeExecutorSwitch(): BranchAction.SwitchBranch {
 
 fun makeExecutorCheck(): CheckAction.RunCheck {
     return CheckAction.RunCheck(command = "./gradlew build")
+}
+
+fun makeExecutorRelease(): ReleaseAction.InstallRelease {
+    return ReleaseAction.InstallRelease(version = "1.0.7", previous = null)
 }
