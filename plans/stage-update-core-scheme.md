@@ -132,7 +132,7 @@
   - [x] Задача 1: действие `CreateStage` и его обработчик
   - [x] Приёмка
 - PR 2: описание этапа проверяет ядро
-  - [ ] Задача 2: `StageBody` переезжает в `:core`
+  - [x] Задача 2: `StageBody` переезжает в `:core`
   - [ ] Задача 3: запрос и сбор фактов `stage`
   - [ ] Задача 4: решение `decideStage`
   - [ ] Приёмка
@@ -359,7 +359,7 @@
 
 Пока команда `stage` старая, она зовёт `StageBody` из `:core`: пакет `io.github.nakulov.standards.task.github` прежний, `:scripts` зависит от `:core`.
 
-- [ ] 1. Падающий тест: `StageBodySpecData.kt` — образцы строками вместо `System.getProperty` и ресурсов; `StageBodySpec.kt` — один `withGivens` вместо трёх одинаковых тестов (KT-KIT-7):
+- [x] 1. Падающий тест: `StageBodySpecData.kt` — образцы строками вместо `System.getProperty` и ресурсов; `StageBodySpec.kt` — один `withGivens` вместо трёх одинаковых тестов (KT-KIT-7):
   ```kotlin
   // StageBodySpecData.kt
   package io.github.nakulov.standards.task.github
@@ -424,8 +424,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` — падает: `Unresolved reference: StageBody` (в `:core` его ещё нет).
-- [ ] 3. Минимальный код: файл `StageBody.kt` в `:core`, поведение прежнее; приведён к банку — константы наверху файла (KT-CLASS-1), сигнатура одной строкой (KT-FMT-10), цепочки с новой строки (KT-FMT-2):
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` — падает: `Unresolved reference: StageBody` (в `:core` его ещё нет).
+- [x] 3. Минимальный код: файл `StageBody.kt` в `:core`, поведение прежнее; приведён к банку — константы наверху файла (KT-CLASS-1), сигнатура одной строкой (KT-FMT-10), цепочки с новой строки (KT-FMT-2):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -462,9 +462,9 @@
   }
   ```
   Старые `StageBody.kt`, `StageBodySpec.kt`, `StageBodySpecData.kt` в `:scripts` удалить (`git rm`).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` и `./gradlew :scripts:test --tests '*StageCommandSpec*'` — `BUILD SUCCESSFUL` (старая команда зовёт `StageBody` из `:core`).
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Detekt назвал правило в `StageBody*` — исправить по банку, не подавлять.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` и `./gradlew :scripts:test --tests '*StageCommandSpec*'` — `BUILD SUCCESSFUL` (старая команда зовёт `StageBody` из `:core`).
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Detekt назвал правило в `StageBody*` — исправить по банку, не подавлять.
+- [x] 6. Коммит.
 
 ### Задача 3: запрос и сбор фактов `stage`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageRequest.kt`
