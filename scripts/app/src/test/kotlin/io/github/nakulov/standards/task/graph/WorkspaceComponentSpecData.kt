@@ -5,9 +5,7 @@ import java.nio.file.Path
 import kotlin.io.path.createTempDirectory
 
 const val WORK_DIRECTORY_PREFIX = "workspace-component-spec"
-const val UPDATE_COMMAND = "update"
 
-// Папка на диске, а не Jimfs: прежние команды переводят пути в File (StageCommand).
 fun makeWorkDirectory(): Path {
     return createTempDirectory(prefix = WORK_DIRECTORY_PREFIX)
 }
@@ -21,8 +19,4 @@ fun makeLaunch(directory: Path): Launch {
         tempDirectory = directory,
         pluginRoot = directory,
     )
-}
-
-fun makeLegacyCommandNames(): Set<String> {
-    return setOf(UPDATE_COMMAND)
 }

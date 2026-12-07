@@ -21,6 +21,7 @@ tasks.test {
     // Спеки читают эти файлы через task.repoRoot: без входов правка только в них оставляет тест UP-TO-DATE.
     inputs.files(
         rootProject.file(/* path = */ "templates/github/pull_request_template.md"),
+        rootProject.file(/* path = */ "templates/github/stage.md"),
         rootProject.file(/* path = */ "modules.settings.gradle.kts"),
         rootProject.fileTree(/* baseDir = */ "scripts") {
             include("ARCHITECTURE.md", "build.gradle.kts", "*/build.gradle.kts")

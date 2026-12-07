@@ -157,10 +157,10 @@
   - [x] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
   - [x] Приёмка
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
-  - [ ] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
-  - [ ] Задача 13: сверка шаблона этапа в `:repo-checks`
-  - [ ] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
-  - [ ] Приёмка
+  - [x] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
+  - [x] Задача 13: сверка шаблона этапа в `:repo-checks`
+  - [x] Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - [ ] Ручная проверка `task stage create` и `task update` на тестовом репозитории (см. «После завершения» ниже).
@@ -2084,11 +2084,11 @@
 
 Тест не нужен: код не вызывается и не имеет поведения — «тест: не применим — удаление мёртвого кода»; проверка — сборка.
 
-- [ ] 1. Убедиться, что удаляемое мертво: `grep -rnE "\bTask\b|\bCommand\b|WorkingDirectory|Options\.(parse|readFile)" scripts --include='*.kt' --exclude-dir=build` — совпадения только в удаляемых файлах (`Command` как часть имени, например `CoreCliktCommand`, словом не считается). Совпадение в другом файле — остановиться и сообщить пользователю.
-- [ ] 2. `git rm` перечисленных файлов. В `WorkspaceComponentSpecData.kt` удалить `UPDATE_COMMAND`, `makeLegacyCommandNames()` и комментарий над `makeWorkDirectory()` про `StageCommand` (причина — прежние команды, которым нужна папка на диске, — ушла); `makeWorkDirectory()` и `makeLaunch()` остаются.
-- [ ] 3. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`.
-- [ ] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит.
+- [x] 1. Убедиться, что удаляемое мертво: `grep -rnE "\bTask\b|\bCommand\b|WorkingDirectory|Options\.(parse|readFile)" scripts --include='*.kt' --exclude-dir=build` — совпадения только в удаляемых файлах (`Command` как часть имени, например `CoreCliktCommand`, словом не считается). Совпадение в другом файле — остановиться и сообщить пользователю.
+- [x] 2. `git rm` перечисленных файлов. В `WorkspaceComponentSpecData.kt` удалить `UPDATE_COMMAND`, `makeLegacyCommandNames()` и комментарий над `makeWorkDirectory()` про `StageCommand` (причина — прежние команды, которым нужна папка на диске, — ушла); `makeWorkDirectory()` и `makeLaunch()` остаются.
+- [x] 3. Запустить `./gradlew :scripts:test :app:test` — `BUILD SUCCESSFUL`.
+- [x] 4. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит.
 
 ### Задача 13: сверка шаблона этапа в `:repo-checks`
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/ReadStageTemplate.kt`, `StageTemplateSpec.kt`
@@ -2096,7 +2096,7 @@
 
 Прежняя `StageBodySpec` читала настоящий шаблон и ловила расхождение шаблона и `StageBody`; в `:core` это читать нельзя, проверка переезжает в `:repo-checks` — по образцу `PullRequestTemplateSpec`.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageTemplateSpec.kt
   package io.github.nakulov.standards.repochecks
@@ -2123,8 +2123,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — падает: `Unresolved reference: readStageTemplate`.
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — падает: `Unresolved reference: readStageTemplate`.
+- [x] 3. Минимальный код:
   ```kotlin
   // ReadStageTemplate.kt
   package io.github.nakulov.standards.repochecks
@@ -2145,29 +2145,29 @@
           rootProject.file(/* path = */ "templates/github/pull_request_template.md"),
           rootProject.file(/* path = */ "templates/github/stage.md"),
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Проверить, что вход работает: дописать в `templates/github/stage.md` пустую строку, запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — задача выполняется заново, а не `UP-TO-DATE`; откатить правку `git checkout templates/github/stage.md`.
-- [ ] 6. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
-- [ ] 7. Коммит.
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Проверить, что вход работает: дописать в `templates/github/stage.md` пустую строку, запустить `./gradlew :repo-checks:test --tests '*StageTemplateSpec*'` — задача выполняется заново, а не `UP-TO-DATE`; откатить правку `git checkout templates/github/stage.md`.
+- [x] 6. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
+- [x] 7. Коммит.
 
 ### Задача 14: бейзлайны, порог `:app`, `ARCHITECTURE.md`
 - Изменить: `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`, `scripts/app/build.gradle.kts:99`, `scripts/ARCHITECTURE.md:35-37`
 
 Без логики — «тест: не применим — конфиги и документ»; проверка формата — `./gradlew check` и `FindArchitectureErrorsSpec`.
 
-- [ ] 1. Убрать записи удалённых файлов: `grep -nE "StageBody|StageCommand|UpdateCommand|Options|Task\.kt|Command\.kt|WorkingDirectory|TaskSpec|OptionsSpec|CommandSpecData" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — удалить каждую найденную строку `<ID>…</ID>` (Edit). Строка с совпадением вне перечня (например, `TestOptions` в `TemplatesSpec`) — оставить: проверять по имени файла в записи.
-- [ ] 2. Запустить `./gradlew check` — `BUILD SUCCESSFUL`: detekt не ругается ни на лишнее в бейзлайне, ни на новое.
-- [ ] 3. Замерить покрытие `:app`: `./gradlew :app:test :app:koverHtmlReport`, значение «Total» — в `scripts/app/build/reports/kover/html/index.html`.
-- [ ] 4. Порог — замер с округлением вниз, не ниже прежних 74: `scripts/app/build.gradle.kts:99` `coverageMinBound = <замер>`; в `scripts/ARCHITECTURE.md:36-37` строку про `:app` заменить на `:app` — `<замер>`, замер после перевода `stage` и `update`; поднимается переводом команд.
-- [ ] 5. Запустить `./gradlew :app:check :repo-checks:check` — `BUILD SUCCESSFUL`: `FindArchitectureErrorsSpec` и `koverVerify` зелёные.
-- [ ] 6. Коммит.
+- [x] 1. Убрать записи удалённых файлов: `grep -nE "StageBody|StageCommand|UpdateCommand|Options|Task\.kt|Command\.kt|WorkingDirectory|TaskSpec|OptionsSpec|CommandSpecData" scripts/detekt-baseline-main.xml scripts/detekt-baseline-test.xml` — удалить каждую найденную строку `<ID>…</ID>` (Edit). Строка с совпадением вне перечня (например, `TestOptions` в `TemplatesSpec`) — оставить: проверять по имени файла в записи.
+- [x] 2. Запустить `./gradlew check` — `BUILD SUCCESSFUL`: detekt не ругается ни на лишнее в бейзлайне, ни на новое.
+- [x] 3. Замерить покрытие `:app`: `./gradlew :app:test :app:koverHtmlReport`, значение «Total» — в `scripts/app/build/reports/kover/html/index.html`.
+- [x] 4. Порог — замер с округлением вниз, не ниже прежних 74: `scripts/app/build.gradle.kts:99` `coverageMinBound = <замер>`; в `scripts/ARCHITECTURE.md:36-37` строку про `:app` заменить на `:app` — `<замер>`, замер после перевода `stage` и `update`; поднимается переводом команд.
+- [x] 5. Запустить `./gradlew :app:check :repo-checks:check` — `BUILD SUCCESSFUL`: `FindArchitectureErrorsSpec` и `koverVerify` зелёные.
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: в `:scripts` нет `Task`, `Command`, `WorkingDirectory`, `Options`; в бейзлайнах нет записей файлов `stage`, `update`, удалённого разбора
-- [ ] Крайние случаи обработаны: порог не ниже прежнего
-- [ ] Полный набор тестов зелёный: `./gradlew build`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам (тест набора команд, бейзлайны, `./gradlew :app:check`)
-- [ ] Документация: `docs/commands/stage.md` обновлён в PR 3; `docs/commands/update.md` не меняется — аргументы и вывод те же (текст ошибки использования в документе не приведён: `grep -n 'без аргументов' docs/commands/update.md` пуст)
+- [x] Что даёт этот PR — проверено: в `:scripts` нет `Task`, `Command`, `WorkingDirectory`, `Options`; в бейзлайнах нет записей файлов `stage`, `update`, удалённого разбора
+- [x] Крайние случаи обработаны: порог не ниже прежнего
+- [x] Полный набор тестов зелёный: `./gradlew build`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам (тест набора команд, бейзлайны, `./gradlew :app:check`)
+- [x] Документация: `docs/commands/stage.md` обновлён в PR 3; `docs/commands/update.md` не меняется — аргументы и вывод те же (текст ошибки использования в документе не приведён: `grep -n 'без аргументов' docs/commands/update.md` пуст)
 
 ## Открыто
 - Замена `TaskError.Refusal` на `Decision.Refused` или результат в адаптерах — отдельная задача — пользователь (`task new`, сказать явно, входит ли в эпик #107) — после слияния итоговой ветки.
