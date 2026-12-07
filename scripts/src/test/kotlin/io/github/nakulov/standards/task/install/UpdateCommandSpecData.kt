@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.install
 
+import io.github.nakulov.standards.task.cli.Launch
 import java.nio.file.FileSystem
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
@@ -24,6 +25,17 @@ fun makeLaterMetadata(): ByteArray {
     return UpdateCommand::class.java
         .getResource(/* name = */ "/update/maven-metadata-later.xml")
         .readBytes()
+}
+
+fun makeUpdateLaunch(home: Path): Launch {
+    return Launch(
+        directory = home,
+        debug = false,
+        home = home,
+        path = "",
+        tempDirectory = home,
+        pluginRoot = home,
+    )
 }
 
 fun makeEarlierInstallation(fileSystem: FileSystem): Path {

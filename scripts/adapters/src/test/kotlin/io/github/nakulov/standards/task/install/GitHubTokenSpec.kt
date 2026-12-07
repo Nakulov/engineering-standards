@@ -49,12 +49,12 @@ class GitHubTokenSpec : BehaviorSpec({
         ),
     ) { name, expected, homeSupplier ->
         shouldReturnTest(expected, options = TestOptions(name)) {
-            GitHubToken(homeSupplier(), shell).find()
+            GitHubToken(makeTokenLaunch(homeSupplier()), shell).find()
         }
     }
 
     shouldThrowWithMessageTest<TaskError.Failure>(NO_TOKEN_MESSAGE) {
         every { shell.run(makeGhTokenCommand()) } returns makeGhFailedResult()
-        GitHubToken(makeHome(fileSystem), shell).find()
+        GitHubToken(makeTokenLaunch(makeHome(fileSystem)), shell).find()
     }
 })

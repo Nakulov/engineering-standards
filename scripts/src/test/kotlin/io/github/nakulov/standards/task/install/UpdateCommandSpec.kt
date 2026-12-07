@@ -29,7 +29,7 @@ class UpdateCommandSpec : BehaviorSpec({
     // Токен — из gradle.properties домашней папки: gh не вызывается, у мока нет заглушек.
     val command = UpdateCommand(
         installation = installation,
-        token = GitHubToken(home, mockk<Shell>()),
+        token = GitHubToken(makeUpdateLaunch(home), mockk<Shell>()),
         download = download,
     )
     val console = mockk<Console>(relaxUnitFun = true)
