@@ -1,9 +1,11 @@
 package io.github.nakulov.standards.task.board
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
@@ -20,7 +22,7 @@ class BoardSpec : BehaviorSpec({
     isolationMode = IsolationMode.InstancePerRoot
 
     val gitHub = mockk<GitHub> {
-        every { read(makeRepoArgs()) } returns "owner\trepo"
+        every { read(makeRepoArgs()) } returns REPO_JSON
         every { read(makeProjectsArgs()) } returns PROJECTS_JSON
     }
     val pause = mockk<Pause> {
@@ -28,14 +30,17 @@ class BoardSpec : BehaviorSpec({
     }
     val board = Board(gitHub, pause)
 
-    shouldReturnTest(makeItem()) {
-        every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON
-        board.item(issue = ISSUE, nodeId = NODE_ID)
-    }
-
-    shouldReturnTest(makeItemWithoutStatus()) {
-        every { gitHub.read(makeItemArgs()) } returns NO_STATUS_ITEMS_JSON
-        board.item(issue = ISSUE, nodeId = NODE_ID)
+    withGivens(
+        nameFn = { case -> "элемент: ${case.arg2}" },
+        case(arg1 = makeItem(), arg2 = ITEMS_JSON),
+        case(arg1 = makeItemWithoutStatus(), arg2 = NO_STATUS_ITEMS_JSON),
+        case(arg1 = makeItemWithoutField(), arg2 = NO_FIELD_ITEMS_JSON),
+        case(arg1 = makeItemWithoutOptionId(), arg2 = NO_OPTION_ID_ITEMS_JSON),
+    ) { expected, json ->
+        shouldReturnTest(expected) {
+            every { gitHub.read(makeItemArgs()) } returns json
+            board.item(issue = ISSUE, nodeId = NODE_ID)
+        }
     }
 
     shouldThrowWithMessageTest<TaskError.Refusal>(message = NOT_ON_BOARD_MESSAGE) {

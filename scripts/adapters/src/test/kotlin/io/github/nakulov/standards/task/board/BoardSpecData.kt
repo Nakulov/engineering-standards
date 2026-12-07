@@ -14,6 +14,7 @@ const val NO_BOARD_MESSAGE = "у репозитория нет связанно�
 const val NOT_ON_BOARD_MESSAGE = "#13 не на доске — добавьте её на доску проекта"
 const val SEVERAL_BOARDS_MESSAGE = "#13 на нескольких досках"
 const val FORBIDDEN_MESSAGE = "gh: HTTP 403"
+const val REPO_JSON = """{"name":"repo","owner":{"login":"owner"}}"""
 
 const val BOARD_ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
     "projectItems(first:50,after:\$endCursor){nodes{id project{id field(name:\"Status\"){" +
@@ -42,7 +43,8 @@ const val BOARD_OPTIONS_JSON =
         """{"id":"g1","name":"Groomed","color":"BLUE","description":""},""" +
         """{"id":"p1","name":"In progress","color":"YELLOW","description":""},""" +
         """{"id":"r1","name":"In review","color":"PURPLE","description":""},""" +
-        """{"id":"d1","name":"Done","color":"GREEN","description":""}]"""
+        """{"id":"d1","name":"Done","color":"GREEN","description":""},""" +
+        """{"id":"s1","name":"A=b;c","color":"RED","description":""}]"""
 const val ITEM_HEAD =
     """{"id":"PVTI_13","project":{"id":"PVT_10","field":{"id":"PVTSSF_status","options":""" +
         BOARD_OPTIONS_JSON + "}}"
@@ -54,6 +56,14 @@ const val TWO_ITEMS_JSON = "[$ITEM_PAGE_JSON,$ITEM_PAGE_JSON]"
 const val NO_ITEMS_JSON = """[{"data":{"node":{"projectItems":{"nodes":[]}}}}]"""
 const val NO_STATUS_ITEMS_JSON =
     """[{"data":{"node":{"projectItems":{"nodes":[""" + ITEM_NO_STATUS_JSON + """]}}}}]"""
+
+const val NO_FIELD_ITEMS_JSON =
+    """[{"data":{"node":{"projectItems":{"nodes":[""" +
+        """{"id":"PVTI_13","project":{"id":"PVT_10","field":null},"fieldValueByName":null}]}}}}]"""
+const val NO_OPTION_ID_ITEMS_JSON =
+    """[{"data":{"node":{"projectItems":{"nodes":[""" +
+        """{"id":"PVTI_13","project":{"id":"PVT_10","field":{"id":"PVTSSF_status","options":""" +
+        """[{"name":"Backlog","color":"GRAY","description":""}]}},"fieldValueByName":null}]}}}}]"""
 
 fun makeItemArgs(): List<String> {
     return listOf(
@@ -76,6 +86,20 @@ fun makeItemWithoutStatus(): BoardItem {
     return makeBoardItem(status = "")
 }
 
+fun makeItemWithoutField(): BoardItem {
+    return BoardItem(id = "PVTI_13", projectId = "PVT_10", fieldId = "", status = "", options = emptyMap())
+}
+
+fun makeItemWithoutOptionId(): BoardItem {
+    return BoardItem(
+        id = "PVTI_13",
+        projectId = "PVT_10",
+        fieldId = "PVTSSF_status",
+        status = "",
+        options = mapOf("Backlog" to ""),
+    )
+}
+
 private fun makeBoardItem(status: String): BoardItem {
     return BoardItem(
         id = "PVTI_13",
@@ -88,6 +112,7 @@ private fun makeBoardItem(status: String): BoardItem {
             "In progress" to "p1",
             "In review" to "r1",
             "Done" to "d1",
+            "A=b;c" to "s1",
         ),
     )
 }
@@ -108,7 +133,12 @@ fun makeMoveArgs(): List<String> {
 }
 
 fun makeRepoArgs(): List<String> {
-    return listOf("repo", "view", "--json", "owner,name", "--jq", ".owner.login + \"\\t\" + .name")
+    return listOf(
+        "repo",
+        "view",
+        "--json",
+        "owner,name",
+    )
 }
 
 fun makeProjectsArgs(): List<String> {

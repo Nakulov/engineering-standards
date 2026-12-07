@@ -115,25 +115,6 @@ class GitHubSpec : BehaviorSpec({
         }
     }
 
-    given(name = "GraphQL-список") {
-        every { shell.run(command = makeGraphqlListCommand()) } returns makeIdsResult()
-        `when` {
-            val ids = gitHub.listGraphql(
-                query = makePagedQuery(),
-                jq = ".data.user.projectV2.items.nodes[].id",
-                variables = mapOf("n" to "10"),
-            )
-            then {
-                ids shouldBe makeIds()
-                verifySequence { shell.run(command = makeGraphqlListCommand()) }
-            }
-        }
-    }
-
-    shouldThrowWithMessageTest<IllegalArgumentException>(message = UNPAGED_QUERY_MESSAGE) {
-        gitHub.listGraphql(query = UNPAGED_QUERY, jq = ".", variables = emptyMap())
-    }
-
     withGivens(
         nameFn = { case -> "найти: ${case.arg1}" },
         case(arg1 = "есть", arg2 = makeTitleResult(), arg3 = TITLE),

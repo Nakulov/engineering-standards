@@ -19,7 +19,7 @@ private val TRANSIENT = Regex(
 
 /**
  * Вызовы `gh`. Чтение при временном сбое (`5xx`, сеть) повторяется один раз, запись — нет: она могла пройти. Списки
- * читаются только [readPages] и [listGraphql] — целиком, постранично: доска бывает больше 100 элементов, а у
+ * читаются только [readPages] и [readGraphqlPages] — целиком, постранично: доска бывает больше 100 элементов, а у
  * `gh … list` по умолчанию 30.
  */
 class GitHub
@@ -117,30 +117,6 @@ class GitHub
         }
     }
 
-    /**
-     * Строки `--jq` по всем страницам GraphQL-списка. [query] обязан принимать `$endCursor` и запрашивать `pageInfo`:
-     * иначе `--paginate` прочитает только первую страницу.
-     */
-    fun listGraphql(
-        query: String,
-        jq: String,
-        variables: Map<String, String>,
-    ): List<String> {
-        require("\$endCursor" in query && "pageInfo" in query) {
-            "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
-        }
-        val fields = variables.flatMap { (name, value) -> listOf("-F", "$name=$value") }
-        val queryArgs = listOf(
-            API,
-            "graphql",
-            PAGINATE,
-            "-f",
-            "query=$query",
-        )
-        val args = queryArgs + fields + listOf("--jq", jq)
-        return lines(text = read(args))
-    }
-
     private fun output(
         code: Int,
         out: String,
@@ -158,10 +134,5 @@ class GitHub
 
     private fun isTransient(err: String): Boolean {
         return TRANSIENT.containsMatchIn(input = err)
-    }
-
-    private fun lines(text: String): List<String> {
-        return text.lines()
-            .filter { line -> line.isNotBlank() }
     }
 }
