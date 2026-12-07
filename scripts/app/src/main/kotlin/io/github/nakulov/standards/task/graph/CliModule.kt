@@ -4,19 +4,16 @@ import com.github.ajalt.clikt.core.CoreCliktCommand
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoSet
-import io.github.nakulov.standards.task.cli.CommitCommand
 import io.github.nakulov.standards.task.cli.Console
-import io.github.nakulov.standards.task.cli.DoneCommand
-import io.github.nakulov.standards.task.cli.FinalCommand
 import io.github.nakulov.standards.task.cli.GroomedCommand
 import io.github.nakulov.standards.task.cli.Launch
 import io.github.nakulov.standards.task.cli.NewCommand
 import io.github.nakulov.standards.task.cli.PlanCommand
-import io.github.nakulov.standards.task.cli.PrCommand
 import io.github.nakulov.standards.task.cli.SetupCommand
-import io.github.nakulov.standards.task.cli.StartCommand
+import io.github.nakulov.standards.task.cli.StageCommand
 import io.github.nakulov.standards.task.cli.TaskCommand
 import io.github.nakulov.standards.task.cli.TaskLauncher
+import io.github.nakulov.standards.task.cli.UpdateCommand
 
 /** Корень `task` над набором подкоманд и его запуск. */
 @Module
@@ -31,24 +28,6 @@ object CliModule {
     @IntoSet
     fun provideSetup(component: TaskComponent): CoreCliktCommand {
         return SetupCommand(component)
-    }
-
-    @Provides
-    @IntoSet
-    fun provideCommit(component: TaskComponent, console: Console): CoreCliktCommand {
-        return CommitCommand(component, console)
-    }
-
-    @Provides
-    @IntoSet
-    fun provideDone(component: TaskComponent, console: Console): CoreCliktCommand {
-        return DoneCommand(component, console)
-    }
-
-    @Provides
-    @IntoSet
-    fun provideFinal(component: TaskComponent, console: Console): CoreCliktCommand {
-        return FinalCommand(component, console)
     }
 
     @Provides
@@ -71,14 +50,22 @@ object CliModule {
 
     @Provides
     @IntoSet
-    fun providePr(component: TaskComponent, console: Console): CoreCliktCommand {
-        return PrCommand(component, console)
+    fun provideStage(
+        component: TaskComponent,
+        console: Console,
+        launch: Launch,
+    ): CoreCliktCommand {
+        return StageCommand(
+            component,
+            console,
+            launch,
+        )
     }
 
     @Provides
     @IntoSet
-    fun provideStart(component: TaskComponent, console: Console): CoreCliktCommand {
-        return StartCommand(component, console)
+    fun provideUpdate(component: TaskComponent, console: Console): CoreCliktCommand {
+        return UpdateCommand(component, console)
     }
 
     @Provides

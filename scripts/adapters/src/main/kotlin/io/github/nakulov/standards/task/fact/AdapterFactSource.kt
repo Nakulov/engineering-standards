@@ -6,6 +6,7 @@ import io.github.nakulov.standards.fact.FileFactSource
 import io.github.nakulov.standards.fact.GitFactSource
 import io.github.nakulov.standards.fact.GitHubFactSource
 import io.github.nakulov.standards.fact.InitialBranchFactSource
+import io.github.nakulov.standards.fact.ReleaseFactSource
 import io.github.nakulov.standards.fact.RepositorySetupFactSource
 import io.github.nakulov.standards.fact.SettingsFactSource
 import jakarta.inject.Inject
@@ -17,13 +18,14 @@ class AdapterFactSource
     gitHub: GitHubFacts,
     file: FileFacts,
     settings: SettingsFacts,
-    initialBranch: RepositoryBranchFacts,
-    setup: SetupFacts,
+    repository: RepositoryFacts,
+    release: PackageReleaseFacts,
 ) : FactSource,
     GitFactSource by git,
     GitHubFactSource by gitHub,
     FileFactSource by file,
     SettingsFactSource by settings,
-    InitialBranchFactSource by initialBranch,
-    RepositorySetupFactSource by setup,
-    BoardSetupFactSource by setup
+    InitialBranchFactSource by repository,
+    RepositorySetupFactSource by repository,
+    BoardSetupFactSource by repository,
+    ReleaseFactSource by release

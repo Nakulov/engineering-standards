@@ -96,7 +96,7 @@ extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
 
 // Порог — замер после корня Clikt и графа Dagger с округлением вниз (KT-TEST-7). Поднимается, не снижается.
 standards {
-    coverageMinBound = 74
+    coverageMinBound = 82
 }
 
 kover {

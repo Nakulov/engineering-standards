@@ -265,3 +265,15 @@ fun makeSubtaskCreate(): GitHubAction.CreateTask {
         parent = TASK_ACTION_PARENT,
     )
 }
+
+const val STAGE_ACTION_TITLE = "Этап 1"
+const val STAGE_ACTION_DESCRIBE = "создать веху «Этап 1»"
+const val STAGE_ACTION_REPORT = "веха «Этап 1» создана"
+
+fun makeStageCreate(): GitHubAction.CreateStage {
+    return GitHubAction.CreateStage(
+        title = STAGE_ACTION_TITLE,
+        description = "## Цель\nПилот.",
+        due = null,
+    )
+}

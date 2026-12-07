@@ -15,6 +15,10 @@ import jakarta.inject.Inject
 private const val METHOD = "--method"
 private const val FIELD = "-f"
 private const val REFS = "$REPOSITORY/git/refs"
+private const val POST = "POST"
+private const val MILESTONES = "$REPOSITORY/milestones"
+private const val JQ = "--jq"
+private const val HTML_URL = ".html_url"
 
 /**
  * Выполнение действий области GitHub и доски. Новый тип [GitHubAction] — ветка здесь и случай в спеке; действия шагов
@@ -31,7 +35,10 @@ class GitHubActionHandler
     private val pullRequest: PullRequestActionHandler,
 ) {
 
-    /** Итог — ссылка на PR у действий над PR и «#N создана → Backlog» у новой задачи; у остальных — `null`. */
+    /**
+     * Итог — ссылка на PR у действий над PR, «#N создана → Backlog» у новой задачи, ссылка на веху у вехи; у остальных
+     * — `null`.
+     */
     fun perform(action: GitHubAction): String? {
         var result: String? = null
         when (action) {
@@ -42,6 +49,7 @@ class GitHubActionHandler
             is GitHubAction.SetDefaultBranch -> setDefaultBranch(action)
             is GitHubAction.DeleteBranch -> deleteBranch(action)
             is GitHubAction.EditIssueBody -> issues.editBody(action.issue, action.body)
+            is GitHubAction.CreateStage -> result = createStage(action)
             is GitHubAction.RepositorySetupAction -> repositorySetup.perform(action)
             is GitHubAction.BoardAction -> boardSetup.perform(action)
         }
@@ -95,7 +103,7 @@ class GitHubActionHandler
             listOf(
                 API,
                 METHOD,
-                "POST",
+                POST,
                 REFS,
                 FIELD,
                 "ref=refs/heads/${action.name}",
@@ -103,6 +111,24 @@ class GitHubActionHandler
                 "sha=${ref.target.sha}",
             ),
         )
+    }
+
+    private fun createStage(action: GitHubAction.CreateStage): String {
+        val due = action.due?.let { date -> listOf(FIELD, "due_on=${date}T00:00:00Z") }
+            .orEmpty()
+        val fields = listOf(
+            FIELD,
+            "title=${action.title}",
+            FIELD,
+            "description=${action.description}",
+        ) + due
+        val create = listOf(
+            API,
+            METHOD,
+            POST,
+            MILESTONES,
+        )
+        return gitHub.write(create + fields + listOf(JQ, HTML_URL))
     }
 
     private fun setDefaultBranch(action: GitHubAction.SetDefaultBranch) {
