@@ -65,17 +65,29 @@ class Issues
 
     /** Числовой id задачи — для REST-добавления на доску. */
     fun databaseId(number: Int): String {
-        return gitHub.read(args = listOf("api", "repos/{owner}/{repo}/issues/$number", "--jq", ".id"))
+        val issue = GitHubJson.decode(
+            IssueIdResponse.serializer(),
+            gitHub.read(listOf("api", "repos/{owner}/{repo}/issues/$number")),
+        )
+        return issue.id.toString()
     }
 
     /** Глобальный id задачи — для GraphQL-запросов доски. */
     fun nodeId(number: Int): String {
-        return gitHub.read(args = listOf("issue", "view", "$number", "--json", "id", "--jq", ".id"))
+        val issue = GitHubJson.decode(
+            NodeIdDto.serializer(),
+            gitHub.read(viewArgs(number, fields = "id")),
+        )
+        return issue.id
     }
 
     /** Тело задачи — для частей плана. */
     fun body(number: Int): String {
-        return gitHub.read(args = listOf("issue", "view", "$number", "--json", "body", "--jq", ".body"))
+        val issue = GitHubJson.decode(
+            IssueBodyResponse.serializer(),
+            gitHub.read(viewArgs(number, fields = "body")),
+        )
+        return issue.body.trim()
     }
 
     fun editBody(number: Int, body: String) {

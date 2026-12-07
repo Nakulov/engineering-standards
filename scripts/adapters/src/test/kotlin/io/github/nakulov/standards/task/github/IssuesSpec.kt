@@ -56,17 +56,17 @@ class IssuesSpec : BehaviorSpec({
     }
 
     shouldReturnTest(expected = "9013") {
-        every { gitHub.read(makeDatabaseIdArgs()) } returns "9013"
+        every { gitHub.read(makeDatabaseIdArgs()) } returns ISSUE_ID_JSON
         issues.databaseId(number = ISSUE)
     }
 
     shouldReturnTest(expected = "I_kwDOissue13") {
-        every { gitHub.read(makeNodeIdArgs()) } returns "I_kwDOissue13"
+        every { gitHub.read(makeNodeIdArgs()) } returns NODE_ID_JSON
         issues.nodeId(number = ISSUE)
     }
 
-    shouldReturnTest(expected = "Тело задачи") {
-        every { gitHub.read(makeBodyArgs()) } returns "Тело задачи"
+    shouldReturnTest(expected = TAB_NEWLINE_BODY) {
+        every { gitHub.read(makeBodyArgs()) } returns BODY_JSON
         issues.body(number = ISSUE)
     }
 

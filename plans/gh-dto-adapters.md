@@ -116,8 +116,8 @@
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
   - [x] Задача 4: IssueIdResponse
   - [x] Задача 5: IssueBodyResponse
-  - [ ] Задача 6: Issues.databaseId, nodeId, body на DTO
-  - [ ] Приёмка
+  - [x] Задача 6: Issues.databaseId, nodeId, body на DTO
+  - [x] Приёмка
 - PR 3: Issues.pullRequest читает номер и статус PR через DTO — ≈ 6 файлов
   - [ ] Задача 7: PullRequestStateResponse
   - [ ] Задача 8: Issues.pullRequest на DTO
@@ -449,7 +449,7 @@
 - Изменить: `M/task/github/Issues.kt:60-73` — три чтения без `--jq`
 - Изменить: `T/task/github/IssuesSpec.kt:46-57`, `IssuesSpecData.kt:21-27,70-72` — JSON вместо голых значений
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/IssuesSpecData.kt`: заменить существующие `makeNodeIdArgs()`, `makeDatabaseIdArgs()`, `makeBodyArgs()` (аргументы без `--jq`) и добавить данные. Тело приходит из JSON без обрезки, а прежний `GitHub.read` делал `trim()` — поведение сохраняем (`.trim()` в `Issues.body`), образец тела — с пустыми строками по краям:
   ```kotlin
   const val ISSUE_ID_JSON = """{"id":9013,"number":13}"""
@@ -498,8 +498,8 @@
       issues.body(number = ISSUE)
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}/issues/13, --jq, .id])`
-- [ ] 3. Минимальный код `M/task/github/Issues.kt` (`nodeId` берёт готовый `NodeIdDto`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}/issues/13, --jq, .id])`
+- [x] 3. Минимальный код `M/task/github/Issues.kt` (`nodeId` берёт готовый `NodeIdDto`):
   ```kotlin
   /** Числовой id задачи — для REST-добавления на доску. */
   fun databaseId(number: Int): String {
@@ -528,14 +528,14 @@
       return issue.body.trim()
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 2
-- [ ] Что даёт этот PR — проверено: id, node-id и тело читаются без `--jq`; тело с табуляцией и переводом строки не искажается
-- [ ] Крайние случаи: `id` больше `Int` (образец); тело с пустыми строками по краям возвращается обрезанным, как раньше (`BODY_JSON`)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: id, node-id и тело читаются без `--jq`; тело с табуляцией и переводом строки не искажается
+- [x] Крайние случаи: `id` больше `Int` (образец); тело с пустыми строками по краям возвращается обрезанным, как раньше (`BODY_JSON`)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 3: Issues.pullRequest читает номер и статус PR через DTO
 **Объём:** `M/task/github/PullRequestStateResponse.kt`, спека и образец, `Issues.kt` и его спека с данными; ≈ 6 файлов
