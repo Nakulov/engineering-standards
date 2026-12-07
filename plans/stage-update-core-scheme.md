@@ -153,9 +153,9 @@
   - [x] Задача 9: действие `InstallRelease`, обработчик, исполнитель
   - [x] Приёмка
 - PR 8: команда `task update` по схеме ядра
-  - [ ] Задача 10: решение `decideUpdate`
-  - [ ] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
-  - [ ] Приёмка
+  - [x] Задача 10: решение `decideUpdate`
+  - [x] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
+  - [x] Приёмка
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
   - [ ] Задача 12: удаление `Task`, `Command`, `WorkingDirectory`, `Options`
   - [ ] Задача 13: сверка шаблона этапа в `:repo-checks`
@@ -1750,15 +1750,24 @@
 
 ### Задача 10: решение `decideUpdate`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt`
-- Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpec.kt`, `UpdateFactsSpecData.kt`
+- Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpec.kt` (три прежних теста data-класса остаются, тесты решения добавляются)
+- Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест — дополняет существующий `UpdateFactsSpec.kt`: прежние три теста (`установленная версия`, `task не установлен`, `copy заменяет версии`) сохраняются, их данные — в `UpdateFactsSpecData.kt`:
   ```kotlin
   // UpdateFactsSpecData.kt
   package io.github.nakulov.standards.task.update
 
   import io.github.nakulov.standards.action.Decision
   import io.github.nakulov.standards.action.ReleaseAction
+
+  fun makeInstalledFacts(): UpdateFacts {
+      return UpdateFacts(installed = "1.0.5", versions = listOf(element = "1.0.9"))
+  }
+
+  fun makeCopiedFacts(): UpdateFacts {
+      return UpdateFacts(installed = "1.0.5", versions = listOf("1.0.9", "1.0.10"))
+  }
 
   fun makeOlderInstalledFacts(): UpdateFacts {
       return UpdateFacts(
@@ -1776,7 +1785,7 @@
   }
 
   fun makeLocalBuildFacts(): UpdateFacts {
-      return UpdateFacts(installed = "1.0.0", versions = listOf("1.0.3"))
+      return UpdateFacts(installed = "1.0.0", versions = listOf(element = "1.0.3"))
   }
 
   fun makeCurrentFacts(): UpdateFacts {
@@ -1800,11 +1809,11 @@
   }
 
   fun makeCurrentNote(): Decision.Proceed {
-      return Decision.Proceed(actions = emptyList(), notes = listOf("task 1.0.10 — последняя версия"))
+      return Decision.Proceed(actions = emptyList(), notes = listOf(element = "task 1.0.10 — последняя версия"))
   }
 
   fun makeAheadNote(): Decision.Proceed {
-      return Decision.Proceed(actions = emptyList(), notes = listOf("task 1.0.12 — последняя версия"))
+      return Decision.Proceed(actions = emptyList(), notes = listOf(element = "task 1.0.12 — последняя версия"))
   }
   ```
   ```kotlin
@@ -1818,6 +1827,18 @@
   import io.kotest.core.spec.style.BehaviorSpec
 
   class UpdateFactsSpec : BehaviorSpec({
+      shouldReturnTest(expected = "1.0.5", options = TestOptions(name = "установленная версия")) {
+          makeInstalledFacts().installed
+      }
+
+      shouldReturnTest(expected = null, options = TestOptions(name = "task не установлен")) {
+          makeNotInstalledFacts().installed
+      }
+
+      shouldReturnTest(expected = makeCopiedFacts(), options = TestOptions(name = "copy заменяет версии")) {
+          makeInstalledFacts().copy(versions = listOf("1.0.9", "1.0.10"))
+      }
+
       withGivens(
           nameFn = { case -> "решение: ${case.arg1}" },
           case(
@@ -1852,8 +1873,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: `Unresolved reference: decideUpdate`.
-- [ ] 3. Минимальный код — в `UpdateFacts.kt` (импорты `Decision`, `ReleaseAction`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: `Unresolved reference: decideUpdate`.
+- [x] 3. Минимальный код — в `UpdateFacts.kt` (импорты `Decision`, `ReleaseAction`):
   ```kotlin
   /**
    * Решение `task update`. Версии сравниваются по номеру выпуска. Установлена последняя или новее — заметка без
@@ -1863,7 +1884,8 @@
       val latest = versions.maxBy { version -> toReleaseNumber(version) }
       val current = installed
       if (current != null && toReleaseNumber(current) >= toReleaseNumber(latest)) {
-          return Decision.Proceed(actions = emptyList(), notes = listOf("task $current — последняя версия"))
+          val latestNote = "task $current — последняя версия"
+          return Decision.Proceed(actions = emptyList(), notes = listOf(latestNote))
       }
       return Decision.Proceed(actions = listOf(ReleaseAction.InstallRelease(version = latest, previous = current)))
   }
@@ -1874,9 +1896,9 @@
           .toIntOrNull() ?: 0
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
+- [x] 6. Коммит.
 
 ### Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/UpdateCommand.kt`
@@ -1885,7 +1907,7 @@
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/graph/WorkspaceComponentSpec.kt`
 - Удалить: `scripts/app/src/main/…/cli/LegacyCommand.kt`, `scripts/app/src/test/…/cli/LegacyCommandSpec.kt`, `…/graph/LegacyCliModule.kt`, `…/graph/ToolCommandModule.kt`, `scripts/src/main/…/install/UpdateCommand.kt`, `scripts/src/test/…/install/UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt`; копии данных, оставленные PR 4 и PR 5: `scripts/src/test/…/install/GitHubTokenSpecData.kt`, `TaskInstallationSpecData.kt`, ресурсы `scripts/src/test/resources/install/` (два `.zip`) и `scripts/src/test/resources/update/` (`maven-metadata.xml`, `maven-metadata-later.xml` — их читал только `UpdateCommandSpecData.kt`)
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // UpdateCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -1991,8 +2013,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*UpdateCommandSpec*'` — падает: `Unresolved reference: UpdateCommand`.
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :app:test --tests '*UpdateCommandSpec*'` — падает: `Unresolved reference: UpdateCommand`.
+- [x] 3. Минимальный код:
   ```kotlin
   // UpdateCommand.kt
   package io.github.nakulov.standards.task.cli
@@ -2044,14 +2066,14 @@
   }
   ```
   `WorkspaceComponent.kt` — убрать `ToolCommandModule::class` из `modules`, функцию `getCommands()` и импорт `Command`; KDoc: «Прежние команды — по имени…» заменить на «Рабочий граф папки `-C`: адаптеры с этой папкой и порты ядра». Удалить (`git rm`): `LegacyCommand.kt`, `LegacyCommandSpec.kt`, `LegacyCliModule.kt`, `ToolCommandModule.kt`, старые `UpdateCommand.kt`, `UpdateCommandSpec.kt`, `UpdateCommandSpecData.kt` в `:scripts`. `TaskComponent.kt:11` — `@Component(modules = [LaunchModule::class, CliModule::class, WorkflowCliModule::class])`. Остальные упоминания найти командой `grep -rn "LegacyCliModule\|ToolCommandModule\|getCommands\|LEGACY_USAGES" scripts --include='*.kt'` — остаться должны только `WorkspaceComponentSpecData.kt` (чистится в блоке 9). `WorkspaceComponentSpec.kt` — удалить три теста про `getCommands()` и справку обёрток и импорты `TestOptions`, `case`, `withGivens`, `UPDATE_COMMAND`, `LEGACY_USAGES`, которые стали лишними. `WorkspaceComponentSpecData.kt` в этом блоке не правится: его чистка (`UPDATE_COMMAND`, `makeLegacyCommandNames()`, комментарий про `StageCommand`) — в блоке 9, задача 12.
-- [ ] 4. Запустить `./gradlew :app:test --tests '*UpdateCommandSpec*' --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :app:check :scripts:check :core:check :adapters:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :app:test --tests '*UpdateCommandSpec*' --tests '*WorkspaceComponentSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :app:check :scripts:check :core:check :adapters:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `task update` идёт через ядро, обёртки прежних команд нет; `./gradlew :app:test --tests '*TaskComponentSpec*'` (строка `update` в `TASK_HELP`) зелёный
-- [ ] Крайние случаи обработаны: 1.0.10 против 1.0.9, task не установлен, локальная сборка 1.0.0, установлена новее опубликованной
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `task update` идёт через ядро, обёртки прежних команд нет; `./gradlew :app:test --tests '*TaskComponentSpec*'` (строка `update` в `TASK_HELP`) зелёный
+- [x] Крайние случаи обработаны: 1.0.10 против 1.0.9, task не установлен, локальная сборка 1.0.0, установлена новее опубликованной
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 9: старый разбор удалён, порог и бейзлайны обновлены
 **Объём:** `scripts/detekt-baseline-main.xml`, `scripts/detekt-baseline-test.xml`, `scripts/app/build.gradle.kts`, `scripts/ARCHITECTURE.md`, `WorkspaceComponentSpecData.kt`, `scripts/repo-checks/…/StageTemplateSpec.kt`, `ReadStageTemplate.kt`, `scripts/repo-checks/build.gradle.kts`; ≈ 8 файлов (плюс удаления)
