@@ -115,7 +115,7 @@
   - [x] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
   - [x] Задача 4: IssueIdResponse
-  - [ ] Задача 5: IssueBodyResponse
+  - [x] Задача 5: IssueBodyResponse
   - [ ] Задача 6: Issues.databaseId, nodeId, body на DTO
   - [ ] Приёмка
 - PR 3: Issues.pullRequest читает номер и статус PR через DTO — ≈ 6 файлов
@@ -410,7 +410,7 @@
 - Создать: `M/task/github/IssueBodyResponse.kt` — ответ `gh issue view --json body`
 - Создать: `T/task/github/IssueBodyResponseSpec.kt`, `R/dto/github/issue_body.json` — разбор образца с табуляцией и переводами строки
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_body.json`:
   ```json
   {"body": "## Проблема\nСтрока с табуляцией:\tтут\r\nи перевод строки"}
@@ -426,8 +426,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — падает: `Unresolved reference: IssueBodyResponse`
-- [ ] 3. Минимальный код `M/task/github/IssueBodyResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — падает: `Unresolved reference: IssueBodyResponse`
+- [x] 3. Минимальный код `M/task/github/IssueBodyResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -441,9 +441,9 @@
       val body: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueBodyResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: Issues.databaseId, nodeId, body на DTO
 - Изменить: `M/task/github/Issues.kt:60-73` — три чтения без `--jq`
