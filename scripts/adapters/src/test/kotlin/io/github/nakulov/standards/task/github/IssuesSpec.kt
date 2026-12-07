@@ -75,14 +75,15 @@ class IssuesSpec : BehaviorSpec({
         issues.editBody(number = ISSUE, body = "Новое тело")
     }
 
-    shouldReturnTest(PullRequest(number = 30, merged = true)) {
-        every { gitHub.read(makePullRequestArgs()) } returns "30\tMERGED"
-        issues.pullRequest(BRANCH)
-    }
-
-    shouldReturnTest(PullRequest(number = 31, merged = false)) {
-        every { gitHub.read(makePullRequestArgs()) } returns "31\tOPEN"
-        issues.pullRequest(BRANCH)
+    withGivens(
+        nameFn = { case -> "PR: ${case.arg2}" },
+        case(arg1 = PullRequest(number = 30, merged = true), arg2 = MERGED_PR_JSON),
+        case(arg1 = PullRequest(number = 31, merged = false), arg2 = OPEN_PR_JSON),
+    ) { expected, json ->
+        shouldReturnTest(expected) {
+            every { gitHub.read(makePullRequestArgs()) } returns json
+            issues.pullRequest(BRANCH)
+        }
     }
 
     shouldReturnTest(expected = null) {

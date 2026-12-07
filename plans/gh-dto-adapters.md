@@ -119,9 +119,9 @@
   - [x] Задача 6: Issues.databaseId, nodeId, body на DTO
   - [x] Приёмка
 - PR 3: Issues.pullRequest читает номер и статус PR через DTO — ≈ 6 файлов
-  - [ ] Задача 7: PullRequestStateResponse
-  - [ ] Задача 8: Issues.pullRequest на DTO
-  - [ ] Приёмка
+  - [x] Задача 7: PullRequestStateResponse
+  - [x] Задача 8: Issues.pullRequest на DTO
+  - [x] Приёмка
 - PR 4: PullRequests.link находит связь с задачей в Kotlin — ≈ 6 файлов
   - [ ] Задача 9: PullRequestBodyResponse
   - [ ] Задача 10: PullRequests.link на DTO
@@ -544,7 +544,7 @@
 - Создать: `M/task/github/PullRequestStateResponse.kt` — ответ `gh pr view --json number,state`
 - Создать: `T/task/github/PullRequestStateResponseSpec.kt`, `R/dto/github/pull_request_state.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/pull_request_state.json`:
   ```json
   {"number": 32, "state": "MERGED"}
@@ -560,8 +560,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — падает: `Unresolved reference: PullRequestStateResponse`
-- [ ] 3. Минимальный код `M/task/github/PullRequestStateResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — падает: `Unresolved reference: PullRequestStateResponse`
+- [x] 3. Минимальный код `M/task/github/PullRequestStateResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -577,15 +577,15 @@
       val state: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 8: Issues.pullRequest на DTO
 - Изменить: `M/task/github/Issues.kt:7-9,79-94` — убрать `NUMBER_AND_STATE`, `TAB`; чтение через DTO
 - Изменить: `T/task/github/IssuesSpec.kt:63-72`, `IssuesSpecData.kt:29-31` — JSON вместо `30\tMERGED`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/IssuesSpecData.kt` (заменить существующую `makePullRequestArgs()`):
   ```kotlin
   const val MERGED_PR_JSON = """{"number":30,"state":"MERGED"}"""
@@ -614,8 +614,8 @@
       }
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([pr, view, task/13-x, --json, number,state, --jq, …])`
-- [ ] 3. Минимальный код `M/task/github/Issues.kt` (константы `NUMBER_AND_STATE`, `TAB` удалить; добавить `MERGED`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([pr, view, task/13-x, --json, number,state, --jq, …])`
+- [x] 3. Минимальный код `M/task/github/Issues.kt` (константы `NUMBER_AND_STATE`, `TAB` удалить; добавить `MERGED`):
   ```kotlin
   private const val MERGED = "MERGED"
 
@@ -642,14 +642,14 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 3
-- [ ] Что даёт этот PR — проверено: в `Issues.kt` не осталось `--jq`, `TAB`, `split`
-- [ ] Крайние случаи: «нет PR» → `null`, прочие ошибки `gh` пробрасываются (случаи спеки сохранены)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: в `Issues.kt` не осталось `--jq`, `TAB`, `split`
+- [x] Крайние случаи: «нет PR» → `null`, прочие ошибки `gh` пробрасываются (случаи спеки сохранены)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 4: PullRequests.link находит связь с задачей в Kotlin
 **Объём:** `M/task/github/PullRequestBodyResponse.kt`, спека и образец, `PullRequests.kt` и его спека с данными; ≈ 6 файлов
