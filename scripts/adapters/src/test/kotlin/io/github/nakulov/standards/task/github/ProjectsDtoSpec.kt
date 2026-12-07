@@ -7,20 +7,7 @@ class ProjectsDtoSpec : BehaviorSpec({
     withJson(json = GitHubJson.format) {
         shouldDecodeTest(
             resource = "dto/github/repository_projects.json",
-            expected = GraphqlResponse(
-                data = ProjectsDto(
-                    repository = ProjectsRepositoryDto(
-                        projects = NodesDto(
-                            nodes = listOf(
-                                ProjectRefDto(
-                                    number = 10,
-                                    owner = ProjectOwnerDto(typename = "User", login = "owner"),
-                                ),
-                            ),
-                        ),
-                    ),
-                ),
-            ),
+            expected = makeProjectsResponse(),
         )
     }
 })
