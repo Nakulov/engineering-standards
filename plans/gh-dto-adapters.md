@@ -136,7 +136,7 @@
   - [x] Приёмка
 - PR 7: Board проверяет видимость элемента через DTO, `listRest` удалён — ≈ 9 файлов
   - [x] Задача 15: ItemNodeDto
-  - [ ] Задача 16: Board.isVisible на DTO
+  - [x] Задача 16: Board.isVisible на DTO
   - [ ] Задача 17: удалить GitHub.listRest
   - [ ] Приёмка
 - PR 8: Board.item читает элементы доски задачи через DTO — ≈ 10 файлов
@@ -1003,7 +1003,7 @@
 - Изменить: `M/task/board/Board.kt:126-136` — видимость через `readPages` и `ItemNodeDto`
 - Изменить: `T/task/board/BoardSpec.kt:68-109`, `BoardSpecData.kt:8,48-54` — JSON-страницы вместо строк
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/board/BoardSpecData.kt`: удалить `NODE_IDS_JQ`, `makeHiddenItems()`, `makeVisibleItems()`; добавить:
   ```kotlin
   const val VISIBLE_NODES_JSON = """[[{"node_id":"PVTI_1"},{"node_id":"PVTI_13"}]]"""
@@ -1020,8 +1020,8 @@
   )
   ```
   и три `gitHub.readPages(ITEMS_PATH)` в `verifySequence` (между ними `pause.sleep(millis = VISIBILITY_PAUSE)` как сейчас). В тесте «не видна» — `every { gitHub.readPages(ITEMS_PATH) } returns HIDDEN_NODES_JSON`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listRest(path=…, jq=.[].node_id)`
-- [ ] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `ItemNodeDto`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listRest(path=…, jq=.[].node_id)`
+- [x] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `ItemNodeDto`):
   ```kotlin
   private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
 
@@ -1043,9 +1043,9 @@
           .map { node -> node.id }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 17: удалить GitHub.listRest
 - Изменить: `M/task/github/GitHub.kt:20-24,95-98,123-137` — удалить `listRest`, поправить KDoc
