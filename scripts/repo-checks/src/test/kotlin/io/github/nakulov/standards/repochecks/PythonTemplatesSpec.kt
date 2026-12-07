@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case

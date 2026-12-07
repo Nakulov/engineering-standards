@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
@@ -11,7 +11,9 @@ private const val VERSION_PATTERN = "required-version = \"==(.+)\""
 // шаблона, как её кладёт setup, и ruff запускается процессом из этой папки: пути per-file-ignores считаются от неё.
 // Версия ruff — из required-version шаблона: тест проверяет ту версию, которую стандарт требует от проектов.
 fun findRuffOutput(files: Map<String, String>, args: List<String>): List<String> {
-    val template = File(System.getProperty(/* key = */ "task.repoRoot"), TEMPLATE)
+    val template = RepoRoot.path
+        .resolve(TEMPLATE)
+        .toFile()
     val match = Regex(pattern = VERSION_PATTERN).find(input = template.readText())
         ?: error(message = "в $TEMPLATE нет required-version")
     val project = makeTempDir(prefix = "project")

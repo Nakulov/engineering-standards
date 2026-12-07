@@ -1,7 +1,8 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 import io.github.nakulov.standards.task.shell.ProcessShell
 import java.io.File
+import kotlin.io.path.readText
 
 private const val TEMPLATE = "templates/project/pytest.ini"
 private const val CONFIG = "pytest.ini"
@@ -20,8 +21,13 @@ private const val FAILURE = "FAIL "
 // Из вывода остаются код выхода и строка FAIL pytest-cov — остальное (платформа, время) зависит от машины.
 fun findPytestFailure(files: Map<String, String>): List<String> {
     val project = makeTempDir(prefix = "project")
-    File(System.getProperty(/* key = */ "task.repoRoot"), TEMPLATE).copyTo(target = File(project, CONFIG))
-    val coverage = File(System.getProperty(/* key = */ "task.repoRoot"), COVERAGE_TEMPLATE).readText()
+    RepoRoot.path
+        .resolve(TEMPLATE)
+        .toFile()
+        .copyTo(target = File(project, CONFIG))
+    val coverage = RepoRoot.path
+        .resolve(COVERAGE_TEMPLATE)
+        .readText()
     require(SEED_THRESHOLD in coverage) { "в $COVERAGE_TEMPLATE нет $SEED_THRESHOLD" }
     File(project, COVERAGE_CONFIG).writeText(coverage.replace(SEED_THRESHOLD, STRICT_THRESHOLD))
     files.forEach { (path, text) -> writeProjectFile(project, path, text) }

@@ -1,4 +1,4 @@
-package io.github.nakulov.standards.plugin
+package io.github.nakulov.standards.repochecks
 
 const val TOOL_PATH = "tools/tool.py"
 const val TEST_TOOL_PATH = "tests/test_tool.py"
