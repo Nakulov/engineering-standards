@@ -26,6 +26,9 @@ const val NODE_ID_JSON = """{"id":"I_kwDOissue13"}"""
 const val TAB_NEWLINE_BODY = "Тело\tс табуляцией\nи строкой"
 const val BODY_JSON = """{"body":"\nТело\tс табуляцией\nи строкой\n\n"}"""
 
+const val MERGED_PR_JSON = """{"number":30,"state":"MERGED"}"""
+const val OPEN_PR_JSON = """{"number":31,"state":"OPEN"}"""
+
 fun makeStateArgs(): List<String> {
     return listOf(
         "issue",
@@ -51,7 +54,13 @@ fun makeDatabaseIdArgs(): List<String> {
 }
 
 fun makePullRequestArgs(): List<String> {
-    return listOf("pr", "view", "task/13-x", "--json", "number,state", "--jq", "[.number, .state] | @tsv")
+    return listOf(
+        "pr",
+        "view",
+        "task/13-x",
+        "--json",
+        "number,state",
+    )
 }
 
 fun makeOpenTaskInfo(): IssueInfo {

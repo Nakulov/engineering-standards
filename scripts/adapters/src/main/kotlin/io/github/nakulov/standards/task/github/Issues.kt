@@ -8,9 +8,8 @@ private const val OPEN = "OPEN"
 private const val BLOCKER_OPEN = "open"
 private const val TYPE_PREFIX = "type:"
 private val BLOCKER_PAGES = ListSerializer(ListSerializer(BlockerDto.serializer()))
-private const val NUMBER_AND_STATE = "[.number, .state] | @tsv"
+private const val MERGED = "MERGED"
 private const val NO_PR = "no pull requests found"
-private const val TAB = "\t"
 
 /**
  * Чтение задач и PR текущего репозитория через `gh` (`{owner}/{repo}` подставляет сам `gh`).
@@ -96,15 +95,21 @@ class Issues
 
     /** Последний PR ветки или `null`, если PR нет. */
     fun pullRequest(branch: String): PullRequest? {
-        val fields = readPullRequest(branch) ?: return null
-        return PullRequest(number = fields.first().toInt(), merged = fields.last() == "MERGED")
+        val text = readPullRequest(branch) ?: return null
+        val pullRequest = GitHubJson.decode(PullRequestStateResponse.serializer(), text)
+        return PullRequest(number = pullRequest.number, merged = pullRequest.state == MERGED)
     }
 
-    private fun readPullRequest(branch: String): List<String>? {
-        val args = listOf("pr", "view", branch, "--json", "number,state", "--jq", NUMBER_AND_STATE)
+    private fun readPullRequest(branch: String): String? {
+        val args = listOf(
+            "pr",
+            "view",
+            branch,
+            "--json",
+            "number,state",
+        )
         return try {
             gitHub.read(args)
-                .split(TAB)
         } catch (error: TaskError.Failure) {
             if (NO_PR !in error.message.orEmpty()) throw error
             null
