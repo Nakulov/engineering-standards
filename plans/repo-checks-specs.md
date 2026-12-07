@@ -112,9 +112,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убрать мёртвый код и `findPluginRoot` — ≈ 4 файла
-  - [ ] Задача 1: удалить фасад `Git` и неиспользуемое
-  - [ ] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
-  - [ ] Приёмка
+  - [x] Задача 1: удалить фасад `Git` и неиспользуемое
+  - [x] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
+  - [x] Приёмка
 - PR 2: спеки банка и памятки в `repo-checks` — ≈ 8 файлов
   - [ ] Задача 3: перенести спеки банка и памятки
   - [ ] Приёмка
@@ -154,18 +154,18 @@
 
 Тест: не применим — удаление кода без вызовов; проверка — сборка. Проверки языка — те же команды.
 
-- [ ] 1. Проверить, что вызовов нет: `grep -rn "task.git.Git\b\|body.md" scripts --include=*.kt --include=*.kts` — только `Git.kt` и `GitSpec.kt`
-- [ ] 2. Удалить файлы: `git rm scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` (и остальные четыре, по одному вызову)
-- [ ] 3. `scripts/ARCHITECTURE.md` — удалить строку 28 целиком:
+- [x] 1. Проверить, что вызовов нет: `grep -rn "task.git.Git\b\|body.md" scripts --include=*.kt --include=*.kts` — только `Git.kt` и `GitSpec.kt`
+- [x] 2. Удалить файлы: `git rm scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` (и остальные четыре, по одному вызову)
+- [x] 3. `scripts/ARCHITECTURE.md` — удалить строку 28 целиком:
   ```
   -  Фасад `Git` из `:scripts` — тоже `@Inject constructor`, как адаптер: ради него `:scripts` берёт `jakarta.inject`.
   ```
   (в предыдущей строке 27 текст «…команды — `@IntoSet`.» остаётся)
-- [ ] 4. `scripts/build.gradle.kts` — комментарий над `implementation(libs.jakarta.inject)`:
+- [x] 4. `scripts/build.gradle.kts` — комментарий над `implementation(libs.jakarta.inject)`:
   было: `// Фасад Git — @Inject constructor, как адаптеры: граф :app собирает его без @Provides на шесть параметров.`
   стало: `// Спеки запускают ProcessShell из :adapters: его конструктор помечен аннотациями jakarta.inject.`
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL` (в `:scripts` ещё `PluginRoot.kt` с `PluginRootSpec`, порог покрытия держится)
-- [ ] 6. Коммит — `task commit --message-file <файл>`
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL` (в `:scripts` ещё `PluginRoot.kt` с `PluginRootSpec`, порог покрытия держится)
+- [x] 6. Коммит — `task commit --message-file <файл>`
 
 ### Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt:12,37`
@@ -175,14 +175,14 @@
 
 Тест: не применим — `main` вызывает `exitProcess`, тест его не вызовет (KT-TEST-7); `PluginRootSpec` проверял одну строку из двух `parent`, а не поведение программы. Проверка — сборка и ручной запуск (приёмка).
 
-- [ ] 1. Сначала сломать таблицу: в `scripts/ARCHITECTURE.md:12` ячейка модулей `:app` — `` `:core`, `:adapters`, `:scripts` `` → `` `:core`, `:adapters` ``
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:app зависит от :scripts в сборке, нет в scripts/ARCHITECTURE.md`
-- [ ] 3. `scripts/app/build.gradle.kts` — удалить две строки (76–77):
+- [x] 1. Сначала сломать таблицу: в `scripts/ARCHITECTURE.md:12` ячейка модулей `:app` — `` `:core`, `:adapters`, `:scripts` `` → `` `:core`, `:adapters` ``
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:app зависит от :scripts в сборке, нет в scripts/ARCHITECTURE.md`
+- [x] 3. `scripts/app/build.gradle.kts` — удалить две строки (76–77):
   ```kotlin
       // Прежний код до переноса по слоям: команды и setup, которые собирает граф Dagger.
       implementation(projects.scripts)
   ```
-- [ ] 4. `Main.kt` — KDoc, строка 12:
+- [x] 4. `Main.kt` — KDoc, строка 12:
   было: ` * Шаблоны плагина — от папки установки ([findPluginRoot]).`
   стало: ` * Шаблоны плагина — от папки установки: jar программы лежит в её `lib/`, шаблоны — в её `templates/`.`
   и строка 37:
@@ -192,15 +192,21 @@
           pluginRoot = jarPath.parent
               .parent,
   ```
-- [ ] 5. Удалить `PluginRoot.kt` и `PluginRootSpec.kt` — `git rm` по одному
-- [ ] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 7. Запустить `./gradlew :app:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`. Здесь в `:scripts` не остаётся основного кода: упал `koverVerify` порогом 97 — остановиться и спросить пользователя, порог не снижать (KT-TEST-7, «Открыто»)
-- [ ] 8. Коммит — `task commit --message-file <файл>`
+- [x] 5. Удалить `PluginRoot.kt` и `PluginRootSpec.kt` — `git rm` по одному
+- [x] 6. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6а. (по решению пользователя) `scripts/build.gradle.kts` — для модуля без `src/main` отключить `detektTest` по условию наличия `src/main`, без `@Suppress` и без снижения порога 97:
+  ```kotlin
+  tasks.named("detektTest") {
+      enabled = layout.projectDirectory.dir("src/main").asFile.exists()
+  }
+  ```
+- [x] 7. Запустить `./gradlew :app:check :scripts:check :repo-checks:check` — `BUILD SUCCESSFUL`. Здесь в `:scripts` не остаётся основного кода: упал `koverVerify` порогом 97 — остановиться и спросить пользователя, порог не снижать (KT-TEST-7, «Открыто»)
+- [x] 8. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `grep -rn "findPluginRoot\|task.git.Git" scripts` пусто
-- [ ] Крайние случаи: порог покрытия `:scripts` без основного кода — проверен в задаче 2, шаг 7
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: `grep -rn "findPluginRoot\|task.git.Git" scripts` пусто
+- [x] Крайние случаи: порог покрытия `:scripts` без основного кода — проверен в задаче 2, шаг 7
+- [x] Полный набор тестов зелёный: `./gradlew check`
 - [ ] Вручную: `./gradlew :app:installDist`, затем установленный `task setup --check` в репозитории проекта сверяет файлы с шаблонами плагина (`pluginRoot` читают `FileFacts.kt:136-143`) — ожидаемо: отчёт сверки, а не «файл не найден»
 
 ## PR 2: спеки банка и памятки в `repo-checks`

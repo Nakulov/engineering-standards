@@ -9,7 +9,7 @@
 |--------|------------|--------|------------|
 | `:core` | чистое ядро: решения команд, setup, правил, цикла задачи и действий, куски фактов — пакеты `task/`, `setup/`, `rules/`, `lifecycle/`, `action/`, `fact/` | — | — |
 | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json` |
-| `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters`, `:scripts` | `libs.dagger`, `libs.dagger.compiler`, `libs.clikt.core` |
+| `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters` | `libs.dagger`, `libs.dagger.compiler`, `libs.clikt.core` |
 | `:repo-checks` | спеки содержимого репозитория: банк, скиллы, эта таблица | — | — |
 | `:scripts` | прежний код до переноса по слоям; уходит, когда код перенесён | `:core`, `:adapters` | `libs.jakarta.inject` |
 
@@ -25,7 +25,6 @@
   разбираются деревом kotlinx, без своего парсера.
 - Dagger 2 — только в `:app`. Адаптер подключается `@Inject constructor` (`jakarta.inject.Inject`, не `javax`) и
   `@Binds` к интерфейсу ядра в `:app`; классы `:core` — без аннотаций, через `@Provides`; команды — `@IntoSet`.
-  Фасад `Git` из `:scripts` — тоже `@Inject constructor`, как адаптер: ради него `:scripts` берёт `jakarta.inject`.
 - Внешний мир — только в `:adapters` и точке входа: `scripts/detekt.yml` поверх конфига стандарта запрещает в `:core`,
   `:adapters`, `:app` `File(…)`, `Path.of`, `Paths.get`, `FileSystems.getDefault`, `Path(…)`, `System.getenv`,
   `System.getProperty`, `Thread.sleep`. Файлы — `FileSystem` из конструктора, окружение — `Launch` ядра, пауза — `Pause`;

@@ -7,7 +7,7 @@ dependencies {
     // Код, перенесённый по слоям: :scripts пользуется им, пока сам не уйдёт.
     implementation(projects.core)
     implementation(projects.adapters)
-    // Фасад Git — @Inject constructor, как адаптеры: граф :app собирает его без @Provides на шесть параметров.
+    // Спеки запускают ProcessShell из :adapters: его конструктор помечен аннотациями jakarta.inject.
     implementation(libs.jakarta.inject)
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)
@@ -17,6 +17,11 @@ dependencies {
 // Порог покрытия — замер scripts/ с округлением вниз (KT-TEST-7); поднимает #107, не снижаем.
 standards {
     coverageMinBound = 97
+}
+
+// Основной код :scripts переехал по слоям: без src/main jar пуст, и detekt с анализом типов падает на его classpath.
+tasks.named("detektTest") {
+    enabled = layout.projectDirectory.dir("src/main").asFile.exists()
 }
 
 tasks.test {
