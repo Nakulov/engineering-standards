@@ -4,7 +4,8 @@ const val ISSUE = 13
 const val NODE_ID = "I_issue13"
 const val DATABASE_ID = "9013"
 const val ITEMS_PATH = "users/owner/projectsV2/10/items"
-const val NODE_IDS_JQ = ".[].node_id"
+const val VISIBLE_NODES_JSON = """[[{"node_id":"PVTI_1"},{"node_id":"PVTI_13"}]]"""
+const val HIDDEN_NODES_JSON = """[[{"node_id":"PVTI_1"}]]"""
 const val VISIBILITY_PAUSE = 2000L
 const val MISSING_STATUS_MESSAGE =
     "на доске нет статуса «Testing» — статусы по стандарту: Backlog, Groomed, In progress, In review, Done"
@@ -33,14 +34,6 @@ fun makeTwoRows(): List<String> {
 
 fun makeProjectRows(): List<String> {
     return listOf(element = "users/owner\t10")
-}
-
-fun makeHiddenItems(): List<String> {
-    return listOf(element = "PVTI_1")
-}
-
-fun makeVisibleItems(): List<String> {
-    return listOf("PVTI_1", "PVTI_13")
 }
 
 fun makeItem(): BoardItem {

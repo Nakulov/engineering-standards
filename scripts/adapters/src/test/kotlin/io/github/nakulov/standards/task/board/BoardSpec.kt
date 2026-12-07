@@ -56,7 +56,7 @@ class BoardSpec : BehaviorSpec({
     given(name = "добавление: видна с первой проверки") {
         every { gitHub.write(makeAddArgs()) } returns ""
         every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
-        every { gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ) } returns makeVisibleItems()
+        every { gitHub.readPages(ITEMS_PATH) } returns VISIBLE_NODES_JSON
         `when` {
             val item = board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
             then {
@@ -66,7 +66,7 @@ class BoardSpec : BehaviorSpec({
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
                     gitHub.write(makeAddArgs())
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
-                    gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
+                    gitHub.readPages(ITEMS_PATH)
                 }
             }
         }
@@ -76,8 +76,12 @@ class BoardSpec : BehaviorSpec({
         every { gitHub.write(makeAddArgs()) } throws TaskError.Failure(message = "gh: HTTP 422")
         every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
         every {
-            gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
-        } returnsMany listOf(makeHiddenItems(), makeHiddenItems(), makeVisibleItems())
+            gitHub.readPages(ITEMS_PATH)
+        } returnsMany listOf(
+            HIDDEN_NODES_JSON,
+            HIDDEN_NODES_JSON,
+            VISIBLE_NODES_JSON,
+        )
         `when` {
             val item = board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
             then {
@@ -87,11 +91,11 @@ class BoardSpec : BehaviorSpec({
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeRepoVariables())
                     gitHub.write(makeAddArgs())
                     gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())
-                    gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
+                    gitHub.readPages(ITEMS_PATH)
                     pause.sleep(millis = VISIBILITY_PAUSE)
-                    gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
+                    gitHub.readPages(ITEMS_PATH)
                     pause.sleep(millis = VISIBILITY_PAUSE)
-                    gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ)
+                    gitHub.readPages(ITEMS_PATH)
                 }
             }
         }
@@ -100,7 +104,7 @@ class BoardSpec : BehaviorSpec({
     shouldThrowWithMessageTest<TaskError.Failure>(message = INVISIBLE_MESSAGE) {
         every { gitHub.write(makeAddArgs()) } returns ""
         every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()
-        every { gitHub.listRest(path = ITEMS_PATH, jq = NODE_IDS_JQ) } returns makeHiddenItems()
+        every { gitHub.readPages(ITEMS_PATH) } returns HIDDEN_NODES_JSON
         board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
     }
 

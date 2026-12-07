@@ -3,8 +3,11 @@ package io.github.nakulov.standards.task.board
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.github.GitHubJson
+import io.github.nakulov.standards.task.github.ItemNodeDto
 import io.github.nakulov.standards.task.pause.Pause
 import jakarta.inject.Inject
+import kotlinx.serialization.builtins.ListSerializer
 
 private const val VISIBILITY_CHECKS = 3
 private const val VISIBILITY_PAUSE_MS = 2000L
@@ -23,6 +26,7 @@ private const val ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id
     "... on ProjectV2ItemFieldSingleSelectValue{name}}} pageInfo{hasNextPage endCursor}}}}}"
 private const val ITEMS_JQ = ".data.node.projectItems.nodes[] | [.id, .project.id, .project.field.id, " +
     "(.fieldValueByName.name // \"\"), ([.project.field.options[] | .name + \"=\" + .id] | join(\";\"))] | @tsv"
+private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
 
 /**
  * Доска задачи. Поле Status и его варианты ищутся по именам из стандарта, id нигде не хранятся. Доска новой задачи —
@@ -125,7 +129,7 @@ class Board
 
     private fun isVisible(items: String, itemId: String): Boolean {
         repeat(times = VISIBILITY_CHECKS) { attempt ->
-            if (itemId in gitHub.listRest(path = items, jq = ".[].node_id")) {
+            if (itemId in readNodeIds(items)) {
                 return true
             }
             if (attempt < VISIBILITY_CHECKS - 1) {
@@ -133,6 +137,12 @@ class Board
             }
         }
         return false
+    }
+
+    private fun readNodeIds(items: String): List<String> {
+        return GitHubJson.decode(NODE_PAGES, gitHub.readPages(items))
+            .flatten()
+            .map { node -> node.id }
     }
 
     private fun parseOptions(text: String): Map<String, String> {

@@ -9,7 +9,6 @@ const val UNPAGED_QUERY = "query{user(login:\"owner\"){projectV2(number:10){item
 const val UNPAGED_QUERY_MESSAGE = "GraphQL-список без \$endCursor и pageInfo читает только первую страницу"
 const val RETRY_PAUSE = 1000L
 const val OPEN_ISSUES_PATH = "repos/owner/repo/issues?state=open"
-const val NUMBERS_JQ = ".[].number"
 const val RULESET_BODY = "{\"name\":\"standards/dev\"}"
 const val RULESET_RESPONSE = "{\"id\":7}"
 const val LABELS_PATH = "repos/owner/repo/labels"
@@ -83,10 +82,6 @@ fun makePlanLimited(): ShellResult {
     )
 }
 
-fun makeRestListCommand(): List<String> {
-    return listOf("gh", "api", "--paginate", "repos/owner/repo/issues?state=open&per_page=100", "--jq", ".[].number")
-}
-
 fun makeLabelsPagesCommand(): List<String> {
     return listOf(
         "gh",
@@ -149,8 +144,4 @@ fun makeIdsResult(): ShellResult {
 
 fun makeIds(): List<String> {
     return listOf("PVTI_1", "PVTI_2", "PVTI_101")
-}
-
-fun makeEmptyResult(): ShellResult {
-    return ShellResult(code = 0, out = "", err = "")
 }

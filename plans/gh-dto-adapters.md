@@ -135,10 +135,10 @@
   - [x] Задача 14: GitHubActionHandler.createStage на DTO
   - [x] Приёмка
 - PR 7: Board проверяет видимость элемента через DTO, `listRest` удалён — ≈ 9 файлов
-  - [ ] Задача 15: ItemNodeDto
-  - [ ] Задача 16: Board.isVisible на DTO
-  - [ ] Задача 17: удалить GitHub.listRest
-  - [ ] Приёмка
+  - [x] Задача 15: ItemNodeDto
+  - [x] Задача 16: Board.isVisible на DTO
+  - [x] Задача 17: удалить GitHub.listRest
+  - [x] Приёмка
 - PR 8: Board.item читает элементы доски задачи через DTO — ≈ 10 файлов
   - [ ] Задача 18: IssueItemsDto и вложенные
   - [ ] Задача 19: Board.item на DTO
@@ -964,7 +964,7 @@
 - Создать: `M/task/github/ItemNodeDto.kt` — элемент `…/projectsV2/N/items`, от него нужен `node_id`
 - Создать: `T/task/github/ItemNodeDtoSpec.kt`, `R/dto/github/item_node.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/item_node.json`:
   ```json
   {"id": 4001, "node_id": "PVTI_13", "content_type": "Issue"}
@@ -980,8 +980,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — падает: `Unresolved reference: ItemNodeDto`
-- [ ] 3. Минимальный код `M/task/github/ItemNodeDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — падает: `Unresolved reference: ItemNodeDto`
+- [x] 3. Минимальный код `M/task/github/ItemNodeDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -995,15 +995,15 @@
       val id: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: Board.isVisible на DTO
 - Изменить: `M/task/board/Board.kt:126-136` — видимость через `readPages` и `ItemNodeDto`
 - Изменить: `T/task/board/BoardSpec.kt:68-109`, `BoardSpecData.kt:8,48-54` — JSON-страницы вместо строк
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/board/BoardSpecData.kt`: удалить `NODE_IDS_JQ`, `makeHiddenItems()`, `makeVisibleItems()`; добавить:
   ```kotlin
   const val VISIBLE_NODES_JSON = """[[{"node_id":"PVTI_1"},{"node_id":"PVTI_13"}]]"""
@@ -1020,8 +1020,8 @@
   )
   ```
   и три `gitHub.readPages(ITEMS_PATH)` в `verifySequence` (между ними `pause.sleep(millis = VISIBILITY_PAUSE)` как сейчас). В тесте «не видна» — `every { gitHub.readPages(ITEMS_PATH) } returns HIDDEN_NODES_JSON`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listRest(path=…, jq=.[].node_id)`
-- [ ] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `ItemNodeDto`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listRest(path=…, jq=.[].node_id)`
+- [x] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `ItemNodeDto`):
   ```kotlin
   private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
 
@@ -1043,16 +1043,16 @@
           .map { node -> node.id }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 17: удалить GitHub.listRest
 - Изменить: `M/task/github/GitHub.kt:20-24,95-98,123-137` — удалить `listRest`, поправить KDoc
 - Изменить: `T/task/github/GitHubSpec.kt:107-116,148-151`, `GitHubSpecData.kt:12,86-88,154-156` — убрать тесты и данные `listRest`
 - Тест: «красный» шаг — компиляция тестов после удаления кода; новых тестов нет (удаляемый код тестируется только удаляемыми тестами)
 
-- [ ] 1. Удалить код: в `GitHub.kt` функцию `listRest` (`:123-137`); KDoc класса (`:20-24`) заменить на:
+- [x] 1. Удалить код: в `GitHub.kt` функцию `listRest` (`:123-137`); KDoc класса (`:20-24`) заменить на:
   ```kotlin
   /**
    * Вызовы `gh`. Чтение при временном сбое (`5xx`, сеть) повторяется один раз, запись — нет: она могла пройти. Списки
@@ -1064,16 +1064,16 @@
   ```kotlin
   /** Все страницы REST-списка [path] одним JSON — массив страниц (`--paginate --slurp`), для разбора в DTO. */
   ```
-- [ ] 2. Запустить `./gradlew :adapters:compileTestKotlin` — падает: `Unresolved reference: listRest` только в `GitHubSpec.kt` (`:110`, `:150`); в другом файле — вызов остался, вернуться к задаче 16
-- [ ] 3. Удалить тесты и данные: из `GitHubSpec.kt` блок `given(name = "REST-список") { … }` (`:107-116`) и случай `shouldReturnTest(emptyList<String>()) { … listRest … }` (`:148-151`); из `GitHubSpecData.kt` — `NUMBERS_JQ`, `makeRestListCommand()`, `makeEmptyResult()`, если после этого их нет в файлах (`grep -rn 'NUMBERS_JQ\|makeRestListCommand\|makeEmptyResult' scripts/adapters/src/test` — пусто). `OPEN_ISSUES_PATH` остаётся — его использует набор «все страницы».
-- [ ] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`; `grep -rn 'listRest' scripts/adapters/src` — пусто
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 98)
-- [ ] 6. Коммит — код и тесты вместе
+- [x] 2. Запустить `./gradlew :adapters:compileTestKotlin` — падает: `Unresolved reference: listRest` только в `GitHubSpec.kt` (`:110`, `:150`); в другом файле — вызов остался, вернуться к задаче 16
+- [x] 3. Удалить тесты и данные: из `GitHubSpec.kt` блок `given(name = "REST-список") { … }` (`:107-116`) и случай `shouldReturnTest(emptyList<String>()) { … listRest … }` (`:148-151`); из `GitHubSpecData.kt` — `NUMBERS_JQ`, `makeRestListCommand()`, `makeEmptyResult()`, если после этого их нет в файлах (`grep -rn 'NUMBERS_JQ\|makeRestListCommand\|makeEmptyResult' scripts/adapters/src/test` — пусто). `OPEN_ISSUES_PATH` остаётся — его использует набор «все страницы».
+- [x] 4. Запустить `./gradlew :adapters:test` — `BUILD SUCCESSFUL`; `grep -rn 'listRest' scripts/adapters/src` — пусто
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (покрытие ≥ 98)
+- [x] 6. Коммит — код и тесты вместе
 
 ### Приёмка PR 7
-- [ ] Что даёт этот PR — проверено: `listRest` нигде не вызывается и удалён; `isVisible` читает `readPages`
-- [ ] Крайние случаи: видна с 1-й и с 3-й проверки, не видна — три чтения и две паузы (случаи спеки)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: `listRest` нигде не вызывается и удалён; `isVisible` читает `readPages`
+- [x] Крайние случаи: видна с 1-й и с 3-й проверки, не видна — три чтения и две паузы (случаи спеки)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 8: Board.item читает элементы доски задачи через DTO
 **Объём:** `M/task/github/IssueItemsDto.kt`, `IssueProjectItemsDto.kt`, `BoardItemDto.kt`, `ItemProjectDto.kt`, `ItemStatusDto.kt`, спека, образец, `Board.kt` и его спека с данными; ≈ 10 файлов
