@@ -153,7 +153,7 @@
   - [x] Задача 9: действие `InstallRelease`, обработчик, исполнитель
   - [x] Приёмка
 - PR 8: команда `task update` по схеме ядра
-  - [ ] Задача 10: решение `decideUpdate`
+  - [x] Задача 10: решение `decideUpdate`
   - [ ] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
   - [ ] Приёмка
 - PR 9: старый разбор удалён, порог и бейзлайны обновлены
@@ -1750,15 +1750,24 @@
 
 ### Задача 10: решение `decideUpdate`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt`
-- Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpec.kt`, `UpdateFactsSpecData.kt`
+- Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpec.kt` (три прежних теста data-класса остаются, тесты решения добавляются)
+- Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/update/UpdateFactsSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест — дополняет существующий `UpdateFactsSpec.kt`: прежние три теста (`установленная версия`, `task не установлен`, `copy заменяет версии`) сохраняются, их данные — в `UpdateFactsSpecData.kt`:
   ```kotlin
   // UpdateFactsSpecData.kt
   package io.github.nakulov.standards.task.update
 
   import io.github.nakulov.standards.action.Decision
   import io.github.nakulov.standards.action.ReleaseAction
+
+  fun makeInstalledFacts(): UpdateFacts {
+      return UpdateFacts(installed = "1.0.5", versions = listOf(element = "1.0.9"))
+  }
+
+  fun makeCopiedFacts(): UpdateFacts {
+      return UpdateFacts(installed = "1.0.5", versions = listOf("1.0.9", "1.0.10"))
+  }
 
   fun makeOlderInstalledFacts(): UpdateFacts {
       return UpdateFacts(
@@ -1776,7 +1785,7 @@
   }
 
   fun makeLocalBuildFacts(): UpdateFacts {
-      return UpdateFacts(installed = "1.0.0", versions = listOf("1.0.3"))
+      return UpdateFacts(installed = "1.0.0", versions = listOf(element = "1.0.3"))
   }
 
   fun makeCurrentFacts(): UpdateFacts {
@@ -1800,11 +1809,11 @@
   }
 
   fun makeCurrentNote(): Decision.Proceed {
-      return Decision.Proceed(actions = emptyList(), notes = listOf("task 1.0.10 — последняя версия"))
+      return Decision.Proceed(actions = emptyList(), notes = listOf(element = "task 1.0.10 — последняя версия"))
   }
 
   fun makeAheadNote(): Decision.Proceed {
-      return Decision.Proceed(actions = emptyList(), notes = listOf("task 1.0.12 — последняя версия"))
+      return Decision.Proceed(actions = emptyList(), notes = listOf(element = "task 1.0.12 — последняя версия"))
   }
   ```
   ```kotlin
@@ -1818,6 +1827,18 @@
   import io.kotest.core.spec.style.BehaviorSpec
 
   class UpdateFactsSpec : BehaviorSpec({
+      shouldReturnTest(expected = "1.0.5", options = TestOptions(name = "установленная версия")) {
+          makeInstalledFacts().installed
+      }
+
+      shouldReturnTest(expected = null, options = TestOptions(name = "task не установлен")) {
+          makeNotInstalledFacts().installed
+      }
+
+      shouldReturnTest(expected = makeCopiedFacts(), options = TestOptions(name = "copy заменяет версии")) {
+          makeInstalledFacts().copy(versions = listOf("1.0.9", "1.0.10"))
+      }
+
       withGivens(
           nameFn = { case -> "решение: ${case.arg1}" },
           case(
@@ -1852,8 +1873,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: `Unresolved reference: decideUpdate`.
-- [ ] 3. Минимальный код — в `UpdateFacts.kt` (импорты `Decision`, `ReleaseAction`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: `Unresolved reference: decideUpdate`.
+- [x] 3. Минимальный код — в `UpdateFacts.kt` (импорты `Decision`, `ReleaseAction`):
   ```kotlin
   /**
    * Решение `task update`. Версии сравниваются по номеру выпуска. Установлена последняя или новее — заметка без
@@ -1863,7 +1884,8 @@
       val latest = versions.maxBy { version -> toReleaseNumber(version) }
       val current = installed
       if (current != null && toReleaseNumber(current) >= toReleaseNumber(latest)) {
-          return Decision.Proceed(actions = emptyList(), notes = listOf("task $current — последняя версия"))
+          val latestNote = "task $current — последняя версия"
+          return Decision.Proceed(actions = emptyList(), notes = listOf(latestNote))
       }
       return Decision.Proceed(actions = listOf(ReleaseAction.InstallRelease(version = latest, previous = current)))
   }
@@ -1874,9 +1896,9 @@
           .toIntOrNull() ?: 0
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
+- [x] 6. Коммит.
 
 ### Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
 - Создать: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/UpdateCommand.kt`
