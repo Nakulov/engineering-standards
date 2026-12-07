@@ -112,7 +112,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: убрать мёртвый код и `findPluginRoot` — ≈ 4 файла
-  - [ ] Задача 1: удалить фасад `Git` и неиспользуемое
+  - [x] Задача 1: удалить фасад `Git` и неиспользуемое
   - [ ] Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
   - [ ] Приёмка
 - PR 2: спеки банка и памятки в `repo-checks` — ≈ 8 файлов
@@ -154,18 +154,18 @@
 
 Тест: не применим — удаление кода без вызовов; проверка — сборка. Проверки языка — те же команды.
 
-- [ ] 1. Проверить, что вызовов нет: `grep -rn "task.git.Git\b\|body.md" scripts --include=*.kt --include=*.kts` — только `Git.kt` и `GitSpec.kt`
-- [ ] 2. Удалить файлы: `git rm scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` (и остальные четыре, по одному вызову)
-- [ ] 3. `scripts/ARCHITECTURE.md` — удалить строку 28 целиком:
+- [x] 1. Проверить, что вызовов нет: `grep -rn "task.git.Git\b\|body.md" scripts --include=*.kt --include=*.kts` — только `Git.kt` и `GitSpec.kt`
+- [x] 2. Удалить файлы: `git rm scripts/src/main/kotlin/io/github/nakulov/standards/task/git/Git.kt` (и остальные четыре, по одному вызову)
+- [x] 3. `scripts/ARCHITECTURE.md` — удалить строку 28 целиком:
   ```
   -  Фасад `Git` из `:scripts` — тоже `@Inject constructor`, как адаптер: ради него `:scripts` берёт `jakarta.inject`.
   ```
   (в предыдущей строке 27 текст «…команды — `@IntoSet`.» остаётся)
-- [ ] 4. `scripts/build.gradle.kts` — комментарий над `implementation(libs.jakarta.inject)`:
+- [x] 4. `scripts/build.gradle.kts` — комментарий над `implementation(libs.jakarta.inject)`:
   было: `// Фасад Git — @Inject constructor, как адаптеры: граф :app собирает его без @Provides на шесть параметров.`
   стало: `// Спеки запускают ProcessShell из :adapters: его конструктор помечен аннотациями jakarta.inject.`
-- [ ] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL` (в `:scripts` ещё `PluginRoot.kt` с `PluginRootSpec`, порог покрытия держится)
-- [ ] 6. Коммит — `task commit --message-file <файл>`
+- [x] 5. Запустить `./gradlew :scripts:check :app:check` — `BUILD SUCCESSFUL` (в `:scripts` ещё `PluginRoot.kt` с `PluginRootSpec`, порог покрытия держится)
+- [x] 6. Коммит — `task commit --message-file <файл>`
 
 ### Задача 2: заменить `findPluginRoot` на `jarPath.parent.parent`, убрать `app → :scripts`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/Main.kt:12,37`

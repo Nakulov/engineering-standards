@@ -25,7 +25,6 @@
   разбираются деревом kotlinx, без своего парсера.
 - Dagger 2 — только в `:app`. Адаптер подключается `@Inject constructor` (`jakarta.inject.Inject`, не `javax`) и
   `@Binds` к интерфейсу ядра в `:app`; классы `:core` — без аннотаций, через `@Provides`; команды — `@IntoSet`.
-  Фасад `Git` из `:scripts` — тоже `@Inject constructor`, как адаптер: ради него `:scripts` берёт `jakarta.inject`.
 - Внешний мир — только в `:adapters` и точке входа: `scripts/detekt.yml` поверх конфига стандарта запрещает в `:core`,
   `:adapters`, `:app` `File(…)`, `Path.of`, `Paths.get`, `FileSystems.getDefault`, `Path(…)`, `System.getenv`,
   `System.getProperty`, `Thread.sleep`. Файлы — `FileSystem` из конструктора, окружение — `Launch` ядра, пауза — `Pause`;
