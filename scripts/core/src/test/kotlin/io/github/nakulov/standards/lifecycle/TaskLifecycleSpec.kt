@@ -28,7 +28,28 @@ class TaskLifecycleSpec : BehaviorSpec({
         case(arg1 = makeRefusal(text = "#163 в статусе «Done» — сначала груминг"), arg2 = Status.DONE),
     ) { expected, status ->
         shouldReturnTest(expected) {
-            TaskLifecycle.decideOnStart(TASK_NUMBER, status)
+            TaskLifecycle.decideOnStart(
+                TASK_NUMBER,
+                status,
+                hasBranch = false,
+            )
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "start с веткой из ${case.arg2.title}" },
+        case(arg1 = makeMove(status = Status.IN_PROGRESS), arg2 = Status.GROOMED),
+        case(arg1 = makeNote(text = "#163 уже In progress"), arg2 = Status.IN_PROGRESS),
+        case(arg1 = makeNote(text = "#163 уже In review"), arg2 = Status.IN_REVIEW),
+        case(arg1 = makeRefusal(text = "#163 в статусе «Backlog» — сначала груминг"), arg2 = Status.BACKLOG),
+        case(arg1 = makeRefusal(text = "#163 в статусе «Done» — сначала груминг"), arg2 = Status.DONE),
+    ) { expected, status ->
+        shouldReturnTest(expected) {
+            TaskLifecycle.decideOnStart(
+                TASK_NUMBER,
+                status,
+                hasBranch = true,
+            )
         }
     }
 

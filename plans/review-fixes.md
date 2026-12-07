@@ -100,7 +100,7 @@ PR 3 — проверка стандарта в каждом блоке:
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task start` берёт ветку задачи с PR в ревью
-  - [ ] Задача 1: `task start` в In review — на ветку из `origin`
+  - [x] Задача 1: `task start` в In review — на ветку из `origin`
   - [ ] Задача 2: документ `task start` — In review с веткой
   - [ ] Приёмка
 - PR 2: правки по ревью PR через `/execute --fixes`
@@ -125,7 +125,7 @@ PR 3 — проверка стандарта в каждом блоке:
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/lifecycle/TaskLifecycleSpec.kt:22–34` — случаи с веткой и без
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/start/StartFactsSpec.kt:52–56`, `StartFactsSpecData.kt` — случаи In review
 
-- [ ] 1. Падающий тест: `start` с веткой и без; In review с веткой — заметка, без ветки — отказ.
+- [x] 1. Падающий тест: `start` с веткой и без; In review с веткой — заметка, без ветки — отказ.
   В `TaskLifecycleSpec.kt` вызов в блоке `start из …` (`:30–32`) — с `hasBranch = false`:
   ```kotlin
           shouldReturnTest(expected) {
@@ -213,8 +213,8 @@ PR 3 — проверка стандарта в каждом блоке:
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: компиляция тестов `:core`, `No parameter with name 'hasBranch' found.` (`NAMED_PARAMETER_NOT_FOUND`, `TaskLifecycleSpec.kt`).
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` — падает: компиляция тестов `:core`, `No parameter with name 'hasBranch' found.` (`NAMED_PARAMETER_NOT_FOUND`, `TaskLifecycleSpec.kt`).
+- [x] 3. Минимальный код.
   `TaskLifecycle.kt:6` — константа:
   ```kotlin
   private const val ALREADY_STARTED = "#<N> уже <статус>"
@@ -262,9 +262,9 @@ PR 3 — проверка стандарта в каждом блоке:
           hasBranch = branch.hasRemote,
       )
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` и `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 100)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*TaskLifecycleSpec*'` и `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (detekt, порог покрытия 100)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: документ `task start` — In review с веткой
 - Изменить: `docs/commands/start.md:14,16,24,37` — In review с веткой в `origin`

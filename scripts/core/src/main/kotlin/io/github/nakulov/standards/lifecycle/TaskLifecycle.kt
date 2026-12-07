@@ -3,7 +3,7 @@ package io.github.nakulov.standards.lifecycle
 import io.github.nakulov.standards.action.Decision
 
 private const val ALREADY_IN = "#<N> уже в «<статус>»"
-private const val ALREADY_IN_PROGRESS = "#<N> уже <статус>"
+private const val ALREADY_STARTED = "#<N> уже <статус>"
 private const val NOT_GROOMED = "#<N> в статусе «<статус>» — сначала груминг"
 private const val NOT_LAST_PULL_REQUEST = "#<N> — PR не последний (Part of), статус остаётся"
 private const val ALREADY_DONE = "#<N> → <статус>"
@@ -24,9 +24,15 @@ object TaskLifecycle {
 
     private val startRows = listOf(
         TransitionRow.Move(from = setOf(Status.GROOMED), to = Status.IN_PROGRESS),
-        TransitionRow.Stay(from = setOf(Status.IN_PROGRESS), note = ALREADY_IN_PROGRESS),
+        TransitionRow.Stay(from = setOf(Status.IN_PROGRESS), note = ALREADY_STARTED),
         TransitionRow.Refuse(from = setOf(Status.BACKLOG, Status.IN_REVIEW, Status.DONE), text = NOT_GROOMED),
     )
+
+    // Ветка задачи уже в origin — правки по ревью её PR: ветка берётся, In review остаётся.
+    private val reviewFixRows = listOf(
+        TransitionRow.Stay(from = setOf(Status.IN_REVIEW), note = ALREADY_STARTED),
+    ) + startRows
+
     private val pullRequestReadyRows = listOf(
         TransitionRow.Move(
             from = anyStatus,
@@ -69,9 +75,15 @@ object TaskLifecycle {
         )
     }
 
-    fun decideOnStart(issue: Int, status: Status): Decision {
+    /** [hasBranch] — ветка задачи уже есть в `origin`: In review пускает на неё правки по ревью PR. */
+    fun decideOnStart(
+        issue: Int,
+        status: Status,
+        hasBranch: Boolean,
+    ): Decision {
+        val rows = if (hasBranch) reviewFixRows else startRows
         return decide(
-            rows = startRows,
+            rows = rows,
             issue = issue,
             status = status,
             isLastPart = null,

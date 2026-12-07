@@ -27,11 +27,15 @@ data class StartFacts(
 
 /**
  * Задача в работу: ветка — по [StartBranchDecision], затем статус по таблице `start`; исследование — без ветки.
- * Отказ: правки в рабочей папке без `--worktree`; задача закрыта, эпик, не в Groomed или In progress, заблокирована;
- * исследование с `--worktree`; отказы ветки и копии — [StartBranchDecision].
+ * Отказ: правки в рабочей папке без `--worktree`; задача закрыта, эпик, не в Groomed или In progress (In review — без
+ * ветки в `origin`), заблокирована; исследование с `--worktree`; отказы ветки и копии — [StartBranchDecision].
  */
 fun StartFacts.decideStart(request: StartRequest): Decision {
-    val status = TaskLifecycle.decideOnStart(task.number, task.status)
+    val status = TaskLifecycle.decideOnStart(
+        task.number,
+        task.status,
+        hasBranch = branch.hasRemote,
+    )
     val refusal = Rules.findFirstRefusal(
         { findUncommittedRefusal(request) },
         { Rules.findClosedRefusal(task) },
