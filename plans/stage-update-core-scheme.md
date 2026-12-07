@@ -150,8 +150,8 @@
   - [x] Задача 8: факты версий — порт, адаптер, проводка
   - [x] Приёмка
 - PR 7: архив task ставится действием
-  - [ ] Задача 9: действие `InstallRelease`, обработчик, исполнитель
-  - [ ] Приёмка
+  - [x] Задача 9: действие `InstallRelease`, обработчик, исполнитель
+  - [x] Приёмка
 - PR 8: команда `task update` по схеме ядра
   - [ ] Задача 10: решение `decideUpdate`
   - [ ] Задача 11: Clikt-команда `update`, проводка, удаление обёртки прежних команд
@@ -1520,7 +1520,7 @@
 
 Одним коммитом: тип действия без маршрута в исполнителе — `AdapterActionExecutor` бросит «нет обработчика» только в рантайме, но спека исполнителя требует обработчик в конструкторе.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // ReleaseActionSpecData.kt (core)
   package io.github.nakulov.standards.action
@@ -1670,8 +1670,8 @@
       return ReleaseAction.InstallRelease(version = "1.0.7", previous = null)
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseActionSpec*'` — падает: `Unresolved reference: ReleaseAction`. Затем `./gradlew :adapters:test --tests '*ReleaseActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference: ReleaseAction` (в `:core` типа ещё нет).
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseActionSpec*'` — падает: `Unresolved reference: ReleaseAction`. Затем `./gradlew :adapters:test --tests '*ReleaseActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — падает: `Unresolved reference: ReleaseAction` (в `:core` типа ещё нет).
+- [x] 3. Минимальный код.
   ```kotlin
   // core: action/ReleaseAction.kt
   package io.github.nakulov.standards.action
@@ -1736,14 +1736,14 @@
   }
   ```
   `AdapterActionExecutor.kt`: параметр `private val release: ReleaseActionHandler`, ветка `is ReleaseAction -> release.perform(action)` после `is CheckAction`, импорт `ReleaseAction`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseActionSpec*'` и `./gradlew :adapters:test --tests '*ReleaseActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:compileKotlin` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseActionSpec*'` и `./gradlew :adapters:test --tests '*ReleaseActionHandlerSpec*' --tests '*AdapterActionExecutorSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:compileKotlin` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `ReleaseAction.InstallRelease` выполняется исполнителем: скачивает архив и ставит; команда `update` по-прежнему старая
-- [ ] Крайние случаи обработаны: нет архива; task не был установлен
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: `ReleaseAction.InstallRelease` выполняется исполнителем: скачивает архив и ставит; команда `update` по-прежнему старая
+- [x] Крайние случаи обработаны: нет архива; task не был установлен
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 8: команда `task update` по схеме ядра
 **Объём:** `scripts/core/…/task/update/UpdateFacts.kt`, спека и данные; `scripts/app/…/cli/UpdateCommand.kt`, спека и данные; `CliModule.kt`, `WorkspaceComponent.kt`, спека графа; ≈ 10 файлов
