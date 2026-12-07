@@ -120,6 +120,7 @@ class GitHubFactsSpec : BehaviorSpec({
         case(arg1 = makeTokenEnvironment(), arg2 = USER_HEADERS, arg3 = ADMIN),
         case(arg1 = makeCompactEnvironment(), arg2 = COMPACT_HEADERS, arg3 = ADMIN),
         case(arg1 = makeNoScopesEnvironment(), arg2 = NO_SCOPES_HEADERS, arg3 = NOT_ADMIN),
+        case(arg1 = makeNoScopesEnvironment(), arg2 = NO_SCOPES_HEADERS, arg3 = NO_PERMISSIONS),
     ) { expected, headers, admin ->
         every { gitHub.read(makeUserArgs()) } returns headers
         every { gitHub.read(makeAdminArgs()) } returns admin

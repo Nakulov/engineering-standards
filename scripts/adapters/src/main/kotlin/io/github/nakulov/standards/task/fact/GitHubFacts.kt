@@ -8,17 +8,20 @@ import io.github.nakulov.standards.setup.EnvironmentFacts
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
+import io.github.nakulov.standards.task.github.GitHub.Companion.API
+import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
+import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
+import io.github.nakulov.standards.task.github.RepositoryPermissionsResponse
 import jakarta.inject.Inject
 
 private const val EPIC = "type:epic"
 private const val RESEARCH = "type:research"
 private const val CLOSES = "Closes"
 private const val SCOPES_HEADER = "X-OAuth-Scopes"
-private const val ADMIN = "true"
 private val USER_ARGS = listOf("api", "user", "--include")
-private val ADMIN_ARGS = listOf("api", "repos/{owner}/{repo}", "--jq", ".permissions.admin")
+private val ADMIN_ARGS = listOf(API, REPOSITORY)
 
 /**
  * Факты GitHub и доски: задача и PR из `gh` и доски. Ошибки адаптеров идут дальше без обёртки: текст `gh` точнее
@@ -62,8 +65,8 @@ class GitHubFacts
     // Оба факта читаются всегда: что важнее — права или admin, решает ядро.
     override fun getEnvironment(): EnvironmentFacts {
         val headers = gitHub.read(USER_ARGS)
-        val admin = gitHub.read(ADMIN_ARGS)
-        return EnvironmentFacts(scopes = parseScopes(headers), isAdmin = admin == ADMIN)
+        val repository = GitHubJson.decode(RepositoryPermissionsResponse.serializer(), gitHub.read(ADMIN_ARGS))
+        return EnvironmentFacts(scopes = parseScopes(headers), isAdmin = repository.permissions?.isAdmin == true)
     }
 
     // Статус не по стандарту — поломка настройки доски, а не ветка решения: одно сообщение на все команды.

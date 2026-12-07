@@ -128,8 +128,8 @@
   - [x] Приёмка
 - PR 5: GitHubFacts читает права на репозиторий через DTO — ≈ 7 файлов
   - [x] Задача 11: RepositoryPermissionsResponse
-  - [ ] Задача 12: GitHubFacts.getEnvironment на DTO
-  - [ ] Приёмка
+  - [x] Задача 12: GitHubFacts.getEnvironment на DTO
+  - [x] Приёмка
 - PR 6: Создание вехи читает ссылку через DTO — ≈ 6 файлов
   - [ ] Задача 13: MilestoneResponse
   - [ ] Задача 14: GitHubActionHandler.createStage на DTO
@@ -838,7 +838,7 @@
 - Изменить: `M/task/fact/GitHubFacts.kt:8-21,63-67` — права из DTO
 - Изменить: `T/task/fact/GitHubFactsSpec.kt:117-129`, `GitHubFactsSpecData.kt:130-131,142-144` — JSON вместо `true`/`false`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/fact/GitHubFactsSpecData.kt` (заменить существующие `ADMIN`, `NOT_ADMIN`, `makeAdminArgs()`):
   ```kotlin
   const val ADMIN = """{"permissions":{"admin":true}}"""
@@ -853,8 +853,8 @@
   ```kotlin
   case(arg1 = makeNoScopesEnvironment(), arg2 = NO_SCOPES_HEADERS, arg3 = NO_PERMISSIONS),
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}, --jq, .permissions.admin])` (мок настроен на новые аргументы, код зовёт старые с `--jq`)
-- [ ] 3. Минимальный код `M/task/fact/GitHubFacts.kt` (удалить `ADMIN`; импорты `GitHub.Companion.API`, `GitHub.Companion.REPOSITORY`, `GitHubJson`, `RepositoryPermissionsResponse`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([api, repos/{owner}/{repo}, --jq, .permissions.admin])` (мок настроен на новые аргументы, код зовёт старые с `--jq`)
+- [x] 3. Минимальный код `M/task/fact/GitHubFacts.kt` (удалить `ADMIN`; импорты `GitHub.Companion.API`, `GitHub.Companion.REPOSITORY`, `GitHubJson`, `RepositoryPermissionsResponse`):
   ```kotlin
   private val ADMIN_ARGS = listOf(API, REPOSITORY)
 
@@ -865,14 +865,14 @@
       return EnvironmentFacts(scopes = parseScopes(headers), isAdmin = repository.permissions?.isAdmin == true)
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 5
-- [ ] Что даёт этот PR — проверено: в `GitHubFacts.kt` нет `--jq`
-- [ ] Крайние случаи: `admin: false`, ответ без `permissions` → `isAdmin = false`
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: в `GitHubFacts.kt` нет `--jq`
+- [x] Крайние случаи: `admin: false`, ответ без `permissions` → `isAdmin = false`
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 6: Создание вехи читает ссылку через DTO
 **Объём:** `M/task/github/MilestoneResponse.kt`, спека и образец, `GitHubActionHandler.kt` и его спека с данными; ≈ 6 файлов
