@@ -1,7 +1,9 @@
 package io.github.nakulov.standards.task.github
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.cli.TaskError
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
@@ -14,15 +16,20 @@ class IssuesSpec : BehaviorSpec({
     val gitHub = mockk<GitHub>()
     val issues = Issues(gitHub)
 
-    shouldReturnTest(makeOpenTaskInfo()) {
-        every { gitHub.read(makeStateArgs()) } returns "OPEN\tprocess,type:task"
-        every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns listOf("3", "8")
-        issues.info(number = ISSUE)
+    withGivens(
+        nameFn = { case -> "задача: ${case.arg2}" },
+        case(arg1 = makeOpenTaskInfo(), arg2 = OPEN_STATE_JSON, arg3 = BLOCKERS_JSON),
+        case(arg1 = makeClosedUntypedInfo(), arg2 = CLOSED_STATE_JSON, arg3 = NO_BLOCKERS_JSON),
+    ) { expected, state, blockers ->
+        shouldReturnTest(expected) {
+            every { gitHub.read(makeStateArgs()) } returns state
+            every { gitHub.readPages(BLOCKERS_PATH) } returns blockers
+            issues.info(number = ISSUE)
+        }
     }
 
-    shouldReturnTest(makeClosedUntypedInfo()) {
-        every { gitHub.read(makeStateArgs()) } returns "CLOSED\t"
-        every { gitHub.listRest(path = BLOCKERS_PATH, jq = BLOCKERS_JQ) } returns emptyList()
+    shouldThrowWithMessageTest<TaskError.Failure>(message = BROKEN_STATE_MESSAGE) {
+        every { gitHub.read(makeStateArgs()) } returns BROKEN_STATE_JSON
         issues.info(number = ISSUE)
     }
 

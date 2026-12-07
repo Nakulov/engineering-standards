@@ -111,7 +111,7 @@
 - PR 1: Issues.info читает состояние, метки и блокеры через DTO — ≈ 9 файлов
   - [x] Задача 1: IssueStateResponse
   - [x] Задача 2: BlockerDto
-  - [ ] Задача 3: Issues.info на DTO
+  - [x] Задача 3: Issues.info на DTO
   - [ ] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
   - [ ] Задача 4: IssueIdResponse
@@ -266,7 +266,7 @@
 - Изменить: `M/task/github/Issues.kt:6,19-36` — состояние и метки из `IssueStateResponse`, блокеры из `readPages`
 - Изменить: `T/task/github/IssuesSpec.kt:15-24`, `IssuesSpecData.kt:11-12,16-18` — JSON вместо строк с табуляцией
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/IssuesSpecData.kt`: удалить `STATE_JQ`, `BLOCKERS_JQ`; `makeStateArgs()` — без `--jq`; добавить данные:
   ```kotlin
   const val OPEN_STATE_JSON =
@@ -311,8 +311,8 @@
   }
   ```
   Сообщение — префикс «gh: ответ не по формату» (критерий цели) и текст kotlinx; текст зависит от версии библиотеки — при расхождении на шаге 4 взять точную строку из отчёта упавшего теста и записать в `BROKEN_STATE_MESSAGE`; префикс не меняется.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([issue, view, 13, --json, state,labels, --jq, …])` (код ещё зовёт `read` с `--jq`)
-- [ ] 3. Минимальный код `M/task/github/Issues.kt`: удалить `STATE_AND_LABELS`; константы и импорт; тело `info`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([issue, view, 13, --json, state,labels, --jq, …])` (код ещё зовёт `read` с `--jq`)
+- [x] 3. Минимальный код `M/task/github/Issues.kt`: удалить `STATE_AND_LABELS`; константы и импорт; тело `info`:
   ```kotlin
   import kotlinx.serialization.builtins.ListSerializer
 
@@ -355,9 +355,9 @@
   }
   ```
   `NUMBER_AND_STATE`, `NO_PR`, `TAB` остаются — их убирает задача 8.
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssuesSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 1
 - [ ] Что даёт этот PR — проверено: `info` не содержит `--jq` и `split`; метка с запятой в имени не сдвигает тип

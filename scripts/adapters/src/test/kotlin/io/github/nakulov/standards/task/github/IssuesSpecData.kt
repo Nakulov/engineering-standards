@@ -8,13 +8,28 @@ const val BLOCKER = 8
 const val OPEN_BLOCKER = 3
 const val CREATED_ISSUE = 40
 const val CREATED_PLAIN_ISSUE = 41
-const val STATE_JQ = "[.state, ([.labels[].name] | join(\",\"))] | @tsv"
 const val BLOCKERS_PATH = "repos/{owner}/{repo}/issues/13/dependencies/blocked_by"
-const val BLOCKERS_JQ = ".[] | select(.state == \"open\") | .number"
 const val BRANCH = "task/13-x"
+const val OPEN_STATE_JSON =
+    """{"state":"OPEN","labels":[{"name":"area: a,b","color":"FBCA04","description":null},""" +
+        """{"name":"type:task","color":"0E8A16","description":"Тип"}]}"""
+const val CLOSED_STATE_JSON = """{"state":"CLOSED","labels":[]}"""
+const val BROKEN_STATE_JSON = """{"state":"OPEN"}"""
+const val BROKEN_STATE_MESSAGE =
+    "gh: ответ не по формату — Field 'labels' is required for type with serial name " +
+        "'io.github.nakulov.standards.task.github.IssueStateResponse', but it was missing at path: \$"
+const val BLOCKERS_JSON =
+    """[[{"number":3,"state":"open"},{"number":5,"state":"closed"}],[{"number":8,"state":"open"}]]"""
+const val NO_BLOCKERS_JSON = "[[]]"
 
 fun makeStateArgs(): List<String> {
-    return listOf("issue", "view", "13", "--json", "state,labels", "--jq", STATE_JQ)
+    return listOf(
+        "issue",
+        "view",
+        "13",
+        "--json",
+        "state,labels",
+    )
 }
 
 fun makeNodeIdArgs(): List<String> {
