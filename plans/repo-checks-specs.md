@@ -131,7 +131,7 @@
   - [x] Задача 7: перенести спеки Python-шаблонов
   - [x] Приёмка
 - PR 7: раздел «Доска» и сверка статусов — ≈ 5 файлов
-  - [ ] Задача 8: раздел «Доска» и `FindBoardErrors`
+  - [x] Задача 8: раздел «Доска» и `FindBoardErrors`
   - [ ] Приёмка
 - PR 8: `:scripts` удалён — ≈ 5 файлов
   - [ ] Задача 9: удалить модуль `:scripts` и бейзлайны
@@ -711,7 +711,7 @@
 - Создать: `R/FindRepoBoardErrors.kt` — читает `docs/workflow.md` и `Status.entries`
 - Создать: `R/FindBoardErrorsSpec.kt`, `R/FindBoardErrorsSpecData.kt`
 
-- [ ] 1. Падающий тест. `R/FindBoardErrorsSpecData.kt`:
+- [x] 1. Падающий тест. `R/FindBoardErrorsSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -740,11 +740,11 @@
   }
 
   fun makeBacklogStatuses(): List<String> {
-      return listOf("Backlog")
+      return listOf(element = "Backlog")
   }
 
   fun makeDoneStatuses(): List<String> {
-      return listOf("Done")
+      return listOf(element = "Done")
   }
 
   fun makeGroomedUndocumentedErrors(): List<String> {
@@ -822,8 +822,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*'` — падает: `Unresolved reference: findBoardErrors`
-- [ ] 3. Код. `R/FindBoardErrors.kt`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*'` — падает: `Unresolved reference: findBoardErrors` — не наблюдался: файлы созданы вместе с тестом (попытка 1)
+- [x] 3. Код. `R/FindBoardErrors.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -841,8 +841,7 @@
   fun findBoardErrors(workflow: String, statuses: List<String>): List<String> {
       val options = setOf(RegexOption.MULTILINE, RegexOption.DOT_MATCHES_ALL)
       val section = Regex(pattern = SECTION_PATTERN, options = options).find(input = workflow)
-          ?.groupValues
-          ?.get(1)
+          ?.let { match -> match.groupValues[1] }
           .orEmpty()
       val documented = Regex(pattern = ROW_PATTERN, option = RegexOption.MULTILINE).findAll(input = section)
           .map { match -> match.groupValues[1] }
@@ -873,8 +872,8 @@
       return findBoardErrors(workflow, statuses)
   }
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*'` — падает последний тест: `статус Backlog есть в коде, нет в разделе «Доска» docs/workflow.md` (раздела в документе ещё нет — ожидаемо; пять случаев `withGivens` зелёные)
-- [ ] 5. `docs/workflow.md` — вставить между разделами «Цикл работы» и «Как начать» (перед `## Как начать`):
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*'` — падает последний тест: `статус Backlog есть в коде, нет в разделе «Доска» docs/workflow.md` (раздела в документе ещё нет — ожидаемо; пять случаев `withGivens` зелёные)
+- [x] 5. `docs/workflow.md` — вставить между разделами «Цикл работы» и «Как начать» (перед `## Как начать`):
   ```markdown
   ## Доска
 
@@ -888,9 +887,9 @@
   | In review | PR, закрывающий задачу, переведён к ревью — `task pr --ready` |
   | Done | PR слит, ветка удалена — `task done` |
   ```
-- [ ] 6. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*' --tests '*FindWorkflowErrorsSpec*'` — `BUILD SUCCESSFUL` (спека памятки не принимает `task …` за команды скиллов)
-- [ ] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 8. Коммит — `task commit --message-file <файл>`
+- [x] 6. Запустить `./gradlew :repo-checks:test --tests '*FindBoardErrorsSpec*' --tests '*FindWorkflowErrorsSpec*'` — `BUILD SUCCESSFUL` (спека памятки не принимает `task …` за команды скиллов)
+- [x] 7. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: переименование `Status.IN_REVIEW.title` ломает `FindBoardErrorsSpec` (проверить вручную и откатить)
