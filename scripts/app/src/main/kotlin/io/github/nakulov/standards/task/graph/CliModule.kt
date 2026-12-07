@@ -13,6 +13,7 @@ import io.github.nakulov.standards.task.cli.SetupCommand
 import io.github.nakulov.standards.task.cli.StageCommand
 import io.github.nakulov.standards.task.cli.TaskCommand
 import io.github.nakulov.standards.task.cli.TaskLauncher
+import io.github.nakulov.standards.task.cli.UpdateCommand
 
 /** Корень `task` над набором подкоманд и его запуск. */
 @Module
@@ -59,6 +60,12 @@ object CliModule {
             console,
             launch,
         )
+    }
+
+    @Provides
+    @IntoSet
+    fun provideUpdate(component: TaskComponent, console: Console): CoreCliktCommand {
+        return UpdateCommand(component, console)
     }
 
     @Provides
