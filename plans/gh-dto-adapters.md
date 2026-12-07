@@ -135,7 +135,7 @@
   - [x] Задача 14: GitHubActionHandler.createStage на DTO
   - [x] Приёмка
 - PR 7: Board проверяет видимость элемента через DTO, `listRest` удалён — ≈ 9 файлов
-  - [ ] Задача 15: ItemNodeDto
+  - [x] Задача 15: ItemNodeDto
   - [ ] Задача 16: Board.isVisible на DTO
   - [ ] Задача 17: удалить GitHub.listRest
   - [ ] Приёмка
@@ -964,7 +964,7 @@
 - Создать: `M/task/github/ItemNodeDto.kt` — элемент `…/projectsV2/N/items`, от него нужен `node_id`
 - Создать: `T/task/github/ItemNodeDtoSpec.kt`, `R/dto/github/item_node.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/item_node.json`:
   ```json
   {"id": 4001, "node_id": "PVTI_13", "content_type": "Issue"}
@@ -980,8 +980,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — падает: `Unresolved reference: ItemNodeDto`
-- [ ] 3. Минимальный код `M/task/github/ItemNodeDto.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — падает: `Unresolved reference: ItemNodeDto`
+- [x] 3. Минимальный код `M/task/github/ItemNodeDto.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -995,9 +995,9 @@
       val id: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ItemNodeDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 16: Board.isVisible на DTO
 - Изменить: `M/task/board/Board.kt:126-136` — видимость через `readPages` и `ItemNodeDto`
