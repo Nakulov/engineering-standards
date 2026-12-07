@@ -102,7 +102,7 @@ PR 3 — проверка стандарта в каждом блоке:
 - PR 1: `task start` берёт ветку задачи с PR в ревью
   - [x] Задача 1: `task start` в In review — на ветку из `origin`
   - [x] Задача 2: документ `task start` — In review с веткой
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: правки по ревью PR через `/execute --fixes`
   - [ ] Задача 3: агент `review-fixer` и копии маркеров
   - [ ] Задача 4: шаги режима `--fixes` — `fixes.md`
@@ -283,9 +283,9 @@ PR 3 — проверка стандарта в каждом блоке:
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] `task start` в In review с веткой в `origin` — заметка «#<N> уже In review», ветка берётся (случай `StartFactsSpec`)
-- [ ] Крайние случаи: In review без ветки, Done с веткой — отказ «сначала груминг» (случаи спек)
-- [ ] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
+- [x] `task start` в In review с веткой в `origin` — заметка «#<N> уже In review», ветка берётся (случай `StartFactsSpec`)
+- [x] Крайние случаи: In review без ветки, Done с веткой — отказ «сначала груминг» (случаи спек)
+- [x] Полный набор тестов зелёный: `./gradlew build` — `BUILD SUCCESSFUL`
 
 ## PR 2: правки по ревью PR через `/execute --fixes`
 **Объём:** `agents/review-fixer.md`, `FindRepoMarkerCopies.kt`, `MarkersSpec.kt` — агент правок и его маркеры; `skills/execute/fixes.md`, `skills/execute/SKILL.md`, `docs/workflow.md` — режим `--fixes`; ≈ 6 файлов
