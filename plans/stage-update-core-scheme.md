@@ -132,10 +132,10 @@
   - [x] Задача 1: действие `CreateStage` и его обработчик
   - [x] Приёмка
 - PR 2: описание этапа проверяет ядро
-  - [ ] Задача 2: `StageBody` переезжает в `:core`
-  - [ ] Задача 3: запрос и сбор фактов `stage`
-  - [ ] Задача 4: решение `decideStage`
-  - [ ] Приёмка
+  - [x] Задача 2: `StageBody` переезжает в `:core`
+  - [x] Задача 3: запрос и сбор фактов `stage`
+  - [x] Задача 4: решение `decideStage`
+  - [x] Приёмка
 - PR 3: команда `task stage` по схеме ядра
   - [ ] Задача 5: Clikt-команда `stage create`, проводка и документ
   - [ ] Приёмка
@@ -359,7 +359,7 @@
 
 Пока команда `stage` старая, она зовёт `StageBody` из `:core`: пакет `io.github.nakulov.standards.task.github` прежний, `:scripts` зависит от `:core`.
 
-- [ ] 1. Падающий тест: `StageBodySpecData.kt` — образцы строками вместо `System.getProperty` и ресурсов; `StageBodySpec.kt` — один `withGivens` вместо трёх одинаковых тестов (KT-KIT-7):
+- [x] 1. Падающий тест: `StageBodySpecData.kt` — образцы строками вместо `System.getProperty` и ресурсов; `StageBodySpec.kt` — один `withGivens` вместо трёх одинаковых тестов (KT-KIT-7):
   ```kotlin
   // StageBodySpecData.kt
   package io.github.nakulov.standards.task.github
@@ -424,8 +424,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` — падает: `Unresolved reference: StageBody` (в `:core` его ещё нет).
-- [ ] 3. Минимальный код: файл `StageBody.kt` в `:core`, поведение прежнее; приведён к банку — константы наверху файла (KT-CLASS-1), сигнатура одной строкой (KT-FMT-10), цепочки с новой строки (KT-FMT-2):
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` — падает: `Unresolved reference: StageBody` (в `:core` его ещё нет).
+- [x] 3. Минимальный код: файл `StageBody.kt` в `:core`, поведение прежнее; приведён к банку — константы наверху файла (KT-CLASS-1), сигнатура одной строкой (KT-FMT-10), цепочки с новой строки (KT-FMT-2):
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -462,16 +462,16 @@
   }
   ```
   Старые `StageBody.kt`, `StageBodySpec.kt`, `StageBodySpecData.kt` в `:scripts` удалить (`git rm`).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` и `./gradlew :scripts:test --tests '*StageCommandSpec*'` — `BUILD SUCCESSFUL` (старая команда зовёт `StageBody` из `:core`).
-- [ ] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Detekt назвал правило в `StageBody*` — исправить по банку, не подавлять.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageBodySpec*'` и `./gradlew :scripts:test --tests '*StageCommandSpec*'` — `BUILD SUCCESSFUL` (старая команда зовёт `StageBody` из `:core`).
+- [x] 5. Запустить `./gradlew :core:check :scripts:check` — `BUILD SUCCESSFUL`. Detekt назвал правило в `StageBody*` — исправить по банку, не подавлять.
+- [x] 6. Коммит.
 
 ### Задача 3: запрос и сбор фактов `stage`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageRequest.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/stage/StageRequestSpec.kt`, `StageRequestSpecData.kt`
 - Создать (пустой тип нужен для компиляции): `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageFacts.kt` — только `data class StageFacts`; решение — задача 4
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageRequestSpecData.kt
   package io.github.nakulov.standards.task.stage
@@ -537,8 +537,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — падает: `Unresolved reference: StageRequest`.
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — падает: `Unresolved reference: StageRequest`.
+- [x] 3. Минимальный код:
   ```kotlin
   // StageFacts.kt (решение дописывается в задаче 4)
   package io.github.nakulov.standards.task.stage
@@ -576,15 +576,15 @@
   }
   ```
   Упоминание `[decideStage]` в KDoc до задачи 4 — не ссылка компилятора; детект на KDoc не ругается.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageRequestSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит.
 
 ### Задача 4: решение `decideStage`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/stage/StageFacts.kt` — `decideStage`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/stage/StageFactsSpec.kt`, `StageFactsSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // StageFactsSpecData.kt
   package io.github.nakulov.standards.task.stage
@@ -698,8 +698,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — падает: `Unresolved reference: decideStage`.
-- [ ] 3. Минимальный код — в `StageFacts.kt` (импорты `Decision`, `GitHubAction`, `Rules`, `StageBody`):
+- [x] 2. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — падает: `Unresolved reference: decideStage`.
+- [x] 3. Минимальный код — в `StageFacts.kt` (импорты `Decision`, `GitHubAction`, `Rules`, `StageBody`):
   ```kotlin
   /**
    * Решение `task stage create`. Отказ: нет шаблона этапа, нет файла описания, в описании пусты разделы шаблона.
@@ -739,14 +739,14 @@
   }
   ```
   Импорт `io.github.nakulov.standards.task.github.StageBody`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
-- [ ] 6. Коммит.
+- [x] 4. Запустить `./gradlew :core:test --tests '*StageFactsSpec*'` — `BUILD SUCCESSFUL`.
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог 100).
+- [x] 6. Коммит.
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: ядро умеет проверить описание этапа и выдать `CreateStage`; команда `stage` по-прежнему старая и работает
-- [ ] Крайние случаи обработаны: нет шаблона, нет файла, пустые разделы (один и все), срока нет
-- [ ] Полный набор тестов зелёный: `./gradlew build`
+- [x] Что даёт этот PR — проверено: ядро умеет проверить описание этапа и выдать `CreateStage`; команда `stage` по-прежнему старая и работает
+- [x] Крайние случаи обработаны: нет шаблона, нет файла, пустые разделы (один и все), срока нет
+- [x] Полный набор тестов зелёный: `./gradlew build`
 
 ## PR 3: команда `task stage` по схеме ядра
 **Объём:** `scripts/app/…/cli/StageCommand.kt`, `StageCreateCommand.kt`, спека и данные; проводка `CliModule`, `LegacyCliModule`, `ToolCommandModule`; спека графа; `docs/commands/stage.md`; ≈ 10 файлов
