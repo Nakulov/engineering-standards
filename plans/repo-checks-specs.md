@@ -125,8 +125,8 @@
   - [x] Задача 5: переписать и перенести спеку шаблонов
   - [x] Приёмка
 - PR 5: спека хука сессии в `repo-checks` — ≈ 5 файлов
-  - [ ] Задача 6: перенести спеку хука `session-start`
-  - [ ] Приёмка
+  - [x] Задача 6: перенести спеку хука `session-start`
+  - [x] Приёмка
 - PR 6: Python-шаблоны в `repo-checks` — ≈ 7 файлов
   - [ ] Задача 7: перенести спеки Python-шаблонов
   - [ ] Приёмка
@@ -578,11 +578,12 @@
 ### Задача 6: перенести спеку хука `session-start`
 - Перенести: `S/plugin/SessionStartHookSpec.kt`, `SessionStartHookSpecData.kt`, `HookRun.kt` → `R/`
 - Изменить: `R/RepoRoot.kt` — свойство `cache`; `scripts/repo-checks/build.gradle.kts` — свойство теста `task.cache`
+- Добавить: `S/plugin/MakeTempDir.kt` — временная копия `makeTempDir` для Python-спек `:scripts` до PR 6
 
-- [ ] 1. Падающий тест: `git mv` трёх файлов в `R/`, пакет → `io.github.nakulov.standards.repochecks`
-- [ ] 2. Перевести `R/SessionStartHookSpecData.kt` на `RepoRoot` — две правки из блока «`R/SessionStartHookSpecData.kt`» шага 4; `RepoRoot.cache` ещё нет
-- [ ] 3. Запустить `./gradlew :repo-checks:test --tests '*SessionStartHookSpec*'` — падает: `Unresolved reference: cache`
-- [ ] 4. Код. `R/RepoRoot.kt` целиком:
+- [x] 1. Падающий тест: `git mv` трёх файлов в `R/`, пакет → `io.github.nakulov.standards.repochecks`
+- [x] 2. Перевести `R/SessionStartHookSpecData.kt` на `RepoRoot` — две правки из блока «`R/SessionStartHookSpecData.kt`» шага 4; `RepoRoot.cache` ещё нет
+- [x] 3. Запустить `./gradlew :repo-checks:test --tests '*SessionStartHookSpec*'` — падает: `Unresolved reference: cache`
+- [x] 4. Код. `R/RepoRoot.kt` целиком:
   ```kotlin
   package io.github.nakulov.standards.repochecks
 
@@ -619,14 +620,29 @@
             .toFile()
             .copyTo(target = hook)
     ```
-- [ ] 5. Запустить `./gradlew :repo-checks:test --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 6. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
-- [ ] 7. Коммит — `task commit --message-file <файл>`
+- [x] 5. Запустить `./gradlew :repo-checks:test --tests '*SessionStartHookSpec*'` — `BUILD SUCCESSFUL`
+- [x] 6. (по решению пользователя) `makeTempDir` остался нужен Python-спекам `:scripts` (`FindPytestFailure.kt`, `FindRuffOutput.kt`) до PR 6 — создать `scripts/src/test/kotlin/io/github/nakulov/standards/plugin/MakeTempDir.kt` с временной копией:
+  ```kotlin
+  package io.github.nakulov.standards.plugin
+
+  import java.io.File
+  import java.nio.file.Files
+
+  // Временная копия: makeTempDir перенесена в :repo-checks, а Python-спеки :scripts живут здесь до PR 6; удалить при их переносе.
+  fun makeTempDir(prefix: String): File {
+      val base = File(System.getProperty(/* key = */ "task.cache"), /* child = */ "plugin")
+      base.mkdirs()
+      return Files.createTempDirectory(/* dir = */ base.toPath(), /* prefix = */ prefix)
+          .toFile()
+  }
+  ```
+- [x] 7. Запустить `./gradlew :repo-checks:check :scripts:check` — `BUILD SUCCESSFUL`
+- [x] 8. Коммит — `task commit --message-file <файл>`
 
 ### Приёмка
-- [ ] Что даёт этот PR — проверено: `SessionStartHookSpec` в `:repo-checks` зелёная
-- [ ] Крайние случаи: `System.getProperty` в `repo-checks` — только `RepoRoot.kt` (`grep -rn "System.getProperty" scripts/repo-checks/src`)
-- [ ] Полный набор тестов зелёный: `./gradlew check`
+- [x] Что даёт этот PR — проверено: `SessionStartHookSpec` в `:repo-checks` зелёная
+- [x] Крайние случаи: `System.getProperty` в `repo-checks` — только `RepoRoot.kt` (`grep -rn "System.getProperty" scripts/repo-checks/src`)
+- [x] Полный набор тестов зелёный: `./gradlew check`
 
 ## PR 6: Python-шаблоны в `repo-checks`
 **Объём:** `PythonTemplatesSpec`, `PythonTemplatesSpecData`, `FindRuffOutput`, `FindPytestFailure`, `HasRuffSeedExtend`, `WriteProjectFile`, `build.gradle.kts`; ≈ 7 файлов
@@ -669,6 +685,7 @@
     ```
     импорт `java.io.File` убрать, добавить `kotlin.io.path.readLines`
   - `makeTempDir` берётся из `R/SessionStartHookSpecData.kt` (PR 5)
+- [ ] 3а. Удалить временную копию из задачи 6, шаг 6: `git rm scripts/src/test/kotlin/io/github/nakulov/standards/plugin/MakeTempDir.kt` (`FindPytestFailure.kt` и `FindRuffOutput.kt` уже в `R/`, берут `makeTempDir` из `SessionStartHookSpecData.kt`)
 - [ ] 4. `scripts/repo-checks/build.gradle.kts`, блок `dependencies` — после `testImplementation(projects.core)`:
   ```kotlin
       // Спеки Python-шаблонов запускают ruff и pytest через ProcessShell.
