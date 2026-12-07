@@ -141,8 +141,8 @@
   - [x] Приёмка
 - PR 8: Board.item читает элементы доски задачи через DTO — ≈ 10 файлов
   - [x] Задача 18: IssueItemsDto и вложенные
-  - [ ] Задача 19: Board.item на DTO
-  - [ ] Приёмка
+  - [x] Задача 19: Board.item на DTO
+  - [x] Приёмка
 - PR 9: Board находит доску репозитория через DTO — ≈ 9 файлов
   - [ ] Задача 20: ProjectsDto и вложенные
   - [ ] Задача 21: Board.itemsPath читает доски через DTO
@@ -1217,7 +1217,7 @@
 - Изменить: `M/task/board/Board.kt:9-13,24-25,42-60,138-143` — запрос с `color description`, чтение страницами, `toBoardItem`; убрать `ITEM_IDS`, `OPTION_SEPARATOR`, `ITEMS_JQ`, `parseOptions`
 - Изменить: `T/task/board/BoardSpec.kt:35-50,57-109`, `BoardSpecData.kt` — JSON-страницы и аргументы запроса
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/board/BoardSpecData.kt`: удалить `makeVariables()`, `makeItemRows()`, `makeTwoRows()`; добавить (строка запроса — копия `ITEMS_QUERY` из `Board.kt`, как в `BoardSetupFactsSpecData`):
   ```kotlin
   const val BOARD_ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
@@ -1303,8 +1303,8 @@
   }
   ```
   В блоках `add`: каждую заглушку `every { gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables()) } returns makeItemRows()` заменить на `every { gitHub.read(makeItemArgs()) } returns ITEMS_JSON`; в `verifySequence` строку `gitHub.listGraphql(query = any(), jq = any(), variables = makeVariables())` — на `gitHub.read(makeItemArgs())`; в тесте «403» — `… returns NO_ITEMS_JSON`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listGraphql(query=…, jq=…, variables={id=I_issue13})`
-- [ ] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `GraphqlResponse`, `IssueItemsDto`, `BoardItemDto`, `readGraphqlPages`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listGraphql(query=…, jq=…, variables={id=I_issue13})`
+- [x] 3. Минимальный код `M/task/board/Board.kt` (импорты `ListSerializer`, `GitHubJson`, `GraphqlResponse`, `IssueItemsDto`, `BoardItemDto`, `readGraphqlPages`):
   ```kotlin
   private const val ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
       "projectItems(first:50,after:\$endCursor){nodes{id project{id field(name:\"Status\"){" +
@@ -1344,14 +1344,14 @@
   }
   ```
   Удалить `ITEM_IDS`, `OPTION_SEPARATOR`, `ITEMS_JQ`, `parseOptions`; `TAB` остаётся (его использует `itemsPath` до PR 10).
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 8
-- [ ] Что даёт этот PR — проверено: `item` не содержит `ITEMS_JQ`, `;`/`=`-разбора вариантов; живой запрос с `color description` принят GitHub (проверено при плане)
-- [ ] Крайние случаи: нет статуса (`null`) → `""`; ни одной доски; две доски (две страницы); `field` без `id`
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: `item` не содержит `ITEMS_JQ`, `;`/`=`-разбора вариантов; живой запрос с `color description` принят GitHub (проверено при плане)
+- [x] Крайние случаи: нет статуса (`null`) → `""`; ни одной доски; две доски (две страницы); `field` без `id`
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 9: Board находит доску репозитория через DTO
 **Объём:** `M/task/github/ProjectsDto.kt`, `ProjectsRepositoryDto.kt`, `ProjectRefDto.kt`, `ProjectOwnerDto.kt`, спека, образец, `Board.kt` и его спека с данными; ≈ 9 файлов

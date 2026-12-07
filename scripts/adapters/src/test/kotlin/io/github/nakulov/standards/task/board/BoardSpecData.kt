@@ -15,33 +15,56 @@ const val NOT_ON_BOARD_MESSAGE = "#13 не на доске — добавьте 
 const val SEVERAL_BOARDS_MESSAGE = "#13 на нескольких досках"
 const val FORBIDDEN_MESSAGE = "gh: HTTP 403"
 
-fun makeVariables(): Map<String, String> {
-    return mapOf("id" to "I_issue13")
-}
+const val BOARD_ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
+    "projectItems(first:50,after:\$endCursor){nodes{id project{id field(name:\"Status\"){" +
+    "... on ProjectV2SingleSelectField{id options{id name color description}}}} " +
+    "fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}} " +
+    "pageInfo{hasNextPage endCursor}}}}}"
+const val BOARD_OPTIONS_JSON =
+    """[{"id":"b1","name":"Backlog","color":"GRAY","description":""},""" +
+        """{"id":"g1","name":"Groomed","color":"BLUE","description":""},""" +
+        """{"id":"p1","name":"In progress","color":"YELLOW","description":""},""" +
+        """{"id":"r1","name":"In review","color":"PURPLE","description":""},""" +
+        """{"id":"d1","name":"Done","color":"GREEN","description":""}]"""
+const val ITEM_HEAD =
+    """{"id":"PVTI_13","project":{"id":"PVT_10","field":{"id":"PVTSSF_status","options":""" +
+        BOARD_OPTIONS_JSON + "}}"
+const val ITEM_JSON = ITEM_HEAD + ""","fieldValueByName":{"name":"Groomed"}}"""
+const val ITEM_NO_STATUS_JSON = ITEM_HEAD + ""","fieldValueByName":null}"""
+const val ITEM_PAGE_JSON = """{"data":{"node":{"projectItems":{"nodes":[""" + ITEM_JSON + """]}}}}"""
+const val ITEMS_JSON = "[$ITEM_PAGE_JSON]"
+const val TWO_ITEMS_JSON = "[$ITEM_PAGE_JSON,$ITEM_PAGE_JSON]"
+const val NO_ITEMS_JSON = """[{"data":{"node":{"projectItems":{"nodes":[]}}}}]"""
+const val NO_STATUS_ITEMS_JSON =
+    """[{"data":{"node":{"projectItems":{"nodes":[""" + ITEM_NO_STATUS_JSON + """]}}}}]"""
 
-fun makeItemRows(): List<String> {
+fun makeItemArgs(): List<String> {
     return listOf(
-        element = "PVTI_13\tPVT_10\tPVTSSF_status\tGroomed\tBacklog=b1;Groomed=g1;In progress=p1;In review=r1;Done=d1",
+        "api",
+        "graphql",
+        "--paginate",
+        "--slurp",
+        "-f",
+        "query=$BOARD_ITEMS_QUERY",
+        "-F",
+        "id=I_issue13",
     )
-}
-
-fun makeTwoRows(): List<String> {
-    return listOf(
-        "PVTI_13\tPVT_10\tPVTSSF_status\tGroomed\tGroomed=g1",
-        "PVTI_13b\tPVT_8\tPVTSSF_other\tBacklog\tBacklog=b2",
-    )
-}
-
-fun makeProjectRows(): List<String> {
-    return listOf(element = "users/owner\t10")
 }
 
 fun makeItem(): BoardItem {
+    return makeBoardItem(status = "Groomed")
+}
+
+fun makeItemWithoutStatus(): BoardItem {
+    return makeBoardItem(status = "")
+}
+
+private fun makeBoardItem(status: String): BoardItem {
     return BoardItem(
         id = "PVTI_13",
         projectId = "PVT_10",
         fieldId = "PVTSSF_status",
-        status = "Groomed",
+        status = status,
         options = mapOf(
             "Backlog" to "b1",
             "Groomed" to "g1",
@@ -50,6 +73,10 @@ fun makeItem(): BoardItem {
             "Done" to "d1",
         ),
     )
+}
+
+fun makeProjectRows(): List<String> {
+    return listOf(element = "users/owner\t10")
 }
 
 fun makeMoveArgs(): List<String> {

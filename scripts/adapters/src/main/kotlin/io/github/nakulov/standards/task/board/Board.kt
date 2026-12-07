@@ -2,18 +2,20 @@ package io.github.nakulov.standards.task.board
 
 import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.task.cli.TaskError
+import io.github.nakulov.standards.task.github.BoardItemDto
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHubJson
+import io.github.nakulov.standards.task.github.GraphqlResponse
+import io.github.nakulov.standards.task.github.IssueItemsDto
 import io.github.nakulov.standards.task.github.ItemNodeDto
+import io.github.nakulov.standards.task.github.readGraphqlPages
 import io.github.nakulov.standards.task.pause.Pause
 import jakarta.inject.Inject
 import kotlinx.serialization.builtins.ListSerializer
 
 private const val VISIBILITY_CHECKS = 3
 private const val VISIBILITY_PAUSE_MS = 2000L
-private const val ITEM_IDS = 3
 private const val TAB = "\t"
-private const val OPTION_SEPARATOR = "="
 private const val REPO_JQ = ".owner.login + \"\\t\" + .name"
 private const val PROJECTS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
     "repository(owner:\$owner,name:\$name){projectsV2(first:20,after:\$endCursor){nodes{number " +
@@ -22,10 +24,10 @@ private const val PROJECTS_JQ = ".data.repository.projectsV2.nodes[] | [(if .own
     "\"Organization\" then \"orgs\" else \"users\" end) + \"/\" + .owner.login, (.number | tostring)] | @tsv"
 private const val ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
     "projectItems(first:50,after:\$endCursor){nodes{id project{id field(name:\"Status\"){" +
-    "... on ProjectV2SingleSelectField{id options{id name}}}} fieldValueByName(name:\"Status\"){" +
-    "... on ProjectV2ItemFieldSingleSelectValue{name}}} pageInfo{hasNextPage endCursor}}}}}"
-private const val ITEMS_JQ = ".data.node.projectItems.nodes[] | [.id, .project.id, .project.field.id, " +
-    "(.fieldValueByName.name // \"\"), ([.project.field.options[] | .name + \"=\" + .id] | join(\";\"))] | @tsv"
+    "... on ProjectV2SingleSelectField{id options{id name color description}}}} " +
+    "fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}} " +
+    "pageInfo{hasNextPage endCursor}}}}}"
+private val ITEM_PAGES = ListSerializer(GraphqlResponse.serializer(IssueItemsDto.serializer()))
 private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
 
 /**
@@ -45,21 +47,31 @@ class Board
 
     /** Элемент задачи [issue] с глобальным id [nodeId]; задача должна быть ровно на одной доске. */
     fun item(issue: Int, nodeId: String): BoardItem {
-        val rows = gitHub.listGraphql(query = ITEMS_QUERY, jq = ITEMS_JQ, variables = mapOf("id" to nodeId))
-        if (rows.size != 1) {
-            val reason = if (rows.isEmpty()) "не на доске — добавьте её на доску проекта" else "на нескольких досках"
+        val pages = GitHubJson.decode(ITEM_PAGES, gitHub.readGraphqlPages(ITEMS_QUERY, mapOf("id" to nodeId)))
+        val items = pages.flatMap { page ->
+            page.data
+                .node
+                .projectItems
+                .nodes
+        }
+        if (items.size != 1) {
+            val reason = if (items.isEmpty()) "не на доске — добавьте её на доску проекта" else "на нескольких досках"
             throw TaskError.Refusal(message = "#$issue $reason")
         }
-        val fields = rows.first()
-            .split(TAB)
-        val (id, projectId, fieldId) = fields.take(n = ITEM_IDS)
-        val (status, options) = fields.drop(n = ITEM_IDS)
+        return toBoardItem(items.first())
+    }
+
+    private fun toBoardItem(item: BoardItemDto): BoardItem {
+        val field = item.project.field
+        val options = field?.options
+            .orEmpty()
+            .associate { option -> option.name to option.id.orEmpty() }
         return BoardItem(
-            id = id,
-            projectId = projectId,
-            fieldId = fieldId,
-            status = status,
-            options = parseOptions(text = options),
+            id = item.id,
+            projectId = item.project.id,
+            fieldId = field?.id.orEmpty(),
+            status = item.status?.name.orEmpty(),
+            options = options,
         )
     }
 
@@ -143,12 +155,5 @@ class Board
         return GitHubJson.decode(NODE_PAGES, gitHub.readPages(items))
             .flatten()
             .map { node -> node.id }
-    }
-
-    private fun parseOptions(text: String): Map<String, String> {
-        return text.split(";")
-            .associate { option ->
-                option.substringBefore(OPTION_SEPARATOR) to option.substringAfter(OPTION_SEPARATOR)
-            }
     }
 }
