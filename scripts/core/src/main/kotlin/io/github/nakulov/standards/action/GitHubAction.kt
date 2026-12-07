@@ -93,6 +93,27 @@ sealed interface GitHubAction : Action {
     }
 
     /**
+     * Создать веху [title] с описанием [description]; [due] — срок `ГГГГ-ММ-ДД`, `null` — без срока. Итог — ссылка на
+     * веху: её даёт GitHub только после выполнения.
+     */
+    data class CreateStage(
+        val title: String,
+        val description: String,
+        val due: String? = null,
+    ) : GitHubAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "создать веху «$title»"
+        }
+
+        override fun report(): String {
+            return "веха «$title» создана"
+        }
+    }
+
+    /**
      * Создать задачу с меткой типа [label], заголовком [title], телом [body], связями «blocked by» [blockedBy] и
      * «подзадача» [parent], добавить на доску репозитория и поставить Backlog. Одно действие: номер задачи известен
      * только обработчику — он даёт его итогом.

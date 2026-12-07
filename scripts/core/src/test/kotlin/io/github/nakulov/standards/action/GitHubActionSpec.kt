@@ -108,4 +108,16 @@ class GitHubActionSpec : BehaviorSpec({
             action.isDestructive
         }
     }
+
+    shouldReturnTest(expected = STAGE_ACTION_DESCRIBE, options = TestOptions(name = "веха: строка вместо выполнения")) {
+        makeStageCreate().describe()
+    }
+
+    shouldReturnTest(expected = STAGE_ACTION_REPORT, options = TestOptions(name = "веха: строка после выполнения")) {
+        makeStageCreate().report()
+    }
+
+    shouldReturnTest(expected = false, options = TestOptions(name = "создание вехи не удаляет")) {
+        makeStageCreate().isDestructive
+    }
 })

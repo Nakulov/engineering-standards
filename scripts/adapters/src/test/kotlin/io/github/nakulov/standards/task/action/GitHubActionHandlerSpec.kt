@@ -1,8 +1,10 @@
 package io.github.nakulov.standards.task.action
 
+import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
+import io.github.nakulov.kotestkit.withGivens
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
@@ -234,6 +236,29 @@ class GitHubActionHandlerSpec : BehaviorSpec({
         } throws TaskError.Refusal(message = NO_BOARD_REFUSAL)
         shouldThrowWithMessageTest<TaskError.Failure>(message = NOT_IN_BACKLOG_MESSAGE) {
             handler.perform(makeHandlerTaskCreate())
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "создание вехи: ${case.arg1}" },
+        case(
+            arg1 = "без срока",
+            arg2 = makeHandlerStageCreate(),
+            arg3 = makeStageCreateArgs(),
+        ),
+        case(
+            arg1 = "со сроком",
+            arg2 = makeHandlerStageCreateWithDue(),
+            arg3 = makeStageCreateWithDueArgs(),
+        ),
+    ) { _, action, args ->
+        every { gitHub.write(args) } returns STAGE_HANDLER_URL
+        `when` {
+            val result = handler.perform(action)
+            then {
+                result shouldBe STAGE_HANDLER_URL
+                verifySequence { gitHub.write(args) }
+            }
         }
     }
 })
