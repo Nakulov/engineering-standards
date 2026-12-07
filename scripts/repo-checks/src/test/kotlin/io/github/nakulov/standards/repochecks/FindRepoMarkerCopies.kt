@@ -9,11 +9,13 @@ private fun findRuleAgents(): Map<String, List<String>> {
             "implementation-reviewer",
             "test-reviewer",
             "standards-reviewer",
+            "review-fixer",
         ),
         "bank" to listOf(
             "plan-executor",
             "plan-reviewer",
             "standards-reviewer",
+            "review-fixer",
         ),
     )
 }
@@ -41,15 +43,16 @@ fun findRepoMarkerCopies(): List<MarkerCopies> {
             )
         }
     }
-    val reviewers = listOf(
+    val workingFolderAgents = listOf(
         "implementation-reviewer",
         "test-reviewer",
         "standards-reviewer",
+        "review-fixer",
     )
-    val agentCopies = reviewers.map { reviewer ->
+    val agentCopies = workingFolderAgents.map { agent ->
         MarkerCopies(
             source = "agents/plan-executor.md",
-            copy = "agents/$reviewer.md",
+            copy = "agents/$agent.md",
             prefix = "agents",
         )
     }

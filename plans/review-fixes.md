@@ -104,7 +104,7 @@ PR 3 — проверка стандарта в каждом блоке:
   - [x] Задача 2: документ `task start` — In review с веткой
   - [x] Приёмка
 - PR 2: правки по ревью PR через `/execute --fixes`
-  - [ ] Задача 3: агент `review-fixer` и копии маркеров
+  - [x] Задача 3: агент `review-fixer` и копии маркеров
   - [ ] Задача 4: шаги режима `--fixes` — `fixes.md`
   - [ ] Задача 5: флаг `--fixes` в `execute` и памятке
   - [ ] Приёмка
@@ -295,7 +295,7 @@ PR 3 — проверка стандарта в каждом блоке:
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/FindRepoMarkerCopies.kt:5–19,44–55` — `review-fixer` в парах
 - Изменить: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/MarkersSpec.kt:12` — комментарий
 
-- [ ] 1. Падающий тест: копии маркеров в `agents/review-fixer.md`.
+- [x] 1. Падающий тест: копии маркеров в `agents/review-fixer.md`.
   `FindRepoMarkerCopies.kt:5–19` — `findRuleAgents`:
   ```kotlin
   private fun findRuleAgents(): Map<String, List<String>> {
@@ -336,8 +336,8 @@ PR 3 — проверка стандарта в каждом блоке:
   ```kotlin
   // `agents:*` — `agents/plan-executor.md`, 3 ревьюера и `agents/review-fixer.md`.
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `NoSuchFileException` — `agents/review-fixer.md`
-- [ ] 3. Минимальный код: `agents/review-fixer.md`. Три маркерных блока — копии 1 в 1, от строки `<!-- >>> …` до `<!-- <<< … -->` включительно: `rules:bash-commands` и `rules:bank` — из `rules/bash-commands.md`, `rules/bank.md`; `agents:working-folder` — из `agents/plan-executor.md:34–37`. Файл:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — падает: `NoSuchFileException` — `agents/review-fixer.md`
+- [x] 3. Минимальный код: `agents/review-fixer.md`. Три маркерных блока — копии 1 в 1, от строки `<!-- >>> …` до `<!-- <<< … -->` включительно: `rules:bash-commands` и `rules:bank` — из `rules/bash-commands.md`, `rules/bank.md`; `agents:working-folder` — из `agents/plan-executor.md:34–37`. Файл:
   ````markdown
   ---
   name: review-fixer
@@ -416,9 +416,9 @@ PR 3 — проверка стандарта в каждом блоке:
   Вне задачи: <нет | что упало — где>
   ```
   ````
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и агент вместе
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*MarkersSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и агент вместе
 
 ### Задача 4: шаги режима `--fixes` — `fixes.md`
 - Создать: `skills/execute/fixes.md` — шаги режима правок по ревью
