@@ -148,7 +148,7 @@
   - [x] Задача 21: Board.itemsPath читает доски через DTO
   - [x] Приёмка
 - PR 10: Board читает репозиторий через DTO, `listGraphql` удалён — ≈ 10 файлов
-  - [ ] Задача 22: RepositoryNameResponse
+  - [x] Задача 22: RepositoryNameResponse
   - [ ] Задача 23: Board читает репозиторий на DTO, удалить GitHub.listGraphql
   - [ ] Приёмка
 
@@ -1575,7 +1575,7 @@
 - Создать: `M/task/github/RepositoryNameResponse.kt`, `M/task/github/OwnerLoginDto.kt` — ответ `gh repo view --json owner,name`
 - Создать: `T/task/github/RepositoryNameResponseSpec.kt`, `R/dto/github/repository_name.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/repository_name.json`:
   ```json
   {"name": "repo", "owner": {"id": "MDQ6VXNlcjE5NTUzODMz", "login": "owner"}}
@@ -1591,8 +1591,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryNameResponseSpec*'` — падает: `Unresolved reference: RepositoryNameResponse`
-- [ ] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositoryNameResponseSpec*'` — падает: `Unresolved reference: RepositoryNameResponse`
+- [x] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`):
   `OwnerLoginDto.kt`:
   ```kotlin
   import kotlinx.serialization.SerialName
@@ -1619,9 +1619,9 @@
       val name: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryNameResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositoryNameResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 23: Board читает репозиторий на DTO, удалить GitHub.listGraphql
 - Изменить: `M/task/board/Board.kt:12-14,109-125` — убрать `TAB`, `REPO_JQ`; репозиторий через DTO
