@@ -8,6 +8,8 @@ import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.GraphqlResponse
 import io.github.nakulov.standards.task.github.IssueItemsDto
 import io.github.nakulov.standards.task.github.ItemNodeDto
+import io.github.nakulov.standards.task.github.ProjectRefDto
+import io.github.nakulov.standards.task.github.ProjectsDto
 import io.github.nakulov.standards.task.github.readGraphqlPages
 import io.github.nakulov.standards.task.pause.Pause
 import jakarta.inject.Inject
@@ -20,14 +22,14 @@ private const val REPO_JQ = ".owner.login + \"\\t\" + .name"
 private const val PROJECTS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
     "repository(owner:\$owner,name:\$name){projectsV2(first:20,after:\$endCursor){nodes{number " +
     "owner{__typename ... on User{login} ... on Organization{login}}} pageInfo{hasNextPage endCursor}}}}"
-private const val PROJECTS_JQ = ".data.repository.projectsV2.nodes[] | [(if .owner.__typename == " +
-    "\"Organization\" then \"orgs\" else \"users\" end) + \"/\" + .owner.login, (.number | tostring)] | @tsv"
+private const val ORGANIZATION = "Organization"
 private const val ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){... on Issue{" +
     "projectItems(first:50,after:\$endCursor){nodes{id project{id field(name:\"Status\"){" +
     "... on ProjectV2SingleSelectField{id options{id name color description}}}} " +
     "fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}} " +
     "pageInfo{hasNextPage endCursor}}}}}"
 private val ITEM_PAGES = ListSerializer(GraphqlResponse.serializer(IssueItemsDto.serializer()))
+private val PROJECT_PAGES = ListSerializer(GraphqlResponse.serializer(ProjectsDto.serializer()))
 private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
 
 /**
@@ -123,20 +125,36 @@ class Board
     }
 
     private fun itemsPath(): String {
-        val repository = gitHub.read(args = listOf("repo", "view", "--json", "owner,name", "--jq", REPO_JQ))
-        val (owner, name) = repository.split(TAB)
-        val rows = gitHub.listGraphql(
-            query = PROJECTS_QUERY,
-            jq = PROJECTS_JQ,
-            variables = mapOf("owner" to owner, "name" to name),
+        val repository = gitHub.read(
+            listOf(
+                "repo",
+                "view",
+                "--json",
+                "owner,name",
+                "--jq",
+                REPO_JQ,
+            ),
         )
-        if (rows.size != 1) {
-            val reason = if (rows.isEmpty()) "нет связанной доски" else "несколько связанных досок"
+        val project = readProject(repository)
+        val kind = if (project.owner.typename == ORGANIZATION) "orgs" else "users"
+        return "$kind/${project.owner.login}/projectsV2/${project.number}/items"
+    }
+
+    private fun readProject(repository: String): ProjectRefDto {
+        val (owner, name) = repository.split(TAB)
+        val variables = mapOf("owner" to owner, "name" to name)
+        val pages = GitHubJson.decode(PROJECT_PAGES, gitHub.readGraphqlPages(PROJECTS_QUERY, variables))
+        val projects = pages.flatMap { page ->
+            page.data
+                .repository
+                .projects
+                .nodes
+        }
+        if (projects.size != 1) {
+            val reason = if (projects.isEmpty()) "нет связанной доски" else "несколько связанных досок"
             throw TaskError.Refusal(message = "у репозитория $reason — свяжите с репозиторием одну доску")
         }
-        val (ownerPath, number) = rows.first()
-            .split(TAB)
-        return "$ownerPath/projectsV2/$number/items"
+        return projects.first()
     }
 
     private fun isVisible(items: String, itemId: String): Boolean {

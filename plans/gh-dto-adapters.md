@@ -144,9 +144,9 @@
   - [x] Задача 19: Board.item на DTO
   - [x] Приёмка
 - PR 9: Board находит доску репозитория через DTO — ≈ 9 файлов
-  - [ ] Задача 20: ProjectsDto и вложенные
-  - [ ] Задача 21: Board.itemsPath читает доски через DTO
-  - [ ] Приёмка
+  - [x] Задача 20: ProjectsDto и вложенные
+  - [x] Задача 21: Board.itemsPath читает доски через DTO
+  - [x] Приёмка
 - PR 10: Board читает репозиторий через DTO, `listGraphql` удалён — ≈ 10 файлов
   - [ ] Задача 22: RepositoryNameResponse
   - [ ] Задача 23: Board читает репозиторий на DTO, удалить GitHub.listGraphql
@@ -1361,7 +1361,7 @@
 - Создать: `T/task/github/ProjectsDtoSpec.kt`, `R/dto/github/repository_projects.json`
 - Переиспользуется: `NodesDto`, `GraphqlResponse`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/repository_projects.json`:
   ```json
   {
@@ -1399,8 +1399,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — падает: `Unresolved reference: ProjectsDto`
-- [ ] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — падает: `Unresolved reference: ProjectsDto`
+- [x] 3. Минимальный код (пакет `io.github.nakulov.standards.task.github`, импорты `SerialName`, `Serializable`):
   `ProjectsDto.kt`:
   ```kotlin
   /** Поля запроса досок, связанных с репозиторием. */
@@ -1441,15 +1441,15 @@
       val login: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*ProjectsDtoSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 21: Board.itemsPath читает доски через DTO
 - Изменить: `M/task/board/Board.kt:12,18-19,109-124` — убрать `PROJECTS_JQ`; доски страницами, путь собирается по `__typename`
 - Изменить: `T/task/board/BoardSpec.kt:24-27,68-109,111-113`, `BoardSpecData.kt` — JSON-страницы и аргументы запроса досок
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/board/BoardSpecData.kt`: удалить `makeProjectRows()`, `makeRepoVariables()`; добавить:
   ```kotlin
   const val BOARD_PROJECTS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
@@ -1520,8 +1520,8 @@
       board.add(issue = ISSUE, databaseId = DATABASE_ID, nodeId = NODE_ID)
   }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listGraphql(query=…, jq=…, variables={owner=owner, name=repo})`
-- [ ] 3. Минимальный код `M/task/board/Board.kt` (удалить `PROJECTS_JQ`; импорты `ProjectsDto`, `ProjectRefDto`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).listGraphql(query=…, jq=…, variables={owner=owner, name=repo})`
+- [x] 3. Минимальный код `M/task/board/Board.kt` (удалить `PROJECTS_JQ`; импорты `ProjectsDto`, `ProjectRefDto`):
   ```kotlin
   private const val ORGANIZATION = "Organization"
   private val PROJECT_PAGES = ListSerializer(GraphqlResponse.serializer(ProjectsDto.serializer()))
@@ -1559,14 +1559,14 @@
       return projects.first()
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 9
-- [ ] Что даёт этот PR — проверено: `itemsPath` не содержит `PROJECTS_JQ`; ни одного вызова `listGraphql` в `Board.kt`
-- [ ] Крайние случаи: доска организации (`orgs/…`), ни одной доски, несколько досок (тексты отказов прежние)
-- [ ] Полный набор тестов зелёный: `./gradlew :adapters:check`
+- [x] Что даёт этот PR — проверено: `itemsPath` не содержит `PROJECTS_JQ`; ни одного вызова `listGraphql` в `Board.kt`
+- [x] Крайние случаи: доска организации (`orgs/…`), ни одной доски, несколько досок (тексты отказов прежние)
+- [x] Полный набор тестов зелёный: `./gradlew :adapters:check`
 
 ## PR 10: Board читает репозиторий через DTO, `listGraphql` удалён
 **Объём:** `M/task/github/RepositoryNameResponse.kt`, `OwnerLoginDto.kt`, спека, образец, `Board.kt` и его спека с данными, `GitHub.kt` и его спека с данными; ≈ 10 файлов

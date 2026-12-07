@@ -20,6 +20,23 @@ const val BOARD_ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id){
     "... on ProjectV2SingleSelectField{id options{id name color description}}}} " +
     "fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}} " +
     "pageInfo{hasNextPage endCursor}}}}}"
+const val BOARD_PROJECTS_QUERY = "query(\$owner:String!,\$name:String!,\$endCursor:String){" +
+    "repository(owner:\$owner,name:\$name){projectsV2(first:20,after:\$endCursor){nodes{number " +
+    "owner{__typename ... on User{login} ... on Organization{login}}} pageInfo{hasNextPage endCursor}}}}"
+const val ORG_ITEMS_PATH = "orgs/org/projectsV2/10/items"
+const val SEVERAL_LINKED_BOARDS_MESSAGE =
+    "у репозитория несколько связанных досок — свяжите с репозиторием одну доску"
+const val PROJECTS_JSON =
+    """[{"data":{"repository":{"projectsV2":{"nodes":""" +
+        """[{"number":10,"owner":{"__typename":"User","login":"owner"}}]}}}}]"""
+const val ORG_PROJECTS_JSON =
+    """[{"data":{"repository":{"projectsV2":{"nodes":""" +
+        """[{"number":10,"owner":{"__typename":"Organization","login":"org"}}]}}}}]"""
+const val TWO_PROJECTS_JSON =
+    """[{"data":{"repository":{"projectsV2":{"nodes":""" +
+        """[{"number":10,"owner":{"__typename":"User","login":"owner"}},""" +
+        """{"number":11,"owner":{"__typename":"User","login":"owner"}}]}}}}]"""
+const val NO_PROJECTS_JSON = """[{"data":{"repository":{"projectsV2":{"nodes":[]}}}}]"""
 const val BOARD_OPTIONS_JSON =
     """[{"id":"b1","name":"Backlog","color":"GRAY","description":""},""" +
         """{"id":"g1","name":"Groomed","color":"BLUE","description":""},""" +
@@ -75,10 +92,6 @@ private fun makeBoardItem(status: String): BoardItem {
     )
 }
 
-fun makeProjectRows(): List<String> {
-    return listOf(element = "users/owner\t10")
-}
-
 fun makeMoveArgs(): List<String> {
     return listOf(
         "project",
@@ -98,8 +111,32 @@ fun makeRepoArgs(): List<String> {
     return listOf("repo", "view", "--json", "owner,name", "--jq", ".owner.login + \"\\t\" + .name")
 }
 
-fun makeRepoVariables(): Map<String, String> {
-    return mapOf("owner" to "owner", "name" to "repo")
+fun makeProjectsArgs(): List<String> {
+    return listOf(
+        "api",
+        "graphql",
+        "--paginate",
+        "--slurp",
+        "-f",
+        "query=$BOARD_PROJECTS_QUERY",
+        "-F",
+        "owner=owner",
+        "-F",
+        "name=repo",
+    )
+}
+
+fun makeOrgAddArgs(): List<String> {
+    return listOf(
+        "api",
+        "--method",
+        "POST",
+        ORG_ITEMS_PATH,
+        "-f",
+        "type=Issue",
+        "-F",
+        "id=9013",
+    )
 }
 
 fun makeAddArgs(): List<String> {
