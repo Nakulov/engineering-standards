@@ -114,7 +114,7 @@
   - [x] Задача 3: Issues.info на DTO
   - [x] Приёмка
 - PR 2: Issues читает id и тело задачи через DTO — ≈ 9 файлов
-  - [ ] Задача 4: IssueIdResponse
+  - [x] Задача 4: IssueIdResponse
   - [ ] Задача 5: IssueBodyResponse
   - [ ] Задача 6: Issues.databaseId, nodeId, body на DTO
   - [ ] Приёмка
@@ -371,7 +371,7 @@
 - Создать: `M/task/github/IssueIdResponse.kt` — ответ `gh api repos/{owner}/{repo}/issues/N`
 - Создать: `T/task/github/IssueIdResponseSpec.kt`, `R/dto/github/issue_id.json` — разбор образца
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/issue_id.json`:
   ```json
   {"id": 6746433345, "number": 13, "state": "open"}
@@ -387,8 +387,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — падает: `Unresolved reference: IssueIdResponse`
-- [ ] 3. Минимальный код `M/task/github/IssueIdResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — падает: `Unresolved reference: IssueIdResponse`
+- [x] 3. Минимальный код `M/task/github/IssueIdResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -402,9 +402,9 @@
       val id: Long,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*IssueIdResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: IssueBodyResponse — тело задачи
 - Создать: `M/task/github/IssueBodyResponse.kt` — ответ `gh issue view --json body`
