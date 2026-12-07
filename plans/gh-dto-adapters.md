@@ -124,7 +124,7 @@
   - [x] Приёмка
 - PR 4: PullRequests.link находит связь с задачей в Kotlin — ≈ 6 файлов
   - [x] Задача 9: PullRequestBodyResponse
-  - [ ] Задача 10: PullRequests.link на DTO
+  - [x] Задача 10: PullRequests.link на DTO
   - [ ] Приёмка
 - PR 5: GitHubFacts читает права на репозиторий через DTO — ≈ 7 файлов
   - [ ] Задача 11: RepositoryPermissionsResponse
@@ -697,7 +697,7 @@
 - Изменить: `M/task/github/PullRequests.kt:5-6,39-45` — `LINK_JQ` → регулярное выражение и разбор строк в Kotlin
 - Изменить: `T/task/github/PullRequestsSpec.kt:44-47`, `PullRequestsSpecData.kt:4-6,43-45` — случаи по телу PR
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `T/task/github/PullRequestsSpecData.kt`: удалить `PR_LINK_JQ`; `makeLinkArgs()` без `--jq`; данные:
   ```kotlin
   const val LINK_FIRST_JSON = """{"body":"Closes #13\n\nОписание"}"""
@@ -735,8 +735,8 @@
   }
   ```
   Импорт: `io.github.nakulov.kotestkit.withGivens` (как в `T/task/fact/GitHubFactsSpec.kt`).
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([pr, view, task/13-x, --json, body, --jq, …])`
-- [ ] 3. Минимальный код `M/task/github/PullRequests.kt` (удалить `LINK_JQ`):
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — падает: `MockKException: no answer found for: GitHub(#…).read([pr, view, task/13-x, --json, body, --jq, …])`
+- [x] 3. Минимальный код `M/task/github/PullRequests.kt` (удалить `LINK_JQ`):
   ```kotlin
   private val LINK = Regex(pattern = "^(Closes|Part of) #[0-9]+\$")
 
@@ -764,9 +764,9 @@
           .orEmpty()
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка PR 4
 - [ ] Что даёт этот PR — проверено: ни одного `jq` в `PullRequests.kt`; результат для каждого случая совпадает с прежним jq
