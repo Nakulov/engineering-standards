@@ -119,7 +119,7 @@
   - [x] Задача 6: Issues.databaseId, nodeId, body на DTO
   - [x] Приёмка
 - PR 3: Issues.pullRequest читает номер и статус PR через DTO — ≈ 6 файлов
-  - [ ] Задача 7: PullRequestStateResponse
+  - [x] Задача 7: PullRequestStateResponse
   - [ ] Задача 8: Issues.pullRequest на DTO
   - [ ] Приёмка
 - PR 4: PullRequests.link находит связь с задачей в Kotlin — ≈ 6 файлов
@@ -544,7 +544,7 @@
 - Создать: `M/task/github/PullRequestStateResponse.kt` — ответ `gh pr view --json number,state`
 - Создать: `T/task/github/PullRequestStateResponseSpec.kt`, `R/dto/github/pull_request_state.json`
 
-- [ ] 1. Падающий тест
+- [x] 1. Падающий тест
   `R/dto/github/pull_request_state.json`:
   ```json
   {"number": 32, "state": "MERGED"}
@@ -560,8 +560,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — падает: `Unresolved reference: PullRequestStateResponse`
-- [ ] 3. Минимальный код `M/task/github/PullRequestStateResponse.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — падает: `Unresolved reference: PullRequestStateResponse`
+- [x] 3. Минимальный код `M/task/github/PullRequestStateResponse.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.github
 
@@ -577,9 +577,9 @@
       val state: String,
   )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*PullRequestStateResponseSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 8: Issues.pullRequest на DTO
 - Изменить: `M/task/github/Issues.kt:7-9,79-94` — убрать `NUMBER_AND_STATE`, `TAB`; чтение через DTO
