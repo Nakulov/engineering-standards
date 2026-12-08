@@ -75,7 +75,7 @@
 - PR 1: `task plan --long` создаёт long-ветку в проекте с обязательной проверкой
   - [x] Задача 1: GitHub присылает `do_not_enforce_on_create` при `false`
   - [x] Задача 2: эталон `long` не применяет проверку при создании ветки
-  - [ ] Задача 3: параметр читается из ответа GitHub и пишется в запрос
+  - [x] Задача 3: параметр читается из ответа GitHub и пишется в запрос
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -205,7 +205,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandlerSpecData.kt:55,96` — тело запроса
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpecData.kt:60,156` — ответ и модель
 
-- [ ] 1. Падающие тесты.
+- [x] 1. Падающие тесты.
 
   `RulesetResponseSpec.kt`: в `RulesetParametersDto` правила `required_status_checks` (строки 34–37) — образец `ruleset.json:34` уже содержит поле:
   ```kotlin
@@ -246,8 +246,8 @@
                   isSkippedOnCreate = false,
               ),
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: ошибка компиляции — у `RulesetParametersDto` нет параметра `isSkippedOnCreate` (`No parameter with name 'isSkippedOnCreate' found`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*'` — падает: ошибка компиляции — у `RulesetParametersDto` нет параметра `isSkippedOnCreate` (`No parameter with name 'isSkippedOnCreate' found`)
+- [x] 3. Минимальный код.
 
   `RulesetParametersDto.kt`: после `statusChecks` (строка 28) добавить
   ```kotlin
@@ -274,9 +274,9 @@
                   isSkippedOnCreate = parameters?.isSkippedOnCreate,
               )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*' --tests '*RepositorySetupActionHandlerSpec*' --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RulesetResponseSpec*' --tests '*RepositorySetupActionHandlerSpec*' --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: случай «long: проверка действует при создании ветки» зелёный, «по стандарту, прогон check есть» зелёный

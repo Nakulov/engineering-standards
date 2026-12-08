@@ -53,7 +53,7 @@ const val DEV_RULESET_BODY = "{\"name\":\"standards/dev\",\"target\":\"branch\",
     "\"require_code_owner_review\":false,\"require_last_push_approval\":false," +
     "\"required_review_thread_resolution\":true,\"allowed_merge_methods\":[\"squash\"]}}," +
     "{\"type\":\"required_status_checks\",\"parameters\":{\"strict_required_status_checks_policy\":true," +
-    "\"required_status_checks\":[{\"context\":\"check\"}]}}]}"
+    "\"required_status_checks\":[{\"context\":\"check\"}],\"do_not_enforce_on_create\":false}}]}"
 
 fun makeTagsRulesetCreate(): RepositorySetupAction.CreateRuleset {
     return RepositorySetupAction.CreateRuleset(
@@ -96,6 +96,7 @@ fun makeDevRulesetUpdate(): RepositorySetupAction.UpdateRuleset {
                 RulesetRule.RequiredChecks(
                     isStrict = true,
                     contexts = listOf(element = "check"),
+                    isSkippedOnCreate = false,
                 ),
             ),
         ),

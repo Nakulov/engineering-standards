@@ -146,6 +146,7 @@ class RepositorySetupFacts
                 isStrict = parameters?.isStrict,
                 contexts = parameters?.statusChecks
                     ?.map { check -> check.context },
+                isSkippedOnCreate = parameters?.isSkippedOnCreate,
             )
 
             else -> RulesetRule.Other(type = rule.type)

@@ -26,4 +26,6 @@ data class RulesetParametersDto(
     val isStrict: Boolean? = null,
     @SerialName("required_status_checks")
     val statusChecks: List<StatusCheckDto>? = null,
+    @SerialName("do_not_enforce_on_create")
+    val isSkippedOnCreate: Boolean? = null,
 )

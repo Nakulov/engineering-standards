@@ -57,7 +57,8 @@ const val SETUP_FACTS_DEV_RULESET = "{\"id\":1,\"name\":\"standards/dev\",\"targ
     "\"required_approving_review_count\":0,\"dismiss_stale_reviews_on_push\":false," +
     "\"require_code_owner_review\":false,\"require_last_push_approval\":false," +
     "\"allowed_merge_methods\":[\"squash\"]}},{\"type\":\"required_status_checks\",\"parameters\":{" +
-    "\"strict_required_status_checks_policy\":true,\"required_status_checks\":[{\"context\":\"check\"}]}}," +
+    "\"strict_required_status_checks_policy\":true,\"do_not_enforce_on_create\":false," +
+    "\"required_status_checks\":[{\"context\":\"check\"}]}}," +
     "{\"type\":\"merge_queue\",\"parameters\":{\"merge_method\":\"SQUASH\"}}]," +
     "\"bypass_actors\":[{\"actor_id\":5,\"actor_type\":\"RepositoryRole\"}]}"
 const val SETUP_FACTS_BROKEN_RULESET = "{\"id\":1,\"name\":\"standards/dev\"}"
@@ -156,6 +157,7 @@ private fun makeEvaluatedDevRuleset(): Ruleset {
             RulesetRule.RequiredChecks(
                 isStrict = true,
                 contexts = listOf(element = "check"),
+                isSkippedOnCreate = false,
             ),
             RulesetRule.Other(type = "merge_queue"),
         ),
