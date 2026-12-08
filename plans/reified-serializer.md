@@ -101,7 +101,7 @@
   - [x] Задача 4: `fact/` и `settings/` на `serializer<T>()`
   - [x] Приёмка
 - PR 3: правило KT-CLASS-12 ловит `X.serializer()`
-  - [ ] Задача 5: правило `ReifiedSerializer`
+  - [x] Задача 5: правило `ReifiedSerializer`
   - [ ] Задача 6: KT-CLASS-12 в банке
   - [ ] Приёмка
 
@@ -354,7 +354,7 @@
 - Изменить: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/StandardsProviderSpecData.kt:15` — имя в наборе
 - Изменить: `gradle-plugin/conventions/src/main/resources/standards/detekt.yml:89` — блок правила
 
-- [ ] 1. Падающий тест — случаи из «Компонентов» груминга: находки — сгенерированный, вложенный дженерик, `JsonElement`, `String` (builtins), составной получатель; не-находки — `serializer<T>()`, `module.serializer(type)`, `ListSerializer(serializer<T>())`.
+- [x] 1. Падающий тест — случаи из «Компонентов» груминга: находки — сгенерированный, вложенный дженерик, `JsonElement`, `String` (builtins), составной получатель; не-находки — `serializer<T>()`, `module.serializer(type)`, `ListSerializer(serializer<T>())`.
   `ReifiedSerializerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
@@ -457,8 +457,8 @@
           RuleName(value = "ReifiedSerializer"),
           RuleName(value = "RequiredSerialName"),
   ```
-- [ ] 2. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — падает: `Unresolved reference 'ReifiedSerializer'`
-- [ ] 3. Минимальный код:
+- [x] 2. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — падает: `Unresolved reference 'ReifiedSerializer'`
+- [x] 3. Минимальный код:
   `ReifiedSerializer.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
@@ -522,9 +522,9 @@
     RequiredSerialName: # KT-CLASS-11
       active: true
   ```
-- [ ] 4. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`. Столбцы или порядок находок вложенного случая разошлись с ожидаемыми — сверить с кодом образца (столбец — начало получателя, порядок — внутренняя, затем внешняя), правило не подгонять.
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`; правило действует на `scripts`: `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (находок нет — код переведён в PR 1–2)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`. Столбцы или порядок находок вложенного случая разошлись с ожидаемыми — сверить с кодом образца (столбец — начало получателя, порядок — внутренняя, затем внешняя), правило не подгонять.
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`; правило действует на `scripts`: `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (находок нет — код переведён в PR 1–2)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: KT-CLASS-12 в банке
 - Изменить: `docs/code-style/kotlin/classes.md:287` — правило после KT-CLASS-11
