@@ -71,6 +71,7 @@
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
 - Отклонение от объёма — обнови план. Всё — не молча: сообщай пользователю.
 - План синхронен с фактической работой.
+- Итог спайка (задача 1): байткод `BoardKt` — `IssueItemsDto$Companion.serializer`, `GraphqlResponse$Companion.serializer`, `ItemNodeDto$Companion.serializer`, без `SerializersKt.serializer`; ошибок анализа с `board/Board.kt` нет; всего ошибок 135 → 113.
 
 ## Обзор решения
 - Подход и архитектура: из груминга — А: библиотечный `serializer<T>()` вместо сгенерированного `X.serializer()` + правило банка + своё правило detekt (PSI). Чинит причину в исходниках, не зависит от версии detekt, работает в любом проекте.
@@ -92,7 +93,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код доски, задач, PR и обработчиков действий — на `serializer<T>()`
-  - [ ] Задача 1: спайк — `Board.kt` на `serializer<T>()`
+  - [x] Задача 1: спайк — `Board.kt` на `serializer<T>()`
   - [ ] Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
   - [ ] Задача 3: `action/` на `serializer<T>()`
   - [ ] Приёмка
@@ -114,9 +115,9 @@
 ### Задача 1: спайк — `Board.kt` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:17,30-32,128` — сериализаторы страниц и ответа
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держит `BoardSpec`; новая проверка — спайк (шаги 2 и 4). Записать исходное число ошибок анализа:
+- [x] 1. Тест: не применим — поведение не меняется, его держит `BoardSpec`; новая проверка — спайк (шаги 2 и 4). Записать исходное число ошибок анализа:
   `./gradlew :adapters:detektMain --rerun` — в выводе `There were 135 compiler errors found during analysis`.
-- [ ] 2. Init-скрипт отладки detekt во временной папке сессии — `<временная папка>/detekt-debug.gradle` (Write):
+- [x] 2. Init-скрипт отладки detekt во временной папке сессии — `<временная папка>/detekt-debug.gradle` (Write):
   ```groovy
   allprojects {
       plugins.withId('dev.detekt') {
@@ -127,7 +128,7 @@
   }
   ```
   `./gradlew :adapters:detektMain --rerun --init-script <временная папка>/detekt-debug.gradle` — в выводе есть ошибки с `board/Board.kt` (строки 30–32: `unresolved reference 'serializer'`).
-- [ ] 3. Код: в `Board.kt` импорт `kotlinx.serialization.builtins.ListSerializer` (строка 17) заменить на `kotlinx.serialization.serializer`:
+- [x] 3. Код: в `Board.kt` импорт `kotlinx.serialization.builtins.ListSerializer` (строка 17) заменить на `kotlinx.serialization.serializer`:
   ```kotlin
   import jakarta.inject.Inject
   import kotlinx.serialization.serializer
@@ -143,13 +144,13 @@
           val repository = GitHubJson.decode(
               serializer<RepositoryNameResponse>(),
   ```
-- [ ] 4. Спайк — проверить подход:
+- [x] 4. Спайк — проверить подход:
   - `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`;
   - `javap -c -p -cp scripts/adapters/build/classes/kotlin/main io.github.nakulov.standards.task.board.BoardKt` — в `<clinit>` есть `IssueItemsDto$Companion.serializer`, `GraphqlResponse$Companion.serializer`, `ItemNodeDto$Companion.serializer` и нет `SerializersKt.serializer`;
   - `./gradlew :adapters:detektMain --rerun --init-script <временная папка>/detekt-debug.gradle` — ни одной ошибки анализа с `board/Board.kt`; итоговое число ошибок меньше 135.
   Спайк не подтвердил (есть `SerializersKt.serializer` или ошибки с `Board.kt`) — ⚠️, остановись: возврат к выбору подхода (запасной Б), задачи 2–6 не выполняются. Подтвердил — строку итога (байткод, число ошибок «135 → N») в «Прогресс» и в описание PR.
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — `Board.kt`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — `Board.kt`
 
 ### Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/Issues.kt:5,10,24,68,77,86,99` — сериализаторы задач
