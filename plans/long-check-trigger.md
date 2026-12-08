@@ -101,7 +101,7 @@
 - PR 1: `task setup --check` видит, что workflow с `check` не запускается для PR в long-ветку
   - [x] Задача 1: зависимость kaml в `:adapters`
   - [x] Задача 2: сопоставление шаблона ветки
-  - [ ] Задача 3: разбор триггеров `check` из workflow
+  - [x] Задача 3: разбор триггеров `check` из workflow
   - [ ] Задача 4: решение «защиты» по триггерам
   - [ ] Задача 5: сбор фактов workflow с `dev`
   - [ ] Приёмка
@@ -269,7 +269,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/CheckTriggerParser.kt` — разбор workflow
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/CheckTriggerParserSpec.kt`, `CheckTriggerParserSpecData.kt` — формы `on`, job, битый YAML
 
-- [ ] 1. Падающий тест. Первый случай — `on:` остаётся строковым ключом (YAML 1.2 kaml), с кавычками и комментарием. `CheckTriggerParserSpecData.kt`:
+- [x] 1. Падающий тест. Первый случай — `on:` остаётся строковым ключом (YAML 1.2 kaml), с кавычками и комментарием. `CheckTriggerParserSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.task.fact
 
@@ -391,8 +391,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*CheckTriggerParserSpec*'` — падает: `Unresolved reference 'PullRequestTrigger'`, `Unresolved reference 'CheckTriggerParser'`
-- [ ] 3. Минимальный код. `PullRequestTrigger.kt`:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*CheckTriggerParserSpec*'` — падает: `Unresolved reference 'PullRequestTrigger'`, `Unresolved reference 'CheckTriggerParser'`
+- [x] 3. Минимальный код. `PullRequestTrigger.kt`:
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -469,12 +469,17 @@
       private fun findPullRequestTriggers(events: YamlNode?): List<PullRequestTrigger> {
           return when (events) {
               is YamlScalar -> listOfNotNull(toEventTrigger(events.content))
-              is YamlList -> events.items
-                  .mapNotNull { event -> toEventTrigger(event.yamlScalar.content) }
-              is YamlMap -> events.entries
-                  .filterKeys { event -> event.content in PULL_REQUEST_EVENTS }
-                  .values
-                  .map { settings -> toTrigger(settings) }
+
+              is YamlList ->
+                  events.items
+                      .mapNotNull { event -> toEventTrigger(event.yamlScalar.content) }
+
+              is YamlMap ->
+                  events.entries
+                      .filterKeys { event -> event.content in PULL_REQUEST_EVENTS }
+                      .values
+                      .map { settings -> toTrigger(settings) }
+
               else -> emptyList()
           }
       }
@@ -508,9 +513,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*CheckTriggerParserSpec*'` — `BUILD SUCCESSFUL`. Падает первый случай (ключ `on` не строкой) — ⚠️, остановиться: предположение груминга о YAML 1.2 неверно, вопрос пользователю.
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`. `:core:check` здесь не запускается: `PullRequestTrigger` создают только спеки `:adapters`, а Kover считает покрытие по модулям, так что порог `:core` 100 упал бы. Покрытие `PullRequestTrigger` проверяется в задаче 4, шаг 5.
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*CheckTriggerParserSpec*'` — `BUILD SUCCESSFUL`. Падает первый случай (ключ `on` не строкой) — ⚠️, остановиться: предположение груминга о YAML 1.2 неверно, вопрос пользователю.
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`. `:core:check` здесь не запускается: `PullRequestTrigger` создают только спеки `:adapters`, а Kover считает покрытие по модулям, так что порог `:core` 100 упал бы. Покрытие `PullRequestTrigger` проверяется в задаче 4, шаг 5.
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: решение «защиты» по триггерам
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/PullRequestTrigger.kt` — расширения `canRunFor`, `hasUnsupportedPattern`
