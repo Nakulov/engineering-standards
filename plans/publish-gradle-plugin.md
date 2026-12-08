@@ -76,7 +76,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин standards.kotlin публикуется в GitHub Packages
   - [x] Задача 1: публикация `detekt-rules` и `conventions`
-  - [ ] Задача 2: workflow публикации плагина
+  - [x] Задача 2: workflow публикации плагина
   - [ ] Задача 3: настройка корневой сборки без `gpr.*`
   - [ ] Задача 4: README — подключение плагина в проект
   - [ ] Приёмка
@@ -221,7 +221,7 @@
 
 Тест: не применим — workflow без логики, проверка — запуск после слияния («После завершения»). Команду публикации проверяет задача 1 (`publishToMavenLocal` — те же публикации).
 
-- [ ] 1. Файл:
+- [x] 1. Файл:
   ```yaml
   # Публикация плагина standards.kotlin в GitHub Packages при слиянии в dev: jar плагина, маркер и правила detekt.
   # Версия — 1.0.<номер запуска>, как у task. Тесты здесь не запускаются: проверки идут до PR.
@@ -258,7 +258,7 @@
             ./gradlew -p gradle-plugin publishAllPublicationsToGitHubPackagesRepository
             -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin tasks --all` — в выводе есть `publishAllPublicationsToGitHubPackagesRepository` (имя задачи из workflow существует)
+- [x] 2. Запустить `./gradlew -p gradle-plugin tasks --all` — в выводе есть `publishAllPublicationsToGitHubPackagesRepository` (имя задачи из workflow существует)
 - [ ] 3. Коммит
 
 ### Задача 3: настройка корневой сборки без `gpr.*` — сборка без токена не падает
