@@ -46,6 +46,16 @@ class CheckTriggerParserSpec : BehaviorSpec({
             ),
         ),
         case(
+            arg1 = "pull_request, branches строкой",
+            arg2 = PARSER_BRANCHES_STRING,
+            arg3 = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "dev"))),
+        ),
+        case(
+            arg1 = "on без значения",
+            arg2 = PARSER_ON_WITHOUT_VALUE,
+            arg3 = emptyList(),
+        ),
+        case(
             arg1 = "job с name: check",
             arg2 = PARSER_NAMED_CHECK,
             arg3 = listOf(element = PullRequestTrigger.AnyBranch),
@@ -87,6 +97,8 @@ class CheckTriggerParserSpec : BehaviorSpec({
         case(arg1 = "незакрытый список", arg2 = PARSER_UNCLOSED_LIST),
         case(arg1 = "корень — список", arg2 = PARSER_LIST_ROOT),
         case(arg1 = "jobs — список", arg2 = PARSER_JOBS_LIST),
+        case(arg1 = "on — список со вложенным списком", arg2 = PARSER_ON_NESTED_LIST),
+        case(arg1 = "branches без значения", arg2 = PARSER_BRANCHES_WITHOUT_VALUE),
     ) { name, text ->
         shouldThrowTest<YamlException>(options = TestOptions(name)) {
             CheckTriggerParser.parse(text)

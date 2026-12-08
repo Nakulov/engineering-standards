@@ -125,6 +125,16 @@ fun makeTriggerNoteResult(text: String): StepResult {
     )
 }
 
+fun makeUnsupportedBrokenResult(): StepResult {
+    return makeRulesetsResult(
+        actions = emptyList(),
+        messages = listOf(
+            StepMessage(kind = MessageKind.NOTE, text = RULESETS_UNSUPPORTED_PATTERN),
+            StepMessage(kind = MessageKind.NOTE, text = RULESETS_BROKEN_WORKFLOW),
+        ),
+    )
+}
+
 fun makeBrokenDevOnlyResult(): StepResult {
     return makeRulesetsResult(
         actions = emptyList(),

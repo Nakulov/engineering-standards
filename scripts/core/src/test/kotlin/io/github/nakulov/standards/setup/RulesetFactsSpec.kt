@@ -176,6 +176,33 @@ class RulesetFactsSpec : BehaviorSpec({
             arg3 = makeTriggerNoteResult(text = RULESETS_UNSUPPORTED_PATTERN),
         ),
         case(
+            arg1 = "long: шаблон с ? и второй триггер long/**",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(
+                    PullRequestTrigger.Branches(patterns = listOf(element = "long/?")),
+                    PullRequestTrigger.Branches(patterns = listOf(element = "long/**")),
+                ),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeOkRulesetsResult(),
+        ),
+        case(
+            arg1 = "long: branches-ignore с ?",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.BranchesIgnore(patterns = listOf(element = "long/?"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeTriggerNoteResult(text = RULESETS_UNSUPPORTED_PATTERN),
+        ),
+        case(
+            arg1 = "long: шаблон с ? и битый YAML",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "long/?"))),
+                unparsedWorkflows = listOf(element = "broken.yaml"),
+            ),
+            arg3 = makeUnsupportedBrokenResult(),
+        ),
+        case(
             arg1 = "long: битый YAML, check не найден",
             arg2 = makeTriggerFacts(triggers = null, unparsedWorkflows = listOf(element = "broken.yaml")),
             arg3 = makeTriggerNoteResult(text = RULESETS_BROKEN_WORKFLOW),

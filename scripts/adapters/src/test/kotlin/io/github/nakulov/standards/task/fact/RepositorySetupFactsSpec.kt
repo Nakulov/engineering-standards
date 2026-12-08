@@ -85,6 +85,43 @@ class RepositorySetupFactsSpec : BehaviorSpec({
         }
     }
 
+    given(name = "ruleset'ов нет, прогон check есть — в папке workflow только README.md") {
+        every { gitHub.readPagesUnlessPlanLimited(SETUP_FACTS_RULESETS_PATH) } returns SETUP_FACTS_EMPTY_PAGES
+        every { gitHub.findOrNull(makeDevBranchArgs()) } returns SETUP_FACTS_DEV_BRANCH
+        every { gitHub.read(makeCheckRunsArgs()) } returns SETUP_FACTS_ONE_RUN
+        every { gitHub.findOrNull(makeWorkflowFolderArgs()) } returns SETUP_FACTS_README_LISTING
+        every { gitHub.findOrNull(makeDevProtectionArgs()) } returns null
+        shouldReturnTest(makeNoWorkflowFilesRulesetFacts()) {
+            facts.getRulesets()
+        }
+    }
+
+    given(name = "ruleset'ов нет, прогон check есть — три workflow, один без check, имя с пробелом") {
+        every { gitHub.readPagesUnlessPlanLimited(SETUP_FACTS_RULESETS_PATH) } returns SETUP_FACTS_EMPTY_PAGES
+        every { gitHub.findOrNull(makeDevBranchArgs()) } returns SETUP_FACTS_DEV_BRANCH
+        every { gitHub.read(makeCheckRunsArgs()) } returns SETUP_FACTS_ONE_RUN
+        every { gitHub.findOrNull(makeWorkflowFolderArgs()) } returns SETUP_FACTS_THREE_WORKFLOWS_LISTING
+        every { gitHub.read(makeSpacedWorkflowArgs()) } returns SETUP_FACTS_CI_WORKFLOW
+        every { gitHub.read(makeReleaseWorkflowArgs()) } returns SETUP_FACTS_RELEASE_WORKFLOW
+        every { gitHub.read(makeExtraWorkflowArgs()) } returns SETUP_FACTS_EXTRA_WORKFLOW
+        every { gitHub.findOrNull(makeDevProtectionArgs()) } returns null
+        shouldReturnTest(makeMergedWorkflowsRulesetFacts()) {
+            facts.getRulesets()
+        }
+    }
+
+    given(name = "ruleset'ов нет, прогон check есть — чтение workflow упало") {
+        every { gitHub.readPagesUnlessPlanLimited(SETUP_FACTS_RULESETS_PATH) } returns SETUP_FACTS_EMPTY_PAGES
+        every { gitHub.findOrNull(makeDevBranchArgs()) } returns SETUP_FACTS_DEV_BRANCH
+        every { gitHub.read(makeCheckRunsArgs()) } returns SETUP_FACTS_ONE_RUN
+        every { gitHub.findOrNull(makeWorkflowFolderArgs()) } returns SETUP_FACTS_WORKFLOW_LISTING
+        every { gitHub.read(makeCiWorkflowArgs()) } throws makeWorkflowReadFailure()
+        every { gitHub.findOrNull(makeDevProtectionArgs()) } returns null
+        shouldThrowWithMessageTest<TaskError.Failure>(message = SETUP_FACTS_WORKFLOW_READ_MESSAGE) {
+            facts.getRulesets()
+        }
+    }
+
     given(name = "ruleset'ов нет, ветки dev нет — без check-runs") {
         every { gitHub.readPagesUnlessPlanLimited(SETUP_FACTS_RULESETS_PATH) } returns SETUP_FACTS_EMPTY_PAGES
         every { gitHub.findOrNull(makeDevBranchArgs()) } returns null
