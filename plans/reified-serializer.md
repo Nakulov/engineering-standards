@@ -103,7 +103,7 @@
 - PR 3: правило KT-CLASS-12 ловит `X.serializer()`
   - [x] Задача 5: правило `ReifiedSerializer`
   - [x] Задача 6: KT-CLASS-12 в банке
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - В описании PR 2: «ошибок анализа detekt `:adapters`: 135 → 0».
@@ -555,11 +555,11 @@
 - [x] 6. Коммит — `classes.md`
 
 ### Приёмка
-- [ ] Что даёт этот PR — `ReifiedSerializerSpec` зелёный: 5 случаев находок, 3 — без
-- [ ] Крайние случаи обработаны — вложенный вызов (две находки), составной получатель, `module.serializer(type)` и `serializer<T>()` не ловятся
-- [ ] Полный набор тестов зелёный — `./gradlew build` и `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: `:adapters:detektMain :adapters:detektTest --rerun` без «compiler errors found during analysis»; правило ловит и не ловит по случаям; спеки `:adapters` без правки ожиданий, порог 98; байткод `BoardKt` — из спайка задачи 1
-- [ ] Документация: `docs/code-style/kotlin/classes.md` — KT-CLASS-12 (задача 6)
+- [x] Что даёт этот PR — `ReifiedSerializerSpec` зелёный: 5 случаев находок, 3 — без
+- [x] Крайние случаи обработаны — вложенный вызов (две находки), составной получатель, `module.serializer(type)` и `serializer<T>()` не ловятся
+- [x] Полный набор тестов зелёный — `./gradlew build` и `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: `:adapters:detektMain :adapters:detektTest --rerun` без «compiler errors found during analysis»; правило ловит и не ловит по случаям; спеки `:adapters` без правки ожиданий, порог 98; байткод `BoardKt` — из спайка задачи 1
+- [x] Документация: `docs/code-style/kotlin/classes.md` — KT-CLASS-12 (задача 6)
 
 ## Открыто
 - нет
