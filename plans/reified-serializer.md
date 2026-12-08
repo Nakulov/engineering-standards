@@ -101,9 +101,9 @@
   - [x] Задача 4: `fact/` и `settings/` на `serializer<T>()`
   - [x] Приёмка
 - PR 3: правило KT-CLASS-12 ловит `X.serializer()`
-  - [ ] Задача 5: правило `ReifiedSerializer`
-  - [ ] Задача 6: KT-CLASS-12 в банке
-  - [ ] Приёмка
+  - [x] Задача 5: правило `ReifiedSerializer`
+  - [x] Задача 6: KT-CLASS-12 в банке
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - В описании PR 2: «ошибок анализа detekt `:adapters`: 135 → 0».
@@ -354,7 +354,7 @@
 - Изменить: `gradle-plugin/detekt-rules/src/test/kotlin/io/github/nakulov/standards/detekt/StandardsProviderSpecData.kt:15` — имя в наборе
 - Изменить: `gradle-plugin/conventions/src/main/resources/standards/detekt.yml:89` — блок правила
 
-- [ ] 1. Падающий тест — случаи из «Компонентов» груминга: находки — сгенерированный, вложенный дженерик, `JsonElement`, `String` (builtins), составной получатель; не-находки — `serializer<T>()`, `module.serializer(type)`, `ListSerializer(serializer<T>())`.
+- [x] 1. Падающий тест — случаи из «Компонентов» груминга: находки — сгенерированный, вложенный дженерик, `JsonElement`, `String` (builtins), составной получатель; не-находки — `serializer<T>()`, `module.serializer(type)`, `ListSerializer(serializer<T>())`.
   `ReifiedSerializerSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
@@ -457,8 +457,8 @@
           RuleName(value = "ReifiedSerializer"),
           RuleName(value = "RequiredSerialName"),
   ```
-- [ ] 2. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — падает: `Unresolved reference 'ReifiedSerializer'`
-- [ ] 3. Минимальный код:
+- [x] 2. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — падает: `Unresolved reference 'ReifiedSerializer'`
+- [x] 3. Минимальный код:
   `ReifiedSerializer.kt`:
   ```kotlin
   package io.github.nakulov.standards.detekt
@@ -522,16 +522,16 @@
     RequiredSerialName: # KT-CLASS-11
       active: true
   ```
-- [ ] 4. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`. Столбцы или порядок находок вложенного случая разошлись с ожидаемыми — сверить с кодом образца (столбец — начало получателя, порядок — внутренняя, затем внешняя), правило не подгонять.
-- [ ] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`; правило действует на `scripts`: `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (находок нет — код переведён в PR 1–2)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. `./gradlew -p gradle-plugin :detekt-rules:test --tests '*ReifiedSerializerSpec*' --tests '*StandardsProviderSpec*'` — `BUILD SUCCESSFUL`. Столбцы или порядок находок вложенного случая разошлись с ожидаемыми — сверить с кодом образца (столбец — начало получателя, порядок — внутренняя, затем внешняя), правило не подгонять.
+- [x] 5. Проверки языка: `./gradlew -p gradle-plugin :detekt-rules:check` — `BUILD SUCCESSFUL`; правило действует на `scripts`: `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (находок нет — код переведён в PR 1–2)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: KT-CLASS-12 в банке
 - Изменить: `docs/code-style/kotlin/classes.md:287` — правило после KT-CLASS-11
 
-- [ ] 1. Тест: не применим — текст банка без логики; спеки содержимого репозитория (`:repo-checks`) прогоняются на шаге 4.
-- [ ] 2. Запуск до правки не нужен.
-- [ ] 3. Текст — в конец `classes.md`, после блока KT-CLASS-11:
+- [x] 1. Тест: не применим — текст банка без логики; спеки содержимого репозитория (`:repo-checks`) прогоняются на шаге 4.
+- [x] 2. Запуск до правки не нужен.
+- [x] 3. Текст — в конец `classes.md`, после блока KT-CLASS-11:
   ````markdown
 
   ### KT-CLASS-12. Сериализатор — `serializer<T>()`, не сгенерированный `X.serializer()`
@@ -550,16 +550,16 @@
   val user = json.decodeFromString(UserDto.serializer(), text)
   ```
   ````
-- [ ] 4. `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка: не применимы — Markdown
-- [ ] 6. Коммит — `classes.md`
+- [x] 4. `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: не применимы — Markdown
+- [x] 6. Коммит — `classes.md`
 
 ### Приёмка
-- [ ] Что даёт этот PR — `ReifiedSerializerSpec` зелёный: 5 случаев находок, 3 — без
-- [ ] Крайние случаи обработаны — вложенный вызов (две находки), составной получатель, `module.serializer(type)` и `serializer<T>()` не ловятся
-- [ ] Полный набор тестов зелёный — `./gradlew build` и `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам: `:adapters:detektMain :adapters:detektTest --rerun` без «compiler errors found during analysis»; правило ловит и не ловит по случаям; спеки `:adapters` без правки ожиданий, порог 98; байткод `BoardKt` — из спайка задачи 1
-- [ ] Документация: `docs/code-style/kotlin/classes.md` — KT-CLASS-12 (задача 6)
+- [x] Что даёт этот PR — `ReifiedSerializerSpec` зелёный: 5 случаев находок, 3 — без
+- [x] Крайние случаи обработаны — вложенный вызов (две находки), составной получатель, `module.serializer(type)` и `serializer<T>()` не ловятся
+- [x] Полный набор тестов зелёный — `./gradlew build` и `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам: `:adapters:detektMain :adapters:detektTest --rerun` без «compiler errors found during analysis»; правило ловит и не ловит по случаям; спеки `:adapters` без правки ожиданий, порог 98; байткод `BoardKt` — из спайка задачи 1
+- [x] Документация: `docs/code-style/kotlin/classes.md` — KT-CLASS-12 (задача 6)
 
 ## Открыто
 - нет
