@@ -11,6 +11,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.serializer
 import java.io.IOException
 import java.nio.file.FileSystem
 import java.nio.file.Path
@@ -74,7 +75,7 @@ class PluginSettingsFile
 
     fun write(settings: JsonObject) {
         val file = getFile()
-        val text = SETTINGS_JSON.encodeToString(JsonElement.serializer(), settings) + NEW_LINE
+        val text = SETTINGS_JSON.encodeToString(serializer<JsonElement>(), settings) + NEW_LINE
         try {
             file.parent
                 .createDirectories()

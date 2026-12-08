@@ -9,8 +9,8 @@ import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
 import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.RepositoryResponse
 import jakarta.inject.Inject
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.serializer
 
 /**
  * Факты начальной ветки: ветки и коммиты GitHub — `gh api` с разбором по DTO, пустой репозиторий — ещё и коммиты
@@ -37,13 +37,13 @@ class RepositoryBranchFacts
     }
 
     private fun readDefaultBranch(): String {
-        return GitHubJson.decode(RepositoryResponse.serializer(), gitHub.read(listOf(API, REPOSITORY)))
+        return GitHubJson.decode(serializer<RepositoryResponse>(), gitHub.read(listOf(API, REPOSITORY)))
             .defaultBranch
     }
 
     // Из списка нужно только число элементов — DTO элемента не заводится.
     private fun countItems(path: String): Int {
-        return GitHubJson.decode(ListSerializer(JsonObject.serializer()), gitHub.read(listOf(API, path)))
+        return GitHubJson.decode(serializer<List<JsonObject>>(), gitHub.read(listOf(API, path)))
             .size
     }
 }
