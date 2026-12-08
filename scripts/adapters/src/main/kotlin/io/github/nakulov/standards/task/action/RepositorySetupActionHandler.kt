@@ -137,6 +137,7 @@ class RepositorySetupActionHandler
                 isStrict = rule.isStrict,
                 statusChecks = rule.contexts
                     ?.map { context -> StatusCheckDto(context = context) },
+                isSkippedOnCreate = rule.isSkippedOnCreate,
             )
 
             RulesetRule.Deletion, RulesetRule.NonFastForward, RulesetRule.Update, is RulesetRule.Other -> null

@@ -21,9 +21,20 @@ private val PULL_REQUEST = RulesetRule.PullRequest(
     isThreadResolutionRequired = true,
     mergeMethods = listOf(element = "squash"),
 )
-private val REQUIRED_CHECKS = RulesetRule.RequiredChecks(
+
+// dev — явно false: так GitHub отдаёт ruleset'ы, созданные без параметра, и standards/dev проектов не перезаписывается.
+private val DEV_REQUIRED_CHECKS = RulesetRule.RequiredChecks(
     isStrict = true,
     contexts = listOf(RulesetFacts.REQUIRED_CHECK),
+    isSkippedOnCreate = false,
+)
+
+// task plan --long пушит новую ветку сразу с коммитом плана, который check ещё не прогнал: проверка при создании
+// отклонила бы пуш. Слияние в long-ветку по-прежнему только через PR с check.
+private val LONG_REQUIRED_CHECKS = RulesetRule.RequiredChecks(
+    isStrict = true,
+    contexts = listOf(RulesetFacts.REQUIRED_CHECK),
+    isSkippedOnCreate = true,
 )
 
 /**
@@ -136,7 +147,8 @@ private fun RulesetFacts.Available.decideRequiredCheck(): StepMessage? {
 }
 
 private fun createStandardRulesets(hasCheckRun: Boolean): List<Ruleset> {
-    val checks = if (hasCheckRun) listOf(REQUIRED_CHECKS) else emptyList()
+    val devChecks = if (hasCheckRun) listOf(DEV_REQUIRED_CHECKS) else emptyList()
+    val longChecks = if (hasCheckRun) listOf(LONG_REQUIRED_CHECKS) else emptyList()
     val devRules = listOf(
         RulesetRule.Deletion,
         RulesetRule.NonFastForward,
@@ -152,13 +164,13 @@ private fun createStandardRulesets(hasCheckRun: Boolean): List<Ruleset> {
             name = DEV,
             target = BRANCH,
             include = "refs/heads/${InitialBranchFacts.DEV}",
-            rules = devRules + checks,
+            rules = devRules + devChecks,
         ),
         createActiveRuleset(
             name = LONG,
             target = BRANCH,
             include = "refs/heads/long/**",
-            rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + checks,
+            rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + longChecks,
         ),
         createActiveRuleset(
             name = TAGS,

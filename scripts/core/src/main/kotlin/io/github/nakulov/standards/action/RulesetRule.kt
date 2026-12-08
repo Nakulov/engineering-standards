@@ -48,10 +48,14 @@ sealed interface RulesetRule {
         override val type: String = PULL_REQUEST
     }
 
-    /** Правило `required_status_checks`: [contexts] — имена обязательных проверок, [isStrict] — ветка PR свежая. */
+    /**
+     * Правило `required_status_checks`: [contexts] — имена обязательных проверок, [isStrict] — ветка PR свежая,
+     * [isSkippedOnCreate] — проверка не действует при создании ветки.
+     */
     data class RequiredChecks(
         val isStrict: Boolean? = null,
         val contexts: List<String>? = null,
+        val isSkippedOnCreate: Boolean? = null,
     ) : RulesetRule {
 
         override val type: String = REQUIRED_STATUS_CHECKS

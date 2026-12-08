@@ -34,6 +34,7 @@ class RulesetResponseSpec : BehaviorSpec({
                 parameters = RulesetParametersDto(
                     isStrict = true,
                     statusChecks = listOf(StatusCheckDto(context = "check")),
+                    isSkippedOnCreate = false,
                 ),
             ),
         ),
