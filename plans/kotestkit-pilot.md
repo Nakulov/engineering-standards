@@ -113,8 +113,8 @@
 - PR 3: `./gradlew check` KotestKit проверяет правила банка
   - [x] Задача 7: подключение `standards.kotlin` локально
   - [x] Задача 8: существующие нарушения
-  - [ ] Задача 9: учётные данные GitHub Packages в CI
-  - [ ] Приёмка
+  - [x] Задача 9: учётные данные GitHub Packages в CI
+  - [x] Приёмка
 - PR 4: KotestKit #50 слита по стандарту
   - [ ] Задача 10: полный цикл на KotestKit #50
   - [ ] Задача 11: итог пилота
@@ -293,12 +293,13 @@
 - [x] 3. Коммит `task -C … commit` («CI KotestKit читает плагин стандарта», файлы — два workflow), PR `task -C /Users/nakulov/projects/KotestKit pr --title «Сборка KotestKit проверяет правила стандарта» --body-file <файл> --check './gradlew check'`, ссылка — пользователю.
 - [x] 4. CI PR 3 (KotestKit #60): `gh pr checks <PR> --repo Nakulov/KotestKit --watch` — `check pass` (задание переименовано в PR 1). 401/403 при разрешении `standards.kotlin` — запасной вариант: пользователь создаёт PAT `read:packages` и секрет `GPR_KEY` в KotestKit; в обоих workflow `secrets.GITHUB_TOKEN` → `secrets.GPR_KEY`, новый коммит, CI снова. Находка в #377 — какой токен понадобился.
   ⚠️ Первый прогон упал: плагин требует JVM 21 для Gradle, CI шёл на 17. ➕ Решение пользователя 2026-12-08: `setup-java` ставит 17 и 21, Gradle на 21, `jvmToolchain(17)` без изменений (коммит «CI KotestKit запускает Gradle на JDK 21»). `GITHUB_TOKEN` пакет прочитал — PAT не нужен. Второй прогон — `check pass`.
-- [ ] 5. После слияния: `task -C /Users/nakulov/projects/KotestKit done`.
+- [x] 5. После слияния: `task -C /Users/nakulov/projects/KotestKit done`.
 
 ### Приёмка
-- [ ] `./gradlew check` KotestKit проверяет правила банка — в выводе `detektMain`, `detektTest`, `koverVerify`, `BUILD SUCCESSFUL`
-- [ ] Крайние случаи: `release.yml` получает учётные данные до первого вызова Gradle
-- [ ] Полный набор тестов зелёный — CI PR 3
+- [x] `./gradlew check` KotestKit проверяет правила банка — в выводе `detektMain`, `detektTest`, `koverVerify`, `BUILD SUCCESSFUL`
+- [x] Крайние случаи: `release.yml` получает учётные данные до первого вызова Gradle
+- [x] Полный набор тестов зелёный — CI PR 3 и CI на `dev` после слияния
+⚠️ PR 3 — 12 файлов при лимите 10: 4 бейзлайна и 2 workflow не делятся без красной сборки; сообщено пользователю.
 
 ## PR 4: KotestKit #50 слита по стандарту
 **Объём:** файлы — по плану KotestKit #50; в этом плане не перечисляются
