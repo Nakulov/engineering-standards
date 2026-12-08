@@ -263,14 +263,29 @@
 
 ### Задача 3: настройка корневой сборки без `gpr.*` — сборка без токена не падает
 - Изменить: `settings.gradle.kts:19-25` — `.get()` → `orNull`, комментарий-причина
+- Изменить: `scripts/app/build.gradle.kts:65-66` — `publishing.repositories`: `.get()` → `orNull`, комментарий-причина
 
-- [ ] 1. Падающая проверка: настройка без учётных данных — отдельный дом Gradle без `~/.gradle/gradle.properties`.
-- [ ] 2. Запустить `./gradlew -g <папка сессии>/gradle-home help` — падает: `Cannot query the value of Gradle property 'gpr.user' because it has no value available`. Первый запуск с пустым домом Gradle скачивает дистрибутив и зависимости настройки: падение на сети или скачивании — не та причина, разобраться до кода
+- [x] 1. Падающая проверка: настройка без учётных данных — отдельный дом Gradle без `~/.gradle/gradle.properties`.
+- [x] 2. Запустить `./gradlew -g <папка сессии>/gradle-home help` — падает: `Cannot query the value of Gradle property 'gpr.user' because it has no value available`. Первый запуск с пустым домом Gradle скачивает дистрибутив и зависимости настройки: падение на сети или скачивании — не та причина, разобраться до кода
 - [ ] 3. Минимальный код — `settings.gradle.kts`, блок репозитория KotestKit:
   ```kotlin
           // KotestKit нужен только тестам: без учётных данных настройка не падает — так собираются task и плагин в CI.
           maven {
               url = uri("https://maven.pkg.github.com/Nakulov/KotestKit")
+              credentials {
+                  username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                      .orNull
+                  password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                      .orNull
+              }
+          }
+  ```
+  и `scripts/app/build.gradle.kts`, блок `publishing.repositories`:
+  ```kotlin
+          maven {
+              name = "gitHubPackages"
+              url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/engineering-standards")
+              // Учётные данные нужны только публикации: без них настройка не падает — сборка без токена.
               credentials {
                   username = providers.gradleProperty(/* propertyName = */ "gpr.user")
                       .orNull
