@@ -108,7 +108,7 @@
 - PR 2: в KotestKit нет старых копий процесса
   - [x] Задача 4: сверка `TESTING.md` с банком
   - [ ] Задача 5: удаление старых файлов процесса
-  - [ ] Задача 6: задача KotestKit на чистку README
+  - [x] Задача 6: задача KotestKit на чистку README
   - [ ] Приёмка
 - PR 3: `./gradlew check` KotestKit проверяет правила банка
   - [ ] Задача 7: подключение `standards.kotlin` локально
@@ -181,9 +181,9 @@
 ### Задача 5: удаление старых файлов процесса
 Тест: не применим — удаление файлов; проверка — `./gradlew build` (README читает `ReadmeSyncSpec`) и отсутствие ссылок.
 
-- [ ] 1. Задача KotestKit: `task -C /Users/nakulov/projects/KotestKit new task --title «В KotestKit нет старых копий процесса» --body-file <файл>` — «Проблема»: старые скиллы, `tools/board.sh`, `WORKFLOW.md`, `TESTING.md` дублируют стандарт; «Решение»: удалить, ссылку README — на банк; затем `task -C /Users/nakulov/projects/KotestKit groomed <K2>` и `task -C /Users/nakulov/projects/KotestKit start <K2> remove-old-process`.
-- [ ] 2. Удалить: `git -C /Users/nakulov/projects/KotestKit rm -r .claude/skills tools/board.sh WORKFLOW.md TESTING.md` — `rm '.claude/skills/groom/SKILL.md'` … пять строк.
-- [ ] 3. `README.md:86` — Edit:
+- [x] 1. Задача KotestKit (#56): `task -C /Users/nakulov/projects/KotestKit new task --title «В KotestKit нет старых копий процесса» --body-file <файл>` — «Проблема»: старые скиллы, `tools/board.sh`, `WORKFLOW.md`, `TESTING.md` дублируют стандарт; «Решение»: удалить, ссылку README — на банк; затем `task -C /Users/nakulov/projects/KotestKit groomed <K2>` и `task -C /Users/nakulov/projects/KotestKit start <K2> remove-old-process`.
+- [x] 2. Удалить: `git -C /Users/nakulov/projects/KotestKit rm -r .claude/skills tools/board.sh WORKFLOW.md TESTING.md` — `rm '.claude/skills/groom/SKILL.md'` … пять строк.
+- [x] 3. `README.md:86` — Edit:
   было:
   ```markdown
   для проектов-потребителей. Собственные спеки библиотеки живут по [`TESTING.md`](TESTING.md).
@@ -192,15 +192,15 @@
   ```markdown
   для проектов-потребителей. Собственные спеки библиотеки пишутся по [банку знаний стандарта](https://github.com/Nakulov/engineering-standards/blob/dev/docs/testing/kotlin/README.md).
   ```
-- [ ] 4. Ссылок не осталось: `grep -rn 'WORKFLOW.md\|TESTING.md\|board.sh\|skills/groom\|skills/take' /Users/nakulov/projects/KotestKit --include=*.md --include=*.kts --include=*.yml --include=*.kt` — пусто.
-- [ ] 5. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit build` — `BUILD SUCCESSFUL`; упал `ReadmeSyncSpec` — разобрать, что он сверяет в строке 86, до правки.
+- [x] 4. Ссылок не осталось: `grep -rn 'WORKFLOW.md\|TESTING.md\|board.sh\|skills/groom\|skills/take' /Users/nakulov/projects/KotestKit --include=*.md --include=*.kts --include=*.yml --include=*.kt` — пусто.
+- [x] 5. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit build` — `BUILD SUCCESSFUL`; упал `ReadmeSyncSpec` — разобрать, что он сверяет в строке 86, до правки.
 - [ ] 6. Коммит `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` («В KotestKit нет старых копий процесса», шесть строк «Файлы:»), PR `task -C … pr --title «В KotestKit нет старых копий процесса» --body-file <файл> --check './gradlew build'`, ссылка — пользователю; после слияния `task -C … done`.
 
 ### Задача 6: задача KotestKit на чистку README
 Тест: не применим — заведение задачи.
 
-- [ ] 1. Тело во временной папке: «Проблема»: README KotestKit содержит правила тестов, которые живут в банке стандарта (KT-KIT); «Решение»: README — только описание и примеры API, правила — ссылкой на банк (груминг #377, раскладка (3)).
-- [ ] 2. `task -C /Users/nakulov/projects/KotestKit new task --title «README KotestKit — описание и примеры API» --body-file <файл>` — «#<K3> создана → Backlog». Не условие закрытия пилота.
+- [x] 1. Тело во временной папке: «Проблема»: README KotestKit содержит правила тестов, которые живут в банке стандарта (KT-KIT); «Решение»: README — только описание и примеры API, правила — ссылкой на банк (груминг #377, раскладка (3)).
+- [x] 2. `task -C /Users/nakulov/projects/KotestKit new task --title «README KotestKit — описание и примеры API» --body-file <файл>` — «#<K3> создана → Backlog» (KotestKit #58). Не условие закрытия пилота.
 
 ### Приёмка
 - [ ] В KotestKit нет старых копий процесса — `grep` из Задачи 5 пуст
