@@ -111,8 +111,8 @@
   - [x] Задача 6: задача KotestKit на чистку README
   - [x] Приёмка
 - PR 3: `./gradlew check` KotestKit проверяет правила банка
-  - [ ] Задача 7: подключение `standards.kotlin` локально
-  - [ ] Задача 8: существующие нарушения
+  - [x] Задача 7: подключение `standards.kotlin` локально
+  - [x] Задача 8: существующие нарушения
   - [ ] Задача 9: учётные данные GitHub Packages в CI
   - [ ] Приёмка
 - PR 4: KotestKit #50 слита по стандарту
@@ -213,9 +213,9 @@
 ### Задача 7: подключение `standards.kotlin` локально
 Тест: не применим — сборочный скрипт; проверка — `./gradlew check` гоняет `detektMain`, `detektTest`, `koverVerify`.
 
-- [ ] 1. Задача KotestKit: `task -C /Users/nakulov/projects/KotestKit new task --title «Сборка KotestKit проверяет правила стандарта» --body-file <файл>` («Проблема»: detekt и правила банка не проверяются сборкой; «Решение»: плагин `standards.kotlin`, порог покрытия 100 сохраняется), `groomed <K4>`, `start <K4> standards-kotlin`.
-- [ ] 2. Версия плагина: `gh run list --workflow publish-gradle-plugin.yml --limit 1 --json number,conclusion` — версия `1.0.<number>` последнего успешного запуска (на 2026-12-08 — `1.0.1`).
-- [ ] 3. `settings.gradle.kts` — блок `pluginManagement` целиком (отступ 2 — как в файле):
+- [x] 1. Задача KotestKit (#59): `task -C /Users/nakulov/projects/KotestKit new task --title «Сборка KotestKit проверяет правила стандарта» --body-file <файл>` («Проблема»: detekt и правила банка не проверяются сборкой; «Решение»: плагин `standards.kotlin`, порог покрытия 100 сохраняется), `groomed <K4>`, `start <K4> standards-kotlin`.
+- [x] 2. Версия плагина: `gh run list --workflow publish-gradle-plugin.yml --limit 1 --json number,conclusion` — версия `1.0.<number>` последнего успешного запуска (на 2026-12-08 — `1.0.1`; при выполнении — `1.0.2`).
+- [x] 3. `settings.gradle.kts` — блок `pluginManagement` целиком (отступ 2 — как в файле):
   ```kotlin
   pluginManagement {
     repositories {
@@ -234,8 +234,8 @@
     }
   }
   ```
-- [ ] 4. `gradle/libs.versions.toml`: в `[versions]` строку `kover = "0.9.11"` заменить на `standards = "1.0.<number>"`; в `[plugins]` строку `kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }` заменить на `standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }`.
-- [ ] 5. `build.gradle.kts`: в `plugins` строку `alias(libs.plugins.kover)` заменить на `alias(libs.plugins.standards.kotlin)`; блок `kover { … }` заменить на:
+- [x] 4. `gradle/libs.versions.toml`: в `[versions]` строку `kover = "0.9.11"` заменить на `standards = "1.0.<number>"`; в `[plugins]` строку `kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }` заменить на `standards-kotlin = { id = "standards.kotlin", version.ref = "standards" }`.
+- [x] 5. `build.gradle.kts`: в `plugins` строку `alias(libs.plugins.kover)` заменить на `alias(libs.plugins.standards.kotlin)`; блок `kover { … }` заменить на:
   ```kotlin
   standards {
       coverageMinBound = 100
@@ -249,13 +249,13 @@
       }
   }
   ```
-- [ ] 6. `serialization/build.gradle.kts`: в `plugins` строку `id("org.jetbrains.kotlinx.kover")` заменить на `id("standards.kotlin")`; блок `kover { reports { verify { rule { minBound(100) } } } }` заменить на:
+- [x] 6. `serialization/build.gradle.kts`: в `plugins` строку `id("org.jetbrains.kotlinx.kover")` заменить на `id("standards.kotlin")`; блок `kover { reports { verify { rule { minBound(100) } } } }` заменить на:
   ```kotlin
   standards {
       coverageMinBound = 100
   }
   ```
-- [ ] 7. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit check` — ожидается, что задачи `detektMain`, `detektTest`, `koverVerify` запускаются в обоих модулях; падение по правилам detekt — ожидаемо, идёт в Задачу 8. Другие падения — находка до продолжения:
+- [x] 7. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit check` — ожидается, что задачи `detektMain`, `detektTest`, `koverVerify` запускаются в обоих модулях; падение по правилам detekt — ожидаемо, идёт в Задачу 8. Другие падения — находка до продолжения:
   - `Could not resolve … standards.kotlin` / 401 — учётные данные `~/.gradle/gradle.properties`;
   - `UnsupportedClassVersionError` — плагин собран JDK 21 (`publish-gradle-plugin.yml:23`), Gradle KotestKit на JDK 17: находка и решение пользователя — JDK 21 для Gradle в KotestKit (toolchain 17 остаётся) или задача в стандарт на байткод 17;
   - конфликт версий Kotlin/Kover/detekt на classpath — находка с текстом ошибки.
@@ -263,17 +263,17 @@
 ### Задача 8: существующие нарушения
 Тест: не применим — решение по нарушениям; проверка — `./gradlew check` зелёный.
 
-- [ ] 1. Сводка нарушений из Задачи 7 по правилам: `правило — число — модуль` — пользователю; нет `.editorconfig` (Задача 1, шаг 2) — нарушения отступа и длины строки помечены «из-за отсутствия `.editorconfig`».
-- [ ] 2. Решение пользователя (открыто, до этого шага): бейзлайн — шаг 3; исправить — отдельная задача KotestKit через `task new`, PR 3 ждёт её слияния; не сходится — находка.
-- [ ] 3. Бейзлайн: `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit detektBaselineMain detektBaselineTest` — созданы `detekt-baseline-main.xml`, `detekt-baseline-test.xml` в корне и в `serialization/`; бейзлайн только уменьшается (`docs/code-style/kotlin/README.md:48`).
-- [ ] 4. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit check` — `BUILD SUCCESSFUL`.
-- [ ] 5. Коммит `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>`: «Сборка KotestKit проверяет правила стандарта», «Файлы:» — `settings.gradle.kts`, `gradle/libs.versions.toml`, `build.gradle.kts`, `serialization/build.gradle.kts`, бейзлайны.
-- [ ] 6. Находка в #377 по проверке 3: число нарушений, решение, что мешало подключению.
+- [x] 1. Сводка нарушений из Задачи 7 по правилам: `правило — число — модуль` — пользователю; нет `.editorconfig` (Задача 1, шаг 2) — нарушения отступа и длины строки помечены «из-за отсутствия `.editorconfig`».
+- [x] 2. Решение пользователя (открыто, до этого шага): бейзлайн — шаг 3; исправить — отдельная задача KotestKit через `task new`, PR 3 ждёт её слияния; не сходится — находка. Решено 2026-12-08: всё (3485) — в бейзлайн.
+- [x] 3. Бейзлайн: `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit detektBaselineMain detektBaselineTest` — созданы `detekt-baseline-main.xml`, `detekt-baseline-test.xml` в корне и в `serialization/`; бейзлайн только уменьшается (`docs/code-style/kotlin/README.md:48`).
+- [x] 4. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit check` — `BUILD SUCCESSFUL`.
+- [x] 5. Коммит `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>`: «Сборка KotestKit проверяет правила стандарта», «Файлы:» — `settings.gradle.kts`, `gradle/libs.versions.toml`, `build.gradle.kts`, `serialization/build.gradle.kts`, бейзлайны.
+- [x] 6. Находка в #377 по проверке 3: число нарушений, решение, что мешало подключению.
 
 ### Задача 9: учётные данные GitHub Packages в CI
 Тест: не применим — workflow; проверка — зелёный CI PR 3.
 
-- [ ] 1. `.github/workflows/build.yml`: после `on:` — блок прав; перед `- run: ./gradlew build` — шаг учётных данных:
+- [x] 1. `.github/workflows/build.yml`: после `on:` — блок прав; перед `- run: ./gradlew build` — шаг учётных данных:
   ```yaml
   permissions:
     contents: read
@@ -289,9 +289,10 @@
           GPR_USER: ${{ github.actor }}
           GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
   ```
-- [ ] 2. `.github/workflows/release.yml`: тот же шаг учётных данных — перед шагом «Tag matches the build version» (первый вызов Gradle); права `packages: write` уже включают чтение.
-- [ ] 3. Коммит `task -C … commit` («CI KotestKit читает плагин стандарта», файлы — два workflow), PR `task -C /Users/nakulov/projects/KotestKit pr --title «Сборка KotestKit проверяет правила стандарта» --body-file <файл> --check './gradlew check'`, ссылка — пользователю.
-- [ ] 4. CI PR 3: `gh pr checks <PR> --repo Nakulov/KotestKit --watch` — `check pass` (задание переименовано в PR 1). 401/403 при разрешении `standards.kotlin` — запасной вариант: пользователь создаёт PAT `read:packages` и секрет `GPR_KEY` в KotestKit; в обоих workflow `secrets.GITHUB_TOKEN` → `secrets.GPR_KEY`, новый коммит, CI снова. Находка в #377 — какой токен понадобился.
+- [x] 2. `.github/workflows/release.yml`: тот же шаг учётных данных — перед шагом «Tag matches the build version» (первый вызов Gradle); права `packages: write` уже включают чтение.
+- [x] 3. Коммит `task -C … commit` («CI KotestKit читает плагин стандарта», файлы — два workflow), PR `task -C /Users/nakulov/projects/KotestKit pr --title «Сборка KotestKit проверяет правила стандарта» --body-file <файл> --check './gradlew check'`, ссылка — пользователю.
+- [x] 4. CI PR 3 (KotestKit #60): `gh pr checks <PR> --repo Nakulov/KotestKit --watch` — `check pass` (задание переименовано в PR 1). 401/403 при разрешении `standards.kotlin` — запасной вариант: пользователь создаёт PAT `read:packages` и секрет `GPR_KEY` в KotestKit; в обоих workflow `secrets.GITHUB_TOKEN` → `secrets.GPR_KEY`, новый коммит, CI снова. Находка в #377 — какой токен понадобился.
+  ⚠️ Первый прогон упал: плагин требует JVM 21 для Gradle, CI шёл на 17. ➕ Решение пользователя 2026-12-08: `setup-java` ставит 17 и 21, Gradle на 21, `jvmToolchain(17)` без изменений (коммит «CI KotestKit запускает Gradle на JDK 21»). `GITHUB_TOKEN` пакет прочитал — PAT не нужен. Второй прогон — `check pass`.
 - [ ] 5. После слияния: `task -C /Users/nakulov/projects/KotestKit done`.
 
 ### Приёмка
