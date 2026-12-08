@@ -12,6 +12,7 @@ jakarta-inject = "2.0.1"
 ksp = "2.3.14"
 clikt = "5.2.1"
 kotlinx-serialization = "1.12.0"
+kaml = "0.104.0"
 
 [libraries]
 clikt-core = { module = "com.github.ajalt.clikt:clikt-core", version.ref = "clikt" }
@@ -22,6 +23,7 @@ dagger = { module = "com.google.dagger:dagger", version.ref = "dagger" }
 dagger-compiler = { module = "com.google.dagger:dagger-compiler", version.ref = "dagger" }
 jakarta-inject = { module = "jakarta.inject:jakarta.inject-api", version.ref = "jakarta-inject" }
 jimfs = { module = "com.google.jimfs:jimfs", version.ref = "jimfs" }
+kaml = { module = "com.charleskorn.kaml:kaml", version.ref = "kaml" }
 kover-gradle-plugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotestkit = { module = "io.github.nakulov:kotestkit", version.ref = "kotestkit" }

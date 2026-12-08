@@ -99,7 +99,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task setup --check` видит, что workflow с `check` не запускается для PR в long-ветку
-  - [ ] Задача 1: зависимость kaml в `:adapters`
+  - [x] Задача 1: зависимость kaml в `:adapters`
   - [ ] Задача 2: сопоставление шаблона ветки
   - [ ] Задача 3: разбор триггеров `check` из workflow
   - [ ] Задача 4: решение «защиты» по триггерам
@@ -119,7 +119,7 @@
 
 Тест — `FindArchitectureErrorsSpec`: сверяет таблицу со сборкой.
 
-- [ ] 1. Падающий тест: зависимость без строки таблицы. В `gradle/libs.versions.toml`, раздел `[versions]`, после `kotlinx-serialization = "1.12.0"`:
+- [x] 1. Падающий тест: зависимость без строки таблицы. В `gradle/libs.versions.toml`, раздел `[versions]`, после `kotlinx-serialization = "1.12.0"`:
   ```toml
   kaml = "0.104.0"
   ```
@@ -131,8 +131,8 @@
   ```kotlin
       implementation(libs.kaml)
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:adapters зависит от libs.kaml в сборке, нет в scripts/ARCHITECTURE.md`
-- [ ] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка `:adapters`:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — падает: `:adapters зависит от libs.kaml в сборке, нет в scripts/ARCHITECTURE.md`
+- [x] 3. Минимальный код: `scripts/ARCHITECTURE.md`, строка `:adapters`:
   ```markdown
   | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json`, `libs.kaml` |
   ```
@@ -141,9 +141,9 @@
   - `:adapters` зависит только от `:core`, `jakarta.inject`, `kotlinx.serialization.json` и `kaml`: JSON-файлы проекта
     разбираются деревом kotlinx, YAML workflow GitHub Actions — деревом kaml; своих парсеров нет.
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :adapters:compileKotlin` — `BUILD SUCCESSFUL` (kaml разрешается с kotlinx-serialization `1.12.0`; нет — ⚠️ и запасной подход, вопрос пользователю)
-- [ ] 5. Запустить `./gradlew :repo-checks:check :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — каталог, сборка и `ARCHITECTURE.md` вместе
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*FindArchitectureErrorsSpec*'` — `BUILD SUCCESSFUL`; `./gradlew :adapters:compileKotlin` — `BUILD SUCCESSFUL` (kaml разрешается с kotlinx-serialization `1.12.0`; нет — ⚠️ и запасной подход, вопрос пользователю)
+- [x] 5. Запустить `./gradlew :repo-checks:check :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — каталог, сборка и `ARCHITECTURE.md` вместе
 
 ### Задача 2: сопоставление шаблона ветки
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/BranchGlob.kt` — шаблон фильтра веток
