@@ -2,7 +2,7 @@ package io.github.nakulov.standards.setup
 
 import io.github.nakulov.standards.action.FileAction
 
-const val GITIGNORE_AREA = "файлы"
+const val GITIGNORE_AREA = ".gitignore"
 const val GITIGNORE_FILE = ".gitignore"
 const val GITIGNORE_BLOCK = "build/\n.idea/\n"
 const val GITIGNORE_STANDARD = "# >>> engineering-standards\nbuild/\n.idea/\n# <<< engineering-standards\n"
