@@ -40,7 +40,11 @@
 Все пути — в KotestKit (`/Users/nakulov/projects/KotestKit`); в engineering-standards файлов нет.
 - PR 1 — что выдал `task setup`:
   - Создать: `.claude/settings.json` — маркетплейс, плагин, разрешения;
-  - Изменить/создать: `.github/ISSUE_TEMPLATE/*`, `.github/pull_request_template.md` — шаблоны стандарта; точный список — из вывода `task setup --check` (Задача 1).
+  - Создать: `.github/ISSUE_TEMPLATE/{bug,epic,research}.md`, `.github/ISSUE_TEMPLATE/config.yml` — шаблоны стандарта;
+  - Изменить: `.github/ISSUE_TEMPLATE/task.md`, `.github/pull_request_template.md` — заменяются шаблонами стандарта;
+  - Создать: `.editorconfig` — отступы и длина строки для ktlint;
+  - Изменить: `.gitignore` — общий блок стандарта;
+  - Изменить: `.github/workflows/build.yml` — задание `build` → `check`: ruleset стандарта требует проверку `check` (вывод `--check`, «прогона check на dev нет»); ➕ изменено при выполнении, согласовано 2026-12-08.
 - PR 2 — чистка того, о чём setup не знает:
   - Удалить: `.claude/skills/groom/SKILL.md`, `.claude/skills/take/SKILL.md` — старые копии скиллов, их заменяет плагин;
   - Удалить: `tools/board.sh` — доску ведёт `task`;
@@ -97,7 +101,7 @@
 ## Состав работ
 **Шаги реализации** (в KotestKit; находки — в #377):
 - PR 1: KotestKit настроен `task setup`
-  - [ ] Задача 1: `task setup --check` на неочищенном KotestKit
+  - [x] Задача 1: `task setup --check` на неочищенном KotestKit
   - [ ] Задача 2: `task setup` и PR с его файлами
   - [ ] Задача 3: плагин из маркетплейса и `task` с нуля
   - [ ] Приёмка
@@ -121,17 +125,17 @@
 - Комментарий в #24: пилот KotestKit пройден, ссылка на итог #377.
 
 ## PR 1: KotestKit настроен `task setup`
-**Объём:** `.claude/settings.json`, шаблоны `.github` — что выдал setup; ≈ 1–5 файлов
+**Объём:** `.claude/settings.json`, шаблоны `.github`, `.editorconfig`, `.gitignore` — что выдал setup; `.github/workflows/build.yml` — имя проверки `check`; 10 файлов
 
 ### Задача 1: `task setup --check` на неочищенном KotestKit
 Тест: не применим — опыт без кода; проверка — код выхода и вывод команды.
 
-- [ ] 1. Сверка: `task -C /Users/nakulov/projects/KotestKit setup --check` — ожидается код `1` (отклонения есть); строки по шагам: доска, шаблоны `.github`, `.claude/settings.json`. Код `2` — сбой: повторить с `TASK_DEBUG=1`, стектрейс — в находку.
-- [ ] 2. Разбор вывода: для каждого шага — что setup собирается сделать с доской «KotestKit» (project 9), `.github/ISSUE_TEMPLATE/task.md`, `.github/pull_request_template.md`; удаляющие шаги — отдельно (они ждут `--confirm`). Отдельно:
+- [x] 1. Сверка: `task -C /Users/nakulov/projects/KotestKit setup --check` — ожидается код `1` (отклонения есть); строки по шагам: доска, шаблоны `.github`, `.claude/settings.json`. Код `2` — сбой: повторить с `TASK_DEBUG=1`, стектрейс — в находку.
+- [x] 2. Разбор вывода: для каждого шага — что setup собирается сделать с доской «KotestKit» (project 9), `.github/ISSUE_TEMPLATE/task.md`, `.github/pull_request_template.md`; удаляющие шаги — отдельно (они ждут `--confirm`). Отдельно:
   - `.editorconfig` — ставит ли его setup: в KotestKit его нет, а ktlint берёт из него отступы и длину строки (`docs/code-style/kotlin/README.md:18`); не ставит — находка, и в сводке Задачи 8 нарушения отступа и длины строки помечаются как следствие;
   - `.github/workflows/*` — проверка, что setup их не трогает (`docs/commands/setup.md` и README «Подключение» о них не пишут); тронул — находка.
-- [ ] 3. Список файлов PR 1 — из вывода; вписать в «Структуру файлов» вместо «точный список — из вывода».
-- [ ] 4. Находка в #377: вывод `--check` целиком в блоке кода и оценка — что setup понял о существующем репозитории верно, что нет.
+- [x] 3. Список файлов PR 1 — из вывода; вписать в «Структуру файлов» вместо «точный список — из вывода».
+- [x] 4. Находка в #377: вывод `--check` целиком в блоке кода и оценка — что setup понял о существующем репозитории верно, что нет.
 
 ### Задача 2: `task setup` и PR с его файлами
 Тест: не применим — настройка; проверка — повторный `task setup --check` с кодом `0`.
@@ -141,7 +145,8 @@
 - [ ] 3. Сверка: `task -C /Users/nakulov/projects/KotestKit setup --check` — код `0`. Иначе — находка: какое отклонение осталось после `setup`.
 - [ ] 4. Задача KotestKit: тело во временной папке сессии по `.github/ISSUE_TEMPLATE/task.md`, который положил setup; «Проблема»: KotestKit не подключён к стандарту; «Решение»: файлы `task setup` — по выводу Задачи 1; затем `task -C /Users/nakulov/projects/KotestKit new task --title «Стандарт подключён к KotestKit» --body-file <файл>` — ожидается «#<K1> создана → Backlog»; `task -C /Users/nakulov/projects/KotestKit groomed <K1>` — «#<K1> → Groomed». `task new` отказал (нет метки в шаблоне, нет доски) — находка.
 - [ ] 5. Ветка: файлы setup лежат в `dev` незакоммиченными, `task start` требует чистой папки. `git -C /Users/nakulov/projects/KotestKit stash push --include-untracked` → `task -C /Users/nakulov/projects/KotestKit start <K1> standard-setup` — «ветка task/<K1>-standard-setup от origin/dev», «#<K1> → In progress» → `git -C /Users/nakulov/projects/KotestKit stash pop`. Находка: setup на существующем репозитории оставляет файлы в `dev` до появления задачи.
-- [ ] 6. Коммит: сообщение во временной папке сессии — первая строка «Стандарт подключён к KotestKit», «Файлы:» — по одной строке на файл setup; `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` — «коммит: Стандарт подключён к KotestKit».
+- [ ] ➕ 5a. Имя проверки: в `/Users/nakulov/projects/KotestKit/.github/workflows/build.yml` Edit — было `jobs:` / `  build:`, стало `jobs:` / `  check:`; CI PR 1 показывает проверку `check`.
+- [ ] 6. Коммит: сообщение во временной папке сессии — первая строка «Стандарт подключён к KotestKit», «Файлы:» — по одной строке на файл setup и `.github/workflows/build.yml`; `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` — «коммит: Стандарт подключён к KotestKit».
 - [ ] 7. PR: тело по `.github/pull_request_template.md` (со строкой «**Автоматически:**», проверка — `./gradlew build`); `task -C /Users/nakulov/projects/KotestKit pr --title «Стандарт подключён к KotestKit» --body-file <файл> --check './gradlew build'` — ссылка на PR. Ссылку — пользователю полностью; `task -C /Users/nakulov/projects/KotestKit pr --ready` после его просмотра.
 - [ ] 8. После слияния (сливает пользователь): `task -C /Users/nakulov/projects/KotestKit done` — «#<K1> → Done».
 
