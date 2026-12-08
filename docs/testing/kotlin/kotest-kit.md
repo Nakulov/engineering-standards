@@ -1,7 +1,7 @@
 # Формы тестов Kotest и KotestKit — KT-KIT
 
 Формат правил и префиксы — [README.md](README.md).
-Написано по KotestKit `v2.2.0`.
+Написано по KotestKit `v2.3.0`.
 
 ### KT-KIT-1. Спеки — только `BehaviorSpec`
 Почему: один стиль тестов во всех проектах — тесты не смешивают разные стили Kotest.
