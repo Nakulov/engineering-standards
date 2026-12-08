@@ -78,7 +78,7 @@
   - [x] Задача 1: публикация `detekt-rules` и `conventions`
   - [x] Задача 2: workflow публикации плагина
   - [x] Задача 3: настройка корневой сборки без `gpr.*`
-  - [ ] Задача 4: README — подключение плагина в проект
+  - [x] Задача 4: README — подключение плагина в проект
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -303,7 +303,7 @@
 
 Тест: не применим — текст документации.
 
-- [ ] 1. Вставить перед строкой `Как работать дальше — [docs/workflow.md](docs/workflow.md).`:
+- [x] 1. Вставить перед строкой `Как работать дальше — [docs/workflow.md](docs/workflow.md).`:
   ````markdown
   ### Плагин Gradle `standards.kotlin`
 
@@ -343,8 +343,8 @@
   В этом репозитории плагин собирается из исходников: `includeBuild("gradle-plugin")` в `settings.gradle.kts`.
 
   ````
-- [ ] 2. Проверить: блок кода `settings.gradle.kts` из README совпадает с репозиторием публикации задачи 1 (`https://maven.pkg.github.com/Nakulov/engineering-standards`, `gpr.user`, `gpr.key`)
-- [ ] 3. Коммит
+- [x] 2. Проверить: блок кода `settings.gradle.kts` из README совпадает с репозиторием публикации задачи 1 (`https://maven.pkg.github.com/Nakulov/engineering-standards`, `gpr.user`, `gpr.key`)
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Пробный проект получает плагин из репозитория Maven, и `check` падает на `NoImplicitIt` (задача 1, шаг 4)
