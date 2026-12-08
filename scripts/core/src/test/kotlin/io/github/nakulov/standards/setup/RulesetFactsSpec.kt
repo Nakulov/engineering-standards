@@ -105,6 +105,11 @@ class RulesetFactsSpec : BehaviorSpec({
             arg3 = makeLongUpdateResult(differing = listOf(element = "required_status_checks")),
         ),
         case(
+            arg1 = "long: проверка действует при создании ветки",
+            arg2 = makeLongDiffersFacts(long = makeLongWithRules(rules = makeEnforcedOnCreateLongRules())),
+            arg3 = makeLongUpdateResult(differing = listOf(element = "required_status_checks")),
+        ),
+        case(
             arg1 = "tags: нет update",
             arg2 = makeTagsDiffersFacts(tags = makeTagsWithRules(rules = makeNoUpdateTagsRules())),
             arg3 = makeTagsUpdateResult(differing = listOf(element = "update")),

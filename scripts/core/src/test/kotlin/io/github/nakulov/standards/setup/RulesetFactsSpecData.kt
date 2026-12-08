@@ -239,7 +239,7 @@ fun makeOneApprovalDevRules(): List<RulesetRule> {
         RulesetRule.Deletion,
         RulesetRule.NonFastForward,
         makePullRequest(requiredApprovals = 1, isThreadResolutionRequired = true),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
     )
 }
 
@@ -248,7 +248,7 @@ fun makeNoThreadResolutionDevRules(): List<RulesetRule> {
         RulesetRule.Deletion,
         RulesetRule.NonFastForward,
         makePullRequest(requiredApprovals = 0, isThreadResolutionRequired = null),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
     )
 }
 
@@ -256,7 +256,7 @@ fun makeNoDeletionDevRules(): List<RulesetRule> {
     return listOf(
         RulesetRule.NonFastForward,
         makeStandardPullRequest(),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
     )
 }
 
@@ -264,7 +264,7 @@ fun makeNoNonFastForwardDevRules(): List<RulesetRule> {
     return listOf(
         RulesetRule.Deletion,
         makeStandardPullRequest(),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
     )
 }
 
@@ -281,25 +281,34 @@ fun makeMergeQueueDevRules(): List<RulesetRule> {
         RulesetRule.Deletion,
         RulesetRule.NonFastForward,
         makeStandardPullRequest(),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
         RulesetRule.Other(type = "merge_queue"),
     )
 }
 
 fun makeNoNonFastForwardLongRules(): List<RulesetRule> {
-    return listOf(makeStandardPullRequest(), makeCheckRequiredChecks())
+    return listOf(makeStandardPullRequest(), makeLongRequiredChecks())
 }
 
 fun makeOneApprovalLongRules(): List<RulesetRule> {
     return listOf(
         RulesetRule.NonFastForward,
         makePullRequest(requiredApprovals = 1, isThreadResolutionRequired = true),
-        makeCheckRequiredChecks(),
+        makeLongRequiredChecks(),
     )
 }
 
 fun makeNoChecksLongRules(): List<RulesetRule> {
     return listOf(RulesetRule.NonFastForward, makeStandardPullRequest())
+}
+
+// Эталон long до исправления: проверка действует и при создании ветки — task plan --long не пушит ветку.
+fun makeEnforcedOnCreateLongRules(): List<RulesetRule> {
+    return listOf(
+        RulesetRule.NonFastForward,
+        makeStandardPullRequest(),
+        makeRequiredChecks(isSkippedOnCreate = false),
+    )
 }
 
 fun makeNoUpdateTagsRules(): List<RulesetRule> {
@@ -315,7 +324,7 @@ private fun makeStandardLong(): Ruleset {
         rules = listOf(
             RulesetRule.NonFastForward,
             makeStandardPullRequest(),
-            makeCheckRequiredChecks(),
+            makeLongRequiredChecks(),
         ),
     )
 }
@@ -352,7 +361,7 @@ private fun makeStandardDevRules(): List<RulesetRule> {
         RulesetRule.Deletion,
         RulesetRule.NonFastForward,
         makeStandardPullRequest(),
-        makeCheckRequiredChecks(),
+        makeDevRequiredChecks(),
     )
 }
 
@@ -371,8 +380,20 @@ private fun makePullRequest(requiredApprovals: Int, isThreadResolutionRequired: 
     )
 }
 
-private fun makeCheckRequiredChecks(): RulesetRule.RequiredChecks {
-    return RulesetRule.RequiredChecks(isStrict = true, contexts = listOf(element = "check"))
+private fun makeDevRequiredChecks(): RulesetRule.RequiredChecks {
+    return makeRequiredChecks(isSkippedOnCreate = false)
+}
+
+private fun makeLongRequiredChecks(): RulesetRule.RequiredChecks {
+    return makeRequiredChecks(isSkippedOnCreate = true)
+}
+
+private fun makeRequiredChecks(isSkippedOnCreate: Boolean): RulesetRule.RequiredChecks {
+    return RulesetRule.RequiredChecks(
+        isStrict = true,
+        contexts = listOf(element = "check"),
+        isSkippedOnCreate = isSkippedOnCreate,
+    )
 }
 
 private fun makeCheckedFacts(

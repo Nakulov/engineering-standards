@@ -74,7 +74,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task plan --long` создаёт long-ветку в проекте с обязательной проверкой
   - [x] Задача 1: GitHub присылает `do_not_enforce_on_create` при `false`
-  - [ ] Задача 2: эталон `long` не применяет проверку при создании ветки
+  - [x] Задача 2: эталон `long` не применяет проверку при создании ветки
   - [ ] Задача 3: параметр читается из ответа GitHub и пишется в запрос
   - [ ] Приёмка
 
@@ -99,7 +99,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RulesetFactsSpec.kt:106` — случай-воспроизведение
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RulesetFactsSpecData.kt` — данные проверок
 
-- [ ] 1. Падающий тест: существующий `long` с проверкой при создании отличается от эталона; `dev` с `false` совпадает (случай «по стандарту, прогон check есть»).
+- [x] 1. Падающий тест: существующий `long` с проверкой при создании отличается от эталона; `dev` с `false` совпадает (случай «по стандарту, прогон check есть»).
 
   `RulesetFactsSpecData.kt`: заменить приватную функцию в конце файла (строки 374–376)
   ```kotlin
@@ -147,8 +147,8 @@
               arg3 = makeLongUpdateResult(differing = listOf(element = "required_status_checks")),
           ),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: ошибка компиляции — у `RequiredChecks` нет параметра `isSkippedOnCreate` (`No parameter with name 'isSkippedOnCreate' found`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: ошибка компиляции — у `RequiredChecks` нет параметра `isSkippedOnCreate` (`No parameter with name 'isSkippedOnCreate' found`)
+- [x] 3. Минимальный код.
 
   `RulesetRule.kt`: заменить KDoc и класс `RequiredChecks` (строки 51–58) на
   ```kotlin
@@ -193,9 +193,9 @@
       val longChecks = if (hasCheckRun) listOf(LONG_REQUIRED_CHECKS) else emptyList()
   ```
   и в том же методе `rules = devRules + checks,` → `rules = devRules + devChecks,`; `rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + checks,` → `rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + longChecks,`.
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`; `./gradlew :adapters:check` — тоже `BUILD SUCCESSFUL`: модель с новым полем по умолчанию `null` не ломает данные адаптеров
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`; `./gradlew :adapters:check` — тоже `BUILD SUCCESSFUL`: модель с новым полем по умолчанию `null` не ломает данные адаптеров
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: параметр читается из ответа GitHub и пишется в запрос
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/RulesetParametersDto.kt:28` — поле DTO
