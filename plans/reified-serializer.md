@@ -98,8 +98,8 @@
   - [x] Задача 3: `action/` на `serializer<T>()`
   - [x] Приёмка
 - PR 2: остаток `:adapters` — на `serializer<T>()`, анализ detekt без ошибок
-  - [ ] Задача 4: `fact/` и `settings/` на `serializer<T>()`
-  - [ ] Приёмка
+  - [x] Задача 4: `fact/` и `settings/` на `serializer<T>()`
+  - [x] Приёмка
 - PR 3: правило KT-CLASS-12 ловит `X.serializer()`
   - [ ] Задача 5: правило `ReifiedSerializer`
   - [ ] Задача 6: KT-CLASS-12 в банке
@@ -259,9 +259,9 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt:27-28,39,42,55,108,162,192` — настройки, наборы правил, метки
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/settings/PluginSettingsFile.kt:13,77` — запись настроек
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держат `GitHubFactsSpec`, `BoardSetupFactsSpec`, `RepositoryBranchFactsSpec`, `RepositorySetupFactsSpec`, `PluginSettingsFileSpec`.
-- [ ] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — поведение не меняется, его держат `GitHubFactsSpec`, `BoardSetupFactsSpec`, `RepositoryBranchFactsSpec`, `RepositorySetupFactsSpec`, `PluginSettingsFileSpec`.
+- [x] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
+- [x] 3. Код:
   `GitHubFacts.kt` — импорт после строки 17:
   ```kotlin
   import jakarta.inject.Inject
@@ -334,15 +334,15 @@
   ```kotlin
           val text = SETTINGS_JSON.encodeToString(serializer<JsonElement>(), settings) + NEW_LINE
   ```
-- [ ] 4. `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*BoardSetupFactsSpec*' --tests '*RepositoryBranchFactsSpec*' --tests '*RepositorySetupFactsSpec*' --tests '*PluginSettingsFileSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — пять файлов
+- [x] 4. `./gradlew :adapters:test --tests '*GitHubFactsSpec*' --tests '*BoardSetupFactsSpec*' --tests '*RepositoryBranchFactsSpec*' --tests '*RepositorySetupFactsSpec*' --tests '*PluginSettingsFileSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — пять файлов
 
 ### Приёмка
-- [ ] Что даёт этот PR — `grep -rn "\.serializer(" scripts/adapters/src` — пусто
-- [ ] Крайние случаи обработаны — `JsonElement`, `JsonObject`, `JsonArray` (ручные сериализаторы библиотеки) через `serializer<T>()`; дженерик `OwnerDataDto<…>` свёрнут в тип
-- [ ] Полный набор тестов зелёный — `./gradlew :adapters:check` — `BUILD SUCCESSFUL`, порог 98 держится
-- [ ] Анализ без ошибок: `./gradlew :adapters:detektMain :adapters:detektTest --rerun` — в выводе нет «compiler errors found during analysis»; в описании PR — «135 → 0»
+- [x] Что даёт этот PR — `grep -rn "\.serializer(" scripts/adapters/src` — пусто
+- [x] Крайние случаи обработаны — `JsonElement`, `JsonObject`, `JsonArray` (ручные сериализаторы библиотеки) через `serializer<T>()`; дженерик `OwnerDataDto<…>` свёрнут в тип
+- [x] Полный набор тестов зелёный — `./gradlew :adapters:check` — `BUILD SUCCESSFUL`, порог 98 держится
+- [x] Анализ без ошибок: `./gradlew :adapters:detektMain :adapters:detektTest --rerun` — в выводе нет «compiler errors found during analysis»; в описании PR — «135 → 0»
 
 ## PR 3: правило KT-CLASS-12 ловит `X.serializer()`
 **Объём:** `ReifiedSerializer.kt`, `ReifiedSerializerSpec.kt`, `ReifiedSerializerSpecData.kt`, `StandardsProvider.kt`, `StandardsProviderSpecData.kt`, `standards/detekt.yml`, `docs/code-style/kotlin/classes.md`; ≈ 7 файлов
