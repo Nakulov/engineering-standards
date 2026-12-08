@@ -73,7 +73,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task plan --long` создаёт long-ветку в проекте с обязательной проверкой
-  - [ ] Задача 1: GitHub присылает `do_not_enforce_on_create` при `false`
+  - [x] Задача 1: GitHub присылает `do_not_enforce_on_create` при `false`
   - [ ] Задача 2: эталон `long` не применяет проверку при создании ветки
   - [ ] Задача 3: параметр читается из ответа GitHub и пишется в запрос
   - [ ] Приёмка
@@ -88,10 +88,10 @@
 ### Задача 1: GitHub присылает `do_not_enforce_on_create` при `false`
 Проверка допущения груминга до кода; файлов не меняет. Тест: не применим — это опыт на живом репозитории, а не код.
 
-- [ ] 1. Узнать репозиторий пилота: `git -C ../KotestKit remote get-url origin` — вывод вида `git@github.com:<владелец>/<репозиторий>.git`
-- [ ] 2. Найти id ruleset'а `standards/dev`: `gh api repos/<владелец>/<репозиторий>/rulesets --jq '.[] | select(.name == "standards/dev") | .id'` — одно число
-- [ ] 3. Прочитать параметры проверки: `gh api repos/<владелец>/<репозиторий>/rulesets/<id> --jq '.rules[] | select(.type == "required_status_checks") | .parameters'` — ожидается `"do_not_enforce_on_create":false`
-- [ ] 4. Поле есть — задача 2. Поля нет — ⚠️, остановиться: эталон `dev` с `false` перезаписывал бы `standards/dev` в каждом проекте с CI; решение (запасной: `dev` — `null`) — за пользователем
+- [x] 1. Узнать репозиторий пилота: `git -C ../KotestKit remote get-url origin` — вывод вида `git@github.com:<владелец>/<репозиторий>.git`
+- [x] 2. Найти id ruleset'а `standards/dev`: `gh api repos/<владелец>/<репозиторий>/rulesets --jq '.[] | select(.name == "standards/dev") | .id'` — одно число
+- [x] 3. Прочитать параметры проверки: `gh api repos/<владелец>/<репозиторий>/rulesets/<id> --jq '.rules[] | select(.type == "required_status_checks") | .parameters'` — ожидается `"do_not_enforce_on_create":false`
+- [x] 4. Поле есть — задача 2. Поля нет — ⚠️, остановиться: эталон `dev` с `false` перезаписывал бы `standards/dev` в каждом проекте с CI; решение (запасной: `dev` — `null`) — за пользователем
 
 ### Задача 2: эталон `long` не применяет проверку при создании ветки
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/RulesetRule.kt:51` — поле `isSkippedOnCreate`
