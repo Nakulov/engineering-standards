@@ -24,8 +24,8 @@ import io.github.nakulov.standards.task.github.RulesetRuleDto
 import io.github.nakulov.standards.task.github.RulesetSummaryDto
 import io.github.nakulov.standards.task.github.TotalCountResponse
 import jakarta.inject.Inject
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.serializer
 import java.io.IOException
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
@@ -36,10 +36,10 @@ private const val CHECK_RUNS = "$REPOSITORY/commits/${InitialBranchFacts.DEV}/ch
     RulesetFacts.REQUIRED_CHECK
 private const val WORKFLOWS = "$REPOSITORY/actions/workflows"
 private const val ACTIVE = "active"
-private val SUMMARY_PAGES = ListSerializer(ListSerializer(RulesetSummaryDto.serializer()))
+private val SUMMARY_PAGES = serializer<List<List<RulesetSummaryDto>>>()
 private const val LABELS_TEMPLATE = "templates/github/labels.yml"
 private const val NOT_INSTALLED = "нет в установке task — переустановите"
-private val LABEL_PAGES = ListSerializer(ListSerializer(LabelDto.serializer()))
+private val LABEL_PAGES = serializer<List<List<LabelDto>>>()
 
 /**
  * Факты шагов `setup` над репозиторием GitHub: `gh api` с разбором по DTO. Ошибки `gh` и ответ не по DTO идут дальше
@@ -52,7 +52,7 @@ class RepositorySetupFacts
 ) : RepositorySetupFactSource {
 
     override fun getRepositorySettings(): RepositorySettingsFacts {
-        val response = GitHubJson.decode(RepositorySettingsResponse.serializer(), gitHub.read(listOf(API, REPOSITORY)))
+        val response = GitHubJson.decode(serializer<RepositorySettingsResponse>(), gitHub.read(listOf(API, REPOSITORY)))
         return RepositorySettingsFacts(
             canSquashMerge = response.canSquashMerge,
             canMergeCommit = response.canMergeCommit,
@@ -105,7 +105,7 @@ class RepositorySetupFacts
 
     // Любой enforcement, кроме active (evaluate, disabled), — ruleset не действует.
     private fun readRuleset(id: Long): ExistingRuleset {
-        val response = GitHubJson.decode(RulesetResponse.serializer(), gitHub.read(listOf(API, "$RULESETS/$id")))
+        val response = GitHubJson.decode(serializer<RulesetResponse>(), gitHub.read(listOf(API, "$RULESETS/$id")))
         return ExistingRuleset(
             id = response.id,
             ruleset = Ruleset(
@@ -159,7 +159,7 @@ class RepositorySetupFacts
     }
 
     private fun countTotal(path: String): Int {
-        return GitHubJson.decode(TotalCountResponse.serializer(), gitHub.read(listOf(API, path)))
+        return GitHubJson.decode(serializer<TotalCountResponse>(), gitHub.read(listOf(API, path)))
             .totalCount
     }
 
@@ -189,7 +189,7 @@ class RepositorySetupFacts
     // Хватает одной задачи (per_page=1); поля задачи не нужны — массив разбирается деревом, без DTO.
     private fun isLabelUsed(name: String): Boolean {
         val path = "$REPOSITORY/issues?state=all&per_page=1&labels=${encodeUrlPart(name)}"
-        return GitHubJson.decode(JsonArray.serializer(), gitHub.read(listOf(API, path)))
+        return GitHubJson.decode(serializer<JsonArray>(), gitHub.read(listOf(API, path)))
             .isNotEmpty()
     }
 }

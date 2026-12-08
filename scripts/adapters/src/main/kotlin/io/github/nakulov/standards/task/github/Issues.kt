@@ -2,12 +2,12 @@ package io.github.nakulov.standards.task.github
 
 import io.github.nakulov.standards.task.cli.TaskError
 import jakarta.inject.Inject
-import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 
 private const val OPEN = "OPEN"
 private const val BLOCKER_OPEN = "open"
 private const val TYPE_PREFIX = "type:"
-private val BLOCKER_PAGES = ListSerializer(ListSerializer(BlockerDto.serializer()))
+private val BLOCKER_PAGES = serializer<List<List<BlockerDto>>>()
 private const val MERGED = "MERGED"
 private const val NO_PR = "no pull requests found"
 
@@ -21,7 +21,7 @@ class Issues
 
     fun info(number: Int): IssueInfo {
         val issue = GitHubJson.decode(
-            IssueStateResponse.serializer(),
+            serializer<IssueStateResponse>(),
             gitHub.read(viewArgs(number, fields = "state,labels")),
         )
         val pages = gitHub.readPages(path = "repos/{owner}/{repo}/issues/$number/dependencies/blocked_by")
@@ -65,7 +65,7 @@ class Issues
     /** Числовой id задачи — для REST-добавления на доску. */
     fun databaseId(number: Int): String {
         val issue = GitHubJson.decode(
-            IssueIdResponse.serializer(),
+            serializer<IssueIdResponse>(),
             gitHub.read(listOf("api", "repos/{owner}/{repo}/issues/$number")),
         )
         return issue.id.toString()
@@ -74,7 +74,7 @@ class Issues
     /** Глобальный id задачи — для GraphQL-запросов доски. */
     fun nodeId(number: Int): String {
         val issue = GitHubJson.decode(
-            NodeIdDto.serializer(),
+            serializer<NodeIdDto>(),
             gitHub.read(viewArgs(number, fields = "id")),
         )
         return issue.id
@@ -83,7 +83,7 @@ class Issues
     /** Тело задачи — для частей плана. */
     fun body(number: Int): String {
         val issue = GitHubJson.decode(
-            IssueBodyResponse.serializer(),
+            serializer<IssueBodyResponse>(),
             gitHub.read(viewArgs(number, fields = "body")),
         )
         return issue.body.trim()
@@ -96,7 +96,7 @@ class Issues
     /** Последний PR ветки или `null`, если PR нет. */
     fun pullRequest(branch: String): PullRequest? {
         val text = readPullRequest(branch) ?: return null
-        val pullRequest = GitHubJson.decode(PullRequestStateResponse.serializer(), text)
+        val pullRequest = GitHubJson.decode(serializer<PullRequestStateResponse>(), text)
         return PullRequest(number = pullRequest.number, merged = pullRequest.state == MERGED)
     }
 

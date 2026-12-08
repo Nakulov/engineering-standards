@@ -26,7 +26,7 @@ import io.github.nakulov.standards.task.github.TemplateOwnerDto
 import io.github.nakulov.standards.task.github.WorkflowDto
 import io.github.nakulov.standards.task.github.readGraphqlPages
 import jakarta.inject.Inject
-import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import java.io.IOException
 import kotlin.io.path.notExists
 import kotlin.io.path.readText
@@ -47,11 +47,9 @@ private const val OWNER_BOARDS_QUERY = "query(\$owner:String!,\$endCursor:String
     "repositories{totalCount}} pageInfo{hasNextPage endCursor}}}}}"
 private val REPOSITORY_VARIABLES = mapOf(OWNER to "{owner}", "name" to "{repo}")
 private val OWNER_VARIABLES = mapOf(OWNER to "{owner}")
-private val REPOSITORY_BOARDS_PAGES = ListSerializer(GraphqlResponse.serializer(RepositoryBoardsDto.serializer()))
-private val TEMPLATE_RESPONSE = GraphqlResponse.serializer(OwnerDataDto.serializer(TemplateOwnerDto.serializer()))
-private val OWNER_BOARDS_PAGES = ListSerializer(
-    GraphqlResponse.serializer(OwnerDataDto.serializer(BoardOwnerDto.serializer())),
-)
+private val REPOSITORY_BOARDS_PAGES = serializer<List<GraphqlResponse<RepositoryBoardsDto>>>()
+private val TEMPLATE_RESPONSE = serializer<GraphqlResponse<OwnerDataDto<TemplateOwnerDto>>>()
+private val OWNER_BOARDS_PAGES = serializer<List<GraphqlResponse<OwnerDataDto<BoardOwnerDto>>>>()
 
 /**
  * Факты шага `setup` «доска»: `gh api graphql` с разбором по DTO. Доски владельца читаются, только когда связанных нет,

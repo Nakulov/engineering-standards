@@ -15,6 +15,7 @@ import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.github.RepositoryPermissionsResponse
 import jakarta.inject.Inject
+import kotlinx.serialization.serializer
 
 private const val EPIC = "type:epic"
 private const val RESEARCH = "type:research"
@@ -65,7 +66,7 @@ class GitHubFacts
     // Оба факта читаются всегда: что важнее — права или admin, решает ядро.
     override fun getEnvironment(): EnvironmentFacts {
         val headers = gitHub.read(USER_ARGS)
-        val repository = GitHubJson.decode(RepositoryPermissionsResponse.serializer(), gitHub.read(ADMIN_ARGS))
+        val repository = GitHubJson.decode(serializer<RepositoryPermissionsResponse>(), gitHub.read(ADMIN_ARGS))
         return EnvironmentFacts(scopes = parseScopes(headers), isAdmin = repository.permissions?.isAdmin == true)
     }
 

@@ -14,6 +14,7 @@ import io.github.nakulov.standards.task.github.RulesetRequest
 import io.github.nakulov.standards.task.github.RulesetRuleDto
 import io.github.nakulov.standards.task.github.StatusCheckDto
 import jakarta.inject.Inject
+import kotlinx.serialization.serializer
 
 private const val BOOLEAN_FIELD = "-F"
 private const val STRING_FIELD = "-f"
@@ -90,7 +91,7 @@ class RepositorySetupActionHandler
         ruleset: Ruleset,
     ) {
         val body = GitHubJson.format
-            .encodeToString(RulesetRequest.serializer(), toRequest(ruleset))
+            .encodeToString(serializer<RulesetRequest>(), toRequest(ruleset))
         val args = listOf(
             API,
             METHOD,

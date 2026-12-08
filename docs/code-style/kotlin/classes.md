@@ -285,3 +285,19 @@ data class UserDto(
     val name: String,
 )
 ```
+
+### KT-CLASS-12. Сериализатор — `serializer<T>()`, не сгенерированный `X.serializer()`
+Почему: `X.serializer()` создаёт плагин компилятора kotlinx.serialization, а анализ detekt идёт без него: вызов не разрешается, и на этой строке и дальше по цепочке молча не работают правила, которым нужны типы (`NamedArguments`, `NamedLiteralArgument`). `serializer<T>()` — функция библиотеки: анализ её видит, а при сборке плагин компилятора подставляет тот же сгенерированный сериализатор, без рефлексии.
+Проверка: detekt `ReifiedSerializer` (своё правило)
+
+Обёртки сворачиваются в тип: `ListSerializer(X.serializer())` → `serializer<List<X>>()`. Правило — и для сериализаторов библиотеки: `serializer<JsonElement>()`, `serializer<String>()`. Исключение — полиморфный корень, которому `serializer<T>()` не даёт нужного правила (`@Contextual`, `@file:UseSerializers`): объект-сериализатор передаётся явно (KT-KIT-12), правило его не ловит.
+
+```kotlin
+// Разрешено
+private val ITEM_PAGES = serializer<List<GraphqlResponse<IssueItemsDto>>>()
+val user = json.decodeFromString(serializer<UserDto>(), text)
+
+// Запрещено — анализ detekt не разрешает сгенерированный метод
+private val ITEM_PAGES = ListSerializer(GraphqlResponse.serializer(IssueItemsDto.serializer()))
+val user = json.decodeFromString(UserDto.serializer(), text)
+```
