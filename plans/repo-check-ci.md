@@ -84,7 +84,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: обязательная проверка `check` в CI репозитория
-  - [ ] Задача 1: `./gradlew check` проверяет и `gradle-plugin`
+  - [x] Задача 1: `./gradlew check` проверяет и `gradle-plugin`
   - [ ] Задача 2: область `.gitignore` в выводе `task setup`
   - [ ] Задача 3: workflow `check.yml`
   - [ ] Приёмка
@@ -101,9 +101,9 @@
 
 Тест: юнит-теста у сборочного скрипта нет — проверка формата и есть тест: граф задач `./gradlew check --dry-run`.
 
-- [ ] 1. Падающий тест: граф `check` должен содержать тесты модулей `gradle-plugin`
-- [ ] 2. Запустить `./gradlew check --dry-run -q` — в выводе нет строк `:gradle-plugin:detekt-rules:test` и `:gradle-plugin:conventions:test` (сейчас `gradle-plugin` в `check` не входит)
-- [ ] 3. Минимальный код: `build.gradle.kts` целиком
+- [x] 1. Падающий тест: граф `check` должен содержать тесты модулей `gradle-plugin`
+- [x] 2. Запустить `./gradlew check --dry-run -q` — в выводе нет строк `:gradle-plugin:detekt-rules:test` и `:gradle-plugin:conventions:test` (сейчас `gradle-plugin` в `check` не входит)
+- [x] 3. Минимальный код: `build.gradle.kts` целиком
   ```kotlin
   // Плагины модулей — один раз на сборку: без apply false каждый модуль грузит Kotlin Gradle Plugin своим загрузчиком
   // классов, и модули видят разные копии плагина.
@@ -122,9 +122,9 @@
       dependsOn(pluginBuild.task(/* path = */ ":conventions:check"))
   }
   ```
-- [ ] 4. Запустить `./gradlew check --dry-run -q` — в выводе есть `:gradle-plugin:detekt-rules:test SKIPPED`, `:gradle-plugin:conventions:test SKIPPED`, `:core:test SKIPPED`, `:repo-checks:test SKIPPED`
-- [ ] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (это и проверки языка: тесты, detekt, порог покрытия всех модулей). Упало в модулях `gradle-plugin`, которые раньше никто не запускал, — ⚠️, остановись и сообщи: правка их кода вне объёма
-- [ ] 6. Коммит — `task commit --message-file <файл>`: «Корневой check проверяет и модули gradle-plugin»
+- [x] 4. Запустить `./gradlew check --dry-run -q` — в выводе есть `:gradle-plugin:detekt-rules:test SKIPPED`, `:gradle-plugin:conventions:test SKIPPED`, `:core:test SKIPPED`, `:repo-checks:test SKIPPED`
+- [x] 5. Запустить `./gradlew check` — `BUILD SUCCESSFUL` (это и проверки языка: тесты, detekt, порог покрытия всех модулей). Упало в модулях `gradle-plugin`, которые раньше никто не запускал, — ⚠️, остановись и сообщи: правка их кода вне объёма
+- [x] 6. Коммит — `task commit --message-file <файл>`: «Корневой check проверяет и модули gradle-plugin»
 
 ### Задача 2: область `.gitignore` в выводе `task setup`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/GitignoreFacts.kt:5` — `AREA = GITIGNORE`
