@@ -14,7 +14,7 @@ import io.github.nakulov.standards.task.github.RepositoryNameResponse
 import io.github.nakulov.standards.task.github.readGraphqlPages
 import io.github.nakulov.standards.task.pause.Pause
 import jakarta.inject.Inject
-import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 
 private const val VISIBILITY_CHECKS = 3
 private const val VISIBILITY_PAUSE_MS = 2000L
@@ -27,9 +27,9 @@ private const val ITEMS_QUERY = "query(\$id:ID!,\$endCursor:String){node(id:\$id
     "... on ProjectV2SingleSelectField{id options{id name color description}}}} " +
     "fieldValueByName(name:\"Status\"){... on ProjectV2ItemFieldSingleSelectValue{name}}} " +
     "pageInfo{hasNextPage endCursor}}}}}"
-private val ITEM_PAGES = ListSerializer(GraphqlResponse.serializer(IssueItemsDto.serializer()))
-private val PROJECT_PAGES = ListSerializer(GraphqlResponse.serializer(ProjectsDto.serializer()))
-private val NODE_PAGES = ListSerializer(ListSerializer(ItemNodeDto.serializer()))
+private val ITEM_PAGES = serializer<List<GraphqlResponse<IssueItemsDto>>>()
+private val PROJECT_PAGES = serializer<List<GraphqlResponse<ProjectsDto>>>()
+private val NODE_PAGES = serializer<List<List<ItemNodeDto>>>()
 
 /**
  * Доска задачи. Поле Status и его варианты ищутся по именам из стандарта, id нигде не хранятся. Доска новой задачи —
@@ -125,7 +125,7 @@ class Board
 
     private fun itemsPath(): String {
         val repository = GitHubJson.decode(
-            RepositoryNameResponse.serializer(),
+            serializer<RepositoryNameResponse>(),
             gitHub.read(
                 listOf(
                     "repo",

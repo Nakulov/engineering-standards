@@ -71,6 +71,7 @@
 - `[x]` — сразу после завершения; ➕ — новая задача (только с согласия пользователя); ⚠️ — проблема или блокер.
 - Отклонение от объёма — обнови план. Всё — не молча: сообщай пользователю.
 - План синхронен с фактической работой.
+- Итог спайка (задача 1): байткод `BoardKt` — `IssueItemsDto$Companion.serializer`, `GraphqlResponse$Companion.serializer`, `ItemNodeDto$Companion.serializer`, без `SerializersKt.serializer`; ошибок анализа с `board/Board.kt` нет; всего ошибок 135 → 113.
 
 ## Обзор решения
 - Подход и архитектура: из груминга — А: библиотечный `serializer<T>()` вместо сгенерированного `X.serializer()` + правило банка + своё правило detekt (PSI). Чинит причину в исходниках, не зависит от версии detekt, работает в любом проекте.
@@ -92,10 +93,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код доски, задач, PR и обработчиков действий — на `serializer<T>()`
-  - [ ] Задача 1: спайк — `Board.kt` на `serializer<T>()`
-  - [ ] Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
-  - [ ] Задача 3: `action/` на `serializer<T>()`
-  - [ ] Приёмка
+  - [x] Задача 1: спайк — `Board.kt` на `serializer<T>()`
+  - [x] Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
+  - [x] Задача 3: `action/` на `serializer<T>()`
+  - [x] Приёмка
 - PR 2: остаток `:adapters` — на `serializer<T>()`, анализ detekt без ошибок
   - [ ] Задача 4: `fact/` и `settings/` на `serializer<T>()`
   - [ ] Приёмка
@@ -114,9 +115,9 @@
 ### Задача 1: спайк — `Board.kt` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board/Board.kt:17,30-32,128` — сериализаторы страниц и ответа
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держит `BoardSpec`; новая проверка — спайк (шаги 2 и 4). Записать исходное число ошибок анализа:
+- [x] 1. Тест: не применим — поведение не меняется, его держит `BoardSpec`; новая проверка — спайк (шаги 2 и 4). Записать исходное число ошибок анализа:
   `./gradlew :adapters:detektMain --rerun` — в выводе `There were 135 compiler errors found during analysis`.
-- [ ] 2. Init-скрипт отладки detekt во временной папке сессии — `<временная папка>/detekt-debug.gradle` (Write):
+- [x] 2. Init-скрипт отладки detekt во временной папке сессии — `<временная папка>/detekt-debug.gradle` (Write):
   ```groovy
   allprojects {
       plugins.withId('dev.detekt') {
@@ -127,7 +128,7 @@
   }
   ```
   `./gradlew :adapters:detektMain --rerun --init-script <временная папка>/detekt-debug.gradle` — в выводе есть ошибки с `board/Board.kt` (строки 30–32: `unresolved reference 'serializer'`).
-- [ ] 3. Код: в `Board.kt` импорт `kotlinx.serialization.builtins.ListSerializer` (строка 17) заменить на `kotlinx.serialization.serializer`:
+- [x] 3. Код: в `Board.kt` импорт `kotlinx.serialization.builtins.ListSerializer` (строка 17) заменить на `kotlinx.serialization.serializer`:
   ```kotlin
   import jakarta.inject.Inject
   import kotlinx.serialization.serializer
@@ -143,22 +144,22 @@
           val repository = GitHubJson.decode(
               serializer<RepositoryNameResponse>(),
   ```
-- [ ] 4. Спайк — проверить подход:
+- [x] 4. Спайк — проверить подход:
   - `./gradlew :adapters:test --tests '*BoardSpec*'` — `BUILD SUCCESSFUL`;
   - `javap -c -p -cp scripts/adapters/build/classes/kotlin/main io.github.nakulov.standards.task.board.BoardKt` — в `<clinit>` есть `IssueItemsDto$Companion.serializer`, `GraphqlResponse$Companion.serializer`, `ItemNodeDto$Companion.serializer` и нет `SerializersKt.serializer`;
   - `./gradlew :adapters:detektMain --rerun --init-script <временная папка>/detekt-debug.gradle` — ни одной ошибки анализа с `board/Board.kt`; итоговое число ошибок меньше 135.
   Спайк не подтвердил (есть `SerializersKt.serializer` или ошибки с `Board.kt`) — ⚠️, остановись: возврат к выбору подхода (запасной Б), задачи 2–6 не выполняются. Подтвердил — строку итога (байткод, число ошибок «135 → N») в «Прогресс» и в описание PR.
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — `Board.kt`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — `Board.kt`
 
 ### Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/Issues.kt:5,10,24,68,77,86,99` — сериализаторы задач
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/PullRequests.kt:3,44` — сериализатор тела PR
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubJsonSpec.kt:7,14,18` — вызовы спеки
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держат `IssuesSpec`, `PullRequestsSpec`, `GitHubJsonSpec` без правки ожиданий.
-- [ ] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — поведение не меняется, его держат `IssuesSpec`, `PullRequestsSpec`, `GitHubJsonSpec` без правки ожиданий.
+- [x] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
+- [x] 3. Код:
   `Issues.kt` — импорт (строка 5):
   ```kotlin
   import jakarta.inject.Inject
@@ -206,18 +207,18 @@
   ```kotlin
           GitHubJson.decode(serializer<RepositoryResponse>(), JSON_BROKEN_REPOSITORY_TEXT)
   ```
-- [ ] 4. `./gradlew :adapters:test --tests '*IssuesSpec*' --tests '*PullRequestsSpec*' --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — три файла
+- [x] 4. `./gradlew :adapters:test --tests '*IssuesSpec*' --tests '*PullRequestsSpec*' --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — три файла
 
 ### Задача 3: `action/` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/BoardActionHandler.kt:11,85` — запрос опций статуса
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitHubActionHandler.kt:14,98,130` — ветка и веха
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/RepositorySetupActionHandler.kt:16,93` — запрос набора правил
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держат `BoardActionHandlerSpec`, `GitHubActionHandlerSpec`, `RepositorySetupActionHandlerSpec`.
-- [ ] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
-- [ ] 3. Код — в каждом из трёх файлов после `import jakarta.inject.Inject`:
+- [x] 1. Тест: не применим — поведение не меняется, его держат `BoardActionHandlerSpec`, `GitHubActionHandlerSpec`, `RepositorySetupActionHandlerSpec`.
+- [x] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
+- [x] 3. Код — в каждом из трёх файлов после `import jakarta.inject.Inject`:
   ```kotlin
   import jakarta.inject.Inject
   import kotlinx.serialization.serializer
@@ -238,15 +239,15 @@
   ```kotlin
               .encodeToString(serializer<RulesetRequest>(), toRequest(ruleset))
   ```
-- [ ] 4. `./gradlew :adapters:test --tests '*BoardActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — три файла
+- [x] 4. `./gradlew :adapters:test --tests '*BoardActionHandlerSpec*' --tests '*GitHubActionHandlerSpec*' --tests '*RepositorySetupActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — три файла
 
 ### Приёмка
-- [ ] Что даёт этот PR — `grep -rn "\.serializer(" scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action scripts/adapters/src/test` — пусто
-- [ ] Крайние случаи обработаны — вложенные обёртки (`List<GraphqlResponse<…>>`, `List<List<…>>`) свёрнуты в тип
-- [ ] Полный набор тестов зелёный — `./gradlew :adapters:check` — `BUILD SUCCESSFUL`, порог 98 держится
-- [ ] Число ошибок анализа: `./gradlew :adapters:detektMain --rerun` — меньше 135 (остаток — файлы PR 2)
+- [x] Что даёт этот PR — `grep -rn "\.serializer(" scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/board scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action scripts/adapters/src/test` — пусто
+- [x] Крайние случаи обработаны — вложенные обёртки (`List<GraphqlResponse<…>>`, `List<List<…>>`) свёрнуты в тип
+- [x] Полный набор тестов зелёный — `./gradlew :adapters:check` — `BUILD SUCCESSFUL`, порог 98 держится
+- [x] Число ошибок анализа: `./gradlew :adapters:detektMain --rerun` — меньше 135 (остаток — файлы PR 2)
 
 ## PR 2: остаток `:adapters` — на `serializer<T>()`, анализ detekt без ошибок
 **Объём:** `fact/GitHubFacts.kt`, `fact/BoardSetupFacts.kt`, `fact/RepositoryBranchFacts.kt`, `fact/RepositorySetupFacts.kt`, `settings/PluginSettingsFile.kt` — перевод на `serializer<T>()`; ≈ 5 файлов
