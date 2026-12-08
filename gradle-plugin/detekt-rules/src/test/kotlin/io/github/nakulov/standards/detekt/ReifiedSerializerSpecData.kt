@@ -35,6 +35,14 @@ const val LIST_SERIALIZER_CODE = """
 val names = ListSerializer(serializer<String>())
 """
 
+const val TYPED_CLASS_SERIALIZER_CODE = """
+val item = Companion.serializer<Item>()
+"""
+
+const val LOWERCASE_QUALIFIED_SERIALIZER_CODE = """
+val item = foo.bar.serializer()
+"""
+
 fun makeGeneratedSerializerFindings(): List<String> {
     return listOf(
         "2:20 $REIFIED_SERIALIZER_MESSAGE",
