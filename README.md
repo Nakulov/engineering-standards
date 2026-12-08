@@ -41,22 +41,56 @@ Claude Code, который их доставляет.
 Проект подключает плагин Claude Code из этого репозитория. Правила не копируются в проект, поэтому изменения стандартов
 доходят до всех проектов без ручной синхронизации.
 
-Подключает шаг `task setup` (запуск в папке проекта):
+Подключение — пять шагов по порядку, одинаковых для нового и существующего проекта.
 
-- `.claude/settings.json` — маркетплейс `engineering-standards`, включённый плагин и разрешения `Bash(task:*)` и `Edit(/plans/journal/**)` (журналы и сообщение коммита — без запроса доступа).
-  Остальные ключи проекта не меняются. После слияния PR с этим файлом `claude` в папке проекта предложит установить
-  плагин.
-- `~/.local/bin/task` — ссылка на установленный `task`, одна на машину. Если `~/.local/bin` нет в PATH, `task setup`
-  подскажет строку для `~/.zshrc`.
+1. **Машина.** `task` — программа на машине, одна на пользователя: `~/.local/share/engineering-standards/task`. Нужны
+   JDK 21 (`brew install openjdk@21`) и токен GitHub с правом `read:packages`: `gpr.key` в `~/.gradle/gradle.properties`
+   (его же берёт сборка Gradle), иначе `gh` (`gh auth refresh -s read:packages`).
 
-`task` — программа на машине, одна на пользователя: `~/.local/share/engineering-standards/task`. Нужны JDK 21
-(`brew install openjdk@21`) и токен GitHub с правом `read:packages`: `gpr.key` в `~/.gradle/gradle.properties` (его же
-берёт сборка Gradle), иначе `gh` (`gh auth refresh -s read:packages`).
+   Первая установка — один раз на машине: сборка в клоне этого репозитория, первый запуск — по полному пути в папке
+   проекта. Этот запуск и есть шаг 2. `task` уже на машине — сразу шаг 2.
 
-Первая установка — один раз на машине, в клоне этого репозитория:
+       # в клоне engineering-standards
+       ./gradlew :app:installDist
+       # в папке проекта
+       ~/.local/share/engineering-standards/task/bin/task setup
 
-    ./gradlew :app:installDist
-    ~/.local/share/engineering-standards/task/bin/task setup
+2. **Проект.** `task setup` в папке проекта:
+   - `.claude/settings.json` — маркетплейс `engineering-standards`, включённый плагин и разрешения `Bash(task:*)` и
+     `Edit(/plans/journal/**)` (журналы и сообщение коммита — без запроса доступа). Остальные ключи проекта не меняются.
+   - `~/.local/bin/task` — ссылка на установленный `task`, одна на машину; дальше — просто `task`. Если `~/.local/bin`
+     нет в PATH, `task setup` подскажет строку для `~/.zshrc`.
+
+   PR с `.claude/settings.json` слейте в `dev`.
+
+3. **Плагин.** Сам не ставится: маркетплейс из `settings.json` добавляется, плагин — нет. После слияния PR — в Claude
+   Code в папке проекта, область project:
+
+       /plugin install engineering-standards@engineering-standards
+
+   Установка переставляет ключи в `.claude/settings.json` — откатите правку:
+
+       git restore .claude/settings.json
+
+4. **CI.** Обязательная проверка веток — задание `check`. Workflow проекта:
+
+       on:
+         pull_request:
+           branches: [dev, 'long/**']
+         push:
+           branches: [dev]
+       jobs:
+         check:
+           …
+
+   - задание `check` (ключ или `name`) — иначе обязательная проверка не находит прогон и PR в `dev` не сливается;
+   - `long/**` — иначе PR блока long-плана ждёт `check`, который не запускается;
+   - `push` в `dev` — прогон на последнем коммите `dev`: по нему `task setup` включает обязательную проверку (шаг 5).
+
+5. **Защита.** После первого прогона `check` на `dev` — снова `task setup` в папке проекта. Без прогона он создаёт
+   ruleset'ы `standards/dev` и `standards/long` без обязательной проверки и пишет «обязательной проверки нет: CI не
+   настроен» или «workflow есть, а прогона check на dev нет»; второй запуск добавляет проверку. Чего не хватает —
+   показывает `task setup --check`.
 
 Дальше `task` обновляется сам: хук сессии Claude вызывает `task update`, и тот ставит последнюю версию из GitHub
 Packages. CI публикует её при слиянии в `dev`, если изменились `scripts/`, `templates/` или сборка.
@@ -101,6 +135,16 @@ Packages. CI публикует её при слиянии в `dev`, если и
         id("org.jetbrains.kotlin.jvm") version "<версия Kotlin>"
         id("standards.kotlin") version "1.0.<N>"
     }
+
+Gradle проекта запускается на JDK 21+: плагин собран под JVM 21. Код может собираться под более раннюю версию —
+`kotlin { jvmToolchain(17) }`. В CI проекта — обе версии, Gradle запускается на последней из списка:
+
+    - uses: actions/setup-java@v6
+      with:
+        distribution: corretto
+        java-version: |
+          17
+          21
 
 Токен — тот же, что у `task`: `gpr.user` и `gpr.key` с правом `read:packages` в `~/.gradle/gradle.properties`. GitHub
 Packages требует токен и для публичных пакетов. В CI проекта — `-Pgpr.user` и `-Pgpr.key` из секрета репозитория с
