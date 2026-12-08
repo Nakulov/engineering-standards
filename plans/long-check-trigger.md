@@ -100,7 +100,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task setup --check` видит, что workflow с `check` не запускается для PR в long-ветку
   - [x] Задача 1: зависимость kaml в `:adapters`
-  - [ ] Задача 2: сопоставление шаблона ветки
+  - [x] Задача 2: сопоставление шаблона ветки
   - [ ] Задача 3: разбор триггеров `check` из workflow
   - [ ] Задача 4: решение «защиты» по триггерам
   - [ ] Задача 5: сбор фактов workflow с `dev`
@@ -149,7 +149,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/BranchGlob.kt` — шаблон фильтра веток
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/BranchGlobSpec.kt` — таблица шаблонов
 
-- [ ] 1. Падающий тест: `BranchGlobSpec.kt`
+- [x] 1. Падающий тест: `BranchGlobSpec.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -226,8 +226,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*BranchGlobSpec*'` — падает: `Unresolved reference 'BranchGlob'`
-- [ ] 3. Минимальный код: `BranchGlob.kt`
+- [x] 2. Запустить `./gradlew :core:test --tests '*BranchGlobSpec*'` — падает: `Unresolved reference 'BranchGlob'`
+- [x] 3. Минимальный код: `BranchGlob.kt`
   ```kotlin
   package io.github.nakulov.standards.setup
 
@@ -260,9 +260,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*BranchGlobSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*BranchGlobSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: разбор триггеров `check` из workflow
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/PullRequestTrigger.kt` — триггер PR
