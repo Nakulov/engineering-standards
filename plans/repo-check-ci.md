@@ -86,7 +86,7 @@
 - PR 1: обязательная проверка `check` в CI репозитория
   - [x] Задача 1: `./gradlew check` проверяет и `gradle-plugin`
   - [x] Задача 2: область `.gitignore` в выводе `task setup`
-  - [ ] Задача 3: workflow `check.yml`
+  - [x] Задача 3: workflow `check.yml`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -162,7 +162,7 @@
 
 Тест: не применим — у workflow нет логики для юнит-теста; проверка — прогон `check` на PR задачи (приёмка). Проверки языка — не применимы.
 
-- [ ] 1. Создать `.github/workflows/check.yml`
+- [x] 1. Создать `.github/workflows/check.yml`
   ```yaml
   # Обязательная проверка: ruleset'ы standards/dev и standards/long ждут задание check. Прогон на push в dev —
   # признак, по которому task setup включает проверку в эталоны; PR в long/** — блоки long-веток.
@@ -196,7 +196,7 @@
             GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
           run: ./gradlew check -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
   ```
-- [ ] 2. Коммит: «Workflow check: обязательная проверка для PR в dev и long-ветки»
+- [x] 2. Коммит: «Workflow check: обязательная проверка для PR в dev и long-ветки»
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: `check` запустился на PR задачи #10 и зелёный (`gh pr checks <номер PR>` — строка `check` со статусом `pass`)
