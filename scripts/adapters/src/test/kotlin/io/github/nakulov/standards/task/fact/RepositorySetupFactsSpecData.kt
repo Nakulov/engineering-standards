@@ -5,8 +5,10 @@ import io.github.nakulov.standards.action.Ruleset
 import io.github.nakulov.standards.action.RulesetRule
 import io.github.nakulov.standards.setup.ExistingRuleset
 import io.github.nakulov.standards.setup.LabelFacts
+import io.github.nakulov.standards.setup.PullRequestTrigger
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
 import io.github.nakulov.standards.setup.RulesetFacts
+import io.github.nakulov.standards.task.cli.TaskError
 
 const val SETUP_FACTS_SETTINGS = "{\"id\":1296269,\"allow_squash_merge\":true,\"allow_merge_commit\":false," +
     "\"allow_rebase_merge\":false,\"squash_merge_commit_title\":\"PR_TITLE\"," +
@@ -68,6 +70,18 @@ const val SETUP_FACTS_ZERO_COUNT = "{\"total_count\":0}"
 const val SETUP_FACTS_TWO_WORKFLOWS = "{\"total_count\":2}"
 const val SETUP_FACTS_PROTECTION = "{\"url\":\"https://api.github.com/repos/owner/repo/branches/dev/protection\"}"
 
+const val SETUP_FACTS_WORKFLOW_LISTING = "[{\"name\":\"ci.yml\",\"type\":\"file\"}," +
+    "{\"name\":\"README.md\",\"type\":\"file\"},{\"name\":\"broken.yaml\",\"type\":\"file\"}]"
+const val SETUP_FACTS_CI_WORKFLOW = "on:\n  pull_request:\n    branches: [dev]\n" +
+    "jobs:\n  check:\n    runs-on: ubuntu-latest\n"
+const val SETUP_FACTS_BROKEN_WORKFLOW = "on: [push\n"
+const val SETUP_FACTS_README_LISTING = "[{\"name\":\"README.md\",\"type\":\"file\"}]"
+const val SETUP_FACTS_THREE_WORKFLOWS_LISTING = "[{\"name\":\"my ci.yml\",\"type\":\"file\"}," +
+    "{\"name\":\"release.yml\",\"type\":\"file\"},{\"name\":\"extra.yaml\",\"type\":\"file\"}]"
+const val SETUP_FACTS_RELEASE_WORKFLOW = "on: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n"
+const val SETUP_FACTS_EXTRA_WORKFLOW = "on: pull_request\njobs:\n  check:\n    runs-on: ubuntu-latest\n"
+const val SETUP_FACTS_WORKFLOW_READ_MESSAGE = "gh: HTTP 500"
+
 fun makeTagsRulesetArgs(): List<String> {
     return listOf("api", "repos/{owner}/{repo}/rulesets/3")
 }
@@ -86,6 +100,53 @@ fun makeWorkflowsArgs(): List<String> {
 
 fun makeDevProtectionArgs(): List<String> {
     return listOf("api", "repos/{owner}/{repo}/branches/dev/protection")
+}
+
+fun makeWorkflowFolderArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/contents/.github/workflows?ref=dev")
+}
+
+fun makeCiWorkflowArgs(): List<String> {
+    return listOf(
+        "api",
+        "-H",
+        "Accept: application/vnd.github.raw+json",
+        "repos/{owner}/{repo}/contents/.github/workflows/ci.yml?ref=dev",
+    )
+}
+
+fun makeBrokenWorkflowArgs(): List<String> {
+    return listOf(
+        "api",
+        "-H",
+        "Accept: application/vnd.github.raw+json",
+        "repos/{owner}/{repo}/contents/.github/workflows/broken.yaml?ref=dev",
+    )
+}
+
+fun makeSpacedWorkflowArgs(): List<String> {
+    return makeWorkflowArgs(encodedName = "my%20ci.yml")
+}
+
+fun makeReleaseWorkflowArgs(): List<String> {
+    return makeWorkflowArgs(encodedName = "release.yml")
+}
+
+fun makeExtraWorkflowArgs(): List<String> {
+    return makeWorkflowArgs(encodedName = "extra.yaml")
+}
+
+fun makeWorkflowReadFailure(): TaskError.Failure {
+    return TaskError.Failure(message = SETUP_FACTS_WORKFLOW_READ_MESSAGE)
+}
+
+private fun makeWorkflowArgs(encodedName: String): List<String> {
+    return listOf(
+        "api",
+        "-H",
+        "Accept: application/vnd.github.raw+json",
+        "repos/{owner}/{repo}/contents/.github/workflows/$encodedName?ref=dev",
+    )
 }
 
 // tags: ключа bypass_actors нет → обходов 0. dev: enforcement evaluate → выключен, параметра thread resolution нет →
@@ -120,6 +181,45 @@ fun makeProtectedNoRunRulesetFacts(): RulesetFacts.Available {
         hasCheckRun = false,
         hasWorkflows = true,
         isDevProtected = true,
+    )
+}
+
+// README.md — не workflow: не читается; broken.yaml — битый YAML, ci.yml — check только для PR в dev.
+fun makeDevWorkflowRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+        unparsedWorkflows = listOf(element = "broken.yaml"),
+        checkTriggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "dev"))),
+    )
+}
+
+// В папке нет .yml/.yaml: ни одного прочитанного workflow, триггеров нет (null), битых нет.
+fun makeNoWorkflowFilesRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+    )
+}
+
+// «my ci.yml» — check для PR в dev, release.yml — без check, extra.yaml — check для любого PR: триггеры склеены.
+fun makeMergedWorkflowsRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+        checkTriggers = listOf(
+            PullRequestTrigger.Branches(patterns = listOf(element = "dev")),
+            PullRequestTrigger.AnyBranch,
+        ),
     )
 }
 

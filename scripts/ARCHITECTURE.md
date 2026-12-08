@@ -8,7 +8,7 @@
 | Модуль | Назначение | Модули | Библиотеки |
 |--------|------------|--------|------------|
 | `:core` | чистое ядро: решения команд, setup, правил, цикла задачи и действий, куски фактов — пакеты `task/`, `setup/`, `rules/`, `lifecycle/`, `action/`, `fact/` | — | — |
-| `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json` |
+| `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json`, `libs.kaml` |
 | `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters` | `libs.dagger`, `libs.dagger.compiler`, `libs.clikt.core` |
 | `:repo-checks` | спеки содержимого репозитория: банк, скиллы, шаблоны, хук сессии, шаблоны Python, доска, эта таблица | — | — |
 
@@ -20,8 +20,8 @@
 
 - `:core` — только Kotlin: ни модулей, ни библиотек. Ядро не читает диск, не запускает процессы и не знает git —
   это интерфейсы, их реализует `:adapters`.
-- `:adapters` зависит только от `:core`, `jakarta.inject` и `kotlinx.serialization.json`: JSON-файлы проекта
-  разбираются деревом kotlinx, без своего парсера.
+- `:adapters` зависит только от `:core`, `jakarta.inject`, `kotlinx.serialization.json` и `kaml`: JSON-файлы проекта
+  разбираются деревом kotlinx, YAML workflow GitHub Actions — деревом kaml; своих парсеров нет.
 - Dagger 2 — только в `:app`. Адаптер подключается `@Inject constructor` (`jakarta.inject.Inject`, не `javax`) и
   `@Binds` к интерфейсу ядра в `:app`; классы `:core` — без аннотаций, через `@Provides`; команды — `@IntoSet`.
 - Внешний мир — только в `:adapters` и точке входа: `scripts/detekt.yml` поверх конфига стандарта запрещает в `:core`,

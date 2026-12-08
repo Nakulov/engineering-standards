@@ -114,6 +114,107 @@ class RulesetFactsSpec : BehaviorSpec({
             arg2 = makeTagsDiffersFacts(tags = makeTagsWithRules(rules = makeNoUpdateTagsRules())),
             arg3 = makeTagsUpdateResult(differing = listOf(element = "update")),
         ),
+        case(
+            arg1 = "long: check только для PR в dev",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "dev"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeLongTriggerDeviationResult(),
+        ),
+        case(
+            arg1 = "long: branches dev и long/**",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf("dev", "long/**"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeOkRulesetsResult(),
+        ),
+        case(
+            arg1 = "long: branches-ignore dev",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.BranchesIgnore(patterns = listOf(element = "dev"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeOkRulesetsResult(),
+        ),
+        case(
+            arg1 = "long: branches-ignore long/**",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.BranchesIgnore(patterns = listOf(element = "long/**"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeLongTriggerDeviationResult(),
+        ),
+        case(
+            arg1 = "long: workflow с check без PR-триггера",
+            arg2 = makeTriggerFacts(triggers = emptyList(), unparsedWorkflows = emptyList()),
+            arg3 = makeLongTriggerDeviationResult(),
+        ),
+        case(
+            arg1 = "long: второй workflow с check для long/*",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(
+                    PullRequestTrigger.Branches(patterns = listOf(element = "dev")),
+                    PullRequestTrigger.Branches(patterns = listOf(element = "long/*")),
+                ),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeOkRulesetsResult(),
+        ),
+        case(
+            arg1 = "long: check не из GitHub Actions",
+            arg2 = makeTriggerFacts(triggers = null, unparsedWorkflows = emptyList()),
+            arg3 = makeTriggerNoteResult(text = RULESETS_NOT_ACTIONS),
+        ),
+        case(
+            arg1 = "long: шаблон с ?",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf("dev", "long/?"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeTriggerNoteResult(text = RULESETS_UNSUPPORTED_PATTERN),
+        ),
+        case(
+            arg1 = "long: шаблон с ? и второй триггер long/**",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(
+                    PullRequestTrigger.Branches(patterns = listOf(element = "long/?")),
+                    PullRequestTrigger.Branches(patterns = listOf(element = "long/**")),
+                ),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeOkRulesetsResult(),
+        ),
+        case(
+            arg1 = "long: branches-ignore с ?",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.BranchesIgnore(patterns = listOf(element = "long/?"))),
+                unparsedWorkflows = emptyList(),
+            ),
+            arg3 = makeTriggerNoteResult(text = RULESETS_UNSUPPORTED_PATTERN),
+        ),
+        case(
+            arg1 = "long: шаблон с ? и битый YAML",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "long/?"))),
+                unparsedWorkflows = listOf(element = "broken.yaml"),
+            ),
+            arg3 = makeUnsupportedBrokenResult(),
+        ),
+        case(
+            arg1 = "long: битый YAML, check не найден",
+            arg2 = makeTriggerFacts(triggers = null, unparsedWorkflows = listOf(element = "broken.yaml")),
+            arg3 = makeTriggerNoteResult(text = RULESETS_BROKEN_WORKFLOW),
+        ),
+        case(
+            arg1 = "long: битый YAML, check только для PR в dev",
+            arg2 = makeTriggerFacts(
+                triggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "dev"))),
+                unparsedWorkflows = listOf(element = "broken.yaml"),
+            ),
+            arg3 = makeBrokenDevOnlyResult(),
+        ),
     ) { name, facts, expected ->
         shouldReturnTest(expected, options = TestOptions(name)) {
             facts.decideRulesets()

@@ -13,6 +13,18 @@ private const val UNAVAILABLE_TEXT = "приватный репозиторий 
 private const val NO_CI_TEXT = "обязательной проверки нет: CI не настроен"
 private const val MISSING_RUN_TEXT = "workflow есть, а прогона ${RulesetFacts.REQUIRED_CHECK} на " +
     "${InitialBranchFacts.DEV} нет — обязательная проверка должна называться ${RulesetFacts.REQUIRED_CHECK}"
+private const val LONG_PATTERN = "long/**"
+private const val LONG_SAMPLE = "long/1-x"
+private const val NOT_CHECKED_TEXT = "запуск для PR в $LONG_PATTERN не проверен"
+private const val NO_LONG_TRIGGER_TEXT = "$LONG ждёт ${RulesetFacts.REQUIRED_CHECK}, а workflow с " +
+    "${RulesetFacts.REQUIRED_CHECK} не запускается для PR в $LONG_PATTERN — добавьте $LONG_PATTERN в " +
+    "on.pull_request.branches"
+private const val NOT_ACTIONS_TEXT = "${RulesetFacts.REQUIRED_CHECK} не из workflow GitHub Actions на " +
+    "${InitialBranchFacts.DEV} — $NOT_CHECKED_TEXT"
+private const val UNSUPPORTED_PATTERN_TEXT = "фильтр веток workflow с ${RulesetFacts.REQUIRED_CHECK} — шаблон с " +
+    "!, ?, + или [] — $NOT_CHECKED_TEXT"
+private const val UNPARSED_TEXT = "YAML не разобран — запуск ${RulesetFacts.REQUIRED_CHECK} для PR в " +
+    "$LONG_PATTERN по нему не проверен"
 private val PULL_REQUEST = RulesetRule.PullRequest(
     requiredApprovals = 0,
     shouldDismissStaleReviews = false,
@@ -56,7 +68,9 @@ sealed interface RulesetFacts {
 
     /**
      * [rulesets] — ruleset'ы стандарта, которые уже есть; [foreignNames] — имена прочих; [hasWorkflows] собирается,
-     * только когда [hasCheckRun] ложно; [isDevProtected] — на `dev` классическая защита.
+     * только когда [hasCheckRun] ложно; [isDevProtected] — на `dev` классическая защита. [unparsedWorkflows] — файлы
+     * workflow на `dev` с неразобранным YAML; [checkTriggers] — триггеры PR у workflow с `check`: `null` — такого
+     * workflow нет, пустой — PR его не запускают. Оба собираются, только когда [hasCheckRun] истинно.
      */
     data class Available(
         val rulesets: List<ExistingRuleset>,
@@ -64,6 +78,8 @@ sealed interface RulesetFacts {
         val hasCheckRun: Boolean,
         val hasWorkflows: Boolean,
         val isDevProtected: Boolean,
+        val unparsedWorkflows: List<String> = emptyList(),
+        val checkTriggers: List<PullRequestTrigger>? = null,
     ) : RulesetFacts
 }
 
@@ -98,7 +114,7 @@ private fun RulesetFacts.Available.decideAvailable(): StepResult {
     return StepResult(
         area = AREA,
         actions = syncActions + protectionActions,
-        messages = listOfNotNull(decideRequiredCheck()) + foreignMessages,
+        messages = decideRequiredCheck() + foreignMessages,
     )
 }
 
@@ -137,12 +153,35 @@ private fun findDifferences(actual: Ruleset, standard: Ruleset): List<String> {
     return differingFields + differingRules
 }
 
-private fun RulesetFacts.Available.decideRequiredCheck(): StepMessage? {
-    if (hasCheckRun) return null
-    return if (hasWorkflows) {
+private fun RulesetFacts.Available.decideRequiredCheck(): List<StepMessage> {
+    if (hasCheckRun) return decideLongTrigger()
+    val message = if (hasWorkflows) {
         StepMessage(kind = MessageKind.DEVIATION, text = MISSING_RUN_TEXT)
     } else {
         StepMessage(kind = MessageKind.WAITING_CI, text = NO_CI_TEXT)
+    }
+    return listOf(element = message)
+}
+
+// Эталон long требует check и у PR блока — запустит ли его workflow, видно по триггерам. Битый файл решение не
+// роняет: оно — по остальным, файл — заметкой; «не найден» при битых файлах неверно — только они.
+private fun RulesetFacts.Available.decideLongTrigger(): List<StepMessage> {
+    val unparsedMessages = unparsedWorkflows.map { file ->
+        StepMessage(kind = MessageKind.NOTE, text = "$file: $UNPARSED_TEXT")
+    }
+    val triggers = checkTriggers ?: return unparsedMessages.ifEmpty {
+        listOf(element = StepMessage(kind = MessageKind.NOTE, text = NOT_ACTIONS_TEXT))
+    }
+    return listOfNotNull(decideTriggers(triggers)) + unparsedMessages
+}
+
+// Неподдерживаемый шаблон — не отклонение: по нему long может и запускаться.
+private fun decideTriggers(triggers: List<PullRequestTrigger>): StepMessage? {
+    val (unsupported, supported) = triggers.partition { trigger -> trigger.hasUnsupportedPattern() }
+    return when {
+        supported.any { trigger -> trigger.canRunFor(LONG_SAMPLE) } -> null
+        unsupported.isNotEmpty() -> StepMessage(kind = MessageKind.NOTE, text = UNSUPPORTED_PATTERN_TEXT)
+        else -> StepMessage(kind = MessageKind.DEVIATION, text = NO_LONG_TRIGGER_TEXT)
     }
 }
 
@@ -169,7 +208,7 @@ private fun createStandardRulesets(hasCheckRun: Boolean): List<Ruleset> {
         createActiveRuleset(
             name = LONG,
             target = BRANCH,
-            include = "refs/heads/long/**",
+            include = "refs/heads/$LONG_PATTERN",
             rules = listOf(RulesetRule.NonFastForward, PULL_REQUEST) + longChecks,
         ),
         createActiveRuleset(

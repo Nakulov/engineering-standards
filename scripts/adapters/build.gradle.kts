@@ -8,6 +8,7 @@ plugins {
 dependencies {
     implementation(projects.core)
     implementation(libs.jakarta.inject)
+    implementation(libs.kaml)
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.jimfs)
     testImplementation(libs.kotestkit)

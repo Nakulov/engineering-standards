@@ -13,6 +13,12 @@ const val RULESETS_NO_CI = "обязательной проверки нет: CI
 const val RULESETS_MISSING_RUN = "workflow есть, а прогона check на dev нет — обязательная проверка должна " +
     "называться check"
 const val RULESETS_FOREIGN = "ruleset вне стандарта: legacy"
+const val RULESETS_NO_LONG_TRIGGER = "standards/long ждёт check, а workflow с check не запускается для PR в " +
+    "long/** — добавьте long/** в on.pull_request.branches"
+const val RULESETS_NOT_ACTIONS = "check не из workflow GitHub Actions на dev — запуск для PR в long/** не проверен"
+const val RULESETS_UNSUPPORTED_PATTERN = "фильтр веток workflow с check — шаблон с !, ?, + или [] — запуск для PR в " +
+    "long/** не проверен"
+const val RULESETS_BROKEN_WORKFLOW = "broken.yaml: YAML не разобран — запуск check для PR в long/** по нему не проверен"
 
 fun makeUnavailableRulesetsResult(): StepResult {
     return makeRulesetsResult(
@@ -90,6 +96,52 @@ fun makeMissingRunCreateResult(): StepResult {
     return makeRulesetsResult(
         actions = makeCreateWithoutChecks(),
         messages = listOf(StepMessage(kind = MessageKind.DEVIATION, text = RULESETS_MISSING_RUN)),
+    )
+}
+
+fun makeTriggerFacts(triggers: List<PullRequestTrigger>?, unparsedWorkflows: List<String>): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = makeStandardExistingRulesets(),
+        foreignNames = emptyList(),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+        unparsedWorkflows = unparsedWorkflows,
+        checkTriggers = triggers,
+    )
+}
+
+fun makeLongTriggerDeviationResult(): StepResult {
+    return makeRulesetsResult(
+        actions = emptyList(),
+        messages = listOf(element = StepMessage(kind = MessageKind.DEVIATION, text = RULESETS_NO_LONG_TRIGGER)),
+    )
+}
+
+fun makeTriggerNoteResult(text: String): StepResult {
+    return makeRulesetsResult(
+        actions = emptyList(),
+        messages = listOf(element = StepMessage(kind = MessageKind.NOTE, text = text)),
+    )
+}
+
+fun makeUnsupportedBrokenResult(): StepResult {
+    return makeRulesetsResult(
+        actions = emptyList(),
+        messages = listOf(
+            StepMessage(kind = MessageKind.NOTE, text = RULESETS_UNSUPPORTED_PATTERN),
+            StepMessage(kind = MessageKind.NOTE, text = RULESETS_BROKEN_WORKFLOW),
+        ),
+    )
+}
+
+fun makeBrokenDevOnlyResult(): StepResult {
+    return makeRulesetsResult(
+        actions = emptyList(),
+        messages = listOf(
+            StepMessage(kind = MessageKind.DEVIATION, text = RULESETS_NO_LONG_TRIGGER),
+            StepMessage(kind = MessageKind.NOTE, text = RULESETS_BROKEN_WORKFLOW),
+        ),
     )
 }
 
@@ -407,6 +459,7 @@ private fun makeCheckedFacts(
         hasCheckRun = true,
         hasWorkflows = false,
         isDevProtected = isDevProtected,
+        checkTriggers = listOf(element = PullRequestTrigger.AnyBranch),
     )
 }
 
