@@ -102,7 +102,7 @@
   - [x] Приёмка
 - PR 3: правило KT-CLASS-12 ловит `X.serializer()`
   - [x] Задача 5: правило `ReifiedSerializer`
-  - [ ] Задача 6: KT-CLASS-12 в банке
+  - [x] Задача 6: KT-CLASS-12 в банке
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -529,9 +529,9 @@
 ### Задача 6: KT-CLASS-12 в банке
 - Изменить: `docs/code-style/kotlin/classes.md:287` — правило после KT-CLASS-11
 
-- [ ] 1. Тест: не применим — текст банка без логики; спеки содержимого репозитория (`:repo-checks`) прогоняются на шаге 4.
-- [ ] 2. Запуск до правки не нужен.
-- [ ] 3. Текст — в конец `classes.md`, после блока KT-CLASS-11:
+- [x] 1. Тест: не применим — текст банка без логики; спеки содержимого репозитория (`:repo-checks`) прогоняются на шаге 4.
+- [x] 2. Запуск до правки не нужен.
+- [x] 3. Текст — в конец `classes.md`, после блока KT-CLASS-11:
   ````markdown
 
   ### KT-CLASS-12. Сериализатор — `serializer<T>()`, не сгенерированный `X.serializer()`
@@ -550,9 +550,9 @@
   val user = json.decodeFromString(UserDto.serializer(), text)
   ```
   ````
-- [ ] 4. `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки языка: не применимы — Markdown
-- [ ] 6. Коммит — `classes.md`
+- [x] 4. `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки языка: не применимы — Markdown
+- [x] 6. Коммит — `classes.md`
 
 ### Приёмка
 - [ ] Что даёт этот PR — `ReifiedSerializerSpec` зелёный: 5 случаев находок, 3 — без
