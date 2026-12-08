@@ -71,6 +71,43 @@ Packages. CI публикует её при слиянии в `dev`, если и
 Скиллы вызываются как `/groom`. В копии задачи (`.worktrees/…`) правка видна только новой сессии, запущенной из
 папки копии.
 
+### Плагин Gradle `standards.kotlin`
+
+Проект на Kotlin проверяет правила банка знаний сборкой: detekt с конфигом стандарта и своими правилами, ktlint, порог
+покрытия Kover. CI публикует плагин в GitHub Packages при слиянии в `dev`, если изменились `gradle-plugin/` или `gradle/`.
+Версия — `1.0.<номер запуска>`, последняя — в пакетах репозитория.
+
+`settings.gradle.kts` проекта:
+
+    pluginManagement {
+        repositories {
+            gradlePluginPortal()
+            mavenCentral()
+            maven {
+                url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/engineering-standards")
+                credentials {
+                    username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                        .orNull
+                    password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                        .orNull
+                }
+            }
+        }
+    }
+
+`build.gradle.kts` модуля:
+
+    plugins {
+        id("org.jetbrains.kotlin.jvm") version "<версия Kotlin>"
+        id("standards.kotlin") version "1.0.<N>"
+    }
+
+Токен — тот же, что у `task`: `gpr.user` и `gpr.key` с правом `read:packages` в `~/.gradle/gradle.properties`. GitHub
+Packages требует токен и для публичных пакетов. В CI проекта — `-Pgpr.user` и `-Pgpr.key` из секрета репозитория с
+токеном `read:packages`.
+
+В этом репозитории плагин собирается из исходников: `includeBuild("gradle-plugin")` в `settings.gradle.kts`.
+
 Как работать дальше — [docs/workflow.md](docs/workflow.md).
 
 ## Изменение стандартов

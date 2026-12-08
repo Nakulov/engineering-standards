@@ -16,11 +16,14 @@ dependencyResolutionManagement {
     repositories {
         mavenCentral()
 
+        // KotestKit нужен только тестам: без учётных данных настройка не падает — так собираются task и плагин в CI.
         maven {
             url = uri("https://maven.pkg.github.com/Nakulov/KotestKit")
             credentials {
-                username = providers.gradleProperty("gpr.user").get()
-                password = providers.gradleProperty("gpr.key").get()
+                username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                    .orNull
+                password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                    .orNull
             }
         }
     }

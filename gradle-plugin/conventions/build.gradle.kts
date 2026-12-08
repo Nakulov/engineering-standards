@@ -3,7 +3,11 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 plugins {
     alias(libs.plugins.kotlin.jvm)
     `java-gradle-plugin`
+    `maven-publish`
 }
+
+// Группа — та же, что у detekt-rules: POM плагина ссылается на правила. Версию задаёт CI: -Pversion=1.0.<номер запуска>.
+group = "io.github.nakulov.standards"
 
 // Kotlin DSL проекта читает классы плагина компилятором Gradle: метаданные — не новее Kotlin внутри Gradle.
 kotlin {
@@ -47,4 +51,22 @@ tasks.test {
         exclude("**/build/**", "**/.gradle/**", "**/.kotlin/**")
     }
     inputs.files(fixtureFiles)
+}
+
+// Публикации — от java-gradle-plugin: jar плагина (pluginMaven) и маркер standards.kotlin для plugins { id(…) version … }.
+// Публикует CI (.github/workflows/publish-gradle-plugin.yml).
+publishing {
+    repositories {
+        maven {
+            name = "gitHubPackages"
+            url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/engineering-standards")
+            // orNull: сборку подключает includeBuild корня, без токена она должна настраиваться — токен нужен только публикации.
+            credentials {
+                username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                    .orNull
+                password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                    .orNull
+            }
+        }
+    }
 }

@@ -61,9 +61,12 @@ publishing {
         maven {
             name = "gitHubPackages"
             url = uri(/* path = */ "https://maven.pkg.github.com/Nakulov/engineering-standards")
+            // Учётные данные нужны только публикации: без них настройка не падает — сборка без токена.
             credentials {
-                username = providers.gradleProperty(/* propertyName = */ "gpr.user").get()
-                password = providers.gradleProperty(/* propertyName = */ "gpr.key").get()
+                username = providers.gradleProperty(/* propertyName = */ "gpr.user")
+                    .orNull
+                password = providers.gradleProperty(/* propertyName = */ "gpr.key")
+                    .orNull
             }
         }
     }
