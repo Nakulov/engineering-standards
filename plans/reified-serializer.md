@@ -94,7 +94,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: код доски, задач, PR и обработчиков действий — на `serializer<T>()`
   - [x] Задача 1: спайк — `Board.kt` на `serializer<T>()`
-  - [ ] Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
+  - [x] Задача 2: `github/` и `GitHubJsonSpec` на `serializer<T>()`
   - [ ] Задача 3: `action/` на `serializer<T>()`
   - [ ] Приёмка
 - PR 2: остаток `:adapters` — на `serializer<T>()`, анализ detekt без ошибок
@@ -157,9 +157,9 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/PullRequests.kt:3,44` — сериализатор тела PR
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/GitHubJsonSpec.kt:7,14,18` — вызовы спеки
 
-- [ ] 1. Тест: не применим — поведение не меняется, его держат `IssuesSpec`, `PullRequestsSpec`, `GitHubJsonSpec` без правки ожиданий.
-- [ ] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
-- [ ] 3. Код:
+- [x] 1. Тест: не применим — поведение не меняется, его держат `IssuesSpec`, `PullRequestsSpec`, `GitHubJsonSpec` без правки ожиданий.
+- [x] 2. Запуск до правки не нужен — падения нет: рефакторинг без новой сигнатуры.
+- [x] 3. Код:
   `Issues.kt` — импорт (строка 5):
   ```kotlin
   import jakarta.inject.Inject
@@ -207,9 +207,9 @@
   ```kotlin
           GitHubJson.decode(serializer<RepositoryResponse>(), JSON_BROKEN_REPOSITORY_TEXT)
   ```
-- [ ] 4. `./gradlew :adapters:test --tests '*IssuesSpec*' --tests '*PullRequestsSpec*' --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — три файла
+- [x] 4. `./gradlew :adapters:test --tests '*IssuesSpec*' --tests '*PullRequestsSpec*' --tests '*GitHubJsonSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — три файла
 
 ### Задача 3: `action/` на `serializer<T>()`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/BoardActionHandler.kt:11,85` — запрос опций статуса

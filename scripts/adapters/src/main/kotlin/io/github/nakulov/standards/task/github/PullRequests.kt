@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.task.github
 
 import jakarta.inject.Inject
+import kotlinx.serialization.serializer
 
 private val LINK = Regex(pattern = "^(Closes|Part of) #[0-9]+\$")
 
@@ -41,7 +42,7 @@ class PullRequests
      */
     fun link(head: String): String {
         val pullRequest = GitHubJson.decode(
-            PullRequestBodyResponse.serializer(),
+            serializer<PullRequestBodyResponse>(),
             gitHub.read(
                 listOf(
                     "pr",
