@@ -75,7 +75,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: плагин standards.kotlin публикуется в GitHub Packages
-  - [ ] Задача 1: публикация `detekt-rules` и `conventions`
+  - [x] Задача 1: публикация `detekt-rules` и `conventions`
   - [ ] Задача 2: workflow публикации плагина
   - [ ] Задача 3: настройка корневой сборки без `gpr.*`
   - [ ] Задача 4: README — подключение плагина в проект
@@ -94,7 +94,7 @@
 
 Тест: модульный не применим — это конфигурация сборки. Проверка — публикация в `mavenLocal` и пробный проект вне репозитория.
 
-- [ ] 1. Падающая проверка: пробный проект в `<папка сессии>/consumer/` — `<папка сессии>` здесь и в задаче 3 — временная папка сессии исполнителя, путь подставляется при выполнении (вне репозитория, не коммитится), по образцу `gradle-plugin/conventions/src/test/fixtures/violation/`.
+- [x] 1. Падающая проверка: пробный проект в `<папка сессии>/consumer/` — `<папка сессии>` здесь и в задаче 3 — временная папка сессии исполнителя, путь подставляется при выполнении (вне репозитория, не коммитится), по образцу `gradle-plugin/conventions/src/test/fixtures/violation/`.
   `consumer/settings.gradle.kts`:
   ```kotlin
   pluginManagement {
@@ -133,8 +133,8 @@
       return names.map { it.trim() }
   }
   ```
-- [ ] 2. Запустить `./gradlew -p <папка сессии>/consumer check` — падает: `Plugin [id: 'standards.kotlin', version: '1.0.0-local'] was not found`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew -p <папка сессии>/consumer check` — падает: `Plugin [id: 'standards.kotlin', version: '1.0.0-local'] was not found`
+- [x] 3. Минимальный код.
   `gradle-plugin/detekt-rules/build.gradle.kts` — целиком:
   ```kotlin
   plugins {
@@ -212,9 +212,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin publishToMavenLocal -Pversion=1.0.0-local` — `BUILD SUCCESSFUL`; затем `./gradlew -p <папка сессии>/consumer check` — падает уже на правиле: в выводе `NoImplicitIt` и `BUILD FAILED`. Плагин, маркер и правила взяты из репозитория Maven, `findRulesJar()` нашёл jar в кэше. Проверить POM: `grep -n "detekt-rules" ~/.m2/repository/io/github/nakulov/standards/conventions/1.0.0-local/conventions-1.0.0-local.pom` — строка `<artifactId>detekt-rules</artifactId>`.
-- [ ] 5. Проверки: `./gradlew -p gradle-plugin check` — `BUILD SUCCESSFUL` (тесты TestKit со сборкой через `includeBuild` не сломаны); `./gradlew :app:check` — `BUILD SUCCESSFUL` (корень подключает плагин через `includeBuild`)
-- [ ] 6. Коммит — оба файла сборки
+- [x] 4. Запустить `./gradlew -p gradle-plugin publishToMavenLocal -Pversion=1.0.0-local` — `BUILD SUCCESSFUL`; затем `./gradlew -p <папка сессии>/consumer check` — падает уже на правиле: в выводе `NoImplicitIt` и `BUILD FAILED`. Плагин, маркер и правила взяты из репозитория Maven, `findRulesJar()` нашёл jar в кэше. Проверить POM: `grep -n "detekt-rules" ~/.m2/repository/io/github/nakulov/standards/conventions/1.0.0-local/conventions-1.0.0-local.pom` — строка `<artifactId>detekt-rules</artifactId>`.
+- [x] 5. Проверки: `./gradlew -p gradle-plugin check` — `BUILD SUCCESSFUL` (тесты TestKit со сборкой через `includeBuild` не сломаны); `./gradlew :app:check` — `BUILD SUCCESSFUL` (корень подключает плагин через `includeBuild`)
+- [x] 6. Коммит — оба файла сборки
 
 ### Задача 2: workflow публикации плагина — новая версия при слиянии в `dev`
 - Создать: `.github/workflows/publish-gradle-plugin.yml` — публикация `conventions`, `detekt-rules` и маркера
