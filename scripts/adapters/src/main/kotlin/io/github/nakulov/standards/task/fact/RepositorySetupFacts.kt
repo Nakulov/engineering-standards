@@ -49,6 +49,7 @@ class RepositorySetupFacts
 @Inject constructor(
     private val gitHub: GitHub,
     private val launch: Launch,
+    private val devWorkflows: DevWorkflowFacts,
 ) : RepositorySetupFactSource {
 
     override fun getRepositorySettings(): RepositorySettingsFacts {
@@ -77,6 +78,7 @@ class RepositorySetupFacts
         val rulesets = standard.map { summary -> readRuleset(summary.id) }
         val hasCheckRun = hasDevCheckRun()
         val hasWorkflows = !hasCheckRun && countTotal(WORKFLOWS) > 0
+        val workflows = if (hasCheckRun) devWorkflows.read() else DevWorkflows.NONE
         val protection = gitHub.findOrNull(listOf(API, "$DEV_BRANCH/protection"))
         return RulesetFacts.Available(
             rulesets = rulesets,
@@ -84,6 +86,8 @@ class RepositorySetupFacts
             hasCheckRun = hasCheckRun,
             hasWorkflows = hasWorkflows,
             isDevProtected = protection != null,
+            unparsedWorkflows = workflows.unparsed,
+            checkTriggers = workflows.checkTriggers,
         )
     }
 

@@ -57,7 +57,8 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RulesetFactsSpec.kt`, `RulesetFactsSpecData.kt` — случаи триггеров.
 
 Отвечает за сбор фактов workflow:
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt:72` — чтение папки workflow на `dev`, разбор, поля факта.
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/DevWorkflowFacts.kt`, `DevWorkflows.kt` — чтение папки workflow на `dev`, разбор, факт.
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt` — вызов `DevWorkflowFacts`, поля факта.
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpec.kt`, `RepositorySetupFactsSpecData.kt` — папка с workflow, 404.
 
 Итого ≈ 15 файлов → один PR (исключение из лимита — решение пользователя).
@@ -103,7 +104,7 @@
   - [x] Задача 2: сопоставление шаблона ветки
   - [x] Задача 3: разбор триггеров `check` из workflow
   - [x] Задача 4: решение «защиты» по триггерам
-  - [ ] Задача 5: сбор фактов workflow с `dev`
+  - [x] Задача 5: сбор фактов workflow с `dev`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -762,10 +763,11 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: сбор фактов workflow с `dev`
-- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt:33,72` — константы, чтение папки и тел, поля факта
+- Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/DevWorkflowFacts.kt`, `DevWorkflows.kt` — чтение папки и тел workflow на `dev`, разбор, факт
+- Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt` — вызов `DevWorkflowFacts`, поля факта
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFactsSpec.kt`, `RepositorySetupFactsSpecData.kt` — папка с workflow, 404
 
-- [ ] 1. Падающий тест. `RepositorySetupFactsSpecData.kt` — после `SETUP_FACTS_PROTECTION`:
+- [x] 1. Падающий тест. `RepositorySetupFactsSpecData.kt` — после `SETUP_FACTS_PROTECTION`:
   ```kotlin
   const val SETUP_FACTS_WORKFLOW_LISTING = "[{\"name\":\"ci.yml\",\"type\":\"file\"}," +
       "{\"name\":\"README.md\",\"type\":\"file\"},{\"name\":\"broken.yaml\",\"type\":\"file\"}]"
@@ -833,93 +835,15 @@
       }
   ```
   Случаи без прогона `check` (`ruleset'ов нет, ветки dev нет`, `прогона check нет, workflow есть`) — прежние: строгий мок падает на любом чтении папки workflow — это и есть проверка «при `hasCheckRun = false` contents не читаются».
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: новый случай — `expected: Available(… unparsedWorkflows=[broken.yaml], checkTriggers=[Branches(patterns=[dev])])` но `unparsedWorkflows=[], checkTriggers=null`; прежний случай с прогоном — зелёный
-- [ ] 3. Минимальный код. `RepositorySetupFacts.kt` — константы после `WORKFLOWS`:
-  ```kotlin
-  private const val WORKFLOW_FOLDER = "$REPOSITORY/contents/.github/workflows"
-  private const val DEV_REF = "ref=${InitialBranchFacts.DEV}"
-  private const val HEADER = "-H"
-  private const val RAW_ACCEPT = "Accept: application/vnd.github.raw+json"
-  private const val FILE_NAME = "name"
-  private const val EXTENSION_DELIMITER = "."
-  private val WORKFLOW_EXTENSIONS = setOf("yml", "yaml")
-  ```
-  импорты: `com.charleskorn.kaml.YamlException`, `io.github.nakulov.standards.setup.PullRequestTrigger`, `kotlinx.serialization.json.JsonElement`, `kotlinx.serialization.json.jsonObject`, `kotlinx.serialization.json.jsonPrimitive`.
-  `getRulesets` — целиком:
-  ```kotlin
-      override fun getRulesets(): RulesetFacts {
-          val pages = gitHub.readPagesUnlessPlanLimited(RULESETS) ?: return RulesetFacts.Unavailable
-          val (standard, foreign) = GitHubJson.decode(SUMMARY_PAGES, pages)
-              .flatten()
-              .partition { summary -> summary.name in RulesetFacts.STANDARD_NAMES }
-          val rulesets = standard.map { summary -> readRuleset(summary.id) }
-          val hasCheckRun = hasDevCheckRun()
-          val hasWorkflows = !hasCheckRun && countTotal(WORKFLOWS) > 0
-          val workflows = if (hasCheckRun) readDevWorkflows() else null
-          val parsed = workflows.orEmpty()
-              .mapValues { (_, text) -> parseWorkflow(text) }
-          val protection = gitHub.findOrNull(listOf(API, "$DEV_BRANCH/protection"))
-          return RulesetFacts.Available(
-              rulesets = rulesets,
-              foreignNames = foreign.map { summary -> summary.name },
-              hasCheckRun = hasCheckRun,
-              hasWorkflows = hasWorkflows,
-              isDevProtected = protection != null,
-              unparsedWorkflows = parsed.filterValues { result -> result.isFailure }
-                  .keys
-                  .toList(),
-              checkTriggers = findCheckTriggers(parsed.values),
-          )
-      }
-  ```
-  новые приватные функции — после `countTotal`:
-  ```kotlin
-      // PR в long берёт workflow из базы, а long ответвляется от dev: триггеры читаются с dev. Папки нет (404) — null.
-      private fun readDevWorkflows(): Map<String, String>? {
-          val listing = gitHub.findOrNull(listOf(API, "$WORKFLOW_FOLDER?$DEV_REF")) ?: return null
-          return GitHubJson.decode(JsonArray.serializer(), listing)
-              .map { entry -> toFileName(entry) }
-              .filter { name -> name.substringAfterLast(EXTENSION_DELIMITER) in WORKFLOW_EXTENSIONS }
-              .associateWith { name -> readDevWorkflow(name) }
-      }
-
-      // Из записи папки нужно одно имя — дерево без DTO, как в isLabelUsed.
-      private fun toFileName(entry: JsonElement): String {
-          return entry.jsonObject
-              .getValue(FILE_NAME)
-              .jsonPrimitive
-              .content
-      }
-
-      // Тело — сырым текстом: без base64 из JSON-ответа contents.
-      private fun readDevWorkflow(name: String): String {
-          val args = listOf(
-              API,
-              HEADER,
-              RAW_ACCEPT,
-              "$WORKFLOW_FOLDER/${encodeUrlPart(name)}?$DEV_REF",
-          )
-          return gitHub.read(args)
-      }
-
-      // Битый YAML — не сбой setup: файл уходит в unparsedWorkflows, решение — по остальным.
-      private fun parseWorkflow(text: String): Result<List<PullRequestTrigger>?> {
-          return try {
-              Result.success(CheckTriggerParser.parse(text))
-          } catch (error: YamlException) {
-              Result.failure(error)
-          }
-      }
-
-      // Ни в одном разобранном workflow нет job check — null: прогон check идёт не из них.
-      private fun findCheckTriggers(results: Collection<Result<List<PullRequestTrigger>?>>): List<PullRequestTrigger>? {
-          val triggerLists = results.mapNotNull { result -> result.getOrNull() }
-          return if (triggerLists.isEmpty()) null else triggerLists.flatten()
-      }
-  ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL` (`LargeClass` ≤ 250 строк у `RepositorySetupFacts`: ≈ 240; порог `:adapters` 98)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — падает: новый случай — `expected: Available(… unparsedWorkflows=[broken.yaml], checkTriggers=[Branches(patterns=[dev])])` но `unparsedWorkflows=[], checkTriggers=null`; прежний случай с прогоном — зелёный
+- [x] 3. Минимальный код. Сбор workflow — отдельным классом (в `RepositorySetupFacts` лишние приватные функции дают `TooManyFunctions`, предел 11):
+  - `DevWorkflows.kt` (новый, `data class DevWorkflows(unparsed: List<String>, checkTriggers: List<PullRequestTrigger>?)` с `companion object { val NONE }` — пустой факт без чтения);
+  - `DevWorkflowFacts.kt` (новый, `class DevWorkflowFacts @Inject constructor(gitHub: GitHub)`): константы `WORKFLOW_FOLDER`, `DEV_REF`, `HEADER`, `RAW_ACCEPT`, `FILE_NAME`, `EXTENSION_DELIMITER`, `WORKFLOW_EXTENSIONS`; публичная `read(): DevWorkflows` (разбирает `readDevWorkflows()` через `parseWorkflow`, `unparsed` — ключи с `isFailure`, `checkTriggers` — `findCheckTriggers`); приватные `readDevWorkflows` (`GitHubJson.decode(serializer<JsonArray>(), listing)`, папки нет — `null`), `toFileName`, `readDevWorkflow` (сырой текст, `Accept: application/vnd.github.raw+json`), `parseWorkflow` (`YamlException` → `Result.failure`), `findCheckTriggers` — тела функций те же, что в прежней версии шага;
+  - `RepositorySetupFacts.kt`: третий параметр конструктора `private val devWorkflows: DevWorkflowFacts`; в `getRulesets` вместо `workflows`/`parsed`: `val workflows = if (hasCheckRun) devWorkflows.read() else DevWorkflows.NONE`, поля факта `unparsedWorkflows = workflows.unparsed`, `checkTriggers = workflows.checkTriggers`; константы и импорты workflow из файла убраны;
+  - `RepositorySetupFactsSpec.kt`: `RepositorySetupFacts(gitHub, launch = makeFactsLaunch(fileSystem), devWorkflows = DevWorkflowFacts(gitHub))`.
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*RepositorySetupFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Что даёт этот PR — проверено: случай `long: check только для PR в dev` — `DEVIATION` с подсказкой; сбор с `dev` — триггеры и битые файлы в факте

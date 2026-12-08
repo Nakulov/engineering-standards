@@ -5,6 +5,7 @@ import io.github.nakulov.standards.action.Ruleset
 import io.github.nakulov.standards.action.RulesetRule
 import io.github.nakulov.standards.setup.ExistingRuleset
 import io.github.nakulov.standards.setup.LabelFacts
+import io.github.nakulov.standards.setup.PullRequestTrigger
 import io.github.nakulov.standards.setup.RepositorySettingsFacts
 import io.github.nakulov.standards.setup.RulesetFacts
 
@@ -68,6 +69,12 @@ const val SETUP_FACTS_ZERO_COUNT = "{\"total_count\":0}"
 const val SETUP_FACTS_TWO_WORKFLOWS = "{\"total_count\":2}"
 const val SETUP_FACTS_PROTECTION = "{\"url\":\"https://api.github.com/repos/owner/repo/branches/dev/protection\"}"
 
+const val SETUP_FACTS_WORKFLOW_LISTING = "[{\"name\":\"ci.yml\",\"type\":\"file\"}," +
+    "{\"name\":\"README.md\",\"type\":\"file\"},{\"name\":\"broken.yaml\",\"type\":\"file\"}]"
+const val SETUP_FACTS_CI_WORKFLOW = "on:\n  pull_request:\n    branches: [dev]\n" +
+    "jobs:\n  check:\n    runs-on: ubuntu-latest\n"
+const val SETUP_FACTS_BROKEN_WORKFLOW = "on: [push\n"
+
 fun makeTagsRulesetArgs(): List<String> {
     return listOf("api", "repos/{owner}/{repo}/rulesets/3")
 }
@@ -86,6 +93,28 @@ fun makeWorkflowsArgs(): List<String> {
 
 fun makeDevProtectionArgs(): List<String> {
     return listOf("api", "repos/{owner}/{repo}/branches/dev/protection")
+}
+
+fun makeWorkflowFolderArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/contents/.github/workflows?ref=dev")
+}
+
+fun makeCiWorkflowArgs(): List<String> {
+    return listOf(
+        "api",
+        "-H",
+        "Accept: application/vnd.github.raw+json",
+        "repos/{owner}/{repo}/contents/.github/workflows/ci.yml?ref=dev",
+    )
+}
+
+fun makeBrokenWorkflowArgs(): List<String> {
+    return listOf(
+        "api",
+        "-H",
+        "Accept: application/vnd.github.raw+json",
+        "repos/{owner}/{repo}/contents/.github/workflows/broken.yaml?ref=dev",
+    )
 }
 
 // tags: ключа bypass_actors нет → обходов 0. dev: enforcement evaluate → выключен, параметра thread resolution нет →
@@ -120,6 +149,19 @@ fun makeProtectedNoRunRulesetFacts(): RulesetFacts.Available {
         hasCheckRun = false,
         hasWorkflows = true,
         isDevProtected = true,
+    )
+}
+
+// README.md — не workflow: не читается; broken.yaml — битый YAML, ci.yml — check только для PR в dev.
+fun makeDevWorkflowRulesetFacts(): RulesetFacts.Available {
+    return RulesetFacts.Available(
+        rulesets = emptyList(),
+        foreignNames = emptyList(),
+        hasCheckRun = true,
+        hasWorkflows = false,
+        isDevProtected = false,
+        unparsedWorkflows = listOf(element = "broken.yaml"),
+        checkTriggers = listOf(element = PullRequestTrigger.Branches(patterns = listOf(element = "dev"))),
     )
 }
 
