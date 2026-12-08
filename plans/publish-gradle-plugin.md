@@ -259,7 +259,7 @@
             -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
   ```
 - [x] 2. Запустить `./gradlew -p gradle-plugin tasks --all` — в выводе есть `publishAllPublicationsToGitHubPackagesRepository` (имя задачи из workflow существует)
-- [ ] 3. Коммит
+- [x] 3. Коммит
 
 ### Задача 3: настройка корневой сборки без `gpr.*` — сборка без токена не падает
 - Изменить: `settings.gradle.kts:19-25` — `.get()` → `orNull`, комментарий-причина
