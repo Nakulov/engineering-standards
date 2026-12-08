@@ -9,6 +9,7 @@ import io.github.nakulov.standards.task.github.StatusOptionDto
 import io.github.nakulov.standards.task.github.StatusOptionsRequest
 import io.github.nakulov.standards.task.github.StatusOptionsVariablesDto
 import jakarta.inject.Inject
+import kotlinx.serialization.serializer
 
 private const val GRAPHQL = "graphql"
 private const val FIELD = "-f"
@@ -82,7 +83,7 @@ class BoardActionHandler
             ),
         )
         val body = GitHubJson.format
-            .encodeToString(StatusOptionsRequest.serializer(), request)
+            .encodeToString(serializer<StatusOptionsRequest>(), request)
         val args = listOf(
             API,
             GRAPHQL,

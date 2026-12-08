@@ -12,6 +12,7 @@ import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.MilestoneResponse
 import io.github.nakulov.standards.task.github.RefResponse
 import jakarta.inject.Inject
+import kotlinx.serialization.serializer
 
 private const val METHOD = "--method"
 private const val FIELD = "-f"
@@ -95,7 +96,7 @@ class GitHubActionHandler
     // sha ветки-источника читает обработчик: решению шага нужно имя ветки, а не её коммит.
     private fun createBranch(action: GitHubAction.CreateBranch) {
         val ref = GitHubJson.decode(
-            RefResponse.serializer(),
+            serializer<RefResponse>(),
             gitHub.read(listOf(API, "$REPOSITORY/git/ref/heads/${action.from}")),
         )
         gitHub.write(
@@ -127,7 +128,7 @@ class GitHubActionHandler
             POST,
             MILESTONES,
         )
-        val milestone = GitHubJson.decode(MilestoneResponse.serializer(), gitHub.write(create + fields))
+        val milestone = GitHubJson.decode(serializer<MilestoneResponse>(), gitHub.write(create + fields))
         return milestone.url
     }
 
