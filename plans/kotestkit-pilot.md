@@ -107,9 +107,9 @@
   - [x] Приёмка
 - PR 2: в KotestKit нет старых копий процесса
   - [x] Задача 4: сверка `TESTING.md` с банком
-  - [ ] Задача 5: удаление старых файлов процесса
+  - [x] Задача 5: удаление старых файлов процесса
   - [x] Задача 6: задача KotestKit на чистку README
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: `./gradlew check` KotestKit проверяет правила банка
   - [ ] Задача 7: подключение `standards.kotlin` локально
   - [ ] Задача 8: существующие нарушения
@@ -194,7 +194,7 @@
   ```
 - [x] 4. Ссылок не осталось: `grep -rn 'WORKFLOW.md\|TESTING.md\|board.sh\|skills/groom\|skills/take' /Users/nakulov/projects/KotestKit --include=*.md --include=*.kts --include=*.yml --include=*.kt` — пусто.
 - [x] 5. `/Users/nakulov/projects/KotestKit/gradlew -p /Users/nakulov/projects/KotestKit build` — `BUILD SUCCESSFUL`; упал `ReadmeSyncSpec` — разобрать, что он сверяет в строке 86, до правки.
-- [ ] 6. Коммит `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` («В KotestKit нет старых копий процесса», шесть строк «Файлы:»), PR `task -C … pr --title «В KotestKit нет старых копий процесса» --body-file <файл> --check './gradlew build'`, ссылка — пользователю; после слияния `task -C … done`.
+- [x] 6. Коммит `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` («В KotestKit нет старых копий процесса», шесть строк «Файлы:»), PR `task -C … pr --title «В KotestKit нет старых копий процесса» --body-file <файл> --check './gradlew build'`, ссылка — пользователю; после слияния `task -C … done`.
 
 ### Задача 6: задача KotestKit на чистку README
 Тест: не применим — заведение задачи.
@@ -203,9 +203,9 @@
 - [x] 2. `task -C /Users/nakulov/projects/KotestKit new task --title «README KotestKit — описание и примеры API» --body-file <файл>` — «#<K3> создана → Backlog» (KotestKit #58). Не условие закрытия пилота.
 
 ### Приёмка
-- [ ] В KotestKit нет старых копий процесса — `grep` из Задачи 5 пуст
-- [ ] Крайние случаи: правила `TESTING.md` без аналога в банке — у каждого исход
-- [ ] Полный набор тестов зелёный — `./gradlew build`
+- [x] В KotestKit нет старых копий процесса — `grep` из Задачи 5 пуст; после слияния `/groom` в KotestKit один — скилл плагина
+- [x] Крайние случаи: правила `TESTING.md` без аналога в банке — у каждого исход
+- [x] Полный набор тестов зелёный — `./gradlew build`
 
 ## PR 3: `./gradlew check` KotestKit проверяет правила банка
 **Объём:** `settings.gradle.kts`, `gradle/libs.versions.toml`, `build.gradle.kts`, `serialization/build.gradle.kts`, `.github/workflows/{build,release}.yml`, бейзлайны detekt (0–4); ≈ 6–10 файлов
