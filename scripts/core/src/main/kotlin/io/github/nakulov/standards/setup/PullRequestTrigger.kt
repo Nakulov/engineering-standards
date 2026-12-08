@@ -19,3 +19,24 @@ sealed interface PullRequestTrigger {
         val patterns: List<String>,
     ) : PullRequestTrigger
 }
+
+// Шаблон с `!`, `?`, `+`, `[]` — запуск для ветки не определить: решение по такому триггеру было бы догадкой.
+internal fun PullRequestTrigger.hasUnsupportedPattern(): Boolean {
+    return when (this) {
+        PullRequestTrigger.AnyBranch -> false
+        is PullRequestTrigger.Branches -> hasUnsupported(patterns)
+        is PullRequestTrigger.BranchesIgnore -> hasUnsupported(patterns)
+    }
+}
+
+internal fun PullRequestTrigger.canRunFor(branch: String): Boolean {
+    return when (this) {
+        PullRequestTrigger.AnyBranch -> true
+        is PullRequestTrigger.Branches -> patterns.any { pattern -> BranchGlob(pattern).isMatching(branch) }
+        is PullRequestTrigger.BranchesIgnore -> patterns.none { pattern -> BranchGlob(pattern).isMatching(branch) }
+    }
+}
+
+private fun hasUnsupported(patterns: List<String>): Boolean {
+    return patterns.any { pattern -> !BranchGlob(pattern).isSupported }
+}

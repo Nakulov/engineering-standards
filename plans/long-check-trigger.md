@@ -102,7 +102,7 @@
   - [x] Задача 1: зависимость kaml в `:adapters`
   - [x] Задача 2: сопоставление шаблона ветки
   - [x] Задача 3: разбор триггеров `check` из workflow
-  - [ ] Задача 4: решение «защиты» по триггерам
+  - [x] Задача 4: решение «защиты» по триггерам
   - [ ] Задача 5: сбор фактов workflow с `dev`
   - [ ] Приёмка
 
@@ -522,7 +522,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/RulesetFacts.kt:50,90,129,160` — поля факта, решение
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/RulesetFactsSpec.kt`, `RulesetFactsSpecData.kt` — случаи триггеров
 
-- [ ] 1. Падающий тест. `RulesetFactsSpecData.kt` — после `RULESETS_FOREIGN`:
+- [x] 1. Падающий тест. `RulesetFactsSpecData.kt` — после `RULESETS_FOREIGN`:
   ```kotlin
   const val RULESETS_NO_LONG_TRIGGER = "standards/long ждёт check, а workflow с check не запускается для PR в long/** — " +
       "добавьте long/** в on.pull_request.branches"
@@ -664,8 +664,8 @@
           ),
   ```
   Случаи «прогона check нет» (`ruleset'ов нет, CI нет`, `workflow без прогона`) — прежние: триггеры при `hasCheckRun = false` не смотрятся.
-- [ ] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: ошибка компиляции — нет параметра `checkTriggers` / `unparsedWorkflows` у `Available`
-- [ ] 3. Минимальный код. `PullRequestTrigger.kt` — после интерфейса:
+- [x] 2. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — падает: ошибка компиляции — нет параметра `checkTriggers` / `unparsedWorkflows` у `Available`
+- [x] 3. Минимальный код. `PullRequestTrigger.kt` — после интерфейса:
   ```kotlin
   // Шаблон с `!`, `?`, `+`, `[]` — запуск для ветки не определить: решение по такому триггеру было бы догадкой.
   internal fun PullRequestTrigger.hasUnsupportedPattern(): Boolean {
@@ -757,9 +757,9 @@
   }
   ```
   `createStandardRulesets`, ruleset `LONG` — `include = "refs/heads/$LONG_PATTERN",` вместо `"refs/heads/long/**"` (одно значение — одна константа, KT-CLASS-3).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог `:core` 100: каждая ветка `canRunFor`, `hasUnsupportedPattern`, классы `PullRequestTrigger`, `decideLongTrigger` покрыта случаями шага 1)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*RulesetFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL` (порог `:core` 100: каждая ветка `canRunFor`, `hasUnsupportedPattern`, классы `PullRequestTrigger`, `decideLongTrigger` покрыта случаями шага 1)
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: сбор фактов workflow с `dev`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/RepositorySetupFacts.kt:33,72` — константы, чтение папки и тел, поля факта
