@@ -102,7 +102,7 @@
 **Шаги реализации** (в KotestKit; находки — в #377):
 - PR 1: KotestKit настроен `task setup`
   - [x] Задача 1: `task setup --check` на неочищенном KotestKit
-  - [ ] Задача 2: `task setup` и PR с его файлами
+  - [x] Задача 2: `task setup` и PR с его файлами
   - [ ] Задача 3: плагин из маркетплейса и `task` с нуля
   - [ ] Приёмка
 - PR 2: в KotestKit нет старых копий процесса
@@ -143,13 +143,14 @@
 - [x] 1. Применить: `task -C /Users/nakulov/projects/KotestKit setup` — ожидается применение недостающего; удаляющие шаги печатаются, код `1`.
 - [x] 2. Удаляющие шаги — показать пользователю списком и спросить: применять `--confirm` целиком или нет. Да — `task -C /Users/nakulov/projects/KotestKit setup --confirm`; нет — находка «удаляющий шаг X не применён — почему».
   ➕ Решение пользователя 2026-12-08: сначала перенести типы — `bug` → `type:bug` (2 задачи), `enhancement`, `documentation`, `build`, `process` → `type:task` (26 задач), затем `--confirm`; старые `build`, `process`, `epic` удалены `gh label delete`.
-- [ ] 3. Сверка: `task -C /Users/nakulov/projects/KotestKit setup --check` — код `0`. Иначе — находка: какое отклонение осталось после `setup`.
+- [x] 3. Сверка: `task -C /Users/nakulov/projects/KotestKit setup --check` — код `0`. Иначе — находка: какое отклонение осталось после `setup`.
+  ⚠️ Код `0` — только после слияния PR 1, прогона `check` на `dev` и второго `task setup` (ruleset `required_status_checks`); находка в #377.
 - [x] 4. Задача KotestKit (#54): тело во временной папке сессии по `.github/ISSUE_TEMPLATE/task.md`, который положил setup; «Проблема»: KotestKit не подключён к стандарту; «Решение»: файлы `task setup` — по выводу Задачи 1; затем `task -C /Users/nakulov/projects/KotestKit new task --title «Стандарт подключён к KotestKit» --body-file <файл>` — ожидается «#<K1> создана → Backlog»; `task -C /Users/nakulov/projects/KotestKit groomed <K1>` — «#<K1> → Groomed». `task new` отказал (нет метки в шаблоне, нет доски) — находка.
 - [x] 5. Ветка: файлы setup лежат в `dev` незакоммиченными, `task start` требует чистой папки. `git -C /Users/nakulov/projects/KotestKit stash push --include-untracked` → `task -C /Users/nakulov/projects/KotestKit start <K1> standard-setup` — «ветка task/<K1>-standard-setup от origin/dev», «#<K1> → In progress» → `git -C /Users/nakulov/projects/KotestKit stash pop`. Находка: setup на существующем репозитории оставляет файлы в `dev` до появления задачи.
 - [x] ➕ 5a. Имя проверки: в `/Users/nakulov/projects/KotestKit/.github/workflows/build.yml` Edit — было `jobs:` / `  build:`, стало `jobs:` / `  check:`; CI PR 1 показывает проверку `check`.
 - [x] 6. Коммит: сообщение во временной папке сессии — первая строка «Стандарт подключён к KotestKit», «Файлы:» — по одной строке на файл setup и `.github/workflows/build.yml`; `task -C /Users/nakulov/projects/KotestKit commit --message-file <файл>` — «коммит: Стандарт подключён к KotestKit».
-- [ ] 7. PR: тело по `.github/pull_request_template.md` (со строкой «**Автоматически:**», проверка — `./gradlew build`); `task -C /Users/nakulov/projects/KotestKit pr --title «Стандарт подключён к KotestKit» --body-file <файл> --check './gradlew build'` — ссылка на PR. Ссылку — пользователю полностью; `task -C /Users/nakulov/projects/KotestKit pr --ready` после его просмотра.
-- [ ] 8. После слияния (сливает пользователь): `task -C /Users/nakulov/projects/KotestKit done` — «#<K1> → Done».
+- [x] 7. PR (KotestKit #55): тело по `.github/pull_request_template.md` (со строкой «**Автоматически:**», проверка — `./gradlew build`); `task -C /Users/nakulov/projects/KotestKit pr --title «Стандарт подключён к KotestKit» --body-file <файл> --check './gradlew build'` — ссылка на PR. Ссылку — пользователю полностью; `task -C /Users/nakulov/projects/KotestKit pr --ready` после его просмотра.
+- [x] 8. После слияния (сливает пользователь): `task -C /Users/nakulov/projects/KotestKit done` — «#<K1> → Done».
 
 ### Задача 3: плагин из маркетплейса и `task` с нуля
 Тест: не применим — установка; проверка — плагин в списке `/plugin`, `task --version` после установки.
