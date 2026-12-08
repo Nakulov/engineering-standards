@@ -53,6 +53,41 @@ class BranchGlobSpec : BehaviorSpec({
             arg2 = "longax",
             arg3 = false,
         ),
+        case(
+            arg1 = "",
+            arg2 = "dev",
+            arg3 = false,
+        ),
+        case(
+            arg1 = "long/**/x",
+            arg2 = "long/a/b/x",
+            arg3 = true,
+        ),
+        case(
+            arg1 = "long/**/x",
+            arg2 = "long/x",
+            arg3 = false,
+        ),
+        case(
+            arg1 = "long/**",
+            arg2 = "long",
+            arg3 = false,
+        ),
+        case(
+            arg1 = "long/**",
+            arg2 = "long/",
+            arg3 = true,
+        ),
+        case(
+            arg1 = "long/*",
+            arg2 = "long/",
+            arg3 = true,
+        ),
+        case(
+            arg1 = "long/*",
+            arg2 = "Long/1-x",
+            arg3 = false,
+        ),
     ) { pattern, branch, expected ->
         shouldReturnTest(expected) {
             BranchGlob(pattern).isMatching(branch)
