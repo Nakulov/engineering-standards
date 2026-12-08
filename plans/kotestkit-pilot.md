@@ -103,8 +103,8 @@
 - PR 1: KotestKit настроен `task setup`
   - [x] Задача 1: `task setup --check` на неочищенном KotestKit
   - [x] Задача 2: `task setup` и PR с его файлами
-  - [ ] Задача 3: плагин из маркетплейса и `task` с нуля
-  - [ ] Приёмка
+  - [x] Задача 3: плагин из маркетплейса и `task` с нуля
+  - [x] Приёмка
 - PR 2: в KotestKit нет старых копий процесса
   - [ ] Задача 4: сверка `TESTING.md` с банком
   - [ ] Задача 5: удаление старых файлов процесса
@@ -158,14 +158,14 @@
 - [x] 1. Плагин (пользователь): `claude` в `/Users/nakulov/projects/KotestKit` на свежем `dev` — ожидается предложение установить плагин `engineering-standards` из маркетплейса; после установки `/plugin` показывает его включённым, `/groom` есть в списке скиллов, в начале сессии — строка хука «Корень плагина: …».
   ⚠️ Предложения не было: маркетплейс добавлен молча, плагин — вручную `/plugin install …` в области project; строка хука — в контексте, не на экране; находка в #377.
 - [x] 2. Старые скиллы KotestKit: в сессии из шага 1 — есть ли два `/groom` (проектный `.claude/skills/groom` и плагина) и какой вызывается. Результат — в находку: он подтверждает или отменяет нужду в PR 2.
-- [ ] 3. `task` с нуля (с согласия пользователя: убирает установку на машине): `mv ~/.local/share/engineering-standards/task <временная папка сессии>/task-backup` и `mv ~/.local/bin/task <временная папка сессии>/task-link-backup`; затем по README «Подключение» строка в строку: `./gradlew :app:installDist` в клоне engineering-standards — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task setup` из папки KotestKit — ссылка `~/.local/bin/task` создана, `--check` — код `0`.
-- [ ] 4. Обновление: новая сессия `claude` в KotestKit — хук вызывает `task update`; ожидается установка последней версии из GitHub Packages (строка `task update` в выводе хука). Не сработало — находка; резервная копия из шага 3 — вернуть.
-- [ ] 5. Находка в #377 по проверке 2: что прошло по README, где README расходится с фактом.
+- [x] 3. `task` с нуля (с согласия пользователя: убирает установку на машине): `mv ~/.local/share/engineering-standards/task <временная папка сессии>/task-backup` и `mv ~/.local/bin/task <временная папка сессии>/task-link-backup`; затем по README «Подключение» строка в строку: `./gradlew :app:installDist` в клоне engineering-standards — `BUILD SUCCESSFUL`; `~/.local/share/engineering-standards/task/bin/task setup` из папки KotestKit — ссылка `~/.local/bin/task` создана, `--check` — код `0`.
+- [x] 4. Обновление: новая сессия `claude` в KotestKit — хук вызывает `task update`; ожидается установка последней версии из GitHub Packages (строка `task update` в выводе хука). Не сработало — находка; резервная копия из шага 3 — вернуть.
+- [x] 5. Находка в #377 по проверке 2: что прошло по README, где README расходится с фактом.
 
 ### Приёмка
-- [ ] KotestKit настроен `task setup` — `task -C /Users/nakulov/projects/KotestKit setup --check` код `0`
-- [ ] Крайние случаи: доска 9, свои шаблоны, удаляющие шаги — у каждого есть строка в находке
-- [ ] Полный набор тестов KotestKit зелёный — `./gradlew build` в CI PR 1
+- [x] KotestKit настроен `task setup` — `task -C /Users/nakulov/projects/KotestKit setup --check` код `0`
+- [x] Крайние случаи: доска 9, свои шаблоны, удаляющие шаги — у каждого есть строка в находке
+- [x] Полный набор тестов KotestKit зелёный — `./gradlew build` в CI PR 1
 
 ## PR 2: в KotestKit нет старых копий процесса
 **Объём:** `.claude/skills/{groom,take}/SKILL.md`, `tools/board.sh`, `WORKFLOW.md`, `TESTING.md`, `README.md:86`; ≈ 6 файлов
