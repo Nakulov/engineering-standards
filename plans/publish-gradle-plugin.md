@@ -77,7 +77,7 @@
 - PR 1: плагин standards.kotlin публикуется в GitHub Packages
   - [x] Задача 1: публикация `detekt-rules` и `conventions`
   - [x] Задача 2: workflow публикации плагина
-  - [ ] Задача 3: настройка корневой сборки без `gpr.*`
+  - [x] Задача 3: настройка корневой сборки без `gpr.*`
   - [ ] Задача 4: README — подключение плагина в проект
   - [ ] Приёмка
 
@@ -267,7 +267,7 @@
 
 - [x] 1. Падающая проверка: настройка без учётных данных — отдельный дом Gradle без `~/.gradle/gradle.properties`.
 - [x] 2. Запустить `./gradlew -g <папка сессии>/gradle-home help` — падает: `Cannot query the value of Gradle property 'gpr.user' because it has no value available`. Первый запуск с пустым домом Gradle скачивает дистрибутив и зависимости настройки: падение на сети или скачивании — не та причина, разобраться до кода
-- [ ] 3. Минимальный код — `settings.gradle.kts`, блок репозитория KotestKit:
+- [x] 3. Минимальный код — `settings.gradle.kts`, блок репозитория KotestKit:
   ```kotlin
           // KotestKit нужен только тестам: без учётных данных настройка не падает — так собираются task и плагин в CI.
           maven {
@@ -294,9 +294,9 @@
               }
           }
   ```
-- [ ] 4. Запустить `./gradlew -g <папка сессии>/gradle-home help` — `BUILD SUCCESSFUL`
-- [ ] 5. Проверки: `./gradlew :app:check` — `BUILD SUCCESSFUL` (с токеном KotestKit по-прежнему читается)
-- [ ] 6. Коммит
+- [x] 4. Запустить `./gradlew -g <папка сессии>/gradle-home help` — `BUILD SUCCESSFUL`
+- [x] 5. Проверки: `./gradlew :app:check` — `BUILD SUCCESSFUL` (с токеном KotestKit по-прежнему читается)
+- [x] 6. Коммит
 
 ### Задача 4: README — подключение плагина в проект
 - Изменить: `README.md:74` — подраздел перед строкой «Как работать дальше»
