@@ -2,8 +2,10 @@ package io.github.nakulov.standards.setup
 
 import io.github.nakulov.standards.action.FileAction
 
-private const val AREA = "файлы"
 private const val GITIGNORE = ".gitignore"
+
+// Своя область, а не «файлы» шага копий стандарта: иначе вывод task setup --check повторяет строку [ok] файлы.
+private const val AREA = GITIGNORE
 private const val START = "# >>> engineering-standards"
 private const val END = "# <<< engineering-standards"
 private const val NOT_FOUND = -1

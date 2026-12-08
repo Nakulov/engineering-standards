@@ -85,7 +85,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: обязательная проверка `check` в CI репозитория
   - [x] Задача 1: `./gradlew check` проверяет и `gradle-plugin`
-  - [ ] Задача 2: область `.gitignore` в выводе `task setup`
+  - [x] Задача 2: область `.gitignore` в выводе `task setup`
   - [ ] Задача 3: workflow `check.yml`
   - [ ] Приёмка
 
@@ -130,7 +130,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/GitignoreFacts.kt:5` — `AREA = GITIGNORE`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/setup/GitignoreFactsSpecData.kt:5` — `GITIGNORE_AREA = ".gitignore"`
 
-- [ ] 1. Падающий тест: в `GitignoreFactsSpecData.kt` строка 5
+- [x] 1. Падающий тест: в `GitignoreFactsSpecData.kt` строка 5
   было:
   ```kotlin
   const val GITIGNORE_AREA = "файлы"
@@ -139,8 +139,8 @@
   ```kotlin
   const val GITIGNORE_AREA = ".gitignore"
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitignoreFactsSpec*'` — падает: все 6 случаев, `StepResult(area=.gitignore, …)` ожидалось, а было `StepResult(area=файлы, …)`
-- [ ] 3. Минимальный код: в `GitignoreFacts.kt` строки 5–6
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitignoreFactsSpec*'` — падает: все 6 случаев, `StepResult(area=.gitignore, …)` ожидалось, а было `StepResult(area=файлы, …)`
+- [x] 3. Минимальный код: в `GitignoreFacts.kt` строки 5–6
   было:
   ```kotlin
   private const val AREA = "файлы"
@@ -153,9 +153,9 @@
   // Своя область, а не «файлы» шага копий стандарта: иначе вывод task setup --check повторяет строку [ok] файлы.
   private const val AREA = GITIGNORE
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitignoreFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Область .gitignore в выводе task setup отдельно от файлов»
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitignoreFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Область .gitignore в выводе task setup отдельно от файлов»
 
 ### Задача 3: workflow `check.yml`
 - Создать: `.github/workflows/check.yml` — задание `check`
