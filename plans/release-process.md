@@ -208,9 +208,9 @@
   - [x] Задача 10: ответ `check-runs` и факт `getCheckState`
   - [x] Приёмка
 - PR 6: тег выпуска с заметками уходит в origin
-  - [ ] Задача 11: действие `PushReleaseTag`
-  - [ ] Задача 12: `GitTags.pushReleaseTag` и обработчик
-  - [ ] Приёмка
+  - [x] Задача 11: действие `PushReleaseTag`
+  - [x] Задача 12: `GitTags.pushReleaseTag` и обработчик
+  - [x] Приёмка
 - PR 7: команда task release <версия> ставит тег выпуска
   - [ ] Задача 13: решение выпуска `decideRelease`
   - [ ] Задача 14: форма `<версия> --notes-file` команды
@@ -1767,7 +1767,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/action/GitAction.kt:106` — новый тип в конце
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/action/GitActionSpec.kt`, `GitActionSpecData.kt`
 
-- [ ] 1. Падающий тест: в `GitActionSpecData.kt` — в конец:
+- [x] 1. Падающий тест: в `GitActionSpecData.kt` — в конец:
   ```kotlin
   const val GIT_ACTION_TAG_DESCRIPTION = "поставить тег v1.2.0 на 4f2a9c1e и отправить в origin"
   const val GIT_ACTION_TAG_REPORT = "тег v1.2.0 отправлен — публикацию и Release делает workflow «Выпуск»"
@@ -1790,8 +1790,8 @@
   ```kotlin
           case(arg1 = makeReleaseTagPush(), arg2 = false),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: PushReleaseTag`
-- [ ] 3. Минимальный код: `GitAction.kt` — после `ArchivePlans`
+- [x] 2. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — падает: `Unresolved reference: PushReleaseTag`
+- [x] 3. Минимальный код: `GitAction.kt` — после `ArchivePlans`
   ```kotlin
       /**
        * Тег выпуска [tag] на коммит [commit] — аннотированный, текст — заметки из [notesFile] как есть — и отправка в
@@ -1814,9 +1814,9 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`. `:adapters` до задачи 12 не собирается: в `when` `GitActionHandler.kt` нет ветки нового типа. Поэтому задачи 11 и 12 — один коммит после задачи 12
-- [ ] 6. Коммит — вместе с задачей 12
+- [x] 4. Запустить `./gradlew :core:test --tests '*GitActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`. `:adapters` до задачи 12 не собирается: в `when` `GitActionHandler.kt` нет ветки нового типа. Поэтому задачи 11 и 12 — один коммит после задачи 12
+- [x] 6. Коммит — вместе с задачей 12
 
 ### Задача 12: `GitTags.pushReleaseTag` и обработчик
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/git/GitTags.kt` — `pushReleaseTag`
@@ -1824,7 +1824,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/action/GitActionHandler.kt:12-36` — `GitTags` в конструкторе, ветка
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/action/GitActionHandlerSpec.kt`, `GitActionHandlerSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   `GitTagsSpecData.kt` — в конец:
   ```kotlin
   const val TAGS_NEW = "v1.3.0"
@@ -1942,8 +1942,8 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*' --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference: pushReleaseTag`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*' --tests '*GitActionHandlerSpec*'` — падает: `Unresolved reference: pushReleaseTag`
+- [x] 3. Минимальный код:
   `GitTags.kt` — метод после `findCommitsSince`, импорт `io.github.nakulov.standards.task.cli.TaskError`:
   ```kotlin
       /**
@@ -2002,14 +2002,14 @@
                   action.notesFile,
               )
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*' --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — задачи 11 и 12 вместе: тесты и код
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*' --tests '*GitActionHandlerSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — задачи 11 и 12 вместе: тесты и код
 
 ### Приёмка
-- [ ] Тег ставится аннотированным с текстом как есть и отправляется — `GitTagsSpec`
-- [ ] Крайний случай: отправка упала — локальный тег удалён, сбой с текстом `git push`
-- [ ] Полный набор тестов зелёный — `./gradlew check`
+- [x] Тег ставится аннотированным с текстом как есть и отправляется — `GitTagsSpec`
+- [x] Крайний случай: отправка упала — локальный тег удалён, сбой с текстом `git push`
+- [x] Полный набор тестов зелёный — `./gradlew check`
 
 ## PR 7: команда task release <версия> ставит тег выпуска
 **Объём:**

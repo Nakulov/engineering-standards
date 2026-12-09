@@ -55,3 +55,14 @@ fun makeTaskCommit(): GitAction.CommitPaths {
         messageFile = "/work/message.txt",
     )
 }
+
+const val GIT_ACTION_TAG_DESCRIPTION = "поставить тег v1.2.0 на 4f2a9c1e и отправить в origin"
+const val GIT_ACTION_TAG_REPORT = "тег v1.2.0 отправлен — публикацию и Release делает workflow «Выпуск»"
+
+fun makeReleaseTagPush(): GitAction.PushReleaseTag {
+    return GitAction.PushReleaseTag(
+        tag = "v1.2.0",
+        commit = "4f2a9c1e",
+        notesFile = "/work/notes.md",
+    )
+}

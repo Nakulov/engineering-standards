@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.git
 
+import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.release.ReleaseCommit
 import jakarta.inject.Inject
 
@@ -66,6 +67,47 @@ class GitTags
             .split(RECORD)
             .filter { record -> record.isNotBlank() }
             .map { record -> toCommit(record) }
+    }
+
+    /**
+     * Аннотированный тег [tag] на [commit] с текстом [notesFile] — в `origin`. Текст как есть (`--cleanup=verbatim`):
+     * по умолчанию git вырезает строки с `#`, а это заголовки разделов заметок. Не отправился — локальный тег
+     * удаляется: иначе повтор команды увидит его прошлым выпуском.
+     */
+    fun pushReleaseTag(
+        tag: String,
+        commit: String,
+        notesFile: String,
+    ) {
+        val annotate = listOf(
+            "tag",
+            "--annotate",
+            "--cleanup=verbatim",
+            "--file",
+            notesFile,
+            tag,
+            commit,
+        )
+        command.read(annotate)
+        try {
+            command.read(
+                args = listOf(
+                    "push",
+                    "--quiet",
+                    ORIGIN,
+                    "refs/tags/$tag",
+                ),
+            )
+        } catch (error: TaskError.Failure) {
+            command.read(
+                args = listOf(
+                    "tag",
+                    "--delete",
+                    tag,
+                ),
+            )
+            throw error
+        }
     }
 
     private fun toCommit(record: String): ReleaseCommit {

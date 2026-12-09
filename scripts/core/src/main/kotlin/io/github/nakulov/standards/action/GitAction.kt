@@ -104,4 +104,25 @@ sealed interface GitAction : Action {
             return "план убран из ветки, копия — $doneFolder"
         }
     }
+
+    /**
+     * Тег выпуска [tag] на коммит [commit] — аннотированный, текст — заметки из [notesFile] как есть — и отправка в
+     * `origin`: тег запускает workflow выпуска.
+     */
+    data class PushReleaseTag(
+        val tag: String,
+        val commit: String,
+        val notesFile: String,
+    ) : GitAction {
+
+        override val isDestructive: Boolean = false
+
+        override fun describe(): String {
+            return "поставить тег $tag на $commit и отправить в origin"
+        }
+
+        override fun report(): String {
+            return "тег $tag отправлен — публикацию и Release делает workflow «Выпуск»"
+        }
+    }
 }

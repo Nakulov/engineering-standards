@@ -4,6 +4,7 @@ import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
+import io.github.nakulov.standards.task.git.GitTags
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.justRun
@@ -17,11 +18,13 @@ class GitActionHandlerSpec : BehaviorSpec({
     val remote = mockk<GitRemote>()
     val savePlan = mockk<SavePlanHandler>()
     val archivePlans = mockk<ArchivePlansHandler>()
+    val tags = mockk<GitTags>()
     val handler = GitActionHandler(
         commits = commits,
         remote = remote,
         savePlan = savePlan,
         archivePlans = archivePlans,
+        tags = tags,
     )
 
     given(name = "первый коммит") {
@@ -82,6 +85,28 @@ class GitActionHandlerSpec : BehaviorSpec({
             handler.perform(makeHandlerArchive())
             then {
                 verifySequence { archivePlans.perform(makeHandlerArchive()) }
+            }
+        }
+    }
+
+    given(name = "тег выпуска") {
+        justRun {
+            tags.pushReleaseTag(
+                GIT_HANDLER_TAG,
+                GIT_HANDLER_TAG_COMMIT,
+                GIT_HANDLER_NOTES_FILE,
+            )
+        }
+        `when` {
+            handler.perform(makeGitHandlerReleaseTag())
+            then {
+                verifySequence {
+                    tags.pushReleaseTag(
+                        GIT_HANDLER_TAG,
+                        GIT_HANDLER_TAG_COMMIT,
+                        GIT_HANDLER_NOTES_FILE,
+                    )
+                }
             }
         }
     }
