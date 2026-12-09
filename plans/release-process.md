@@ -198,7 +198,7 @@
   - [x] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
   - [x] Задача 5: теги и лог — `GitTags`
   - [x] Задача 6: факт `getReleaseHistory`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: команда task release --draft печатает черновик
   - [ ] Задача 7: `ReleaseCommand` с `--draft`
   - [ ] Задача 8: документ `docs/commands/release.md`
@@ -1305,9 +1305,9 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Черновик строится по истории — `ReleaseHistorySpec`; история читается из `origin` — `GitTagsSpec`, `GitFactsSpec`
-- [ ] Крайние случаи: тегов нет, изменений нет, тег не по формату
-- [ ] Полный набор тестов зелёный — `./gradlew check`
+- [x] Черновик строится по истории — `ReleaseHistorySpec`; история читается из `origin` — `GitTagsSpec`, `GitFactsSpec`
+- [x] Крайние случаи: тегов нет, изменений нет, тег не по формату
+- [x] Полный набор тестов зелёный — `./gradlew check`
 
 ## PR 4: команда task release --draft печатает черновик
 **Объём:**
