@@ -196,7 +196,7 @@
   - [x] Приёмка
 - PR 3: черновик выпуска строится по истории origin/dev
   - [x] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
-  - [ ] Задача 5: теги и лог — `GitTags`
+  - [x] Задача 5: теги и лог — `GitTags`
   - [ ] Задача 6: факт `getReleaseHistory`
   - [ ] Приёмка
 - PR 4: команда task release --draft печатает черновик
@@ -992,7 +992,7 @@
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/git/GitTags.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpec.kt`, `GitTagsSpecData.kt`
 
-- [ ] 1. Падающий тест: `fetch`, `findLastTag`, `resolveCommit`, `findCommitsSince`
+- [x] 1. Падающий тест: `fetch`, `findLastTag`, `resolveCommit`, `findCommitsSince`
   ```kotlin
   // GitTagsSpecData.kt
   package io.github.nakulov.standards.task.git
@@ -1137,8 +1137,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — падает: `Unresolved reference: GitTags`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — падает: `Unresolved reference: GitTags`
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1217,9 +1217,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: факт `getReleaseHistory`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt:30` — новый метод в конце
