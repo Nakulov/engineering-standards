@@ -188,7 +188,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task update сравнивает версии по семантике
-  - [ ] Задача 1: номер версии `ReleaseVersion`
+  - [x] Задача 1: номер версии `ReleaseVersion`
   - [ ] Задача 2: `task update` сравнивает через `ReleaseVersion`
   - [ ] Приёмка
 - PR 2: сборки dev нумеруются от тега выпуска
@@ -243,7 +243,7 @@
 
 `toTag`, `parseTag`, `next*`, `FIRST` нужны с PR 3. Они здесь, чтобы ответственность «номер версии» была в одном файле и блоки 3–7 его не правили.
 
-- [ ] 1. Падающий тест: разбор, порядок, строки, следующие номера
+- [x] 1. Падающий тест: разбор, порядок, строки, следующие номера
   ```kotlin
   // ReleaseVersionSpecData.kt
   package io.github.nakulov.standards.task.release
@@ -412,13 +412,18 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — падает: `Unresolved reference: ReleaseVersion`
-- [ ] 3. Минимальный код: `ReleaseVersion`
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — падает: `Unresolved reference: ReleaseVersion`
+- [x] 3. Минимальный код: `ReleaseVersion`
   ```kotlin
   package io.github.nakulov.standards.task.release
 
   private const val TAG_PREFIX = "v"
   private const val DEV_SUFFIX = "-dev."
+  private const val MAJOR_GROUP = 1
+  private const val MINOR_GROUP = 2
+  private const val PATCH_GROUP = 3
+  private const val DEV_GROUP = 4
+  private const val SNAPSHOT_GROUP = 5
 
   // X.Y.Z, затем необязательно -dev.N (группа 4 — N) или -SNAPSHOT (группа 5).
   private val FORMAT = Regex(pattern = "(\\d+)\\.(\\d+)\\.(\\d+)(?:-dev\\.(\\d+)|(-SNAPSHOT))?")
@@ -461,13 +466,13 @@
           /** [text] — выпуск, сборка `dev` или локальная сборка; другой формат — `null`. */
           fun parse(text: String): ReleaseVersion? {
               val match = FORMAT.matchEntire(text) ?: return null
-              val (major, minor, patch, dev, snapshot) = match.destructured
+              val groups = match.groupValues
               // У локальной сборки номера сборки нет, но она младше выпуска своего X.Y.Z: номер 0.
-              val devNumber = if (snapshot.isEmpty()) dev.toIntOrNull() else 0
+              val devNumber = if (groups[SNAPSHOT_GROUP].isEmpty()) groups[DEV_GROUP].toIntOrNull() else 0
               return ReleaseVersion(
-                  major = major.toInt(),
-                  minor = minor.toInt(),
-                  patch = patch.toInt(),
+                  major = groups[MAJOR_GROUP].toInt(),
+                  minor = groups[MINOR_GROUP].toInt(),
+                  patch = groups[PATCH_GROUP].toInt(),
                   devNumber = devNumber,
               )
           }
@@ -517,9 +522,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `task update` сравнивает через `ReleaseVersion`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt:15-33` — `toReleaseNumber` → `toReleaseVersion`
