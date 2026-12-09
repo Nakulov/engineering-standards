@@ -12,6 +12,12 @@ import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.git.GitTags
+import io.github.nakulov.standards.task.git.TAGS_COMMIT
+import io.github.nakulov.standards.task.git.TAGS_LAST
+import io.github.nakulov.standards.task.git.TAGS_REF
+import io.github.nakulov.standards.task.git.makeTagCommits
+import io.github.nakulov.standards.task.git.makeTagHistory
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -43,6 +49,9 @@ class GitFactsSpec : BehaviorSpec({
     val branchBase = mockk<GitBranchBase> {
         every { base(BRANCH) } returns BASE_BRANCH
     }
+    val tags = mockk<GitTags> {
+        justRun { fetch() }
+    }
     val git = GitFacts(
         repository = repository,
         commits = commits,
@@ -50,6 +59,7 @@ class GitFactsSpec : BehaviorSpec({
         remote = remote,
         branches = branches,
         branchBase = branchBase,
+        tags = tags,
     )
 
     withGivens(
@@ -145,6 +155,30 @@ class GitFactsSpec : BehaviorSpec({
         every { worktree.findOpenedAt(LONG_BRANCH) } returns null
         shouldReturnTest(expected) {
             git.findLongBranch(LONG_ISSUE)
+        }
+    }
+
+    shouldReturnTest(expected = makeTagHistory(), options = TestOptions(name = "история выпуска на origin/dev")) {
+        every { tags.findLastTag(TAGS_REF) } returns TAGS_LAST
+        every { tags.resolveCommit(TAGS_REF) } returns TAGS_COMMIT
+        every { tags.findCommitsSince(TAGS_LAST, TAGS_REF) } returns makeTagCommits()
+        git.getReleaseHistory()
+    }
+
+    given(name = "история выпуска — после свежих тегов") {
+        every { tags.findLastTag(TAGS_REF) } returns TAGS_LAST
+        every { tags.resolveCommit(TAGS_REF) } returns TAGS_COMMIT
+        every { tags.findCommitsSince(TAGS_LAST, TAGS_REF) } returns makeTagCommits()
+        `when` {
+            git.getReleaseHistory()
+            then {
+                verifySequence {
+                    tags.fetch()
+                    tags.findLastTag(TAGS_REF)
+                    tags.resolveCommit(TAGS_REF)
+                    tags.findCommitsSince(TAGS_LAST, TAGS_REF)
+                }
+            }
         }
     }
 })

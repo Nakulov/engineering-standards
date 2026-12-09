@@ -195,10 +195,10 @@
   - [x] Задача 3: шаг `dev-version` и публикация с его номером
   - [x] Приёмка
 - PR 3: черновик выпуска строится по истории origin/dev
-  - [ ] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
-  - [ ] Задача 5: теги и лог — `GitTags`
-  - [ ] Задача 6: факт `getReleaseHistory`
-  - [ ] Приёмка
+  - [x] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
+  - [x] Задача 5: теги и лог — `GitTags`
+  - [x] Задача 6: факт `getReleaseHistory`
+  - [x] Приёмка
 - PR 4: команда task release --draft печатает черновик
   - [ ] Задача 7: `ReleaseCommand` с `--draft`
   - [ ] Задача 8: документ `docs/commands/release.md`
@@ -785,7 +785,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt` — история, черновик, общие отказы для `decideRelease` (PR 7)
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpec.kt`, `ReleaseHistorySpecData.kt`
 
-- [ ] 1. Падающий тест: черновик с тегом, первый выпуск, нет изменений, тег не по формату
+- [x] 1. Падающий тест: черновик с тегом, первый выпуск, нет изменений, тег не по формату
   ```kotlin
   // ReleaseHistorySpecData.kt
   package io.github.nakulov.standards.task.release
@@ -910,8 +910,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает: `Unresolved reference: ReleaseCommit`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает: `Unresolved reference: ReleaseCommit`
+- [x] 3. Минимальный код:
   ```kotlin
   // ReleaseCommit.kt
   package io.github.nakulov.standards.task.release
@@ -969,7 +969,7 @@
   // Тега нет — первый выпуск FIRST; тег не по формату — null.
   private fun ReleaseHistory.findVersionNotes(): List<String>? {
       val tag = lastTag ?: return listOf(element = "выпусков нет — первый выпуск: ${ReleaseVersion.FIRST}")
-      val last = ReleaseVersion.parseTag(tag) ?: return null
+      val last = parseReleaseTag(tag) ?: return null
       return listOf(
           "прошлый выпуск: $tag",
           "следующий: patch ${last.nextPatch()}, minor ${last.nextMinor()}, major ${last.nextMajor()}",
@@ -984,15 +984,15 @@
       return "${commit.subject} — $parts"
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: теги и лог — `GitTags`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/git/GitTags.kt`
 - Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpec.kt`, `GitTagsSpecData.kt`
 
-- [ ] 1. Падающий тест: `fetch`, `findLastTag`, `resolveCommit`, `findCommitsSince`
+- [x] 1. Падающий тест: `fetch`, `findLastTag`, `resolveCommit`, `findCommitsSince`
   ```kotlin
   // GitTagsSpecData.kt
   package io.github.nakulov.standards.task.git
@@ -1137,8 +1137,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — падает: `Unresolved reference: GitTags`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — падает: `Unresolved reference: GitTags`
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.standards.task.git
 
@@ -1217,16 +1217,16 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: факт `getReleaseHistory`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitFactSource.kt:30` — новый метод в конце
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt:19-27, 77` — `GitTags` в конструкторе, `getReleaseHistory`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt:42-53` — мок `tags`, случаи
 
-- [ ] 1. Падающий тест: в `GitFactsSpec.kt` после `branchBase` добавить мок и параметр конструктора, в конец спеки — два теста
+- [x] 1. Падающий тест: в `GitFactsSpec.kt` после `branchBase` добавить мок и параметр конструктора, в конец спеки — два теста
   ```kotlin
       val tags = mockk<GitTags> {
           justRun { fetch() }
@@ -1267,18 +1267,24 @@
       }
   ```
   Импорты: `io.github.nakulov.standards.task.git.GitTags`, `TAGS_REF`, `TAGS_LAST`, `TAGS_COMMIT`, `makeTagCommits`, `makeTagHistory` из `io.github.nakulov.standards.task.git`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'tags' found` / `Unresolved reference: getReleaseHistory`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'tags' found` / `Unresolved reference: getReleaseHistory`
+- [x] 3. Минимальный код:
   `GitFactSource.kt` — в конец интерфейса, импорт `io.github.nakulov.standards.task.release.ReleaseHistory`:
   ```kotlin
       /**
-       * История выпуска на свежем `origin/dev` — `git fetch --tags` внутри: прошлый выпуск — наибольший тег `v*` в истории
-       * `origin/dev`, последний коммит и коммиты после тега.
+       * История выпуска на свежем `origin/dev` — `git fetch --tags` внутри: прошлый выпуск — наибольший тег `v*`
+       * в истории `origin/dev`, последний коммит и коммиты после тега.
        */
       fun getReleaseHistory(): ReleaseHistory
   ```
   `GitFacts.kt` — параметр конструктора после `branchBase` и метод после `getBranchAddedPaths`; импорты `io.github.nakulov.standards.action.BranchAction`, `io.github.nakulov.standards.task.git.GitTags`, `io.github.nakulov.standards.task.release.ReleaseHistory`:
+  Конструктор — седьмой параметр даёт `LongParameterList`; подавление согласовано пользователем (7 зависимостей, фасад фактов git), стоит на классе (на конструкторе `AnnotationOnSeparateLine` не даёт оставить `@Inject constructor(` в одной строке), с комментарием выше:
   ```kotlin
+  // Семь зависимостей: фасад фактов git собирает все источники, разбивать его по смыслу нельзя.
+  @Suppress("LongParameterList")
+  class GitFacts
+  @Inject constructor(
+      ...
       private val branchBase: GitBranchBase,
       private val tags: GitTags,
   ) : GitFactSource {
@@ -1294,14 +1300,14 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`AdapterFactSource` делегирует `GitFactSource` — сборка `:app` проверяет граф Dagger)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`AdapterFactSource` делегирует `GitFactSource` — сборка `:app` проверяет граф Dagger)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Черновик строится по истории — `ReleaseHistorySpec`; история читается из `origin` — `GitTagsSpec`, `GitFactsSpec`
-- [ ] Крайние случаи: тегов нет, изменений нет, тег не по формату
-- [ ] Полный набор тестов зелёный — `./gradlew check`
+- [x] Черновик строится по истории — `ReleaseHistorySpec`; история читается из `origin` — `GitTagsSpec`, `GitFactsSpec`
+- [x] Крайние случаи: тегов нет, изменений нет, тег не по формату
+- [x] Полный набор тестов зелёный — `./gradlew check`
 
 ## PR 4: команда task release --draft печатает черновик
 **Объём:**
@@ -2323,7 +2329,7 @@
    * [ReleaseVersion.FIRST]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
    */
   fun ReleaseFacts.decideRelease(request: ReleaseRequest): Decision {
-      val version = ReleaseVersion.parse(request.version)
+      val version = parseReleaseVersion(request.version)
           ?.takeIf { parsed -> parsed.devNumber == null }
           ?: return Decision.Refused(text = "${request.version} — не номер выпуска: нужен X.Y.Z, например 1.2.0")
       val refusal = Rules.findFirstRefusal(
@@ -2349,7 +2355,7 @@
 
   private fun ReleaseFacts.findOldVersionRefusal(version: ReleaseVersion): Decision.Refused? {
       val tag = history.lastTag ?: return findFirstVersionRefusal(version)
-      val last = ReleaseVersion.parseTag(tag) ?: return history.createBadTagRefusal()
+      val last = parseReleaseTag(tag) ?: return history.createBadTagRefusal()
       if (version > last) return null
       val next = "${last.nextPatch()}, ${last.nextMinor()} или ${last.nextMajor()}"
       return Decision.Refused(text = "$version не больше прошлого выпуска $tag — возьмите $next")
