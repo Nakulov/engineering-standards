@@ -195,7 +195,7 @@
   - [x] Задача 3: шаг `dev-version` и публикация с его номером
   - [x] Приёмка
 - PR 3: черновик выпуска строится по истории origin/dev
-  - [ ] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
+  - [x] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
   - [ ] Задача 5: теги и лог — `GitTags`
   - [ ] Задача 6: факт `getReleaseHistory`
   - [ ] Приёмка
@@ -911,7 +911,7 @@
   })
   ```
 - [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает: `Unresolved reference: ReleaseCommit`
-- [ ] 3. Минимальный код:
+- [x] 3. Минимальный код:
   ```kotlin
   // ReleaseCommit.kt
   package io.github.nakulov.standards.task.release
@@ -984,9 +984,9 @@
       return "${commit.subject} — $parts"
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 5: теги и лог — `GitTags`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/git/GitTags.kt`
