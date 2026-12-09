@@ -202,7 +202,7 @@
 - PR 4: команда task release --draft печатает черновик
   - [x] Задача 7: `ReleaseCommand` с `--draft`
   - [x] Задача 8: документ `docs/commands/release.md`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 5: статус проверки check читается из GitHub
   - [ ] Задача 9: `CheckState`
   - [ ] Задача 10: ответ `check-runs` и факт `getCheckState`
@@ -1549,10 +1549,10 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] `task release --draft` печатает черновик — `ReleaseCommandSpec`
-- [ ] Крайние случаи: без `--draft`, лишний аргумент — код 2
-- [ ] Полный набор тестов зелёный — `./gradlew check`
-- [ ] Документация: `docs/commands/release.md`, строка в `docs/commands/README.md`
+- [x] `task release --draft` печатает черновик — `ReleaseCommandSpec`
+- [x] Крайние случаи: без `--draft`, лишний аргумент — код 2
+- [x] Полный набор тестов зелёный — `./gradlew check`
+- [x] Документация: `docs/commands/release.md`, строка в `docs/commands/README.md`
 
 ## PR 5: статус проверки check читается из GitHub
 **Объём:**
