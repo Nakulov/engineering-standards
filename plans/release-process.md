@@ -1226,7 +1226,7 @@
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitFacts.kt:19-27, 77` — `GitTags` в конструкторе, `getReleaseHistory`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitFactsSpec.kt:42-53` — мок `tags`, случаи
 
-- [ ] 1. Падающий тест: в `GitFactsSpec.kt` после `branchBase` добавить мок и параметр конструктора, в конец спеки — два теста
+- [x] 1. Падающий тест: в `GitFactsSpec.kt` после `branchBase` добавить мок и параметр конструктора, в конец спеки — два теста
   ```kotlin
       val tags = mockk<GitTags> {
           justRun { fetch() }
@@ -1267,13 +1267,13 @@
       }
   ```
   Импорты: `io.github.nakulov.standards.task.git.GitTags`, `TAGS_REF`, `TAGS_LAST`, `TAGS_COMMIT`, `makeTagCommits`, `makeTagHistory` из `io.github.nakulov.standards.task.git`.
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'tags' found` / `Unresolved reference: getReleaseHistory`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — падает: `No parameter with name 'tags' found` / `Unresolved reference: getReleaseHistory`
+- [x] 3. Минимальный код:
   `GitFactSource.kt` — в конец интерфейса, импорт `io.github.nakulov.standards.task.release.ReleaseHistory`:
   ```kotlin
       /**
-       * История выпуска на свежем `origin/dev` — `git fetch --tags` внутри: прошлый выпуск — наибольший тег `v*` в истории
-       * `origin/dev`, последний коммит и коммиты после тега.
+       * История выпуска на свежем `origin/dev` — `git fetch --tags` внутри: прошлый выпуск — наибольший тег `v*`
+       * в истории `origin/dev`, последний коммит и коммиты после тега.
        */
       fun getReleaseHistory(): ReleaseHistory
   ```
@@ -1294,7 +1294,7 @@
           )
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
 - [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`AdapterFactSource` делегирует `GitFactSource` — сборка `:app` проверяет граф Dagger)
 - [ ] 6. Коммит — тест и код вместе
 
