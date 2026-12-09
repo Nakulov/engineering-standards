@@ -214,7 +214,7 @@
 - PR 7: команда task release <версия> ставит тег выпуска
   - [x] Задача 13: решение выпуска `decideRelease`
   - [x] Задача 14: форма `<версия> --notes-file` команды
-  - [ ] Задача 15: документ — форма выпуска
+  - [x] Задача 15: документ — форма выпуска
   - [ ] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
   - [ ] Задача 16: шаблон заметок и процесс в `release.md`
@@ -2524,7 +2524,7 @@
 
 Тест: не применим — документ без логики; проверки языка не применимы.
 
-- [ ] 1. Правки `docs/commands/release.md`:
+- [x] 1. Правки `docs/commands/release.md`:
   Блок использования:
   ````markdown
   ```
@@ -2570,8 +2570,8 @@
   | `git push: …` | нет прав на теги или сети; локальный тег удалён | проверить доступ, повторить |
   | `gh: …` | нет доступа к GitHub API | `gh auth status`, повторить |
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] `task release <версия> --notes-file` ставит и отправляет тег — `ReleaseCommandSpec`, `ReleaseFactsSpec`
