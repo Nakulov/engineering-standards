@@ -97,7 +97,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Запись файлов через Bash останавливается хуком
-  - [ ] Задача 1: Хук `bash-guard` отклоняет запись файлов
+  - [x] Задача 1: Хук `bash-guard` отклоняет запись файлов
   - [ ] Задача 2: Хук подключён к Bash
   - [ ] Приёмка
 - PR 2: Агенты и скиллы работают по уточнённым правилам
@@ -120,7 +120,7 @@
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/BashGuardHookSpec.kt` — отказ и пропуск по входу
 - Создать: `scripts/repo-checks/src/test/kotlin/io/github/nakulov/standards/repochecks/BashGuardHookSpecData.kt` — входы, ожидаемые запуски, запуск хука
 
-- [ ] 1. Падающий тест: формы записи (`sed -i`, `-Ei`, `-ni`, `--in-place`, `perl -pi`, `>>`, heredoc, `tee`, `tee -a`) — код 2 с причиной; чтение (`sed -n`, `perl -M…`), `2>&1`, `2>/dev/null`, `> /dev/null`, `<<<`, `>` в описании, пустой вход, не JSON — код 0.
+- [x] 1. Падающий тест: формы записи (`sed -i`, `-Ei`, `-ni`, `--in-place`, `perl -pi`, `>>`, heredoc, `tee`, `tee -a`) — код 2 с причиной; чтение (`sed -n`, `perl -M…`), `2>&1`, `2>/dev/null`, `> /dev/null`, `<<<`, `>` в описании, пустой вход, не JSON — код 0.
   `BashGuardHookSpecData.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -238,8 +238,8 @@
               "hooks", "modules.settings.gradle.kts",
   ```
   И комментарий `:30` остаётся как есть: «Спеки читают эти файлы через RepoRoot: без входов правка только в них оставляет тест UP-TO-DATE.»
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — падает: `java.io.IOException: Cannot run program ".../hooks/bash-guard"` (файла хука нет).
-- [ ] 3. Минимальный код: хук `hooks/bash-guard` (через Write), затем `chmod +x hooks/bash-guard` — git хранит бит запуска.
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — падает: `java.io.IOException: Cannot run program ".../hooks/bash-guard"` (файла хука нет).
+- [x] 3. Минимальный код: хук `hooks/bash-guard` (через Write), затем `chmod +x hooks/bash-guard` — git хранит бит запуска.
   ```bash
   #!/bin/bash
   # Хук PreToolUse плагина engineering-standards: Bash не пишет файлы — запись только через Edit и Write.
@@ -282,9 +282,9 @@
   fi
   exit 0
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — зелёный: `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить проверки языка: `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
-- [ ] 6. Коммит — хук, спека, данные и `build.gradle.kts` вместе.
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — зелёный: `BUILD SUCCESSFUL`.
+- [x] 5. Запустить проверки языка: `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`.
+- [x] 6. Коммит — хук, спека, данные и `build.gradle.kts` вместе.
 
 ### Задача 2: Хук подключён к Bash
 - Изменить: `hooks/hooks.json` — `PreToolUse` с `matcher: "Bash"`

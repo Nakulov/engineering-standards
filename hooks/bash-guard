@@ -1,0 +1,40 @@
+#!/bin/bash
+# Хук PreToolUse плагина engineering-standards: Bash не пишет файлы — запись только через Edit и Write.
+# Отказ — код 2 и причина в stderr: её видит модель. Иначе, и при любом сбое хука, — код 0: хук не блокирует команду.
+# Ловит формы записи из журналов исполнителей: sed -i, perl -i, heredoc, > и >> в файл, tee; python -c, cp — нет.
+# Совместим с bash 3.2 (macOS), без jq.
+set -u
+
+input=$(tr '\n' ' ')
+# Только значение "command": описание и пути сессии из JSON не дают ложных отказов. \" внутри — часть команды.
+command=$(printf '%s' "$input" | sed -nE 's/.*"command"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p')
+# Перенаправления, которые не пишут в файл: в другой поток и в /dev/null.
+redirects=$(printf '%s' "$command" | sed -E 's/[0-9]*>&[0-9]//g; s/[0-9]*>[[:space:]]*\/dev\/null//g')
+
+writes_file() {
+  # -i — отдельно или в связке флагов (-Ei, -ni), и длинная форма --in-place.
+  if printf '%s' "$command" | grep -Eq '(^|[^[:alnum:]_.-])sed[[:space:]]([^|;&]*[[:space:]])?(-[[:alpha:]]*i|--in-place)'; then
+    return 0
+  fi
+  # Только флаги, которые склеивают с -i (-pi, -ni, -lpi): -MList::Util — загрузка модуля, не запись.
+  if printf '%s' "$command" | grep -Eq '(^|[^[:alnum:]_.-])perl[[:space:]]([^|;&]*[[:space:]])?-[lnpaw0]*i'; then
+    return 0
+  fi
+  # <<< — строка на stdin, не heredoc.
+  if printf '%s' "$command" | sed 's/<<<//g' | grep -q '<<'; then
+    return 0
+  fi
+  if printf '%s' "$redirects" | grep -q '>'; then
+    return 0
+  fi
+  if printf '%s' "$command" | grep -Eq '(^|[|[:space:]])tee([[:space:]]|$)'; then
+    return 0
+  fi
+  return 1
+}
+
+if writes_file; then
+  printf '%s\n' 'Файлы — только Edit и Write: в Bash файлы не пишутся. Edit или Write отказаны — шаг остаётся `- [ ]`, причина в ответ, не обходи через Bash. Ответ «Edit did not run yet… routine re-check» — не отказ: повтори тот же вызов один раз.' >&2
+  exit 2
+fi
+exit 0
