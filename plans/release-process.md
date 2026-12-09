@@ -90,7 +90,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/CheckStateSpec.kt`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt` — `getCheckState(commit): CheckState`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponse.kt`, `CheckRunDto.kt` — ответ `check-runs`
-- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/check_runs.json`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt` — `getCheckState`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`
 
@@ -204,9 +204,9 @@
   - [x] Задача 8: документ `docs/commands/release.md`
   - [x] Приёмка
 - PR 5: статус проверки check читается из GitHub
-  - [ ] Задача 9: `CheckState`
-  - [ ] Задача 10: ответ `check-runs` и факт `getCheckState`
-  - [ ] Приёмка
+  - [x] Задача 9: `CheckState`
+  - [x] Задача 10: ответ `check-runs` и факт `getCheckState`
+  - [x] Приёмка
 - PR 6: тег выпуска с заметками уходит в origin
   - [ ] Задача 11: действие `PushReleaseTag`
   - [ ] Задача 12: `GitTags.pushReleaseTag` и обработчик
@@ -1558,16 +1558,16 @@
 **Объём:**
 - `CheckState.kt`, `CheckStateSpec.kt` — итог;
 - `GitHubFactSource.kt` — порт;
-- `CheckRunsResponse.kt`, `CheckRunDto.kt`, `CheckRunsResponseSpec.kt`, `check_runs.json` — ответ GitHub;
+- `CheckRunsResponse.kt`, `CheckRunDto.kt`, `CheckRunsResponseSpec.kt` — ответ GitHub;
 - `GitHubFacts.kt`, `GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt` — факт.
 
-≈ 10 файлов.
+≈ 9 файлов.
 
 ### Задача 9: `CheckState`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/CheckState.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/CheckStateSpec.kt`
 
-- [ ] 1. Падающий тест: отказ по каждому итогу
+- [x] 1. Падающий тест: отказ по каждому итогу
   ```kotlin
   package io.github.nakulov.standards.task.release
 
@@ -1605,8 +1605,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — падает: `Unresolved reference: CheckState`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — падает: `Unresolved reference: CheckState`
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.standards.task.release
 
@@ -1631,32 +1631,19 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: ответ `check-runs` и факт `getCheckState`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponse.kt`, `CheckRunDto.kt`
-- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/check_runs.json`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`
+- Не менять: `scripts/adapters/src/test/resources/dto/github/check_runs.json` — уже есть, его читает `TotalCountResponseSpec`; `CheckRunsResponseSpec` декодирует его же
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt:17` — метод в конце
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt:71` — `getCheckState` после `getEnvironment`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`
 
-- [ ] 1. Падающий тест: формат ответа и итог по ответу
-  `check_runs.json`:
-  ```json
-  {
-    "total_count": 1,
-    "check_runs": [
-      {
-        "id": 101,
-        "name": "check",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ]
-  }
-  ```
+- [x] 1. Падающий тест: формат ответа и итог по ответу
   ```kotlin
   // CheckRunsResponseSpec.kt
   package io.github.nakulov.standards.task.github
@@ -1683,7 +1670,7 @@
   const val CHECK_RUNS_PENDING = "{\"check_runs\": [{\"status\": \"in_progress\", \"conclusion\": null}]}"
   const val CHECK_RUNS_EMPTY = "{\"check_runs\": []}"
 
-  fun makeCheckRunsArgs(): List<String> {
+  fun makeCommitCheckRunsArgs(): List<String> {
       return listOf("api", "repos/{owner}/{repo}/commits/4f2a9c1e/check-runs?check_name=check")
   }
   ```
@@ -1696,14 +1683,14 @@
           case(arg1 = CheckState.PENDING, arg2 = CHECK_RUNS_PENDING),
           case(arg1 = CheckState.MISSING, arg2 = CHECK_RUNS_EMPTY),
       ) { expected, json ->
-          every { gitHub.read(makeCheckRunsArgs()) } returns json
+          every { gitHub.read(makeCommitCheckRunsArgs()) } returns json
           shouldReturnTest(expected) {
               facts.getCheckState(CHECK_COMMIT)
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :adapters:test --tests '*CheckRunsResponseSpec*' --tests '*GitHubFactsSpec*'` — падает: `Unresolved reference: CheckRunsResponse`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :adapters:test --tests '*CheckRunsResponseSpec*' --tests '*GitHubFactsSpec*'` — падает: `Unresolved reference: CheckRunsResponse`
+- [x] 3. Минимальный код:
   ```kotlin
   // CheckRunDto.kt
   package io.github.nakulov.standards.task.github
@@ -1759,14 +1746,14 @@
           }
       }
   ```
-- [ ] 4. Запустить `./gradlew :adapters:test --tests '*CheckRunsResponseSpec*' --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :adapters:test --tests '*CheckRunsResponseSpec*' --tests '*GitHubFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Итог `check` читается по коммиту — `GitHubFactsSpec`
-- [ ] Крайние случаи: проверки нет, идёт, упала
-- [ ] Полный набор тестов зелёный — `./gradlew check`
+- [x] Итог `check` читается по коммиту — `GitHubFactsSpec`
+- [x] Крайние случаи: проверки нет, идёт, упала
+- [x] Полный набор тестов зелёный — `./gradlew check`
 
 ## PR 6: тег выпуска с заметками уходит в origin
 **Объём:**

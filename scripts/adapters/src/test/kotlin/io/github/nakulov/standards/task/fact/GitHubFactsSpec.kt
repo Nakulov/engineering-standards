@@ -10,6 +10,7 @@ import io.github.nakulov.standards.task.cli.TaskError
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
+import io.github.nakulov.standards.task.release.CheckState
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -126,6 +127,19 @@ class GitHubFactsSpec : BehaviorSpec({
         every { gitHub.read(makeAdminArgs()) } returns admin
         shouldReturnTest(expected) {
             facts.getEnvironment()
+        }
+    }
+
+    withGivens(
+        nameFn = { case -> "проверка check: ${case.arg1}" },
+        case(arg1 = CheckState.SUCCESS, arg2 = CHECK_RUNS_SUCCESS),
+        case(arg1 = CheckState.FAILED, arg2 = CHECK_RUNS_FAILURE),
+        case(arg1 = CheckState.PENDING, arg2 = CHECK_RUNS_PENDING),
+        case(arg1 = CheckState.MISSING, arg2 = CHECK_RUNS_EMPTY),
+    ) { expected, json ->
+        every { gitHub.read(makeCommitCheckRunsArgs()) } returns json
+        shouldReturnTest(expected) {
+            facts.getCheckState(CHECK_COMMIT)
         }
     }
 })
