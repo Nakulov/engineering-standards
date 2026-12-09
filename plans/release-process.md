@@ -200,7 +200,7 @@
   - [x] Задача 6: факт `getReleaseHistory`
   - [x] Приёмка
 - PR 4: команда task release --draft печатает черновик
-  - [ ] Задача 7: `ReleaseCommand` с `--draft`
+  - [x] Задача 7: `ReleaseCommand` с `--draft`
   - [ ] Задача 8: документ `docs/commands/release.md`
   - [ ] Приёмка
 - PR 5: статус проверки check читается из GitHub
@@ -1321,7 +1321,7 @@
 - Создать: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommandSpec.kt`, `ReleaseCommandSpecData.kt`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/graph/CliModule.kt:69` — `provideRelease` после `provideUpdate`
 
-- [ ] 1. Падающий тест: черновик печатается, без `--draft` и с лишним аргументом — ошибка Clikt
+- [x] 1. Падающий тест: черновик печатается, без `--draft` и с лишним аргументом — ошибка Clikt
   ```kotlin
   // ReleaseCommandSpecData.kt
   package io.github.nakulov.standards.task.cli
@@ -1428,8 +1428,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: `Unresolved reference: ReleaseCommand`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: `Unresolved reference: ReleaseCommand`
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -1485,9 +1485,9 @@
           return ReleaseCommand(component, console)
       }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 8: документ `docs/commands/release.md`
 - Создать: `docs/commands/release.md`
