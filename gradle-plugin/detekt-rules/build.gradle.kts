@@ -3,7 +3,7 @@ plugins {
     `maven-publish`
 }
 
-// Группа — та же, что у conventions: плагин тянет правила по своему POM. Версию задаёт CI: -Pversion=1.0.<номер запуска>.
+// Группа — та же, что у conventions: плагин тянет правила по своему POM. Версию задаёт CI: -Pversion=<сборка dev или выпуск>.
 group = "io.github.nakulov.standards"
 
 dependencies {

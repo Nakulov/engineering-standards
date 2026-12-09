@@ -192,7 +192,7 @@
   - [x] Задача 2: `task update` сравнивает через `ReleaseVersion`
   - [x] Приёмка
 - PR 2: сборки dev нумеруются от тега выпуска
-  - [ ] Задача 3: шаг `dev-version` и публикация с его номером
+  - [x] Задача 3: шаг `dev-version` и публикация с его номером
   - [ ] Приёмка
 - PR 3: черновик выпуска строится по истории origin/dev
   - [ ] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
@@ -680,7 +680,7 @@
 
 Тест: не применим — shell и YAML без кода Kotlin; проверки языка не применимы. Проверка — тот же скрипт, запущенный локально на трёх репозиториях (шаги 2–4): без тегов, с тегом `vX.Y.Z`, с тегом не по формату.
 
-- [ ] 1. `dev-version.sh`:
+- [x] 1. `dev-version.sh`:
   ```bash
   #!/usr/bin/env bash
   # Номер сборки dev: <patch+1 после последнего тега v*>-dev.<число коммитов>; тегов нет — 1.1.0-dev.<число коммитов>
@@ -756,15 +756,15 @@
   ```kotlin
   // Группа — та же, что у conventions: плагин тянет правила по своему POM. Версию задаёт CI: -Pversion=<сборка dev или выпуск>.
   ```
-- [ ] 2. Без тегов — этот репозиторий: `bash .github/actions/dev-version/dev-version.sh` — вывод `1.1.0-dev.<число коммитов>`
-- [ ] 3. С тегом — временный репозиторий `<tmp>/tagged` во временной папке сессии, по одной команде:
+- [x] 2. Без тегов — этот репозиторий: `bash .github/actions/dev-version/dev-version.sh` — вывод `1.1.0-dev.<число коммитов>`
+- [x] 3. С тегом — временный репозиторий `<tmp>/tagged` во временной папке сессии, по одной команде:
   - `git init --quiet <tmp>/tagged`
   - `git -C <tmp>/tagged commit --quiet --allow-empty --message первый`
   - `git -C <tmp>/tagged tag v1.4.0`
   - `bash .github/actions/dev-version/dev-version.sh <tmp>/tagged` — вывод `1.4.1-dev.1`
-- [ ] 4. Тег не по формату — временный репозиторий `<tmp>/bad`: `git init --quiet <tmp>/bad`, `git -C <tmp>/bad commit --quiet --allow-empty --message первый`, `git -C <tmp>/bad tag v2.0.0-rc.1`, затем `bash .github/actions/dev-version/dev-version.sh <tmp>/bad` — код 1, stderr `тег v2.0.0-rc.1 не в формате vX.Y.Z — уберите его: git push origin --delete v2.0.0-rc.1`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL` (правились комментарии)
-- [ ] 6. Коммит
+- [x] 4. Тег не по формату — временный репозиторий `<tmp>/bad`: `git init --quiet <tmp>/bad`, `git -C <tmp>/bad commit --quiet --allow-empty --message первый`, `git -C <tmp>/bad tag v2.0.0-rc.1`, затем `bash .github/actions/dev-version/dev-version.sh <tmp>/bad` — код 1, stderr `тег v2.0.0-rc.1 не в формате vX.Y.Z — уберите его: git push origin --delete v2.0.0-rc.1`
+- [x] 5. Запустить `./gradlew -p gradle-plugin build` — `BUILD SUCCESSFUL` (правились комментарии)
+- [x] 6. Коммит
 
 ### Приёмка
 - [ ] Номер сборки одинаков у обоих `publish-*.yml` — оба через `dev-version`
