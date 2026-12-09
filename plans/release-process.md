@@ -188,9 +188,9 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task update сравнивает версии по семантике
-  - [ ] Задача 1: номер версии `ReleaseVersion`
-  - [ ] Задача 2: `task update` сравнивает через `ReleaseVersion`
-  - [ ] Приёмка
+  - [x] Задача 1: номер версии `ReleaseVersion`
+  - [x] Задача 2: `task update` сравнивает через `ReleaseVersion`
+  - [x] Приёмка
 - PR 2: сборки dev нумеруются от тега выпуска
   - [ ] Задача 3: шаг `dev-version` и публикация с его номером
   - [ ] Приёмка
@@ -243,7 +243,7 @@
 
 `toTag`, `parseTag`, `next*`, `FIRST` нужны с PR 3. Они здесь, чтобы ответственность «номер версии» была в одном файле и блоки 3–7 его не правили.
 
-- [ ] 1. Падающий тест: разбор, порядок, строки, следующие номера
+- [x] 1. Падающий тест: разбор, порядок, строки, следующие номера
   ```kotlin
   // ReleaseVersionSpecData.kt
   package io.github.nakulov.standards.task.release
@@ -412,13 +412,18 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — падает: `Unresolved reference: ReleaseVersion`
-- [ ] 3. Минимальный код: `ReleaseVersion`
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — падает: `Unresolved reference: ReleaseVersion`
+- [x] 3. Минимальный код: `ReleaseVersion`
   ```kotlin
   package io.github.nakulov.standards.task.release
 
   private const val TAG_PREFIX = "v"
   private const val DEV_SUFFIX = "-dev."
+  private const val MAJOR_GROUP = 1
+  private const val MINOR_GROUP = 2
+  private const val PATCH_GROUP = 3
+  private const val DEV_GROUP = 4
+  private const val SNAPSHOT_GROUP = 5
 
   // X.Y.Z, затем необязательно -dev.N (группа 4 — N) или -SNAPSHOT (группа 5).
   private val FORMAT = Regex(pattern = "(\\d+)\\.(\\d+)\\.(\\d+)(?:-dev\\.(\\d+)|(-SNAPSHOT))?")
@@ -461,13 +466,13 @@
           /** [text] — выпуск, сборка `dev` или локальная сборка; другой формат — `null`. */
           fun parse(text: String): ReleaseVersion? {
               val match = FORMAT.matchEntire(text) ?: return null
-              val (major, minor, patch, dev, snapshot) = match.destructured
+              val groups = match.groupValues
               // У локальной сборки номера сборки нет, но она младше выпуска своего X.Y.Z: номер 0.
-              val devNumber = if (snapshot.isEmpty()) dev.toIntOrNull() else 0
+              val devNumber = if (groups[SNAPSHOT_GROUP].isEmpty()) groups[DEV_GROUP].toIntOrNull() else 0
               return ReleaseVersion(
-                  major = major.toInt(),
-                  minor = minor.toInt(),
-                  patch = patch.toInt(),
+                  major = groups[MAJOR_GROUP].toInt(),
+                  minor = groups[MINOR_GROUP].toInt(),
+                  patch = groups[PATCH_GROUP].toInt(),
                   devNumber = devNumber,
               )
           }
@@ -517,9 +522,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: `task update` сравнивает через `ReleaseVersion`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/update/UpdateFacts.kt:15-33` — `toReleaseNumber` → `toReleaseVersion`
@@ -528,7 +533,7 @@
 - Изменить: `scripts/app/build.gradle.kts:9-12` — `0.0.0-SNAPSHOT`
 - Изменить: `docs/commands/update.md:11` — правило сравнения
 
-- [ ] 1. Падающий тест: сборки `dev`, старые `1.0.N`, номер не по формату
+- [x] 1. Падающий тест: сборки `dev`, старые `1.0.N`, номер не по формату
   В `UpdateFactsSpecData.kt` заменить `makeLocalBuildFacts` и `makeLocalBuildProceed`, добавить в конец:
   ```kotlin
   fun makeLocalBuildFacts(): UpdateFacts {
@@ -614,8 +619,8 @@
               arg3 = makeUnknownInstalledProceed(),
           ),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: случаи «1.1.0 новее 1.1.0-dev.5» и «1.1.1-dev.10 новее 1.1.1-dev.9» — по последней части `0 < 5`, `10` против `9` в другой сборке; ожидаемое `InstallRelease`, получено «последняя версия»
-- [ ] 3. Минимальный код: `UpdateFacts.kt` — заменить строки 15–33
+- [x] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: случаи «1.1.0 новее 1.1.0-dev.5» и «1.1.1-dev.10 новее 1.1.1-dev.9» — по последней части `0 < 5`, `10` против `9` в другой сборке; ожидаемое `InstallRelease`, получено «последняя версия»
+- [x] 3. Минимальный код: `UpdateFacts.kt` — заменить строки 15–33
   ```kotlin
   /**
    * Решение `task update`. Версии сравниваются по семантике [ReleaseVersion]: выпуск новее сборок `dev` своего номера.
@@ -648,15 +653,15 @@
   ```markdown
   - последняя версия — наибольшая по семантике: `1.0.10` новее `1.0.9`; выпуск `1.2.0` новее сборки `dev` `1.2.0-dev.40`, а сборка `1.2.1-dev.41` — новее выпуска `1.2.0`; локальная сборка `0.0.0-SNAPSHOT` и версия не по формату — младше любой;
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` и `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` и `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] `task update` сравнивает по семантике — проверено случаями `UpdateFactsSpec`
-- [ ] Крайние случаи: локальная сборка, номер не по формату, старая `1.0.36`
-- [ ] Полный набор тестов зелёный — `./gradlew check`
-- [ ] Документация: `docs/commands/update.md`
+- [x] `task update` сравнивает по семантике — проверено случаями `UpdateFactsSpec`
+- [x] Крайние случаи: локальная сборка, номер не по формату, старая `1.0.36`
+- [x] Полный набор тестов зелёный — `./gradlew check`
+- [x] Документация: `docs/commands/update.md`
 
 ## PR 2: сборки dev нумеруются от тега выпуска
 **Объём:**
