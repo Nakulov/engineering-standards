@@ -215,7 +215,7 @@
   - [x] Задача 13: решение выпуска `decideRelease`
   - [x] Задача 14: форма `<версия> --notes-file` команды
   - [x] Задача 15: документ — форма выпуска
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
   - [ ] Задача 16: шаблон заметок и процесс в `release.md`
   - [ ] Задача 17: workflow `release.yml`
@@ -2574,10 +2574,10 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] `task release <версия> --notes-file` ставит и отправляет тег — `ReleaseCommandSpec`, `ReleaseFactsSpec`
-- [ ] Крайние случаи: каждый отказ из «Что проверяет» — случай `ReleaseFactsSpec`; неполная форма — код 2
-- [ ] Полный набор тестов зелёный — `./gradlew check`
-- [ ] Документация: `docs/commands/release.md`
+- [x] `task release <версия> --notes-file` ставит и отправляет тег — `ReleaseCommandSpec`, `ReleaseFactsSpec`
+- [x] Крайние случаи: каждый отказ из «Что проверяет» — случай `ReleaseFactsSpec`; неполная форма — код 2
+- [x] Полный набор тестов зелёный — `./gradlew check`
+- [x] Документация: `docs/commands/release.md`
 
 ## PR 8: выпуск проходит от /release до GitHub Release
 **Объём:**
