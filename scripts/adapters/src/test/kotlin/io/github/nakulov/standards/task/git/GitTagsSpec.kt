@@ -3,9 +3,11 @@ package io.github.nakulov.standards.task.git
 import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
+import io.github.nakulov.kotestkit.shouldThrowWithMessageTest
 import io.github.nakulov.kotestkit.then
 import io.github.nakulov.kotestkit.`when`
 import io.github.nakulov.kotestkit.withGivens
+import io.github.nakulov.standards.task.cli.TaskError
 import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.BehaviorSpec
 import io.mockk.every
@@ -52,6 +54,38 @@ class GitTagsSpec : BehaviorSpec({
         every { command.read(args) } returns TAGS_LOG
         shouldReturnTest(expected = makeTagCommits()) {
             tags.findCommitsSince(tag, TAGS_REF)
+        }
+    }
+
+    given(name = "тег выпуска отправлен") {
+        every { command.read(makeAnnotateArgs()) } returns ""
+        every { command.read(makePushTagArgs()) } returns ""
+        `when` {
+            tags.pushReleaseTag(
+                TAGS_NEW,
+                TAGS_COMMIT,
+                TAGS_NOTES_FILE,
+            )
+            then {
+                verifySequence {
+                    command.read(makeAnnotateArgs())
+                    command.read(makePushTagArgs())
+                }
+            }
+        }
+    }
+
+    // Удаление проверяет строгий мок: вызов без заглушки delete упал бы MockKException, а не сбоем git push.
+    given(name = "тег выпуска не отправлен") {
+        every { command.read(makeAnnotateArgs()) } returns ""
+        every { command.read(makePushTagArgs()) } throws TaskError.Failure(message = TAGS_PUSH_FAILURE)
+        every { command.read(makeDeleteTagArgs()) } returns ""
+        shouldThrowWithMessageTest<TaskError.Failure>(message = TAGS_PUSH_FAILURE) {
+            tags.pushReleaseTag(
+                TAGS_NEW,
+                TAGS_COMMIT,
+                TAGS_NOTES_FILE,
+            )
         }
     }
 })

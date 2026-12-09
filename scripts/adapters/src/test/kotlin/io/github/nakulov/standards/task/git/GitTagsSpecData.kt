@@ -79,3 +79,36 @@ fun makeTagHistory(): ReleaseHistory {
         lastTag = TAGS_LAST,
     )
 }
+
+const val TAGS_NEW = "v1.3.0"
+const val TAGS_NOTES_FILE = "/work/notes.md"
+const val TAGS_PUSH_FAILURE = "git push: ! [remote rejected] v1.3.0 -> v1.3.0 (permission denied)"
+
+fun makeAnnotateArgs(): List<String> {
+    return listOf(
+        "tag",
+        "--annotate",
+        "--cleanup=verbatim",
+        "--file",
+        TAGS_NOTES_FILE,
+        TAGS_NEW,
+        TAGS_COMMIT,
+    )
+}
+
+fun makePushTagArgs(): List<String> {
+    return listOf(
+        "push",
+        "--quiet",
+        "origin",
+        "refs/tags/v1.3.0",
+    )
+}
+
+fun makeDeleteTagArgs(): List<String> {
+    return listOf(
+        "tag",
+        "--delete",
+        TAGS_NEW,
+    )
+}
