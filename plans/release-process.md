@@ -785,7 +785,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt` — история, черновик, общие отказы для `decideRelease` (PR 7)
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpec.kt`, `ReleaseHistorySpecData.kt`
 
-- [ ] 1. Падающий тест: черновик с тегом, первый выпуск, нет изменений, тег не по формату
+- [x] 1. Падающий тест: черновик с тегом, первый выпуск, нет изменений, тег не по формату
   ```kotlin
   // ReleaseHistorySpecData.kt
   package io.github.nakulov.standards.task.release
@@ -910,7 +910,7 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает: `Unresolved reference: ReleaseCommit`
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает: `Unresolved reference: ReleaseCommit`
 - [ ] 3. Минимальный код:
   ```kotlin
   // ReleaseCommit.kt
@@ -969,7 +969,7 @@
   // Тега нет — первый выпуск FIRST; тег не по формату — null.
   private fun ReleaseHistory.findVersionNotes(): List<String>? {
       val tag = lastTag ?: return listOf(element = "выпусков нет — первый выпуск: ${ReleaseVersion.FIRST}")
-      val last = ReleaseVersion.parseTag(tag) ?: return null
+      val last = parseReleaseTag(tag) ?: return null
       return listOf(
           "прошлый выпуск: $tag",
           "следующий: patch ${last.nextPatch()}, minor ${last.nextMinor()}, major ${last.nextMajor()}",
@@ -2323,7 +2323,7 @@
    * [ReleaseVersion.FIRST]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
    */
   fun ReleaseFacts.decideRelease(request: ReleaseRequest): Decision {
-      val version = ReleaseVersion.parse(request.version)
+      val version = parseReleaseVersion(request.version)
           ?.takeIf { parsed -> parsed.devNumber == null }
           ?: return Decision.Refused(text = "${request.version} — не номер выпуска: нужен X.Y.Z, например 1.2.0")
       val refusal = Rules.findFirstRefusal(
@@ -2349,7 +2349,7 @@
 
   private fun ReleaseFacts.findOldVersionRefusal(version: ReleaseVersion): Decision.Refused? {
       val tag = history.lastTag ?: return findFirstVersionRefusal(version)
-      val last = ReleaseVersion.parseTag(tag) ?: return history.createBadTagRefusal()
+      val last = parseReleaseTag(tag) ?: return history.createBadTagRefusal()
       if (version > last) return null
       val next = "${last.nextPatch()}, ${last.nextMinor()} или ${last.nextMajor()}"
       return Decision.Refused(text = "$version не больше прошлого выпуска $tag — возьмите $next")
