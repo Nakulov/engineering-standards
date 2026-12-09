@@ -155,3 +155,13 @@ fun makeCompactEnvironment(): EnvironmentFacts {
 fun makeNoScopesEnvironment(): EnvironmentFacts {
     return EnvironmentFacts(scopes = emptyList(), isAdmin = false)
 }
+
+const val CHECK_COMMIT = "4f2a9c1e"
+const val CHECK_RUNS_SUCCESS = "{\"check_runs\": [{\"status\": \"completed\", \"conclusion\": \"success\"}]}"
+const val CHECK_RUNS_FAILURE = "{\"check_runs\": [{\"status\": \"completed\", \"conclusion\": \"failure\"}]}"
+const val CHECK_RUNS_PENDING = "{\"check_runs\": [{\"status\": \"in_progress\", \"conclusion\": null}]}"
+const val CHECK_RUNS_EMPTY = "{\"check_runs\": []}"
+
+fun makeCommitCheckRunsArgs(): List<String> {
+    return listOf("api", "repos/{owner}/{repo}/commits/4f2a9c1e/check-runs?check_name=check")
+}
