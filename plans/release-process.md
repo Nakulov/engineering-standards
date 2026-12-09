@@ -201,7 +201,7 @@
   - [x] Приёмка
 - PR 4: команда task release --draft печатает черновик
   - [x] Задача 7: `ReleaseCommand` с `--draft`
-  - [ ] Задача 8: документ `docs/commands/release.md`
+  - [x] Задача 8: документ `docs/commands/release.md`
   - [ ] Приёмка
 - PR 5: статус проверки check читается из GitHub
   - [ ] Задача 9: `CheckState`
@@ -1495,7 +1495,7 @@
 
 Тест: не применим — документ без логики; проверки языка не применимы.
 
-- [ ] 1. `docs/commands/release.md`:
+- [x] 1. `docs/commands/release.md`:
   ````markdown
   # task release
 
@@ -1545,8 +1545,8 @@
   ```markdown
   | `task release` | [release.md](release.md) | выпуск: черновик заметок, тег `vX.Y.Z` |
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (банк и ссылки)
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (банк и ссылки)
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] `task release --draft` печатает черновик — `ReleaseCommandSpec`

@@ -18,6 +18,7 @@
 | `task plan` | [plan.md](plan.md) | сохранить план в ветку задачи |
 | `task stage` | [stage.md](stage.md) | завести веху этапа |
 | `task update` | [update.md](update.md) | поставить последнюю версию `task` из GitHub Packages |
+| `task release` | [release.md](release.md) | выпуск: черновик заметок, тег `vX.Y.Z` |
 | `task setup` | [setup.md](setup.md) | настроить репозиторий по стандарту или сверить настройки |
 
 ## Коды выхода
