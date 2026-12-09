@@ -31,7 +31,7 @@ tasks.test {
     inputs.files(
         rootProject.files(
             "skills", "agents", "rules", "docs", "templates", ".github",
-            "hooks/session-start", "modules.settings.gradle.kts",
+            "hooks", "modules.settings.gradle.kts",
         ),
         rootProject.fileTree(/* baseDir = */ "scripts") {
             include("ARCHITECTURE.md", "*/build.gradle.kts")
