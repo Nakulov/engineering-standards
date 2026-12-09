@@ -3,6 +3,7 @@ package io.github.nakulov.standards.task.update
 import io.github.nakulov.standards.action.Decision
 import io.github.nakulov.standards.action.ReleaseAction
 import io.github.nakulov.standards.task.release.ReleaseVersion
+import io.github.nakulov.standards.task.release.parseReleaseVersion
 
 /**
  * Факты `task update`: [installed] — установленная версия, `null` — task не установлен; [versions] — версии,
@@ -29,5 +30,5 @@ fun UpdateFacts.decideUpdate(): Decision {
 
 // Версия не по формату — младше любой: такую установку task update заменяет опубликованной.
 private fun toReleaseVersion(version: String): ReleaseVersion {
-    return ReleaseVersion.parse(version) ?: ReleaseVersion.OLDEST
+    return parseReleaseVersion(version) ?: ReleaseVersion.OLDEST
 }

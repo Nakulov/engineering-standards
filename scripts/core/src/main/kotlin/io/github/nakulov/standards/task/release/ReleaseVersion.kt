@@ -1,15 +1,6 @@
 package io.github.nakulov.standards.task.release
 
-private const val TAG_PREFIX = "v"
 private const val DEV_SUFFIX = "-dev."
-private const val MAJOR_GROUP = 1
-private const val MINOR_GROUP = 2
-private const val PATCH_GROUP = 3
-private const val DEV_GROUP = 4
-private const val SNAPSHOT_GROUP = 5
-
-// X.Y.Z, затем необязательно -dev.N (группа 4 — N) или -SNAPSHOT (группа 5).
-private val FORMAT = Regex(pattern = "(\\d+)\\.(\\d+)\\.(\\d+)(?:-dev\\.(\\d+)|(-SNAPSHOT))?")
 
 // У выпуска номера сборки нет — он идёт после любой сборки dev своего X.Y.Z.
 private val ORDER = compareBy<ReleaseVersion> { version -> version.major }
@@ -31,6 +22,8 @@ data class ReleaseVersion(
 
     companion object {
 
+        const val TAG_PREFIX = "v"
+
         /** Первый выпуск: старые сборки `1.0.<номер запуска>` в GitHub Packages младше него. */
         val FIRST = ReleaseVersion(
             major = 1,
@@ -45,26 +38,6 @@ data class ReleaseVersion(
             patch = 0,
             devNumber = 0,
         )
-
-        /** [text] — выпуск, сборка `dev` или локальная сборка; другой формат — `null`. */
-        fun parse(text: String): ReleaseVersion? {
-            val match = FORMAT.matchEntire(text) ?: return null
-            val groups = match.groupValues
-            // У локальной сборки номера сборки нет, но она младше выпуска своего X.Y.Z: номер 0.
-            val devNumber = if (groups[SNAPSHOT_GROUP].isEmpty()) groups[DEV_GROUP].toIntOrNull() else 0
-            return ReleaseVersion(
-                major = groups[MAJOR_GROUP].toInt(),
-                minor = groups[MINOR_GROUP].toInt(),
-                patch = groups[PATCH_GROUP].toInt(),
-                devNumber = devNumber,
-            )
-        }
-
-        /** Номер из тега выпуска `vX.Y.Z`; тег не по формату — `null`. */
-        fun parseTag(tag: String): ReleaseVersion? {
-            if (!tag.startsWith(TAG_PREFIX)) return null
-            return parse(tag.removePrefix(TAG_PREFIX))
-        }
     }
 
     override fun compareTo(other: ReleaseVersion): Int {

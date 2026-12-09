@@ -17,7 +17,7 @@ class ReleaseVersionSpec : BehaviorSpec({
         case(arg1 = "v1.2.3", arg2 = null),
     ) { text, expected ->
         shouldReturnTest(expected) {
-            ReleaseVersion.parse(text)
+            parseReleaseVersion(text)
         }
     }
 
@@ -27,7 +27,7 @@ class ReleaseVersionSpec : BehaviorSpec({
         case(arg1 = "1.2.3", arg2 = null),
     ) { tag, expected ->
         shouldReturnTest(expected) {
-            ReleaseVersion.parseTag(tag)
+            parseReleaseTag(tag)
         }
     }
 
