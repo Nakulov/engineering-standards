@@ -32,9 +32,29 @@ class UpdateFactsSpec : BehaviorSpec({
             arg3 = makeFirstInstallProceed(),
         ),
         case(
-            arg1 = "локальная сборка 1.0.0",
+            arg1 = "локальная сборка 0.0.0-SNAPSHOT",
             arg2 = makeLocalBuildFacts(),
             arg3 = makeLocalBuildProceed(),
+        ),
+        case(
+            arg1 = "сборка dev младше выпуска — 1.1.0 новее 1.1.0-dev.5",
+            arg2 = makeDevBeforeReleaseFacts(),
+            arg3 = makeDevBeforeReleaseProceed(),
+        ),
+        case(
+            arg1 = "старая 1.0.36 младше сборки 1.1.0-dev.3",
+            arg2 = makeLegacyInstalledFacts(),
+            arg3 = makeLegacyInstalledProceed(),
+        ),
+        case(
+            arg1 = "сборки dev по номеру — 1.1.1-dev.10 новее 1.1.1-dev.9",
+            arg2 = makeDevNumberFacts(),
+            arg3 = makeDevNumberProceed(),
+        ),
+        case(
+            arg1 = "установлена версия не по формату",
+            arg2 = makeUnknownInstalledFacts(),
+            arg3 = makeUnknownInstalledProceed(),
         ),
         case(
             arg1 = "установлена последняя",

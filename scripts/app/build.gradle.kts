@@ -6,10 +6,10 @@ plugins {
     `maven-publish`
 }
 
-// Номер версии установки: CI передаёт номер выпуска (-Ptask.version=1.0.<номер запуска>); локальная сборка — 1.0.0,
-// младше любого выпуска: task update ставит поверх неё опубликованную версию.
+// Номер версии установки: CI передаёт номер сборки dev или выпуска (-Ptask.version=…); локальная сборка —
+// 0.0.0-SNAPSHOT, младше любой опубликованной: task update ставит поверх неё опубликованную версию.
 version = providers.gradleProperty(/* propertyName = */ "task.version")
-    .getOrElse(/* defaultValue = */ "1.0.0")
+    .getOrElse(/* defaultValue = */ "0.0.0-SNAPSHOT")
 
 application {
     applicationName = "task"

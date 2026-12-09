@@ -189,7 +189,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: task update сравнивает версии по семантике
   - [x] Задача 1: номер версии `ReleaseVersion`
-  - [ ] Задача 2: `task update` сравнивает через `ReleaseVersion`
+  - [x] Задача 2: `task update` сравнивает через `ReleaseVersion`
   - [ ] Приёмка
 - PR 2: сборки dev нумеруются от тега выпуска
   - [ ] Задача 3: шаг `dev-version` и публикация с его номером
@@ -533,7 +533,7 @@
 - Изменить: `scripts/app/build.gradle.kts:9-12` — `0.0.0-SNAPSHOT`
 - Изменить: `docs/commands/update.md:11` — правило сравнения
 
-- [ ] 1. Падающий тест: сборки `dev`, старые `1.0.N`, номер не по формату
+- [x] 1. Падающий тест: сборки `dev`, старые `1.0.N`, номер не по формату
   В `UpdateFactsSpecData.kt` заменить `makeLocalBuildFacts` и `makeLocalBuildProceed`, добавить в конец:
   ```kotlin
   fun makeLocalBuildFacts(): UpdateFacts {
@@ -619,8 +619,8 @@
               arg3 = makeUnknownInstalledProceed(),
           ),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: случаи «1.1.0 новее 1.1.0-dev.5» и «1.1.1-dev.10 новее 1.1.1-dev.9» — по последней части `0 < 5`, `10` против `9` в другой сборке; ожидаемое `InstallRelease`, получено «последняя версия»
-- [ ] 3. Минимальный код: `UpdateFacts.kt` — заменить строки 15–33
+- [x] 2. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — падает: случаи «1.1.0 новее 1.1.0-dev.5» и «1.1.1-dev.10 новее 1.1.1-dev.9» — по последней части `0 < 5`, `10` против `9` в другой сборке; ожидаемое `InstallRelease`, получено «последняя версия»
+- [x] 3. Минимальный код: `UpdateFacts.kt` — заменить строки 15–33
   ```kotlin
   /**
    * Решение `task update`. Версии сравниваются по семантике [ReleaseVersion]: выпуск новее сборок `dev` своего номера.
@@ -653,9 +653,9 @@
   ```markdown
   - последняя версия — наибольшая по семантике: `1.0.10` новее `1.0.9`; выпуск `1.2.0` новее сборки `dev` `1.2.0-dev.40`, а сборка `1.2.1-dev.41` — новее выпуска `1.2.0`; локальная сборка `0.0.0-SNAPSHOT` и версия не по формату — младше любой;
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` и `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*UpdateFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` и `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] `task update` сравнивает по семантике — проверено случаями `UpdateFactsSpec`
