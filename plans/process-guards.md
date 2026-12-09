@@ -98,8 +98,8 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Запись файлов через Bash останавливается хуком
   - [x] Задача 1: Хук `bash-guard` отклоняет запись файлов
-  - [ ] Задача 2: Хук подключён к Bash
-  - [ ] Приёмка
+  - [x] Задача 2: Хук подключён к Bash
+  - [x] Приёмка
 - PR 2: Агенты и скиллы работают по уточнённым правилам
   - [ ] Задача 3: Ревьюер стандартов читает строку банка целиком
   - [ ] Задача 4: Исполнитель отвечает записью, а не пишет журнал
@@ -292,7 +292,7 @@
 - Изменить: `BashGuardHookSpec.kt`, `BashGuardHookSpecData.kt` — случай «хук подключён»
 - Изменить: `scripts/ARCHITECTURE.md:13` — строка `:repo-checks` называет хуки плагина
 
-- [ ] 1. Падающий тест: `hooks/hooks.json` целиком — с `PreToolUse` для Bash.
+- [x] 1. Падающий тест: `hooks/hooks.json` целиком — с `PreToolUse` для Bash.
   `ReadHooksJson.kt`:
   ```kotlin
   package io.github.nakulov.standards.repochecks
@@ -343,8 +343,8 @@
           readHooksJson()
       }
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — падает: случай «хук подключён к Bash в hooks/hooks.json» — `expected:<…"PreToolUse"…> but was:<…>` (в файле только `SessionStart`).
-- [ ] 3. Минимальный код: `hooks/hooks.json` целиком:
+- [x] 2. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — падает: случай «хук подключён к Bash в hooks/hooks.json» — `expected:<…"PreToolUse"…> but was:<…>` (в файле только `SessionStart`).
+- [x] 3. Минимальный код: `hooks/hooks.json` целиком:
   ```json
   {
     "hooks": {
@@ -381,16 +381,16 @@
   ```
   | `:repo-checks` | спеки содержимого репозитория: банк, скиллы, шаблоны, хуки плагина, шаблоны Python, доска, эта таблица | — | — |
   ```
-- [ ] 4. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — зелёный: `BUILD SUCCESSFUL`.
-- [ ] 5. Запустить проверки языка: `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL` (в том числе `FindArchitectureErrorsSpec` по таблице модулей).
-- [ ] 6. Коммит — `hooks.json`, `ReadHooksJson.kt`, спека, данные и `ARCHITECTURE.md` вместе.
+- [x] 4. Запустить `./gradlew :repo-checks:test --tests '*BashGuardHookSpec*'` — зелёный: `BUILD SUCCESSFUL`.
+- [x] 5. Запустить проверки языка: `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL` (в том числе `FindArchitectureErrorsSpec` по таблице модулей).
+- [x] 6. Коммит — `hooks.json`, `ReadHooksJson.kt`, спека, данные и `ARCHITECTURE.md` вместе.
 
 ### Приёмка
-- [ ] Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `git ls-files -s hooks/bash-guard | grep -q '^100755'` — код 0 (бит запуска в git)
-- [ ] Что даёт этот PR — проверено: формы записи отклоняются, чтение и потоки проходят (случаи спеки)
-- [ ] Крайние случаи обработаны: пустой вход, не JSON, `>` в описании, `perl -M…` — код 0
-- [ ] Документация: `scripts/ARCHITECTURE.md` — строка `:repo-checks` называет хуки, а не только хук сессии
+- [x] Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `git ls-files -s hooks/bash-guard | grep -q '^100755'` — код 0 (бит запуска в git)
+- [x] Что даёт этот PR — проверено: формы записи отклоняются, чтение и потоки проходят (случаи спеки)
+- [x] Крайние случаи обработаны: пустой вход, не JSON, `>` в описании, `perl -M…` — код 0
+- [x] Документация: `scripts/ARCHITECTURE.md` — строка `:repo-checks` называет хуки, а не только хук сессии
 
 ## PR 2: Агенты и скиллы работают по уточнённым правилам
 **Объём:** `agents/standards-reviewer.md`, `agents/plan-executor.md`, `skills/execute/SKILL.md`, `skills/decompose/SKILL.md`, `agents/plan-reviewer.md` — тексты правил; ≈ 5 файлов

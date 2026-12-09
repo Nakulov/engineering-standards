@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.repochecks
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -34,5 +35,8 @@ class BashGuardHookSpec : BehaviorSpec({
         shouldReturnTest(expected) {
             makeGuardRun(input)
         }
+    }
+    shouldReturnTest(HOOKS_JSON, options = TestOptions(name = "хук подключён к Bash в hooks/hooks.json")) {
+        readHooksJson()
     }
 })

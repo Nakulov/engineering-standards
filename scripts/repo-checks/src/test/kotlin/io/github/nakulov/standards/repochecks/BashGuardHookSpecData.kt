@@ -24,6 +24,32 @@ const val GIT_LOG_INPUT = """{"tool_name":"Bash","tool_input":{"command":"git lo
 const val DESCRIPTION_INPUT =
     """{"tool_name":"Bash","tool_input":{"command":"git log --oneline","description":"a > b"}}"""
 const val NOT_JSON_INPUT = "not json"
+const val HOOKS_JSON = "{\n" +
+    "  \"hooks\": {\n" +
+    "    \"SessionStart\": [\n" +
+    "      {\n" +
+    "        \"matcher\": \"startup|resume|clear|compact\",\n" +
+    "        \"hooks\": [\n" +
+    "          {\n" +
+    "            \"type\": \"command\",\n" +
+    "            \"command\": \"\\\"\${CLAUDE_PLUGIN_ROOT}/hooks/session-start\\\"\"\n" +
+    "          }\n" +
+    "        ]\n" +
+    "      }\n" +
+    "    ],\n" +
+    "    \"PreToolUse\": [\n" +
+    "      {\n" +
+    "        \"matcher\": \"Bash\",\n" +
+    "        \"hooks\": [\n" +
+    "          {\n" +
+    "            \"type\": \"command\",\n" +
+    "            \"command\": \"\\\"\${CLAUDE_PLUGIN_ROOT}/hooks/bash-guard\\\"\"\n" +
+    "          }\n" +
+    "        ]\n" +
+    "      }\n" +
+    "    ]\n" +
+    "  }\n" +
+    "}\n"
 
 fun makeBlockedRun(): HookRun {
     return HookRun(
