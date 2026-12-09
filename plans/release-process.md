@@ -213,7 +213,7 @@
   - [x] Приёмка
 - PR 7: команда task release <версия> ставит тег выпуска
   - [x] Задача 13: решение выпуска `decideRelease`
-  - [ ] Задача 14: форма `<версия> --notes-file` команды
+  - [x] Задача 14: форма `<версия> --notes-file` команды
   - [ ] Задача 15: документ — форма выпуска
   - [ ] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
@@ -2368,7 +2368,7 @@
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommand.kt` — аргумент, опция, выбор формы
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommandSpec.kt`, `ReleaseCommandSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   `ReleaseCommandSpecData.kt` — в конец; импорт `io.github.nakulov.standards.action.GitAction`:
   ```kotlin
   const val RELEASE_COMMAND_NOTES_PATH = "/work/notes.md"
@@ -2434,8 +2434,8 @@
           case(arg1 = makeVersionOnlyArgs()),
           case(arg1 = makeNotesOnlyArgs()),
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: случай «выпуск» — `UsageError: Got unexpected extra argument (1.2.0)`
-- [ ] 3. Минимальный код: `ReleaseCommand.kt` целиком
+- [x] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: случай «выпуск» — `UsageError: Got unexpected extra argument (1.2.0)`
+- [x] 3. Минимальный код: `ReleaseCommand.kt` целиком
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2515,9 +2515,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 15: документ — форма выпуска
 - Изменить: `docs/commands/release.md` — строка использования, «Когда звать», «Что проверяет», «Отказы», «Сбои»
