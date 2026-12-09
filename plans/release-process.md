@@ -90,7 +90,7 @@
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/CheckStateSpec.kt`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt` — `getCheckState(commit): CheckState`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponse.kt`, `CheckRunDto.kt` — ответ `check-runs`
-- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/check_runs.json`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt` — `getCheckState`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`
 
@@ -1558,10 +1558,10 @@
 **Объём:**
 - `CheckState.kt`, `CheckStateSpec.kt` — итог;
 - `GitHubFactSource.kt` — порт;
-- `CheckRunsResponse.kt`, `CheckRunDto.kt`, `CheckRunsResponseSpec.kt`, `check_runs.json` — ответ GitHub;
+- `CheckRunsResponse.kt`, `CheckRunDto.kt`, `CheckRunsResponseSpec.kt` — ответ GitHub;
 - `GitHubFacts.kt`, `GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt` — факт.
 
-≈ 10 файлов.
+≈ 9 файлов.
 
 ### Задача 9: `CheckState`
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/CheckState.kt`
@@ -1637,26 +1637,13 @@
 
 ### Задача 10: ответ `check-runs` и факт `getCheckState`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponse.kt`, `CheckRunDto.kt`
-- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`, `scripts/adapters/src/test/resources/dto/github/check_runs.json`
+- Создать: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponseSpec.kt`
+- Не менять: `scripts/adapters/src/test/resources/dto/github/check_runs.json` — уже есть, его читает `TotalCountResponseSpec`; `CheckRunsResponseSpec` декодирует его же
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/fact/GitHubFactSource.kt:17` — метод в конце
 - Изменить: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/fact/GitHubFacts.kt:71` — `getCheckState` после `getEnvironment`
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/fact/GitHubFactsSpec.kt`, `GitHubFactsSpecData.kt`
 
 - [ ] 1. Падающий тест: формат ответа и итог по ответу
-  `check_runs.json`:
-  ```json
-  {
-    "total_count": 1,
-    "check_runs": [
-      {
-        "id": 101,
-        "name": "check",
-        "status": "completed",
-        "conclusion": "success"
-      }
-    ]
-  }
-  ```
   ```kotlin
   // CheckRunsResponseSpec.kt
   package io.github.nakulov.standards.task.github
@@ -1683,7 +1670,7 @@
   const val CHECK_RUNS_PENDING = "{\"check_runs\": [{\"status\": \"in_progress\", \"conclusion\": null}]}"
   const val CHECK_RUNS_EMPTY = "{\"check_runs\": []}"
 
-  fun makeCheckRunsArgs(): List<String> {
+  fun makeCommitCheckRunsArgs(): List<String> {
       return listOf("api", "repos/{owner}/{repo}/commits/4f2a9c1e/check-runs?check_name=check")
   }
   ```
@@ -1696,7 +1683,7 @@
           case(arg1 = CheckState.PENDING, arg2 = CHECK_RUNS_PENDING),
           case(arg1 = CheckState.MISSING, arg2 = CHECK_RUNS_EMPTY),
       ) { expected, json ->
-          every { gitHub.read(makeCheckRunsArgs()) } returns json
+          every { gitHub.read(makeCommitCheckRunsArgs()) } returns json
           shouldReturnTest(expected) {
               facts.getCheckState(CHECK_COMMIT)
           }
