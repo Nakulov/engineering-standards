@@ -204,7 +204,7 @@
   - [x] Задача 8: документ `docs/commands/release.md`
   - [x] Приёмка
 - PR 5: статус проверки check читается из GitHub
-  - [ ] Задача 9: `CheckState`
+  - [x] Задача 9: `CheckState`
   - [ ] Задача 10: ответ `check-runs` и факт `getCheckState`
   - [ ] Приёмка
 - PR 6: тег выпуска с заметками уходит в origin
@@ -1567,7 +1567,7 @@
 - Создать: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/CheckState.kt`
 - Создать: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/CheckStateSpec.kt`
 
-- [ ] 1. Падающий тест: отказ по каждому итогу
+- [x] 1. Падающий тест: отказ по каждому итогу
   ```kotlin
   package io.github.nakulov.standards.task.release
 
@@ -1605,8 +1605,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — падает: `Unresolved reference: CheckState`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — падает: `Unresolved reference: CheckState`
+- [x] 3. Минимальный код:
   ```kotlin
   package io.github.nakulov.standards.task.release
 
@@ -1631,9 +1631,9 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*CheckStateSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 10: ответ `check-runs` и факт `getCheckState`
 - Создать: `scripts/adapters/src/main/kotlin/io/github/nakulov/standards/task/github/CheckRunsResponse.kt`, `CheckRunDto.kt`
