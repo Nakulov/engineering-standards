@@ -197,7 +197,7 @@
 - PR 3: черновик выпуска строится по истории origin/dev
   - [x] Задача 4: черновик в ядре — `ReleaseHistory.decideDraft`
   - [x] Задача 5: теги и лог — `GitTags`
-  - [ ] Задача 6: факт `getReleaseHistory`
+  - [x] Задача 6: факт `getReleaseHistory`
   - [ ] Приёмка
 - PR 4: команда task release --draft печатает черновик
   - [ ] Задача 7: `ReleaseCommand` с `--draft`
@@ -1278,11 +1278,11 @@
       fun getReleaseHistory(): ReleaseHistory
   ```
   `GitFacts.kt` — параметр конструктора после `branchBase` и метод после `getBranchAddedPaths`; импорты `io.github.nakulov.standards.action.BranchAction`, `io.github.nakulov.standards.task.git.GitTags`, `io.github.nakulov.standards.task.release.ReleaseHistory`:
-  Конструктор — седьмой параметр даёт `LongParameterList`; подавление согласовано пользователем (7 зависимостей, фасад фактов git), стоит на самом узком элементе — конструкторе, с комментарием выше:
+  Конструктор — седьмой параметр даёт `LongParameterList`; подавление согласовано пользователем (7 зависимостей, фасад фактов git), стоит на классе (на конструкторе `AnnotationOnSeparateLine` не даёт оставить `@Inject constructor(` в одной строке), с комментарием выше:
   ```kotlin
-  class GitFacts
   // Семь зависимостей: фасад фактов git собирает все источники, разбивать его по смыслу нельзя.
   @Suppress("LongParameterList")
+  class GitFacts
   @Inject constructor(
       ...
       private val branchBase: GitBranchBase,
@@ -1301,8 +1301,8 @@
       }
   ```
 - [x] 4. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`AdapterFactSource` делегирует `GitFactSource` — сборка `:app` проверяет граф Dagger)
-- [ ] 6. Коммит — тест и код вместе
+- [x] 5. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL` (`AdapterFactSource` делегирует `GitFactSource` — сборка `:app` проверяет граф Dagger)
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Черновик строится по истории — `ReleaseHistorySpec`; история читается из `origin` — `GitTagsSpec`, `GitFactsSpec`
