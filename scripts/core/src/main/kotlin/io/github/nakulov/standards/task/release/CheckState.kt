@@ -5,18 +5,30 @@ import io.github.nakulov.standards.action.Decision
 private const val SUBJECT = "проверка check на последнем коммите origin/dev"
 
 /** Итог последнего запуска обязательной проверки `check` на коммите: выпуск — только с [SUCCESS]. */
-enum class CheckState(
-    private val problem: String?,
-) {
-    SUCCESS(problem = null),
-    PENDING(problem = "ещё идёт — дождитесь и повторите"),
-    FAILED(problem = "не прошла — почините dev"),
-    MISSING(problem = "не запускалась — запустите workflow «Проверка» на dev"),
-    ;
+sealed interface CheckState {
 
     /** Отказ выпуска при этом итоге; [SUCCESS] — `null`. */
-    fun findRefusal(): Decision.Refused? {
-        val text = problem ?: return null
-        return Decision.Refused(text = "$SUBJECT $text")
+    fun findRefusal(): Decision.Refused?
+
+    data object SUCCESS : CheckState {
+
+        override fun findRefusal(): Decision.Refused? = null
+    }
+
+    data object PENDING : CheckState {
+
+        override fun findRefusal(): Decision.Refused? =
+            Decision.Refused(text = "$SUBJECT ещё идёт — дождитесь и повторите")
+    }
+
+    data object FAILED : CheckState {
+
+        override fun findRefusal(): Decision.Refused? = Decision.Refused(text = "$SUBJECT не прошла — почините dev")
+    }
+
+    data object MISSING : CheckState {
+
+        override fun findRefusal(): Decision.Refused? =
+            Decision.Refused(text = "$SUBJECT не запускалась — запустите workflow «Проверка» на dev")
     }
 }
