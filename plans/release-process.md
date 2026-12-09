@@ -212,7 +212,7 @@
   - [x] Задача 12: `GitTags.pushReleaseTag` и обработчик
   - [x] Приёмка
 - PR 7: команда task release <версия> ставит тег выпуска
-  - [ ] Задача 13: решение выпуска `decideRelease`
+  - [x] Задача 13: решение выпуска `decideRelease`
   - [ ] Задача 14: форма `<версия> --notes-file` команды
   - [ ] Задача 15: документ — форма выпуска
   - [ ] Приёмка
@@ -2025,7 +2025,7 @@
 
 `ReleaseRequestSpec` берёт данные из `ReleaseFactsSpecData` — запрос и факты одного выпуска, как `GroomedRequestSpec` из `GroomedFactsSpecData`.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // ReleaseFactsSpecData.kt
   package io.github.nakulov.standards.task.release
@@ -2265,8 +2265,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — падает: `Unresolved reference: ReleaseRequest`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — падает: `Unresolved reference: ReleaseRequest`
+- [x] 3. Минимальный код:
   ```kotlin
   // ReleaseRequest.kt
   package io.github.nakulov.standards.task.release
@@ -2360,9 +2360,9 @@
       return history.createNothingNewRefusal()
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 14: форма `<версия> --notes-file` команды
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommand.kt` — аргумент, опция, выбор формы
