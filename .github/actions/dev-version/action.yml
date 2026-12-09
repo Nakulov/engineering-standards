@@ -1,0 +1,19 @@
+# Номер сборки dev — общий для publish-task.yml и publish-gradle-plugin.yml; расчёт — dev-version.sh рядом. Нужен
+# checkout с fetch-depth: 0 — вся история и теги.
+name: Номер сборки dev
+description: Номер сборки dev от последнего тега выпуска
+
+outputs:
+  version:
+    description: Номер сборки, например 1.4.1-dev.312
+    value: ${{ steps.version.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    # Присваивание, а не echo "$(…)": упавший скрипт останавливает шаг (bash -e), номер не пишется пустым.
+    - id: version
+      shell: bash
+      run: |
+        version=$(bash "$GITHUB_ACTION_PATH/dev-version.sh")
+        echo "version=$version" >> "$GITHUB_OUTPUT"
