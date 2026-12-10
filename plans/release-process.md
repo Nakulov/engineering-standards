@@ -217,7 +217,7 @@
   - [x] Задача 15: документ — форма выпуска
   - [x] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
-  - [ ] Задача 16: шаблон заметок и процесс в `release.md`
+  - [x] Задача 16: шаблон заметок и процесс в `release.md`
   - [ ] Задача 17: workflow `release.yml`
   - [ ] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
   - [ ] Приёмка
@@ -2595,7 +2595,7 @@
 
 Тест: не применим — документы без логики; проверки языка не применимы.
 
-- [ ] 1. `docs/commands/release-notes.md`:
+- [x] 1. `docs/commands/release-notes.md`:
   ````markdown
   # Шаблон заметок выпуска
 
@@ -2655,8 +2655,8 @@
 
   В `release.yml` этого репозитория шаги отмечены комментариями «Общее» и «Проектное».
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Задача 17: workflow `release.yml`
 - Создать: `.github/workflows/release.yml`
