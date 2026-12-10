@@ -1,6 +1,7 @@
 package io.github.nakulov.standards.fact
 
 import io.github.nakulov.standards.setup.EnvironmentFacts
+import io.github.nakulov.standards.task.release.CheckState
 
 /** Факты GitHub и доски для решения команды — только чтение; реализация — в `:adapters`. */
 interface GitHubFactSource {
@@ -15,4 +16,7 @@ interface GitHubFactSource {
 
     /** Права токена `gh` и пользователя в репозитории папки — для проверки окружения `setup`. */
     fun getEnvironment(): EnvironmentFacts
+
+    /** Итог последнего запуска обязательной проверки `check` на коммите [commit]. */
+    fun getCheckState(commit: String): CheckState
 }

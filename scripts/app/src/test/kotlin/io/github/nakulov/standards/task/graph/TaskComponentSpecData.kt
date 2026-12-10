@@ -17,6 +17,7 @@ Commands:
   new      <тип> --title «…» --body-file <файл> [--parent N] [--blocked-by N,N] — задача по шаблону типа в Backlog
   plan     <N> <slug> [--long] --issue-parts <файл> — план plans/<slug>.md в ветку задачи; задача из Backlog — в Groomed
   pr       --title «…» --body-file <файл> [--check «команда»]… [--part] | --ready — черновик PR по шаблону; --ready — к ревью
+  release  --draft | <версия> --notes-file <файл> — черновик выпуска или тег vX.Y.Z с заметками
   setup    [--check | --confirm] — настройка репозитория по стандарту; --check — только сверить: 0 — соответствует, 1 — отклонения
   stage    create --title «…» --body-file <файл> [--due ГГГГ-ММ-ДД] — веха этапа по шаблону
   start    <N> <slug> [--long | --from long/<M>-…] [--worktree] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>

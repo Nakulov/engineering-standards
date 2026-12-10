@@ -7,6 +7,7 @@ import io.github.nakulov.standards.lifecycle.Status
 import io.github.nakulov.standards.setup.EnvironmentFacts
 import io.github.nakulov.standards.task.board.Board
 import io.github.nakulov.standards.task.cli.TaskError
+import io.github.nakulov.standards.task.github.CheckRunsResponse
 import io.github.nakulov.standards.task.github.GitHub
 import io.github.nakulov.standards.task.github.GitHub.Companion.API
 import io.github.nakulov.standards.task.github.GitHub.Companion.REPOSITORY
@@ -14,6 +15,7 @@ import io.github.nakulov.standards.task.github.GitHubJson
 import io.github.nakulov.standards.task.github.Issues
 import io.github.nakulov.standards.task.github.PullRequests
 import io.github.nakulov.standards.task.github.RepositoryPermissionsResponse
+import io.github.nakulov.standards.task.release.CheckState
 import jakarta.inject.Inject
 import kotlinx.serialization.serializer
 
@@ -21,6 +23,9 @@ private const val EPIC = "type:epic"
 private const val RESEARCH = "type:research"
 private const val CLOSES = "Closes"
 private const val SCOPES_HEADER = "X-OAuth-Scopes"
+private const val CHECK = "check"
+private const val COMPLETED = "completed"
+private const val SUCCESS = "success"
 private val USER_ARGS = listOf("api", "user", "--include")
 private val ADMIN_ARGS = listOf(API, REPOSITORY)
 
@@ -68,6 +73,19 @@ class GitHubFacts
         val headers = gitHub.read(USER_ARGS)
         val repository = GitHubJson.decode(serializer<RepositoryPermissionsResponse>(), gitHub.read(ADMIN_ARGS))
         return EnvironmentFacts(scopes = parseScopes(headers), isAdmin = repository.permissions?.isAdmin == true)
+    }
+
+    // GitHub по умолчанию отдаёт только последний запуск каждой проверки (filter=latest).
+    override fun getCheckState(commit: String): CheckState {
+        val path = "$REPOSITORY/commits/$commit/check-runs?check_name=$CHECK"
+        val response = GitHubJson.decode(serializer<CheckRunsResponse>(), gitHub.read(listOf(API, path)))
+        val run = response.checkRuns.firstOrNull()
+        return when {
+            run == null -> CheckState.MISSING
+            run.status != COMPLETED -> CheckState.PENDING
+            run.conclusion == SUCCESS -> CheckState.SUCCESS
+            else -> CheckState.FAILED
+        }
     }
 
     // Статус не по стандарту — поломка настройки доски, а не ветка решения: одно сообщение на все команды.

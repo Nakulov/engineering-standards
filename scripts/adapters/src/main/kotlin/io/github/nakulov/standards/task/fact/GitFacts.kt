@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.fact
 
+import io.github.nakulov.standards.action.BranchAction
 import io.github.nakulov.standards.fact.BranchFacts
 import io.github.nakulov.standards.fact.GitFactSource
 import io.github.nakulov.standards.fact.IncludedFiles
@@ -11,11 +12,15 @@ import io.github.nakulov.standards.task.git.GitBranches
 import io.github.nakulov.standards.task.git.GitCommits
 import io.github.nakulov.standards.task.git.GitRemote
 import io.github.nakulov.standards.task.git.GitRepository
+import io.github.nakulov.standards.task.git.GitTags
+import io.github.nakulov.standards.task.release.ReleaseHistory
 import jakarta.inject.Inject
 
 private const val ORIGIN = "origin/"
 
 /** Факты git: рабочая папка, ветка и копия задачи. */
+// Семь зависимостей: фасад фактов git собирает все источники, разбивать его по смыслу нельзя.
+@Suppress("LongParameterList")
 class GitFacts
 @Inject constructor(
     private val repository: GitRepository,
@@ -24,6 +29,7 @@ class GitFacts
     private val remote: GitRemote,
     private val branches: GitBranches,
     private val branchBase: GitBranchBase,
+    private val tags: GitTags,
 ) : GitFactSource {
 
     override fun getWorkspace(): Workspace {
@@ -74,6 +80,16 @@ class GitFacts
 
     override fun getBranchAddedPaths(branch: String, base: String): List<String> {
         return repository.addedPathsIn(branch, base)
+    }
+
+    override fun getReleaseHistory(): ReleaseHistory {
+        tags.fetch()
+        val lastTag = tags.findLastTag(BranchAction.DEV_BASE)
+        return ReleaseHistory(
+            commit = tags.resolveCommit(BranchAction.DEV_BASE),
+            commits = tags.findCommitsSince(lastTag, BranchAction.DEV_BASE),
+            lastTag = lastTag,
+        )
     }
 
     private fun findSync(name: String): Sync {
