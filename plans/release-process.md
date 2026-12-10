@@ -218,7 +218,7 @@
   - [x] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
   - [x] Задача 16: шаблон заметок и процесс в `release.md`
-  - [ ] Задача 17: workflow `release.yml`
+  - [x] Задача 17: workflow `release.yml`
   - [ ] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
   - [ ] Приёмка
 
@@ -2663,7 +2663,7 @@
 
 Тест: не применим — YAML без кода Kotlin. Проверка — первый выпуск («После завершения»).
 
-- [ ] 1. `.github/workflows/release.yml`:
+- [x] 1. `.github/workflows/release.yml`:
   ```yaml
   # Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
   # «Проектное» — свои у каждого; договор — docs/commands/release.md, «Общее и проектное». Тесты не запускаются:
@@ -2726,8 +2726,8 @@
             GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Задача 18: скилл `/release` и раздел в `docs/workflow.md`
 - Создать: `skills/release/SKILL.md`
