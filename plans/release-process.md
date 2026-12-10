@@ -212,10 +212,10 @@
   - [x] Задача 12: `GitTags.pushReleaseTag` и обработчик
   - [x] Приёмка
 - PR 7: команда task release <версия> ставит тег выпуска
-  - [ ] Задача 13: решение выпуска `decideRelease`
-  - [ ] Задача 14: форма `<версия> --notes-file` команды
-  - [ ] Задача 15: документ — форма выпуска
-  - [ ] Приёмка
+  - [x] Задача 13: решение выпуска `decideRelease`
+  - [x] Задача 14: форма `<версия> --notes-file` команды
+  - [x] Задача 15: документ — форма выпуска
+  - [x] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
   - [ ] Задача 16: шаблон заметок и процесс в `release.md`
   - [ ] Задача 17: workflow `release.yml`
@@ -2025,7 +2025,7 @@
 
 `ReleaseRequestSpec` берёт данные из `ReleaseFactsSpecData` — запрос и факты одного выпуска, как `GroomedRequestSpec` из `GroomedFactsSpecData`.
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   ```kotlin
   // ReleaseFactsSpecData.kt
   package io.github.nakulov.standards.task.release
@@ -2265,8 +2265,8 @@
       }
   })
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — падает: `Unresolved reference: ReleaseRequest`
-- [ ] 3. Минимальный код:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — падает: `Unresolved reference: ReleaseRequest`
+- [x] 3. Минимальный код:
   ```kotlin
   // ReleaseRequest.kt
   package io.github.nakulov.standards.task.release
@@ -2360,15 +2360,15 @@
       return history.createNothingNewRefusal()
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*' --tests '*ReleaseRequestSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 14: форма `<версия> --notes-file` команды
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommand.kt` — аргумент, опция, выбор формы
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommandSpec.kt`, `ReleaseCommandSpecData.kt`
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   `ReleaseCommandSpecData.kt` — в конец; импорт `io.github.nakulov.standards.action.GitAction`:
   ```kotlin
   const val RELEASE_COMMAND_NOTES_PATH = "/work/notes.md"
@@ -2434,8 +2434,8 @@
           case(arg1 = makeVersionOnlyArgs()),
           case(arg1 = makeNotesOnlyArgs()),
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: случай «выпуск» — `UsageError: Got unexpected extra argument (1.2.0)`
-- [ ] 3. Минимальный код: `ReleaseCommand.kt` целиком
+- [x] 2. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — падает: случай «выпуск» — `UsageError: Got unexpected extra argument (1.2.0)`
+- [x] 3. Минимальный код: `ReleaseCommand.kt` целиком
   ```kotlin
   package io.github.nakulov.standards.task.cli
 
@@ -2515,16 +2515,16 @@
       }
   }
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :app:test --tests '*ReleaseCommandSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 15: документ — форма выпуска
 - Изменить: `docs/commands/release.md` — строка использования, «Когда звать», «Что проверяет», «Отказы», «Сбои»
 
 Тест: не применим — документ без логики; проверки языка не применимы.
 
-- [ ] 1. Правки `docs/commands/release.md`:
+- [x] 1. Правки `docs/commands/release.md`:
   Блок использования:
   ````markdown
   ```
@@ -2570,14 +2570,14 @@
   | `git push: …` | нет прав на теги или сети; локальный тег удалён | проверить доступ, повторить |
   | `gh: …` | нет доступа к GitHub API | `gh auth status`, повторить |
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] `task release <версия> --notes-file` ставит и отправляет тег — `ReleaseCommandSpec`, `ReleaseFactsSpec`
-- [ ] Крайние случаи: каждый отказ из «Что проверяет» — случай `ReleaseFactsSpec`; неполная форма — код 2
-- [ ] Полный набор тестов зелёный — `./gradlew check`
-- [ ] Документация: `docs/commands/release.md`
+- [x] `task release <версия> --notes-file` ставит и отправляет тег — `ReleaseCommandSpec`, `ReleaseFactsSpec`
+- [x] Крайние случаи: каждый отказ из «Что проверяет» — случай `ReleaseFactsSpec`; неполная форма — код 2
+- [x] Полный набор тестов зелёный — `./gradlew check`
+- [x] Документация: `docs/commands/release.md`
 
 ## PR 8: выпуск проходит от /release до GitHub Release
 **Объём:**

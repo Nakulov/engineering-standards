@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.task.cli
 
+import io.github.nakulov.standards.action.GitAction
 import io.github.nakulov.standards.task.release.ReleaseCommit
 import io.github.nakulov.standards.task.release.ReleaseHistory
 
@@ -26,4 +27,32 @@ fun makeNoReleaseArgs(): List<String> {
 
 fun makeDraftWithVersionArgs(): List<String> {
     return listOf("--draft", "1.2.0")
+}
+
+const val RELEASE_COMMAND_NOTES_PATH = "/work/notes.md"
+const val RELEASE_COMMAND_NOTES = "## Что сделать проекту\n\nНичего\n"
+const val RELEASE_COMMAND_REPORT = "тег v1.2.0 отправлен — публикацию и Release делает workflow «Выпуск»"
+
+fun makeReleaseArgs(): List<String> {
+    return listOf(
+        "1.2.0",
+        "--notes-file",
+        "notes.md",
+    )
+}
+
+fun makeVersionOnlyArgs(): List<String> {
+    return listOf(element = "1.2.0")
+}
+
+fun makeNotesOnlyArgs(): List<String> {
+    return listOf("--notes-file", "notes.md")
+}
+
+fun makeCommandReleaseTag(): GitAction.PushReleaseTag {
+    return GitAction.PushReleaseTag(
+        tag = "v1.2.0",
+        commit = RELEASE_COMMAND_COMMIT,
+        notesFile = RELEASE_COMMAND_NOTES_PATH,
+    )
 }
