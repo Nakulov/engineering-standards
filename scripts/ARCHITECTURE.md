@@ -10,7 +10,7 @@
 | `:core` | чистое ядро: решения команд, setup, правил, цикла задачи и действий, куски фактов — пакеты `task/`, `setup/`, `rules/`, `lifecycle/`, `action/`, `fact/` | — | — |
 | `:adapters` | внешний мир: файлы, процессы, git, GitHub, доска, исполнитель, сбор фактов; тестовые реализации — в `testFixtures` | `:core` | `libs.jakarta.inject`, `libs.kotlinx.serialization.json`, `libs.kaml` |
 | `:app` | команды, точка входа `task` с подкомандой `setup`, сборка объектов; установка и публикация архива | `:core`, `:adapters` | `libs.dagger`, `libs.dagger.compiler`, `libs.clikt.core` |
-| `:repo-checks` | спеки содержимого репозитория: банк, скиллы, шаблоны, хук сессии, шаблоны Python, доска, эта таблица | — | — |
+| `:repo-checks` | спеки содержимого репозитория: банк, скиллы, шаблоны, хуки плагина, шаблоны Python, доска, эта таблица | — | — |
 
 «Модули» и «Библиотеки» — зависимости `implementation`, `api` и `ksp` из `build.gradle.kts` модуля; тестовые
 (`testImplementation`) не пишутся. Таблицу сверяет со сборкой `FindArchitectureErrorsSpec` (`:repo-checks`): модуль
