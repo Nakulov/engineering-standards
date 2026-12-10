@@ -27,7 +27,7 @@ fun makeNotInstalledFacts(): UpdateFacts {
 }
 
 fun makeLocalBuildFacts(): UpdateFacts {
-    return UpdateFacts(installed = "1.0.0", versions = listOf(element = "1.0.3"))
+    return UpdateFacts(installed = "0.0.0-SNAPSHOT", versions = listOf(element = "1.0.3"))
 }
 
 fun makeCurrentFacts(): UpdateFacts {
@@ -47,7 +47,54 @@ fun makeFirstInstallProceed(): Decision.Proceed {
 }
 
 fun makeLocalBuildProceed(): Decision.Proceed {
-    return Decision.Proceed(actions = listOf(ReleaseAction.InstallRelease(version = "1.0.3", previous = "1.0.0")))
+    return Decision.Proceed(
+        actions = listOf(ReleaseAction.InstallRelease(version = "1.0.3", previous = "0.0.0-SNAPSHOT")),
+    )
+}
+
+fun makeDevBeforeReleaseFacts(): UpdateFacts {
+    return UpdateFacts(installed = "1.1.0-dev.5", versions = listOf("1.1.0-dev.5", "1.1.0"))
+}
+
+fun makeDevBeforeReleaseProceed(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(ReleaseAction.InstallRelease(version = "1.1.0", previous = "1.1.0-dev.5")),
+    )
+}
+
+fun makeLegacyInstalledFacts(): UpdateFacts {
+    return UpdateFacts(installed = "1.0.36", versions = listOf("1.0.36", "1.1.0-dev.3"))
+}
+
+fun makeLegacyInstalledProceed(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(ReleaseAction.InstallRelease(version = "1.1.0-dev.3", previous = "1.0.36")),
+    )
+}
+
+fun makeDevNumberFacts(): UpdateFacts {
+    return UpdateFacts(
+        installed = "1.1.1-dev.9",
+        versions = listOf(
+            "1.1.1-dev.9",
+            "1.1.1-dev.10",
+            "1.1.0",
+        ),
+    )
+}
+
+fun makeDevNumberProceed(): Decision.Proceed {
+    return Decision.Proceed(
+        actions = listOf(ReleaseAction.InstallRelease(version = "1.1.1-dev.10", previous = "1.1.1-dev.9")),
+    )
+}
+
+fun makeUnknownInstalledFacts(): UpdateFacts {
+    return UpdateFacts(installed = "local", versions = listOf(element = "1.1.0"))
+}
+
+fun makeUnknownInstalledProceed(): Decision.Proceed {
+    return Decision.Proceed(actions = listOf(ReleaseAction.InstallRelease(version = "1.1.0", previous = "local")))
 }
 
 fun makeCurrentNote(): Decision.Proceed {

@@ -6,7 +6,7 @@ plugins {
     `maven-publish`
 }
 
-// Группа — та же, что у detekt-rules: POM плагина ссылается на правила. Версию задаёт CI: -Pversion=1.0.<номер запуска>.
+// Группа — та же, что у detekt-rules: POM плагина ссылается на правила. Версию задаёт CI: -Pversion=<сборка dev или выпуск>.
 group = "io.github.nakulov.standards"
 
 // Kotlin DSL проекта читает классы плагина компилятором Gradle: метаданные — не новее Kotlin внутри Gradle.
