@@ -219,7 +219,7 @@
 - PR 8: выпуск проходит от /release до GitHub Release
   - [x] Задача 16: шаблон заметок и процесс в `release.md`
   - [x] Задача 17: workflow `release.yml`
-  - [ ] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
+  - [x] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -2735,7 +2735,7 @@
 
 Тест: не применим — текст скилла. Проверка формата — `FindWorkflowErrorsSpec` в `:repo-checks`: скилл упомянут в `docs/workflow.md`.
 
-- [ ] 1. `skills/release/SKILL.md`:
+- [x] 1. `skills/release/SKILL.md`:
   ```markdown
   ---
   name: release
@@ -2771,8 +2771,8 @@
 
   Каждое слияние в `dev` публикует сборку `dev` — её ставит `task update` этому репозиторию и пилоту. Выпуск — когда изменения готовы для всех проектов: `/release` — заметки по изменениям после прошлого выпуска, уровень версии и тег `vX.Y.Z`; публикацию и GitHub Release делает workflow. Ты: правишь заметки и подтверждаешь номер. Подробнее — [docs/commands/release.md](commands/release.md).
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindWorkflowErrorsSpec`: `/release` упомянут, скилл есть)
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindWorkflowErrorsSpec`: `/release` упомянут, скилл есть)
+- [x] 3. Коммит
 
 ### Приёмка
 - [ ] Выпуск от `/release` до Release описан и собран: скилл, документ, workflow
