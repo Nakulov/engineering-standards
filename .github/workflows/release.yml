@@ -1,0 +1,60 @@
+# Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
+# «Проектное» — свои у каждого; договор — docs/commands/release.md, «Общее и проектное». Тесты не запускаются:
+# task release проверил check на этом коммите.
+name: Выпуск
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Общее: выпуск — только с коммита dev; номер — из тега.
+      - name: Тег на коммите dev
+        run: |
+          git fetch --quiet origin dev
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/dev
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      # Общее: заметки — текст аннотированного тега; checkout мог сделать тег лёгким — забираем заново.
+      - name: Заметки из тега
+        run: |
+          git fetch --quiet --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          test "$(git cat-file -t "$TAG")" = tag
+          git tag --list --format='%(contents)' "$TAG" > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      # Проектное: сборка и публикация только с VERSION.
+      - name: Публикация task
+        env:
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          ./gradlew :app:publishTaskPublicationToGitHubPackagesRepository
+          -Ptask.version="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
+      - name: Публикация standards.kotlin
+        env:
+          GPR_USER: ${{ github.actor }}
+          GPR_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          ./gradlew -p gradle-plugin publishAllPublicationsToGitHubPackagesRepository
+          -Pversion="$VERSION" -Pgpr.user="$GPR_USER" -Pgpr.key="$GPR_KEY"
+      # Общее: Release — только после успешной публикации.
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

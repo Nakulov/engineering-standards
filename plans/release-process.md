@@ -217,10 +217,10 @@
   - [x] Задача 15: документ — форма выпуска
   - [x] Приёмка
 - PR 8: выпуск проходит от /release до GitHub Release
-  - [ ] Задача 16: шаблон заметок и процесс в `release.md`
-  - [ ] Задача 17: workflow `release.yml`
-  - [ ] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
-  - [ ] Приёмка
+  - [x] Задача 16: шаблон заметок и процесс в `release.md`
+  - [x] Задача 17: workflow `release.yml`
+  - [x] Задача 18: скилл `/release` и раздел в `docs/workflow.md`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - После слияния PR 1 — комментарий в #9 и #23: первый выпуск — `v1.1.0`, а не `v1.0.0` (в груминге); причина — сборки `1.0.1`…`1.0.36` в GitHub Packages; для #9 закрепление `@v1` не меняется.
@@ -2595,7 +2595,7 @@
 
 Тест: не применим — документы без логики; проверки языка не применимы.
 
-- [ ] 1. `docs/commands/release-notes.md`:
+- [x] 1. `docs/commands/release-notes.md`:
   ````markdown
   # Шаблон заметок выпуска
 
@@ -2655,15 +2655,15 @@
 
   В `release.yml` этого репозитория шаги отмечены комментариями «Общее» и «Проектное».
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Задача 17: workflow `release.yml`
 - Создать: `.github/workflows/release.yml`
 
 Тест: не применим — YAML без кода Kotlin. Проверка — первый выпуск («После завершения»).
 
-- [ ] 1. `.github/workflows/release.yml`:
+- [x] 1. `.github/workflows/release.yml`:
   ```yaml
   # Выпуск по тегу vX.Y.Z: тег ставит task release, в его тексте — заметки выпуска. Шаги «Общее» — для всех проектов,
   # «Проектное» — свои у каждого; договор — docs/commands/release.md, «Общее и проектное». Тесты не запускаются:
@@ -2726,8 +2726,8 @@
             GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL`
+- [x] 3. Коммит
 
 ### Задача 18: скилл `/release` и раздел в `docs/workflow.md`
 - Создать: `skills/release/SKILL.md`
@@ -2735,7 +2735,7 @@
 
 Тест: не применим — текст скилла. Проверка формата — `FindWorkflowErrorsSpec` в `:repo-checks`: скилл упомянут в `docs/workflow.md`.
 
-- [ ] 1. `skills/release/SKILL.md`:
+- [x] 1. `skills/release/SKILL.md`:
   ```markdown
   ---
   name: release
@@ -2771,15 +2771,15 @@
 
   Каждое слияние в `dev` публикует сборку `dev` — её ставит `task update` этому репозиторию и пилоту. Выпуск — когда изменения готовы для всех проектов: `/release` — заметки по изменениям после прошлого выпуска, уровень версии и тег `vX.Y.Z`; публикацию и GitHub Release делает workflow. Ты: правишь заметки и подтверждаешь номер. Подробнее — [docs/commands/release.md](commands/release.md).
   ```
-- [ ] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindWorkflowErrorsSpec`: `/release` упомянут, скилл есть)
-- [ ] 3. Коммит
+- [x] 2. Запустить `./gradlew :repo-checks:test` — `BUILD SUCCESSFUL` (`FindWorkflowErrorsSpec`: `/release` упомянут, скилл есть)
+- [x] 3. Коммит
 
 ### Приёмка
-- [ ] Выпуск от `/release` до Release описан и собран: скилл, документ, workflow
-- [ ] Крайние случаи: тег не на `dev` — workflow падает до публикации; лёгкий тег — падает до публикации; публикация упала — Release нет
-- [ ] Полный набор тестов зелёный — `./gradlew check`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/commands/release.md`, `docs/commands/release-notes.md`, `docs/workflow.md`
+- [x] Выпуск от `/release` до Release описан и собран: скилл, документ, workflow
+- [x] Крайние случаи: тег не на `dev` — workflow падает до публикации; лёгкий тег — падает до публикации; публикация упала — Release нет
+- [x] Полный набор тестов зелёный — `./gradlew check`
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/commands/release.md`, `docs/commands/release-notes.md`, `docs/workflow.md`
 
 ## Открыто
 - нет
