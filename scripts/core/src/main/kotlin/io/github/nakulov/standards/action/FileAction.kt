@@ -2,13 +2,13 @@ package io.github.nakulov.standards.action
 
 import io.github.nakulov.standards.fact.IncludedFiles
 
-private const val WRITTEN = "записан, закоммитьте через задачу"
+private const val COMMIT = "закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"
+private const val WRITTEN = "записан, $COMMIT"
 private const val NO_LINK = "ссылки нет — поставлю ссылку"
 private const val OLD_WRAPPER = "обёртка прошлой версии — заменю ссылкой"
 private const val LINKED = "ссылка поставлена"
 private const val WRAPPER_REPLACED = "обёртка заменена ссылкой"
 private const val MACHINE_RECORD = "запись вне репозитория, одна на машину"
-private const val COMMIT = "закоммитьте через задачу"
 
 /**
  * Действия области файлов: файл проекта, подключение плагина в `.claude/settings.json`, ссылка на машине и файлы
