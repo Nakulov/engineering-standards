@@ -96,9 +96,9 @@
   - [x] Задача 3: `docs/commands/start.md` — опция и отказы
   - [x] Приёмка
 - PR 2: подсказки setup ведут только к работающим командам
-  - [ ] Задача 4: подсказка о файлах setup ведёт к `--with-changes`
-  - [ ] Задача 5: заметка о метках вне стандарта без `gh label edit`
-  - [ ] Приёмка
+  - [x] Задача 4: подсказка о файлах setup ведёт к `--with-changes`
+  - [x] Задача 5: заметка о метках вне стандарта без `gh label edit`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - Ручная проверка на существующем репозитории-пилоте — сценарий в «После завершения».
@@ -422,7 +422,7 @@
 
 Изменение поведения: меняются только ожидаемые строки.
 
-- [ ] 1. Падающий тест: отчёты записи файла и правок `.claude/settings.json` называют `task new` и `task start <N> <slug> --with-changes`. `FileActionSpecData.kt`:
+- [x] 1. Падающий тест: отчёты записи файла и правок `.claude/settings.json` называют `task new` и `task start <N> <slug> --with-changes`. `FileActionSpecData.kt`:
   ```kotlin
   const val WRITE_REPORT = ".editorconfig: отличается от стандарта — записан, закоммитьте через задачу: task new, " +
       "затем task start <N> <slug> --with-changes"
@@ -444,8 +444,8 @@
   const val ADD_ALLOW_REPORT = ".claude/settings.json: разрешение Bash(task:*) добавлено — закоммитьте через " +
       "задачу: task new, затем task start <N> <slug> --with-changes"
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `expected:<".editorconfig: отличается от стандарта — записан, закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"> but was:<".editorconfig: отличается от стандарта — записан, закоммитьте через задачу">`
-- [ ] 3. Минимальный код. `FileAction.kt` — строки 5-11: `WRITTEN` переходит под `COMMIT` и собирается из неё:
+- [x] 2. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — падает: `expected:<".editorconfig: отличается от стандарта — записан, закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"> but was:<".editorconfig: отличается от стандарта — записан, закоммитьте через задачу">`
+- [x] 3. Минимальный код. `FileAction.kt` — строки 5-11: `WRITTEN` переходит под `COMMIT` и собирается из неё:
   ```kotlin
   private const val COMMIT = "закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"
   private const val WRITTEN = "записан, $COMMIT"
@@ -455,9 +455,9 @@
   private const val WRAPPER_REPLACED = "обёртка заменена ссылкой"
   private const val MACHINE_RECORD = "запись вне репозитория, одна на машину"
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Подсказка setup: файлы — в задачу через task start --with-changes»
+- [x] 4. Запустить `./gradlew :core:test --tests '*FileActionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Подсказка setup: файлы — в задачу через task start --with-changes»
 
 ### Задача 5: заметка о метках вне стандарта без `gh label edit`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/setup/LabelFacts.kt:8-9` — `FOREIGN_HINT`
@@ -465,24 +465,24 @@
 
 Изменение поведения: меняется только ожидаемая строка.
 
-- [ ] 1. Падающий тест: заметка говорит, что setup свои метки не трогает. `LabelFactsSpecData.kt:12-13`:
+- [x] 1. Падающий тест: заметка говорит, что setup свои метки не трогает. `LabelFactsSpecData.kt:12-13`:
   ```kotlin
   const val LABELS_FOREIGN = "вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `expected:<"вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"> but was:<"вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — вручную: gh label edit <старая> --name type:…">`
-- [ ] 3. Минимальный код. `LabelFacts.kt:8-9`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `expected:<"вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"> but was:<"вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — вручную: gh label edit <старая> --name type:…">`
+- [x] 3. Минимальный код. `LabelFacts.kt:8-9`:
   ```kotlin
   private const val FOREIGN_HINT = "setup их не трогает; тип задачи — только type:*"
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Заметка setup о метках вне стандарта без gh label edit»
+- [x] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Заметка setup о метках вне стандарта без gh label edit»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `FileActionSpec` и `LabelFactsSpec` зелёные с новыми текстами
-- [ ] Крайние случаи обработаны: прежние случаи `decideLabels` в `LabelFactsSpec` (без меток вне стандарта) — зелёные без изменений
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `FileActionSpec` и `LabelFactsSpec` зелёные с новыми текстами
+- [x] Крайние случаи обработаны: прежние случаи `decideLabels` в `LabelFactsSpec` (без меток вне стандарта) — зелёные без изменений
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 - —

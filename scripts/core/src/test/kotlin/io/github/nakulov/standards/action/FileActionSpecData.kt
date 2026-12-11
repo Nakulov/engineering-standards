@@ -4,7 +4,8 @@ const val WRITE_PATH = ".editorconfig"
 const val WRITE_CONTENT = "root = true\n"
 const val WRITE_STATE = "отличается от стандарта"
 const val WRITE_DESCRIPTION = ".editorconfig: отличается от стандарта"
-const val WRITE_REPORT = ".editorconfig: отличается от стандарта — записан, закоммитьте через задачу"
+const val WRITE_REPORT = ".editorconfig: отличается от стандарта — записан, закоммитьте через задачу: task new, " +
+    "затем task start <N> <slug> --with-changes"
 const val LINK_PATH = "/home/u/.local/bin/task"
 const val LINK_TARGET = "/home/u/.local/share/engineering-standards/task/bin/task"
 const val NEW_LINK_DESCRIPTION = "/home/u/.local/bin/task: ссылки нет — поставлю ссылку"
@@ -17,18 +18,20 @@ const val SETTINGS_WAS = "{\"source\":{\"source\":\"directory\",\"path\":\"/tmp/
 const val SETTINGS_RULE = "Bash(task:*)"
 const val ADD_MARKETPLACE_DESCRIPTION = ".claude/settings.json: нет маркетплейса engineering-standards"
 const val ADD_MARKETPLACE_REPORT = ".claude/settings.json: маркетплейс engineering-standards добавлен — " +
-    "закоммитьте через задачу"
+    "закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"
 const val REPLACE_MARKETPLACE_DESCRIPTION = ".claude/settings.json: источник маркетплейса engineering-standards " +
     "отличается: {\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}} — заменит на github " +
     "Nakulov/engineering-standards"
 const val REPLACE_MARKETPLACE_REPORT = ".claude/settings.json: источник маркетплейса engineering-standards заменён, " +
-    "было: {\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}} — закоммитьте через задачу"
+    "было: {\"source\":{\"source\":\"directory\",\"path\":\"/tmp/standards\"}} — закоммитьте через задачу: " +
+    "task new, затем task start <N> <slug> --with-changes"
 const val ENABLE_PLUGIN_DESCRIPTION = ".claude/settings.json: плагин engineering-standards@engineering-standards " +
     "не включён"
 const val ENABLE_PLUGIN_REPORT = ".claude/settings.json: плагин engineering-standards@engineering-standards " +
-    "включён — закоммитьте через задачу"
+    "включён — закоммитьте через задачу: task new, затем task start <N> <slug> --with-changes"
 const val ADD_ALLOW_DESCRIPTION = ".claude/settings.json: нет разрешения Bash(task:*)"
-const val ADD_ALLOW_REPORT = ".claude/settings.json: разрешение Bash(task:*) добавлено — закоммитьте через задачу"
+const val ADD_ALLOW_REPORT = ".claude/settings.json: разрешение Bash(task:*) добавлено — закоммитьте через " +
+    "задачу: task new, затем task start <N> <slug> --with-changes"
 
 fun makeDirectoryMarketplaceReplace(): FileAction.ReplaceMarketplace {
     return FileAction.ReplaceMarketplace(was = SETTINGS_WAS)
