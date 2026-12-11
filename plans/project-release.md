@@ -115,9 +115,9 @@
   - [x] Задача 7: черновик отказывает без workflow
   - [x] Приёмка
 - PR 3: выпуск отказывает без release.yml с образцом в документах
-  - [ ] Задача 8: отказ выпуска без workflow
-  - [ ] Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
-  - [ ] Приёмка
+  - [x] Задача 8: отказ выпуска без workflow
+  - [x] Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - после слияния в `dev` и `task update` — `task release --draft` здесь печатает прошлый выпуск, как раньше;
@@ -601,7 +601,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpec.kt:46` — случаи «нет release.yml», «нет release.yml и заметок»
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpecData.kt` — факты без workflow
 
-- [ ] 1. Падающий тест: в `ReleaseFactsSpecData.kt` после `makeFailedCheckFacts` добавить, а `makeNoWorkflowReleaseFacts` — в конец файла
+- [x] 1. Падающий тест: в `ReleaseFactsSpecData.kt` после `makeFailedCheckFacts` добавить, а `makeNoWorkflowReleaseFacts` — в конец файла
   ```kotlin
   fun makeNoWorkflowFacts(): ReleaseFacts {
       return makeNoWorkflowReleaseFacts(notes = RELEASE_NOTES)
@@ -633,10 +633,10 @@
               arg3 = makeNoWorkflowRefusal(),
           ),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают два случая:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают два случая:
   - «выпуск 1.2.0: нет release.yml» — `expected:<Refused(text=в origin/dev нет .github/workflows/release.yml — …)> but was:<Proceed(actions=[PushReleaseTag(tag=v1.2.0, …)])>`;
   - «выпуск 1.2.0: нет release.yml и заметок» — `… but was:<Refused(text=нет файла заметок /work/notes.md — …)>`.
-- [ ] 3. Минимальный код: в `ReleaseFacts.kt` KDoc и `findFirstRefusal` в `decideRelease` заменить, после `findNothingNewRefusal` добавить функцию
+- [x] 3. Минимальный код: в `ReleaseFacts.kt` KDoc и `findFirstRefusal` в `decideRelease` заменить, после `findNothingNewRefusal` добавить функцию
   ```kotlin
   /**
    * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет
@@ -659,9 +659,9 @@
       return createNoWorkflowRefusal()
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
 - Изменить: `docs/commands/release.md:11-16,56-63,65-73,77-79` — черновик, «Общее и проектное», «Что проверяет», «Отказы»
@@ -670,11 +670,11 @@
 - Изменить: `.github/actions/dev-version/dev-version.sh:3` — комментарий без `ReleaseVersion.FIRST`
 
 Тест: не применим — текст документов, логики нет; проверки языка тоже не применимы.
-- [ ] 1. `release.md`, «Что делает» черновика — после строки «получает свежие теги и ветки `origin` — `git fetch --tags`;» добавить:
+- [x] 1. `release.md`, «Что делает» черновика — после строки «получает свежие теги и ветки `origin` — `git fetch --tags`;» добавить:
   ```markdown
   - на последнем коммите `origin/dev` нет `.github/workflows/release.yml` — отказ: тегу нечего запускать;
   ```
-- [ ] 2. `release.md`, раздел «Общее и проектное» (строки 56-63) заменить целиком. Блок образца — `yaml`; в плане внешняя ограда — `~~~`:
+- [x] 2. `release.md`, раздел «Общее и проектное» (строки 56-63) заменить целиком. Блок образца — `yaml`; в плане внешняя ограда — `~~~`:
   ~~~markdown
   ## Общее и проектное
 
@@ -742,15 +742,15 @@
 
   В `release.yml` этого репозитория шаги отмечены так же; «Проектное» там — две публикации Gradle.
   ~~~
-- [ ] 3. `release.md`, «Что проверяет» — после пункта 2 «Выпуск: номер — `X.Y.Z`» вставить пункт и перенумеровать прежние 3-7 в 4-8 (порядок — как в коде: форма номера, затем workflow):
+- [x] 3. `release.md`, «Что проверяет» — после пункта 2 «Выпуск: номер — `X.Y.Z`» вставить пункт и перенумеровать прежние 3-7 в 4-8 (порядок — как в коде: форма номера, затем workflow):
   ```markdown
   3. На последнем коммите `origin/dev` есть `.github/workflows/release.yml`; черновик проверяет это первым. Иначе отказ.
   ```
-- [ ] 4. `release.md`, «Отказы» — первой строкой таблицы:
+- [x] 4. `release.md`, «Отказы» — первой строкой таблицы:
   ```markdown
   | `в origin/dev нет .github/workflows/release.yml — тегу нечего запускать: образец — README «Подключение», шаг «Выпуск»` | у проекта нет workflow выпуска или он не слит в `dev` | написать `release.yml` по разделу «Общее и проектное», слить в `dev` |
   ```
-- [ ] 5. `README.md:44` заменить:
+- [x] 5. `README.md:44` заменить:
   ```markdown
   Подключение — шесть шагов по порядку, одинаковых для нового и существующего проекта; шестой — если проект выпускает версии.
   ```
@@ -761,20 +761,20 @@
      [docs/commands/release.md](docs/commands/release.md#общее-и-проектное); `task setup` его не ставит. Без него в
      `origin/dev` `task release` отказывает: тегу нечего запускать.
   ```
-- [ ] 6. `skills/release/SKILL.md:18` — предложение «Номер — из строки «следующий» черновика; первый выпуск — его номер из черновика.» заменить:
+- [x] 6. `skills/release/SKILL.md:18` — предложение «Номер — из строки «следующий» черновика; первый выпуск — его номер из черновика.» заменить:
   ```markdown
   Номер — из строки «следующий» черновика; выпусков нет — номера в ней от `0.0.0`, уровень — по тем же критериям.
   ```
-- [ ] 7. `.github/actions/dev-version/dev-version.sh:3` — `# (первый выпуск — v1.1.0, ReleaseVersion.FIRST).` заменить на `# (первый выпуск этого репозитория — v1.1.0).`, остаток строки — как есть
-- [ ] 8. Проверить `grep -rn "пять шагов\|первый выпуск — не меньше\|ReleaseVersion.FIRST\|первый выпуск — его номер" README.md docs skills .github scripts` — пусто
-- [ ] 9. Коммит
+- [x] 7. `.github/actions/dev-version/dev-version.sh:3` — `# (первый выпуск — v1.1.0, ReleaseVersion.FIRST).` заменить на `# (первый выпуск этого репозитория — v1.1.0).`, остаток строки — как есть
+- [x] 8. Проверить `grep -rn "пять шагов\|первый выпуск — не меньше\|ReleaseVersion.FIRST\|первый выпуск — его номер" README.md docs skills .github scripts` — пусто
+- [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: выпуск без `release.yml` — отказ раньше проверки заметок; в документах договор, образец и шаг 6
-- [ ] Крайние случаи обработаны: нет workflow и нет заметок — отказ про workflow
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `docs/commands/release.md`, `README.md`, `skills/release/SKILL.md` — обновлены задачей 9
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: выпуск без `release.yml` — отказ раньше проверки заметок; в документах договор, образец и шаг 6
+- [x] Крайние случаи обработаны: нет workflow и нет заметок — отказ про workflow
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `docs/commands/release.md`, `README.md`, `skills/release/SKILL.md` — обновлены задачей 9
 
 ## Открыто
 - нет

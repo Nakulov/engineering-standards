@@ -83,6 +83,14 @@ fun makeFailedCheckFacts(): ReleaseFacts {
     )
 }
 
+fun makeNoWorkflowFacts(): ReleaseFacts {
+    return makeNoWorkflowReleaseFacts(notes = RELEASE_NOTES)
+}
+
+fun makeNoWorkflowNoNotesFacts(): ReleaseFacts {
+    return makeNoWorkflowReleaseFacts(notes = null)
+}
+
 fun makeReleaseTagProceed(): Decision.Proceed {
     return makeTagProceed(tag = "v1.2.0")
 }
@@ -154,6 +162,14 @@ private fun makeHistory(lastTag: String?, hasWorkflow: Boolean): ReleaseHistory 
 private fun makeFacts(lastTag: String?, notes: String?): ReleaseFacts {
     return ReleaseFacts(
         history = makeReleaseHistory(lastTag),
+        checkState = CheckState.SUCCESS,
+        notes = notes,
+    )
+}
+
+private fun makeNoWorkflowReleaseFacts(notes: String?): ReleaseFacts {
+    return ReleaseFacts(
+        history = makeHistory(lastTag = RELEASE_LAST_TAG, hasWorkflow = false),
         checkState = CheckState.SUCCESS,
         notes = notes,
     )

@@ -18,15 +18,16 @@ data class ReleaseFacts(
 )
 
 /**
- * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет файла
- * заметок или раздела «Что сделать проекту», номер не больше прошлого выпуска (выпусков нет — не больше
- * [ReleaseVersion.NONE]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
+ * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет
+ * workflow выпуска, нет файла заметок или раздела «Что сделать проекту», номер не больше прошлого выпуска (выпусков
+ * нет — не больше [ReleaseVersion.NONE]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
  */
 fun ReleaseFacts.decideRelease(request: ReleaseRequest): Decision {
     val version = parseReleaseVersion(request.version)
         ?.takeIf { parsed -> parsed.devNumber == null }
         ?: return Decision.Refused(text = "${request.version} — не номер выпуска: нужен X.Y.Z, например 1.2.0")
     val refusal = Rules.findFirstRefusal(
+        { findNoWorkflowRefusal() },
         { findNotesRefusal(request) },
         { findOldVersionRefusal(version) },
         { findNothingNewRefusal() },
@@ -68,4 +69,9 @@ private fun createOldVersionRefusal(text: String, last: ReleaseVersion): Decisio
 private fun ReleaseFacts.findNothingNewRefusal(): Decision.Refused? {
     if (history.commits.isNotEmpty()) return null
     return history.createNothingNewRefusal()
+}
+
+private fun ReleaseFacts.findNoWorkflowRefusal(): Decision.Refused? {
+    if (history.hasWorkflow) return null
+    return createNoWorkflowRefusal()
 }
