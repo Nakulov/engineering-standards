@@ -40,12 +40,16 @@ internal fun ReleaseHistory.createBadTagRefusal(): Decision.Refused {
     return Decision.Refused(text = "тег $lastTag не в формате vX.Y.Z — уберите его: git push origin --delete $lastTag")
 }
 
-// Тега нет — первый выпуск FIRST; тег не по формату — null.
+// Тега нет — прошлый выпуск NONE; тег не по формату — null.
 private fun ReleaseHistory.findVersionNotes(): List<String>? {
-    val tag = lastTag ?: return listOf(element = "выпусков нет — первый выпуск: ${ReleaseVersion.FIRST}")
+    val tag = lastTag ?: return createNextNotes(heading = "выпусков нет", last = ReleaseVersion.NONE)
     val last = parseReleaseTag(tag) ?: return null
+    return createNextNotes(heading = "прошлый выпуск: $tag", last = last)
+}
+
+private fun createNextNotes(heading: String, last: ReleaseVersion): List<String> {
     return listOf(
-        "прошлый выпуск: $tag",
+        heading,
         "следующий: patch ${last.nextPatch()}, minor ${last.nextMinor()}, major ${last.nextMajor()}",
     )
 }

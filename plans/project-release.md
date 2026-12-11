@@ -105,7 +105,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: первый выпуск проекта считается от 0.0.0
   - [x] Задача 1: `ReleaseVersion.NONE`
-  - [ ] Задача 2: черновик без тега — номера от `0.0.0`
+  - [x] Задача 2: черновик без тега — номера от `0.0.0`
   - [ ] Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
   - [ ] Задача 4: `release.md` — первый выпуск
   - [ ] Приёмка
@@ -175,7 +175,7 @@
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt:43-51` — `findVersionNotes` от `NONE`, строки — общей `createNextNotes`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpecData.kt:65-74` — `makeFirstDraft`
 
-- [ ] 1. Падающий тест: в `ReleaseHistorySpecData.kt` заменить `makeFirstDraft`
+- [x] 1. Падающий тест: в `ReleaseHistorySpecData.kt` заменить `makeFirstDraft`
   ```kotlin
   fun makeFirstDraft(): Decision.Proceed {
       return Decision.Proceed(
@@ -189,8 +189,8 @@
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает в случае «черновик: выпусков не было»: `expected:<Proceed(actions=[], notes=[выпусков нет, следующий: patch 0.0.1, …])> but was:<Proceed(actions=[], notes=[выпусков нет — первый выпуск: 1.1.0, …])>`
-- [ ] 3. Минимальный код: в `ReleaseHistory.kt` заменить `findVersionNotes` с комментарием над ним
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает в случае «черновик: выпусков не было»: `expected:<Proceed(actions=[], notes=[выпусков нет, следующий: patch 0.0.1, …])> but was:<Proceed(actions=[], notes=[выпусков нет — первый выпуск: 1.1.0, …])>`
+- [x] 3. Минимальный код: в `ReleaseHistory.kt` заменить `findVersionNotes` с комментарием над ним
   ```kotlin
   // Тега нет — прошлый выпуск NONE; тег не по формату — null.
   private fun ReleaseHistory.findVersionNotes(): List<String>? {
@@ -206,9 +206,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseFacts.kt:20-63` — KDoc, `findOldVersionRefusal`, `findNoReleaseRefusal` вместо `findFirstVersionRefusal`, общий `createOldVersionRefusal`
