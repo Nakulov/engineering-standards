@@ -114,6 +114,26 @@ class StartCommandSpec : BehaviorSpec({
         }
     }
 
+    given(name = "--with-changes, правки в рабочей папке: решение проверяет задачу") {
+        every { source.getWorkspace() } returns makeDirtyStartCommandWorkspace()
+        `when` {
+            shouldThrow<ProgramResult> {
+                command.parse(makeCarryStartArgs())
+            }
+            then {
+                verifySequence {
+                    component.createWorkspace(any())
+                    workspace.getFactSource()
+                    source.getWorkspace()
+                    source.getTask(START_COMMAND_ISSUE)
+                    source.getBranch(START_COMMAND_BRANCH)
+                    workspace.getActionExecutor()
+                    console.error(START_COMMAND_CLOSED_TEXT)
+                }
+            }
+        }
+    }
+
     given(name = "--worktree, задача в Groomed: путь копии — последней строкой") {
         every { source.getTask(START_COMMAND_ISSUE) } returns makeGroomedStartCommandTask()
         `when` {

@@ -10,6 +10,8 @@ import io.github.nakulov.standards.lifecycle.TaskLifecycle
 import io.github.nakulov.standards.rules.Rules
 
 private const val EPIC_HINT = "в работу берутся его подзадачи"
+private const val CARRY_COPY_TEXT = "правки остаются в основной папке — --with-changes без --worktree"
+private const val CARRY_EXISTING_TEXT = "--with-changes только для новой ветки"
 
 /**
  * Факты `task start`: [workspace] — рабочая папка, [task] — задача, [branch] — ветка задачи после `git fetch`;
@@ -27,8 +29,9 @@ data class StartFacts(
 
 /**
  * Задача в работу: ветка — по [StartBranchDecision], затем статус по таблице `start`; исследование — без ветки.
- * Отказ: правки в рабочей папке без `--worktree`; задача закрыта, эпик, не в Groomed или In progress (In review — без
- * ветки в `origin`), заблокирована; исследование с `--worktree`; отказы ветки и копии — [StartBranchDecision].
+ * Отказ: `--with-changes` с `--worktree` или для ветки, которая уже есть; правки в рабочей папке без `--worktree` и
+ * `--with-changes`; задача закрыта, эпик, не в Groomed или In progress (In review — без ветки в `origin`),
+ * заблокирована; исследование с `--worktree`; отказы ветки и копии — [StartBranchDecision].
  */
 fun StartFacts.decideStart(request: StartRequest): Decision {
     val status = TaskLifecycle.decideOnStart(
@@ -37,6 +40,7 @@ fun StartFacts.decideStart(request: StartRequest): Decision {
         hasBranch = branch.hasRemote,
     )
     val refusal = Rules.findFirstRefusal(
+        { findCarryRefusal(request) },
         { findUncommittedRefusal(request) },
         { Rules.findClosedRefusal(task) },
         { Rules.findEpicRefusal(task, hint = EPIC_HINT) },
@@ -54,9 +58,19 @@ fun StartFacts.decideStart(request: StartRequest): Decision {
     return createStartDecision(work, status as Decision.Proceed)
 }
 
-// С --worktree основная папка не переключается: правки в ней не мешают.
+// Правки переходят только при создании ветки: копия их не получит, переключение на готовую ветку их не ждёт.
+private fun StartFacts.findCarryRefusal(request: StartRequest): Decision.Refused? {
+    if (!request.isCarryingChanges) return null
+    return when {
+        request.isWorktree -> Decision.Refused(text = CARRY_COPY_TEXT)
+        branch.hasLocal || branch.hasRemote -> Decision.Refused(text = CARRY_EXISTING_TEXT)
+        else -> null
+    }
+}
+
+// С --worktree основная папка не переключается: правки в ней не мешают; с --with-changes они уходят в новую ветку.
 private fun StartFacts.findUncommittedRefusal(request: StartRequest): Decision.Refused? {
-    if (request.isWorktree) return null
+    if (request.isWorktree || request.isCarryingChanges) return null
     return Rules.findUncommittedRefusal(workspace)
 }
 

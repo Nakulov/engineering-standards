@@ -9,8 +9,7 @@ const val TASK_LABEL_NAME = "type:task"
 const val TASK_LABEL_COLOR = "0E8A16"
 const val TASK_LABEL_DESCRIPTION = "Тип: задача — изменение с решением и PR"
 const val BUG_LABEL_DESCRIPTION = "Тип: баг — работает не так, как должно"
-const val LABELS_FOREIGN = "вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — " +
-    "вручную: gh label edit <старая> --name type:…"
+const val LABELS_FOREIGN = "вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"
 
 const val LABELS_FILE = "labels.yml"
 
