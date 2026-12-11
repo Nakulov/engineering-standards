@@ -115,7 +115,7 @@
   - [x] Задача 7: черновик отказывает без workflow
   - [x] Приёмка
 - PR 3: выпуск отказывает без release.yml с образцом в документах
-  - [ ] Задача 8: отказ выпуска без workflow
+  - [x] Задача 8: отказ выпуска без workflow
   - [ ] Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
   - [ ] Приёмка
 
@@ -601,7 +601,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpec.kt:46` — случаи «нет release.yml», «нет release.yml и заметок»
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpecData.kt` — факты без workflow
 
-- [ ] 1. Падающий тест: в `ReleaseFactsSpecData.kt` после `makeFailedCheckFacts` добавить, а `makeNoWorkflowReleaseFacts` — в конец файла
+- [x] 1. Падающий тест: в `ReleaseFactsSpecData.kt` после `makeFailedCheckFacts` добавить, а `makeNoWorkflowReleaseFacts` — в конец файла
   ```kotlin
   fun makeNoWorkflowFacts(): ReleaseFacts {
       return makeNoWorkflowReleaseFacts(notes = RELEASE_NOTES)
@@ -633,10 +633,10 @@
               arg3 = makeNoWorkflowRefusal(),
           ),
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают два случая:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают два случая:
   - «выпуск 1.2.0: нет release.yml» — `expected:<Refused(text=в origin/dev нет .github/workflows/release.yml — …)> but was:<Proceed(actions=[PushReleaseTag(tag=v1.2.0, …)])>`;
   - «выпуск 1.2.0: нет release.yml и заметок» — `… but was:<Refused(text=нет файла заметок /work/notes.md — …)>`.
-- [ ] 3. Минимальный код: в `ReleaseFacts.kt` KDoc и `findFirstRefusal` в `decideRelease` заменить, после `findNothingNewRefusal` добавить функцию
+- [x] 3. Минимальный код: в `ReleaseFacts.kt` KDoc и `findFirstRefusal` в `decideRelease` заменить, после `findNothingNewRefusal` добавить функцию
   ```kotlin
   /**
    * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет
@@ -659,9 +659,9 @@
       return createNoWorkflowRefusal()
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
 - Изменить: `docs/commands/release.md:11-16,56-63,65-73,77-79` — черновик, «Общее и проектное», «Что проверяет», «Отказы»

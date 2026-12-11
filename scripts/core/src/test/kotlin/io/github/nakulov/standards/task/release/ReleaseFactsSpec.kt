@@ -48,6 +48,16 @@ class ReleaseFactsSpec : BehaviorSpec({
             arg2 = makeFailedCheckFacts(),
             arg3 = makeFailedCheckRefusal(),
         ),
+        case(
+            arg1 = "нет release.yml",
+            arg2 = makeNoWorkflowFacts(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
+        case(
+            arg1 = "нет release.yml и заметок",
+            arg2 = makeNoWorkflowNoNotesFacts(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
     ) { _, facts, expected ->
         shouldReturnTest(expected) {
             facts.decideRelease(makeReleaseRequest())
