@@ -13,6 +13,7 @@ fun makeCommandReleaseHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = RELEASE_COMMAND_COMMIT,
         commits = listOf(ReleaseCommit(subject = "Опечатка в README (#409)", paths = listOf(element = "README.md"))),
+        hasWorkflow = true,
         lastTag = "v1.1.0",
     )
 }

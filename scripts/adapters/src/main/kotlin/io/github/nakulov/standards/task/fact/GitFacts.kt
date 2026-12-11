@@ -85,9 +85,11 @@ class GitFacts
     override fun getReleaseHistory(): ReleaseHistory {
         tags.fetch()
         val lastTag = tags.findLastTag(BranchAction.DEV_BASE)
+        val commit = tags.resolveCommit(BranchAction.DEV_BASE)
         return ReleaseHistory(
-            commit = tags.resolveCommit(BranchAction.DEV_BASE),
+            commit = commit,
             commits = tags.findCommitsSince(lastTag, BranchAction.DEV_BASE),
+            hasWorkflow = tags.hasFile(commit, ReleaseHistory.WORKFLOW_PATH),
             lastTag = lastTag,
         )
     }

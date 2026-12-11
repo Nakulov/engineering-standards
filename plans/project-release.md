@@ -110,10 +110,10 @@
   - [x] Задача 4: `release.md` — первый выпуск
   - [x] Приёмка
 - PR 2: черновик отказывает без release.yml в origin/dev
-  - [ ] Задача 5: `GitTags.hasFile`
-  - [ ] Задача 6: факт `hasWorkflow` в истории выпуска
-  - [ ] Задача 7: черновик отказывает без workflow
-  - [ ] Приёмка
+  - [x] Задача 5: `GitTags.hasFile`
+  - [x] Задача 6: факт `hasWorkflow` в истории выпуска
+  - [x] Задача 7: черновик отказывает без workflow
+  - [x] Приёмка
 - PR 3: выпуск отказывает без release.yml с образцом в документах
   - [ ] Задача 8: отказ выпуска без workflow
   - [ ] Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
@@ -340,7 +340,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpec.kt:58` — есть / нет / сбой git
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpecData.kt:72` — аргументы и строки `ls-tree`
 
-- [ ] 1. Тест: в `GitTagsSpecData.kt` после `makeTagCommits()` добавить
+- [x] 1. Тест: в `GitTagsSpecData.kt` после `makeTagCommits()` добавить
   ```kotlin
   const val TAGS_WORKFLOW = ".github/workflows/release.yml"
   const val TAGS_LS_TREE_FAILURE = "git ls-tree: fatal: not a tree object"
@@ -379,7 +379,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: в `GitTags.kt` после `findCommitsSince`
+- [x] 2. Минимальный код: в `GitTags.kt` после `findCommitsSince`
   ```kotlin
       /** Есть ли [path] в дереве [commit]: `git ls-tree` печатает путь, если файл есть, и ничего, если нет. */
       fun hasFile(commit: String, path: String): Boolean {
@@ -394,9 +394,9 @@
               .isNotEmpty()
       }
   ```
-- [ ] 3. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: факт `hasWorkflow` в истории выпуска
 Новый код: тест с полем `hasWorkflow` не компилируется без него. Поле конструктора ломает компиляцию всех мест создания `ReleaseHistory` — они меняются одной задачей, иначе `:adapters` и `:app` не собираются. Поведение черновика и выпуска не меняется: во всех данных `hasWorkflow = true`.
@@ -408,7 +408,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpecData.kt:75-81` — `hasWorkflow = true` в `makeTagHistory`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommandSpecData.kt:12-18` — `hasWorkflow = true`
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   - `ReleaseHistorySpecData.kt` — в `makeTaggedHistory`, `makeEmptyHistory`, `makeBadTagHistory` аргумент `hasWorkflow = true,` после `commits`; `makeFirstHistory` заменить
     ```kotlin
     fun makeFirstHistory(): ReleaseHistory {
@@ -468,7 +468,7 @@
             }
         }
     ```
-- [ ] 2. Минимальный код:
+- [x] 2. Минимальный код:
   - `ReleaseHistory.kt` — KDoc и класс заменить
     ```kotlin
     /**
@@ -504,16 +504,16 @@
             )
         }
     ```
-- [ ] 3. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: черновик отказывает без workflow
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt:1-28` — константа подсказки, KDoc и первая проверка `decideDraft`, `createNoWorkflowRefusal()`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpec.kt:21` — случаи «нет release.yml», «нет release.yml и изменений»
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpecData.kt` — истории без workflow, ожидаемый отказ
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   - `ReleaseHistorySpecData.kt` — после `HISTORY_FIX_NOTE`
     ```kotlin
     const val HISTORY_NO_WORKFLOW = "в origin/dev нет .github/workflows/release.yml — тегу нечего запускать: " +
@@ -556,10 +556,10 @@
                 arg3 = makeNoWorkflowRefusal(),
             ),
     ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падают два случая:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падают два случая:
   - «черновик: нет release.yml» — `expected:<Refused(text=в origin/dev нет .github/workflows/release.yml — …)> but was:<Proceed(actions=[], notes=[прошлый выпуск: v1.1.0, …])>`;
   - «черновик: нет release.yml и изменений» — `… but was:<Refused(text=в origin/dev нет изменений после v1.1.0 — выпускать нечего)>`.
-- [ ] 3. Минимальный код: в `ReleaseHistory.kt` после `PARTS_SEPARATOR`
+- [x] 3. Минимальный код: в `ReleaseHistory.kt` после `PARTS_SEPARATOR`
     ```kotlin
     private const val NO_WORKFLOW_HINT = "тегу нечего запускать: образец — README «Подключение», шаг «Выпуск»"
     ```
@@ -584,14 +584,14 @@
         return Decision.Refused(text = "в origin/dev нет ${ReleaseHistory.WORKFLOW_PATH} — $NO_WORKFLOW_HINT")
     }
     ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: черновик без `release.yml` — отказ с путём к образцу, раньше проверки изменений
-- [ ] Крайние случаи обработаны: нет workflow и нет изменений — отказ про workflow; сбой `ls-tree` — `TaskError.Failure`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: черновик без `release.yml` — отказ с путём к образцу, раньше проверки изменений
+- [x] Крайние случаи обработаны: нет workflow и нет изменений — отказ про workflow; сбой `ls-tree` — `TaskError.Failure`
 
 ## PR 3: выпуск отказывает без release.yml с образцом в документах
 **Объём:** `ReleaseFacts`, его спека и данные, `docs/commands/release.md`, `README.md`, `skills/release/SKILL.md`, `.github/actions/dev-version/dev-version.sh`; ≈ 7 файлов

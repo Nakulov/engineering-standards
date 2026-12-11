@@ -35,13 +35,7 @@ fun makeZeroVersionRequest(): ReleaseRequest {
 }
 
 fun makeReleaseHistory(lastTag: String?): ReleaseHistory {
-    return ReleaseHistory(
-        commit = RELEASE_COMMIT,
-        commits = listOf(
-            element = ReleaseCommit(subject = "Команда task release (#410)", paths = listOf(element = "scripts/x.kt")),
-        ),
-        lastTag = lastTag,
-    )
+    return makeHistory(lastTag, hasWorkflow = true)
 }
 
 fun makeReadyFacts(): ReleaseFacts {
@@ -73,6 +67,7 @@ fun makeNothingNewFacts(): ReleaseFacts {
         history = ReleaseHistory(
             commit = RELEASE_COMMIT,
             commits = emptyList(),
+            hasWorkflow = true,
             lastTag = RELEASE_LAST_TAG,
         ),
         checkState = CheckState.SUCCESS,
@@ -143,6 +138,17 @@ private fun makeTagProceed(tag: String): Decision.Proceed {
         notesFile = RELEASE_NOTES_PATH,
     )
     return Decision.Proceed(actions = listOf(element = action))
+}
+
+private fun makeHistory(lastTag: String?, hasWorkflow: Boolean): ReleaseHistory {
+    return ReleaseHistory(
+        commit = RELEASE_COMMIT,
+        commits = listOf(
+            element = ReleaseCommit(subject = "Команда task release (#410)", paths = listOf(element = "scripts/x.kt")),
+        ),
+        hasWorkflow = hasWorkflow,
+        lastTag = lastTag,
+    )
 }
 
 private fun makeFacts(lastTag: String?, notes: String?): ReleaseFacts {

@@ -24,6 +24,16 @@ class ReleaseHistorySpec : BehaviorSpec({
             arg3 = makeNothingNewRefusal(),
         ),
         case(
+            arg1 = "нет release.yml",
+            arg2 = makeNoWorkflowHistory(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
+        case(
+            arg1 = "нет release.yml и изменений",
+            arg2 = makeNoWorkflowEmptyHistory(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
+        case(
             arg1 = "тег не по формату",
             arg2 = makeBadTagHistory(),
             arg3 = makeBadTagRefusal(),

@@ -69,6 +69,19 @@ class GitTags
             .map { record -> toCommit(record) }
     }
 
+    /** Есть ли [path] в дереве [commit]: `git ls-tree` печатает путь, если файл есть, и ничего, если нет. */
+    fun hasFile(commit: String, path: String): Boolean {
+        val args = listOf(
+            "ls-tree",
+            "--name-only",
+            commit,
+            "--",
+            path,
+        )
+        return command.readLines(args)
+            .isNotEmpty()
+    }
+
     /**
      * Аннотированный тег [tag] на [commit] с текстом [notesFile] — в `origin`. Текст как есть (`--cleanup=verbatim`):
      * по умолчанию git вырезает строки с `#`, а это заголовки разделов заметок. Не отправился — локальный тег

@@ -71,11 +71,29 @@ fun makeTagCommits(): List<ReleaseCommit> {
     )
 }
 
+const val TAGS_WORKFLOW = ".github/workflows/release.yml"
+const val TAGS_LS_TREE_FAILURE = "git ls-tree: fatal: not a tree object"
+
+fun makeLsTreeArgs(): List<String> {
+    return listOf(
+        "ls-tree",
+        "--name-only",
+        TAGS_COMMIT,
+        "--",
+        TAGS_WORKFLOW,
+    )
+}
+
+fun makeWorkflowLines(): List<String> {
+    return listOf(element = TAGS_WORKFLOW)
+}
+
 // История из этих же ответов git — и для GitFactsSpec: факты git собирают её через GitTags.
 fun makeTagHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = TAGS_COMMIT,
         commits = makeTagCommits(),
+        hasWorkflow = true,
         lastTag = TAGS_LAST,
     )
 }

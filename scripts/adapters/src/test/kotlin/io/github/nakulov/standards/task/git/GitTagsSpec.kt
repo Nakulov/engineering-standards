@@ -57,6 +57,24 @@ class GitTagsSpec : BehaviorSpec({
         }
     }
 
+    withGivens(
+        nameFn = { case -> "файл в коммите: ${case.arg2}" },
+        case(arg1 = true, arg2 = makeWorkflowLines()),
+        case(arg1 = false, arg2 = emptyList<String>()),
+    ) { expected, lines ->
+        every { command.readLines(makeLsTreeArgs()) } returns lines
+        shouldReturnTest(expected) {
+            tags.hasFile(TAGS_COMMIT, TAGS_WORKFLOW)
+        }
+    }
+
+    given(name = "файл в коммите: сбой git") {
+        every { command.readLines(makeLsTreeArgs()) } throws TaskError.Failure(message = TAGS_LS_TREE_FAILURE)
+        shouldThrowWithMessageTest<TaskError.Failure>(message = TAGS_LS_TREE_FAILURE) {
+            tags.hasFile(TAGS_COMMIT, TAGS_WORKFLOW)
+        }
+    }
+
     given(name = "тег выпуска отправлен") {
         every { command.read(makeAnnotateArgs()) } returns ""
         every { command.read(makePushTagArgs()) } returns ""
