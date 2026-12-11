@@ -24,13 +24,6 @@ data class ReleaseVersion(
 
         const val TAG_PREFIX = "v"
 
-        /** Первый выпуск: старые сборки `1.0.<номер запуска>` в GitHub Packages младше него. */
-        val FIRST = ReleaseVersion(
-            major = 1,
-            minor = 1,
-            patch = 0,
-        )
-
         /** Младше любой опубликованной: локальная сборка `0.0.0-SNAPSHOT` и версия не по формату. */
         val OLDEST = ReleaseVersion(
             major = 0,

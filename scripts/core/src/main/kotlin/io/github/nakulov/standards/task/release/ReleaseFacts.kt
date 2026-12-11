@@ -19,8 +19,8 @@ data class ReleaseFacts(
 
 /**
  * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет файла
- * заметок или раздела «Что сделать проекту», номер не больше прошлого выпуска (первый — не меньше
- * [ReleaseVersion.FIRST]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
+ * заметок или раздела «Что сделать проекту», номер не больше прошлого выпуска (выпусков нет — не больше
+ * [ReleaseVersion.NONE]), тег прошлого выпуска не по формату, изменений нет, `check` не зелёный.
  */
 fun ReleaseFacts.decideRelease(request: ReleaseRequest): Decision {
     val version = parseReleaseVersion(request.version)
@@ -48,18 +48,21 @@ private fun ReleaseFacts.findNotesRefusal(request: ReleaseRequest): Decision.Ref
 }
 
 private fun ReleaseFacts.findOldVersionRefusal(version: ReleaseVersion): Decision.Refused? {
-    val tag = history.lastTag ?: return findFirstVersionRefusal(version)
+    val tag = history.lastTag ?: return findNoReleaseRefusal(version)
     val last = parseReleaseTag(tag) ?: return history.createBadTagRefusal()
     if (version > last) return null
-    val next = "${last.nextPatch()}, ${last.nextMinor()} или ${last.nextMajor()}"
-    return Decision.Refused(text = "$version не больше прошлого выпуска $tag — возьмите $next")
+    return createOldVersionRefusal(text = "$version не больше прошлого выпуска $tag", last = last)
 }
 
-// Первый выпуск выше старых сборок 1.0.<номер запуска>: иначе task update счёл бы их новее.
-private fun findFirstVersionRefusal(version: ReleaseVersion): Decision.Refused? {
-    if (version >= ReleaseVersion.FIRST) return null
-    val text = "первый выпуск — не меньше ${ReleaseVersion.FIRST}: в GitHub Packages уже есть сборки 1.0.<N>"
-    return Decision.Refused(text = text)
+// Выпусков нет — прошлым считается NONE: подходит любой X.Y.Z старше 0.0.0.
+private fun findNoReleaseRefusal(version: ReleaseVersion): Decision.Refused? {
+    if (version > ReleaseVersion.NONE) return null
+    return createOldVersionRefusal(text = "выпусков нет", last = ReleaseVersion.NONE)
+}
+
+private fun createOldVersionRefusal(text: String, last: ReleaseVersion): Decision.Refused {
+    val next = "${last.nextPatch()}, ${last.nextMinor()} или ${last.nextMajor()}"
+    return Decision.Refused(text = "$text — возьмите $next")
 }
 
 private fun ReleaseFacts.findNothingNewRefusal(): Decision.Refused? {
