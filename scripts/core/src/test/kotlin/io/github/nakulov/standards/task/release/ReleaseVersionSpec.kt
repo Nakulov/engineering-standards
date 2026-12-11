@@ -34,11 +34,12 @@ class ReleaseVersionSpec : BehaviorSpec({
     withGivens(
         nameFn = { case -> "${case.arg1} младше ${case.arg2}" },
         case(arg1 = makeLegacyVersion(), arg2 = makeFirstDevVersion()),
-        case(arg1 = makeFirstDevVersion(), arg2 = ReleaseVersion.FIRST),
+        case(arg1 = makeFirstDevVersion(), arg2 = makeFirstReleaseVersion()),
         case(arg1 = makeNinthDevVersion(), arg2 = makeTenthDevVersion()),
-        case(arg1 = ReleaseVersion.FIRST, arg2 = makeNinthDevVersion()),
+        case(arg1 = makeFirstReleaseVersion(), arg2 = makeNinthDevVersion()),
         case(arg1 = makeReleaseVersion(), arg2 = makeMinorTenVersion()),
         case(arg1 = ReleaseVersion.OLDEST, arg2 = makeLegacyVersion()),
+        case(arg1 = ReleaseVersion.OLDEST, arg2 = ReleaseVersion.NONE),
     ) { older, newer ->
         shouldReturnTest(expected = true) {
             older < newer

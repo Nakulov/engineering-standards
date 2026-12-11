@@ -38,6 +38,13 @@ data class ReleaseVersion(
             patch = 0,
             devNumber = 0,
         )
+
+        /** Прошлый выпуск, когда выпусков нет: номера первого выпуска считаются от него. */
+        val NONE = ReleaseVersion(
+            major = 0,
+            minor = 0,
+            patch = 0,
+        )
     }
 
     override fun compareTo(other: ReleaseVersion): Int {

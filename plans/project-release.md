@@ -104,7 +104,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: первый выпуск проекта считается от 0.0.0
-  - [ ] Задача 1: `ReleaseVersion.NONE`
+  - [x] Задача 1: `ReleaseVersion.NONE`
   - [ ] Задача 2: черновик без тега — номера от `0.0.0`
   - [ ] Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
   - [ ] Задача 4: `release.md` — первый выпуск
@@ -131,7 +131,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseVersionSpec.kt:34-46` — `FIRST` → `makeFirstReleaseVersion()`, случай `OLDEST < NONE`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseVersionSpecData.kt` — `makeFirstReleaseVersion()`
 
-- [ ] 1. Тест: в `ReleaseVersionSpecData.kt` после `makeFirstDevVersion()` добавить
+- [x] 1. Тест: в `ReleaseVersionSpecData.kt` после `makeFirstDevVersion()` добавить
   ```kotlin
   fun makeFirstReleaseVersion(): ReleaseVersion {
       return ReleaseVersion(
@@ -158,7 +158,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: в `ReleaseVersion.kt` в `companion object` после `OLDEST`
+- [x] 2. Минимальный код: в `ReleaseVersion.kt` в `companion object` после `OLDEST`
   ```kotlin
           /** Прошлый выпуск, когда выпусков нет: номера первого выпуска считаются от него. */
           val NONE = ReleaseVersion(
@@ -167,9 +167,9 @@
               patch = 0,
           )
   ```
-- [ ] 3. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: черновик без тега — номера следующего от `0.0.0`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt:43-51` — `findVersionNotes` от `NONE`, строки — общей `createNextNotes`
