@@ -110,7 +110,7 @@
   - [x] Задача 4: `release.md` — первый выпуск
   - [x] Приёмка
 - PR 2: черновик отказывает без release.yml в origin/dev
-  - [ ] Задача 5: `GitTags.hasFile`
+  - [x] Задача 5: `GitTags.hasFile`
   - [ ] Задача 6: факт `hasWorkflow` в истории выпуска
   - [ ] Задача 7: черновик отказывает без workflow
   - [ ] Приёмка
@@ -340,7 +340,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpec.kt:58` — есть / нет / сбой git
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpecData.kt:72` — аргументы и строки `ls-tree`
 
-- [ ] 1. Тест: в `GitTagsSpecData.kt` после `makeTagCommits()` добавить
+- [x] 1. Тест: в `GitTagsSpecData.kt` после `makeTagCommits()` добавить
   ```kotlin
   const val TAGS_WORKFLOW = ".github/workflows/release.yml"
   const val TAGS_LS_TREE_FAILURE = "git ls-tree: fatal: not a tree object"
@@ -379,7 +379,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: в `GitTags.kt` после `findCommitsSince`
+- [x] 2. Минимальный код: в `GitTags.kt` после `findCommitsSince`
   ```kotlin
       /** Есть ли [path] в дереве [commit]: `git ls-tree` печатает путь, если файл есть, и ничего, если нет. */
       fun hasFile(commit: String, path: String): Boolean {
@@ -394,9 +394,9 @@
               .isNotEmpty()
       }
   ```
-- [ ] 3. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :adapters:test --tests '*GitTagsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :adapters:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 6: факт `hasWorkflow` в истории выпуска
 Новый код: тест с полем `hasWorkflow` не компилируется без него. Поле конструктора ломает компиляцию всех мест создания `ReleaseHistory` — они меняются одной задачей, иначе `:adapters` и `:app` не собираются. Поведение черновика и выпуска не меняется: во всех данных `hasWorkflow = true`.
