@@ -111,7 +111,7 @@
   - [x] Приёмка
 - PR 2: черновик отказывает без release.yml в origin/dev
   - [x] Задача 5: `GitTags.hasFile`
-  - [ ] Задача 6: факт `hasWorkflow` в истории выпуска
+  - [x] Задача 6: факт `hasWorkflow` в истории выпуска
   - [ ] Задача 7: черновик отказывает без workflow
   - [ ] Приёмка
 - PR 3: выпуск отказывает без release.yml с образцом в документах
@@ -408,7 +408,7 @@
 - Изменить: `scripts/adapters/src/test/kotlin/io/github/nakulov/standards/task/git/GitTagsSpecData.kt:75-81` — `hasWorkflow = true` в `makeTagHistory`
 - Изменить: `scripts/app/src/test/kotlin/io/github/nakulov/standards/task/cli/ReleaseCommandSpecData.kt:12-18` — `hasWorkflow = true`
 
-- [ ] 1. Тест:
+- [x] 1. Тест:
   - `ReleaseHistorySpecData.kt` — в `makeTaggedHistory`, `makeEmptyHistory`, `makeBadTagHistory` аргумент `hasWorkflow = true,` после `commits`; `makeFirstHistory` заменить
     ```kotlin
     fun makeFirstHistory(): ReleaseHistory {
@@ -468,7 +468,7 @@
             }
         }
     ```
-- [ ] 2. Минимальный код:
+- [x] 2. Минимальный код:
   - `ReleaseHistory.kt` — KDoc и класс заменить
     ```kotlin
     /**
@@ -504,9 +504,9 @@
             )
         }
     ```
-- [ ] 3. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :adapters:test --tests '*GitFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check :adapters:check :app:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 7: черновик отказывает без workflow
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt:1-28` — константа подсказки, KDoc и первая проверка `decideDraft`, `createNoWorkflowRefusal()`

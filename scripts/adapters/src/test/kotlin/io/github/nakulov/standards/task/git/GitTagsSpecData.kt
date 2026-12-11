@@ -93,6 +93,7 @@ fun makeTagHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = TAGS_COMMIT,
         commits = makeTagCommits(),
+        hasWorkflow = true,
         lastTag = TAGS_LAST,
     )
 }

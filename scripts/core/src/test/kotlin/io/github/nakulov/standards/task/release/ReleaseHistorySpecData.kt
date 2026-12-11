@@ -26,18 +26,24 @@ fun makeTaggedHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = HISTORY_COMMIT,
         commits = makeHistoryCommits(),
+        hasWorkflow = true,
         lastTag = HISTORY_TAG,
     )
 }
 
 fun makeFirstHistory(): ReleaseHistory {
-    return ReleaseHistory(commit = HISTORY_COMMIT, commits = makeHistoryCommits())
+    return ReleaseHistory(
+        commit = HISTORY_COMMIT,
+        commits = makeHistoryCommits(),
+        hasWorkflow = true,
+    )
 }
 
 fun makeEmptyHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = HISTORY_COMMIT,
         commits = emptyList(),
+        hasWorkflow = true,
         lastTag = HISTORY_TAG,
     )
 }
@@ -46,6 +52,7 @@ fun makeBadTagHistory(): ReleaseHistory {
     return ReleaseHistory(
         commit = HISTORY_COMMIT,
         commits = makeHistoryCommits(),
+        hasWorkflow = true,
         lastTag = HISTORY_BAD_TAG,
     )
 }

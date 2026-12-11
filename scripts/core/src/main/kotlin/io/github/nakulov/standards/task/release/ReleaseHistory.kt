@@ -7,13 +7,22 @@ private const val PARTS_SEPARATOR = ", "
 
 /**
  * История выпуска на `origin/dev`: [commit] — последний коммит, [commits] — коммиты после прошлого выпуска от новых
- * к старым, [lastTag] — тег прошлого выпуска, `null` — выпусков не было.
+ * к старым, [hasWorkflow] — на [commit] есть [WORKFLOW_PATH], [lastTag] — тег прошлого выпуска, `null` — выпусков
+ * не было.
  */
 data class ReleaseHistory(
     val commit: String,
     val commits: List<ReleaseCommit>,
+    val hasWorkflow: Boolean,
     val lastTag: String? = null,
-)
+) {
+
+    companion object {
+
+        /** Workflow выпуска проекта: его запускает тег; имя — часть договора «Общее и проектное». */
+        const val WORKFLOW_PATH = ".github/workflows/release.yml"
+    }
+}
 
 /**
  * Черновик выпуска — заметками, без действий: прошлый выпуск, номера следующего по уровням и коммиты с частями
