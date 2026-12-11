@@ -29,6 +29,8 @@ const val START_RESEARCH_COPY_TEXT = "#13 — исследование: ветк
 const val START_ALREADY_NOTE = "#13 уже In progress"
 const val START_REVIEW_TEXT = "#13 в статусе «In review» — сначала груминг"
 const val START_REVIEW_NOTE = "#13 уже In review"
+const val START_CARRY_COPY_TEXT = "правки остаются в основной папке — --with-changes без --worktree"
+const val START_CARRY_EXISTING_TEXT = "--with-changes только для новой ветки"
 
 fun makeHereStartRequest(): StartRequest {
     return StartRequest(
@@ -49,6 +51,30 @@ fun makeCopyStartRequest(): StartRequest {
             long = false,
         ),
         isWorktree = true,
+    )
+}
+
+fun makeCarryStartRequest(): StartRequest {
+    return StartRequest(
+        branch = BranchName(
+            issue = START_ISSUE,
+            slug = START_SLUG,
+            long = false,
+        ),
+        isWorktree = false,
+        isCarryingChanges = true,
+    )
+}
+
+fun makeCopyCarryStartRequest(): StartRequest {
+    return StartRequest(
+        branch = BranchName(
+            issue = START_ISSUE,
+            slug = START_SLUG,
+            long = false,
+        ),
+        isWorktree = true,
+        isCarryingChanges = true,
     )
 }
 
@@ -198,6 +224,24 @@ fun makeCopyResearchStartFacts(): StartFacts {
 // С --worktree правки основной папки не мешают.
 fun makeDirtyCopyStartFacts(): StartFacts {
     return makeCopyStartFacts(workspace = makeDirtyStartWorkspace(), task = makeGroomedStartTask())
+}
+
+// Ветка задачи уже есть: правки переносятся только в новую.
+fun makeDirtyExistingStartFacts(): StartFacts {
+    return StartFacts(
+        workspace = makeDirtyStartWorkspace(),
+        task = makeGroomedStartTask(),
+        branch = BranchFacts(
+            name = START_BRANCH,
+            hasLocal = true,
+            hasRemote = true,
+        ),
+    )
+}
+
+// Исследование без ветки: с --with-changes отказа о правках нет, правки остаются в папке.
+fun makeDirtyResearchStartFacts(): StartFacts {
+    return makeHereStartFacts(workspace = makeDirtyStartWorkspace(), task = makeResearchStartTask())
 }
 
 fun makeNewStartDecision(): Decision.Proceed {

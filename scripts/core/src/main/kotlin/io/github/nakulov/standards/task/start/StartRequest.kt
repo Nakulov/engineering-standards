@@ -4,12 +4,14 @@ import io.github.nakulov.standards.fact.FactSource
 import io.github.nakulov.standards.task.git.BranchName
 
 /**
- * Аргументы `task start`: ветка задачи [branch], [isWorktree] — ветка в копии `.worktrees/<slug>`, [from] —
+ * Аргументы `task start`: ветка задачи [branch], [isWorktree] — ветка в копии `.worktrees/<slug>`,
+ * [isCarryingChanges] — незакоммиченные правки рабочей папки переходят в новую ветку (`--with-changes`), [from] —
  * long-ветка, от которой начинается ветка задачи (`--from`); `null` — от `origin/dev`.
  */
 data class StartRequest(
     val branch: BranchName,
     val isWorktree: Boolean,
+    val isCarryingChanges: Boolean = false,
     val from: String? = null,
 )
 

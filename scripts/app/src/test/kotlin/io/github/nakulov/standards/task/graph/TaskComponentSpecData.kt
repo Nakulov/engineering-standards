@@ -20,5 +20,5 @@ Commands:
   release  --draft | <версия> --notes-file <файл> — черновик выпуска или тег vX.Y.Z с заметками
   setup    [--check | --confirm] — настройка репозитория по стандарту; --check — только сверить: 0 — соответствует, 1 — отклонения
   stage    create --title «…» --body-file <файл> [--due ГГГГ-ММ-ДД] — веха этапа по шаблону
-  start    <N> <slug> [--long | --from long/<M>-…] [--worktree] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>
+  start    <N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>; --with-changes — с правками рабочей папки
   update   — поставить последнюю версию task из GitHub Packages"""

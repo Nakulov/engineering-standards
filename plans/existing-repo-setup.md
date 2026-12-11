@@ -91,10 +91,10 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task start` переносит правки рабочей папки в новую ветку
-  - [ ] Задача 1: решение `start` с признаком `isCarryingChanges`
-  - [ ] Задача 2: опция `--with-changes` в `StartCommand`
-  - [ ] Задача 3: `docs/commands/start.md` — опция и отказы
-  - [ ] Приёмка
+  - [x] Задача 1: решение `start` с признаком `isCarryingChanges`
+  - [x] Задача 2: опция `--with-changes` в `StartCommand`
+  - [x] Задача 3: `docs/commands/start.md` — опция и отказы
+  - [x] Приёмка
 - PR 2: подсказки setup ведут только к работающим командам
   - [ ] Задача 4: подсказка о файлах setup ведёт к `--with-changes`
   - [ ] Задача 5: заметка о метках вне стандарта без `gh label edit`
@@ -114,7 +114,7 @@
 
 Новый код: тест использует `isCarryingChanges`, без кода не компилируется.
 
-- [ ] 1. Тест: правки переносятся, чистая папка — как обычно, ветка есть — отказ, с `--worktree` — отказ.
+- [x] 1. Тест: правки переносятся, чистая папка — как обычно, ветка есть — отказ, с `--worktree` — отказ.
   `StartFactsSpecData.kt` — константы после `START_REVIEW_NOTE` (строка 31):
   ```kotlin
   const val START_CARRY_COPY_TEXT = "правки остаются в основной папке — --with-changes без --worktree"
@@ -208,7 +208,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `StartRequest.kt:6-14`:
   ```kotlin
   /**
@@ -266,9 +266,9 @@
       return Rules.findUncommittedRefusal(workspace)
   }
   ```
-- [ ] 3. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «task start переносит правки в новую ветку по признаку»
+- [x] 3. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «task start переносит правки в новую ветку по признаку»
 
 ### Задача 2: опция `--with-changes` в `StartCommand`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/StartCommand.kt:20-26,44,52-60` — справка, опция, запрос
@@ -278,7 +278,7 @@
 
 Изменение поведения: тест компилируется на старом коде (аргументы — строки).
 
-- [ ] 1. Падающий тест: с `--with-changes` грязная папка не даёт отказа о правках — решение доходит до проверки задачи («#13 закрыта»); справка `start` называет опцию.
+- [x] 1. Падающий тест: с `--with-changes` грязная папка не даёт отказа о правках — решение доходит до проверки задачи («#13 закрыта»); справка `start` называет опцию.
   `StartCommandSpecData.kt` — после `makeWorktreeStartArgs` (строка 50):
   ```kotlin
   fun makeCarryStartArgs(): List<String> {
@@ -297,7 +297,7 @@
 
   // Без --with-changes решение остановилось бы на отказе о правках, а не на закрытой задаче.
   fun makeDirtyStartCommandWorkspace(): Workspace {
-      return makeWorkspaceWithChanges(isClean = false, changes = listOf("README.md"))
+      return makeWorkspaceWithChanges(isClean = false, changes = listOf(element = "README.md"))
   }
   ```
   в конец файла, после `makeStartCommandTask`:
@@ -341,8 +341,8 @@
   ```text
     start    <N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>; --with-changes — с правками рабочей папки
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — падает: `Expected exception com.github.ajalt.clikt.core.ProgramResult but a NoSuchOption was thrown instead` (StartCommandSpec) и `expected:<"…[--worktree | --with-changes]…"> but was:<"…[--worktree]…">` (TaskComponentSpec)
-- [ ] 3. Минимальный код. `StartCommand.kt` — справка (строки 20-21):
+- [x] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — падает: `Expected exception com.github.ajalt.clikt.core.ProgramResult but a NoSuchOption was thrown instead` (StartCommandSpec) и `expected:<"…[--worktree | --with-changes]…"> but was:<"…[--worktree]…">` (TaskComponentSpec)
+- [x] 3. Минимальный код. `StartCommand.kt` — справка (строки 20-21):
   ```kotlin
   private const val START_HELP = "<N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes] — ветка " +
       "task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>; --with-changes — " +
@@ -377,41 +377,41 @@
               from = from,
           )
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Опция --with-changes у task start»
+- [x] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Опция --with-changes у task start»
 
 ### Задача 3: `docs/commands/start.md` — опция и отказы
 - Изменить: `docs/commands/start.md` — строка вызова, пункт опции, «Что проверяет», «Отказы»
 
 Тест: не применим — текст документа без логики; формат банка проверяет `./gradlew check` в приёмке.
 
-- [ ] 1. Строка вызова (строка 4):
+- [x] 1. Строка вызова (строка 4):
   ```
   task start <N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes]
   ```
-- [ ] 2. Пункт после `--worktree` (строка 12):
+- [x] 2. Пункт после `--worktree` (строка 12):
   ```markdown
   - `--with-changes` — незакоммиченные правки рабочей папки переходят в новую ветку задачи: так в задачу попадают файлы, которые `task setup` записал до неё. Только для новой ветки и без `--worktree`; в чистой папке ничего не меняет.
   ```
-- [ ] 3. «Что проверяет» — пункт 2 заменить двумя, нумерацию дальше сдвинуть (3 → 4 … 9 → 10):
+- [x] 3. «Что проверяет» — пункт 2 заменить двумя, нумерацию дальше сдвинуть (3 → 4 … 9 → 10):
   ```markdown
   2. `--with-changes` — без `--worktree`, ветки задачи ещё нет ни локально, ни в `origin`.
   3. Без `--worktree` и `--with-changes` — рабочая папка чистая.
   ```
-- [ ] 4. «Отказы» — строку о правках заменить, после неё добавить две:
+- [x] 4. «Отказы» — строку о правках заменить, после неё добавить две:
   ```markdown
   | `в рабочей папке незакоммиченные изменения — закоммитьте или уберите их` | `git status` не пуст | файлы, записанные до задачи (`task setup`), — `task start <N> <slug> --with-changes` |
   | `правки остаются в основной папке — --with-changes без --worktree` | `--with-changes` вместе с `--worktree` | без `--worktree` |
   | `--with-changes только для новой ветки` | ветка задачи уже есть локально или в `origin` | закоммитить или убрать правки, затем `task start` без `--with-changes` |
   ```
-- [ ] 5. Коммит: «Документ task start: опция --with-changes»
+- [x] 5. Коммит: «Документ task start: опция --with-changes»
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: случаи `start --with-changes` в `StartFactsSpec` и `StartCommandSpec` зелёные
-- [ ] Крайние случаи обработаны: чистая папка, ветка есть, `--worktree`, исследование, без флага — прежний отказ
-- [ ] Документация: `docs/commands/start.md` — обновлено в задаче 3
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: случаи `start --with-changes` в `StartFactsSpec` и `StartCommandSpec` зелёные
+- [x] Крайние случаи обработаны: чистая папка, ветка есть, `--worktree`, исследование, без флага — прежний отказ
+- [x] Документация: `docs/commands/start.md` — обновлено в задаче 3
 
 ## PR 2: подсказки setup ведут только к работающим командам
 **Объём:** `FileAction.kt`, `FileActionSpecData.kt`, `LabelFacts.kt`, `LabelFactsSpecData.kt`; ≈ 4 файла

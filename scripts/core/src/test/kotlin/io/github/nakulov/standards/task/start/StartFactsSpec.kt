@@ -87,4 +87,42 @@ class StartFactsSpec : BehaviorSpec({
             facts.decideStart(makeCopyStartRequest())
         }
     }
+
+    withGivens(
+        nameFn = { case -> "start --with-changes: ${case.arg1}" },
+        case(
+            arg1 = "правки в рабочей папке",
+            arg2 = makeDirtyStartFacts(),
+            arg3 = makeCarryStartRequest(),
+            arg4 = makeNewStartDecision(),
+        ),
+        case(
+            arg1 = "чистая папка",
+            arg2 = makeNewStartFacts(),
+            arg3 = makeCarryStartRequest(),
+            arg4 = makeNewStartDecision(),
+        ),
+        case(
+            arg1 = "ветка уже есть",
+            arg2 = makeDirtyExistingStartFacts(),
+            arg3 = makeCarryStartRequest(),
+            arg4 = makeStartRefusal(START_CARRY_EXISTING_TEXT),
+        ),
+        case(
+            arg1 = "исследование, правки в рабочей папке",
+            arg2 = makeDirtyResearchStartFacts(),
+            arg3 = makeCarryStartRequest(),
+            arg4 = makeResearchStartDecision(),
+        ),
+        case(
+            arg1 = "с --worktree",
+            arg2 = makeDirtyCopyStartFacts(),
+            arg3 = makeCopyCarryStartRequest(),
+            arg4 = makeStartRefusal(START_CARRY_COPY_TEXT),
+        ),
+    ) { name, facts, request, expected ->
+        shouldReturnTest(expected, options = TestOptions(name)) {
+            facts.decideStart(request)
+        }
+    }
 })

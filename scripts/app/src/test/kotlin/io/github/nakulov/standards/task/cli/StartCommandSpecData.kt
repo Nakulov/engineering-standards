@@ -49,6 +49,14 @@ fun makeWorktreeStartArgs(): List<String> {
     )
 }
 
+fun makeCarryStartArgs(): List<String> {
+    return listOf(
+        "13",
+        "task-scripts",
+        "--with-changes",
+    )
+}
+
 fun makeNoStartArgs(): List<String> {
     return emptyList()
 }
@@ -90,16 +98,12 @@ fun makeBadSlugStartArgs(): List<String> {
 }
 
 fun makeStartCommandWorkspace(): Workspace {
-    return Workspace(
-        root = START_COMMAND_ROOT,
-        mainRoot = START_COMMAND_ROOT,
-        commonDir = "/work/.git",
-        isWorktree = false,
-        isClean = true,
-        changes = emptyList(),
-        currentBranch = "dev",
-        worktrees = listOf(START_COMMAND_ROOT),
-    )
+    return makeWorkspaceWithChanges(isClean = true, changes = emptyList())
+}
+
+// Без --with-changes решение остановилось бы на отказе о правках, а не на закрытой задаче.
+fun makeDirtyStartCommandWorkspace(): Workspace {
+    return makeWorkspaceWithChanges(isClean = false, changes = listOf(element = "README.md"))
 }
 
 fun makeClosedStartCommandTask(): TaskFacts {
@@ -167,5 +171,18 @@ private fun makeStartCommandTask(isOpen: Boolean): TaskFacts {
         isResearch = false,
         openBlockers = emptyList(),
         status = Status.GROOMED,
+    )
+}
+
+private fun makeWorkspaceWithChanges(isClean: Boolean, changes: List<String>): Workspace {
+    return Workspace(
+        root = START_COMMAND_ROOT,
+        mainRoot = START_COMMAND_ROOT,
+        commonDir = "/work/.git",
+        isWorktree = false,
+        isClean = isClean,
+        changes = changes,
+        currentBranch = "dev",
+        worktrees = listOf(START_COMMAND_ROOT),
     )
 }
