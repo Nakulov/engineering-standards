@@ -92,7 +92,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task start` переносит правки рабочей папки в новую ветку
   - [x] Задача 1: решение `start` с признаком `isCarryingChanges`
-  - [ ] Задача 2: опция `--with-changes` в `StartCommand`
+  - [x] Задача 2: опция `--with-changes` в `StartCommand`
   - [ ] Задача 3: `docs/commands/start.md` — опция и отказы
   - [ ] Приёмка
 - PR 2: подсказки setup ведут только к работающим командам
@@ -278,7 +278,7 @@
 
 Изменение поведения: тест компилируется на старом коде (аргументы — строки).
 
-- [ ] 1. Падающий тест: с `--with-changes` грязная папка не даёт отказа о правках — решение доходит до проверки задачи («#13 закрыта»); справка `start` называет опцию.
+- [x] 1. Падающий тест: с `--with-changes` грязная папка не даёт отказа о правках — решение доходит до проверки задачи («#13 закрыта»); справка `start` называет опцию.
   `StartCommandSpecData.kt` — после `makeWorktreeStartArgs` (строка 50):
   ```kotlin
   fun makeCarryStartArgs(): List<String> {
@@ -297,7 +297,7 @@
 
   // Без --with-changes решение остановилось бы на отказе о правках, а не на закрытой задаче.
   fun makeDirtyStartCommandWorkspace(): Workspace {
-      return makeWorkspaceWithChanges(isClean = false, changes = listOf("README.md"))
+      return makeWorkspaceWithChanges(isClean = false, changes = listOf(element = "README.md"))
   }
   ```
   в конец файла, после `makeStartCommandTask`:
@@ -341,8 +341,8 @@
   ```text
     start    <N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes] — ветка task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>; --with-changes — с правками рабочей папки
   ```
-- [ ] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — падает: `Expected exception com.github.ajalt.clikt.core.ProgramResult but a NoSuchOption was thrown instead` (StartCommandSpec) и `expected:<"…[--worktree | --with-changes]…"> but was:<"…[--worktree]…">` (TaskComponentSpec)
-- [ ] 3. Минимальный код. `StartCommand.kt` — справка (строки 20-21):
+- [x] 2. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — падает: `Expected exception com.github.ajalt.clikt.core.ProgramResult but a NoSuchOption was thrown instead` (StartCommandSpec) и `expected:<"…[--worktree | --with-changes]…"> but was:<"…[--worktree]…">` (TaskComponentSpec)
+- [x] 3. Минимальный код. `StartCommand.kt` — справка (строки 20-21):
   ```kotlin
   private const val START_HELP = "<N> <slug> [--long | --from long/<M>-…] [--worktree | --with-changes] — ветка " +
       "task/<N>-<slug> от origin/dev, статус In progress; --worktree — в копии .worktrees/<slug>; --with-changes — " +
@@ -377,9 +377,9 @@
               from = from,
           )
   ```
-- [ ] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Опция --with-changes у task start»
+- [x] 4. Запустить `./gradlew :app:test --tests '*StartCommandSpec*' --tests '*TaskComponentSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :app:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Опция --with-changes у task start»
 
 ### Задача 3: `docs/commands/start.md` — опция и отказы
 - Изменить: `docs/commands/start.md` — строка вызова, пункт опции, «Что проверяет», «Отказы»
