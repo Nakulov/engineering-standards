@@ -34,6 +34,14 @@ fun makeFirstDevVersion(): ReleaseVersion {
     )
 }
 
+fun makeFirstReleaseVersion(): ReleaseVersion {
+    return ReleaseVersion(
+        major = 1,
+        minor = 1,
+        patch = 0,
+    )
+}
+
 fun makeNinthDevVersion(): ReleaseVersion {
     return ReleaseVersion(
         major = 1,

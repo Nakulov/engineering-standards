@@ -16,6 +16,7 @@ import io.github.nakulov.standards.task.git.GitTags
 import io.github.nakulov.standards.task.git.TAGS_COMMIT
 import io.github.nakulov.standards.task.git.TAGS_LAST
 import io.github.nakulov.standards.task.git.TAGS_REF
+import io.github.nakulov.standards.task.git.TAGS_WORKFLOW
 import io.github.nakulov.standards.task.git.makeTagCommits
 import io.github.nakulov.standards.task.git.makeTagHistory
 import io.kotest.core.spec.IsolationMode
@@ -162,13 +163,15 @@ class GitFactsSpec : BehaviorSpec({
         every { tags.findLastTag(TAGS_REF) } returns TAGS_LAST
         every { tags.resolveCommit(TAGS_REF) } returns TAGS_COMMIT
         every { tags.findCommitsSince(TAGS_LAST, TAGS_REF) } returns makeTagCommits()
+        every { tags.hasFile(TAGS_COMMIT, TAGS_WORKFLOW) } returns true
         git.getReleaseHistory()
     }
 
-    given(name = "история выпуска — после свежих тегов") {
+    given(name = "история выпуска — после свежих тегов, workflow — на коммите origin/dev") {
         every { tags.findLastTag(TAGS_REF) } returns TAGS_LAST
         every { tags.resolveCommit(TAGS_REF) } returns TAGS_COMMIT
         every { tags.findCommitsSince(TAGS_LAST, TAGS_REF) } returns makeTagCommits()
+        every { tags.hasFile(TAGS_COMMIT, TAGS_WORKFLOW) } returns true
         `when` {
             git.getReleaseHistory()
             then {
@@ -177,6 +180,7 @@ class GitFactsSpec : BehaviorSpec({
                     tags.findLastTag(TAGS_REF)
                     tags.resolveCommit(TAGS_REF)
                     tags.findCommitsSince(TAGS_LAST, TAGS_REF)
+                    tags.hasFile(TAGS_COMMIT, TAGS_WORKFLOW)
                 }
             }
         }

@@ -22,18 +22,20 @@ fun makeDevVersionRequest(): ReleaseRequest {
     return ReleaseRequest(version = "1.2.0-dev.5", notesPath = RELEASE_NOTES_PATH)
 }
 
-fun makeLegacyVersionRequest(): ReleaseRequest {
+fun makeFirstMajorRequest(): ReleaseRequest {
     return ReleaseRequest(version = "1.0.0", notesPath = RELEASE_NOTES_PATH)
 }
 
+fun makeFirstPatchRequest(): ReleaseRequest {
+    return ReleaseRequest(version = "0.0.1", notesPath = RELEASE_NOTES_PATH)
+}
+
+fun makeZeroVersionRequest(): ReleaseRequest {
+    return ReleaseRequest(version = "0.0.0", notesPath = RELEASE_NOTES_PATH)
+}
+
 fun makeReleaseHistory(lastTag: String?): ReleaseHistory {
-    return ReleaseHistory(
-        commit = RELEASE_COMMIT,
-        commits = listOf(
-            element = ReleaseCommit(subject = "Команда task release (#410)", paths = listOf(element = "scripts/x.kt")),
-        ),
-        lastTag = lastTag,
-    )
+    return makeHistory(lastTag, hasWorkflow = true)
 }
 
 fun makeReadyFacts(): ReleaseFacts {
@@ -65,6 +67,7 @@ fun makeNothingNewFacts(): ReleaseFacts {
         history = ReleaseHistory(
             commit = RELEASE_COMMIT,
             commits = emptyList(),
+            hasWorkflow = true,
             lastTag = RELEASE_LAST_TAG,
         ),
         checkState = CheckState.SUCCESS,
@@ -80,13 +83,28 @@ fun makeFailedCheckFacts(): ReleaseFacts {
     )
 }
 
+fun makeNoWorkflowFacts(): ReleaseFacts {
+    return makeNoWorkflowReleaseFacts(notes = RELEASE_NOTES)
+}
+
+fun makeNoWorkflowNoNotesFacts(): ReleaseFacts {
+    return makeNoWorkflowReleaseFacts(notes = null)
+}
+
 fun makeReleaseTagProceed(): Decision.Proceed {
-    val tag = GitAction.PushReleaseTag(
-        tag = "v1.2.0",
-        commit = RELEASE_COMMIT,
-        notesFile = RELEASE_NOTES_PATH,
-    )
-    return Decision.Proceed(actions = listOf(element = tag))
+    return makeTagProceed(tag = "v1.2.0")
+}
+
+fun makeFirstMajorProceed(): Decision.Proceed {
+    return makeTagProceed(tag = "v1.0.0")
+}
+
+fun makeFirstPatchProceed(): Decision.Proceed {
+    return makeTagProceed(tag = "v0.0.1")
+}
+
+fun makeZeroVersionRefusal(): Decision.Refused {
+    return Decision.Refused(text = "выпусков нет — возьмите 0.0.1, 0.1.0 или 1.0.0")
 }
 
 fun makeNoNotesRefusal(): Decision.Refused {
@@ -121,13 +139,37 @@ fun makeDevVersionRefusal(): Decision.Refused {
     return Decision.Refused(text = "1.2.0-dev.5 — не номер выпуска: нужен X.Y.Z, например 1.2.0")
 }
 
-fun makeLegacyVersionRefusal(): Decision.Refused {
-    return Decision.Refused(text = "первый выпуск — не меньше 1.1.0: в GitHub Packages уже есть сборки 1.0.<N>")
+private fun makeTagProceed(tag: String): Decision.Proceed {
+    val action = GitAction.PushReleaseTag(
+        tag = tag,
+        commit = RELEASE_COMMIT,
+        notesFile = RELEASE_NOTES_PATH,
+    )
+    return Decision.Proceed(actions = listOf(element = action))
+}
+
+private fun makeHistory(lastTag: String?, hasWorkflow: Boolean): ReleaseHistory {
+    return ReleaseHistory(
+        commit = RELEASE_COMMIT,
+        commits = listOf(
+            element = ReleaseCommit(subject = "Команда task release (#410)", paths = listOf(element = "scripts/x.kt")),
+        ),
+        hasWorkflow = hasWorkflow,
+        lastTag = lastTag,
+    )
 }
 
 private fun makeFacts(lastTag: String?, notes: String?): ReleaseFacts {
     return ReleaseFacts(
         history = makeReleaseHistory(lastTag),
+        checkState = CheckState.SUCCESS,
+        notes = notes,
+    )
+}
+
+private fun makeNoWorkflowReleaseFacts(notes: String?): ReleaseFacts {
+    return ReleaseFacts(
+        history = makeHistory(lastTag = RELEASE_LAST_TAG, hasWorkflow = false),
         checkState = CheckState.SUCCESS,
         notes = notes,
     )

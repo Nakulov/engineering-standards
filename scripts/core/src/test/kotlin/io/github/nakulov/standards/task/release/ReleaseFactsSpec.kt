@@ -1,6 +1,5 @@
 package io.github.nakulov.standards.task.release
 
-import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -49,6 +48,16 @@ class ReleaseFactsSpec : BehaviorSpec({
             arg2 = makeFailedCheckFacts(),
             arg3 = makeFailedCheckRefusal(),
         ),
+        case(
+            arg1 = "нет release.yml",
+            arg2 = makeNoWorkflowFacts(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
+        case(
+            arg1 = "нет release.yml и заметок",
+            arg2 = makeNoWorkflowNoNotesFacts(),
+            arg3 = makeNoWorkflowRefusal(),
+        ),
     ) { _, facts, expected ->
         shouldReturnTest(expected) {
             facts.decideRelease(makeReleaseRequest())
@@ -65,10 +74,14 @@ class ReleaseFactsSpec : BehaviorSpec({
         }
     }
 
-    shouldReturnTest(
-        expected = makeLegacyVersionRefusal(),
-        options = TestOptions(name = "первый выпуск 1.0.0 — младше старых сборок"),
-    ) {
-        makeFirstReleaseFacts().decideRelease(makeLegacyVersionRequest())
+    withGivens(
+        nameFn = { case -> "первый выпуск: ${case.arg1.version}" },
+        case(arg1 = makeFirstMajorRequest(), arg2 = makeFirstMajorProceed()),
+        case(arg1 = makeFirstPatchRequest(), arg2 = makeFirstPatchProceed()),
+        case(arg1 = makeZeroVersionRequest(), arg2 = makeZeroVersionRefusal()),
+    ) { request, expected ->
+        shouldReturnTest(expected) {
+            makeFirstReleaseFacts().decideRelease(request)
+        }
     }
 })
