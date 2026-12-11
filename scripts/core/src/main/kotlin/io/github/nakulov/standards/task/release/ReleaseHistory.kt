@@ -4,6 +4,7 @@ import io.github.nakulov.standards.action.Decision
 
 private const val PATH_SEPARATOR = '/'
 private const val PARTS_SEPARATOR = ", "
+private const val NO_WORKFLOW_HINT = "тегу нечего запускать: образец — README «Подключение», шаг «Выпуск»"
 
 /**
  * История выпуска на `origin/dev`: [commit] — последний коммит, [commits] — коммиты после прошлого выпуска от новых
@@ -27,9 +28,10 @@ data class ReleaseHistory(
 /**
  * Черновик выпуска — заметками, без действий: прошлый выпуск, номера следующего по уровням и коммиты с частями
  * репозитория — папками верхнего уровня их файлов. Текст заметок по черновику составляет скилл `/release`. Отказ:
- * изменений после прошлого выпуска нет, тег прошлого выпуска не по формату.
+ * нет workflow выпуска, изменений после прошлого выпуска нет, тег прошлого выпуска не по формату.
  */
 fun ReleaseHistory.decideDraft(): Decision {
+    if (!hasWorkflow) return createNoWorkflowRefusal()
     if (commits.isEmpty()) return createNothingNewRefusal()
     val versionNotes = findVersionNotes() ?: return createBadTagRefusal()
     val commitNotes = commits.map { commit -> toCommitNote(commit) }
@@ -47,6 +49,11 @@ internal fun ReleaseHistory.createNothingNewRefusal(): Decision.Refused {
 /** Отказ: тег прошлого выпуска не `vX.Y.Z` — номер следующего от него не посчитать. */
 internal fun ReleaseHistory.createBadTagRefusal(): Decision.Refused {
     return Decision.Refused(text = "тег $lastTag не в формате vX.Y.Z — уберите его: git push origin --delete $lastTag")
+}
+
+/** Отказ «нет workflow выпуска» — общий для черновика и выпуска: тег без него ничего не опубликует. */
+internal fun createNoWorkflowRefusal(): Decision.Refused {
+    return Decision.Refused(text = "в origin/dev нет ${ReleaseHistory.WORKFLOW_PATH} — $NO_WORKFLOW_HINT")
 }
 
 // Тега нет — прошлый выпуск NONE; тег не по формату — null.

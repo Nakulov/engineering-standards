@@ -112,8 +112,8 @@
 - PR 2: черновик отказывает без release.yml в origin/dev
   - [x] Задача 5: `GitTags.hasFile`
   - [x] Задача 6: факт `hasWorkflow` в истории выпуска
-  - [ ] Задача 7: черновик отказывает без workflow
-  - [ ] Приёмка
+  - [x] Задача 7: черновик отказывает без workflow
+  - [x] Приёмка
 - PR 3: выпуск отказывает без release.yml с образцом в документах
   - [ ] Задача 8: отказ выпуска без workflow
   - [ ] Задача 9: договор и образец в `release.md`, шаг 6 в README, номер первого выпуска в `/release`
@@ -513,7 +513,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpec.kt:21` — случаи «нет release.yml», «нет release.yml и изменений»
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpecData.kt` — истории без workflow, ожидаемый отказ
 
-- [ ] 1. Падающий тест:
+- [x] 1. Падающий тест:
   - `ReleaseHistorySpecData.kt` — после `HISTORY_FIX_NOTE`
     ```kotlin
     const val HISTORY_NO_WORKFLOW = "в origin/dev нет .github/workflows/release.yml — тегу нечего запускать: " +
@@ -556,10 +556,10 @@
                 arg3 = makeNoWorkflowRefusal(),
             ),
     ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падают два случая:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падают два случая:
   - «черновик: нет release.yml» — `expected:<Refused(text=в origin/dev нет .github/workflows/release.yml — …)> but was:<Proceed(actions=[], notes=[прошлый выпуск: v1.1.0, …])>`;
   - «черновик: нет release.yml и изменений» — `… but was:<Refused(text=в origin/dev нет изменений после v1.1.0 — выпускать нечего)>`.
-- [ ] 3. Минимальный код: в `ReleaseHistory.kt` после `PARTS_SEPARATOR`
+- [x] 3. Минимальный код: в `ReleaseHistory.kt` после `PARTS_SEPARATOR`
     ```kotlin
     private const val NO_WORKFLOW_HINT = "тегу нечего запускать: образец — README «Подключение», шаг «Выпуск»"
     ```
@@ -584,14 +584,14 @@
         return Decision.Refused(text = "в origin/dev нет ${ReleaseHistory.WORKFLOW_PATH} — $NO_WORKFLOW_HINT")
     }
     ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: черновик без `release.yml` — отказ с путём к образцу, раньше проверки изменений
-- [ ] Крайние случаи обработаны: нет workflow и нет изменений — отказ про workflow; сбой `ls-tree` — `TaskError.Failure`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: черновик без `release.yml` — отказ с путём к образцу, раньше проверки изменений
+- [x] Крайние случаи обработаны: нет workflow и нет изменений — отказ про workflow; сбой `ls-tree` — `TaskError.Failure`
 
 ## PR 3: выпуск отказывает без release.yml с образцом в документах
 **Объём:** `ReleaseFacts`, его спека и данные, `docs/commands/release.md`, `README.md`, `skills/release/SKILL.md`, `.github/actions/dev-version/dev-version.sh`; ≈ 7 файлов

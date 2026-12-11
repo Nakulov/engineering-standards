@@ -7,6 +7,8 @@ const val HISTORY_TAG = "v1.1.0"
 const val HISTORY_BAD_TAG = "v1.x"
 const val HISTORY_FEATURE_NOTE = "Команда task release (#410) — docs, scripts"
 const val HISTORY_FIX_NOTE = "Опечатка в README (#409) — README.md"
+const val HISTORY_NO_WORKFLOW = "в origin/dev нет .github/workflows/release.yml — тегу нечего запускать: " +
+    "образец — README «Подключение», шаг «Выпуск»"
 
 fun makeHistoryCommits(): List<ReleaseCommit> {
     return listOf(
@@ -55,6 +57,28 @@ fun makeBadTagHistory(): ReleaseHistory {
         hasWorkflow = true,
         lastTag = HISTORY_BAD_TAG,
     )
+}
+
+fun makeNoWorkflowHistory(): ReleaseHistory {
+    return ReleaseHistory(
+        commit = HISTORY_COMMIT,
+        commits = makeHistoryCommits(),
+        hasWorkflow = false,
+        lastTag = HISTORY_TAG,
+    )
+}
+
+fun makeNoWorkflowEmptyHistory(): ReleaseHistory {
+    return ReleaseHistory(
+        commit = HISTORY_COMMIT,
+        commits = emptyList(),
+        hasWorkflow = false,
+        lastTag = HISTORY_TAG,
+    )
+}
+
+fun makeNoWorkflowRefusal(): Decision.Refused {
+    return Decision.Refused(text = HISTORY_NO_WORKFLOW)
 }
 
 fun makeTaggedDraft(): Decision.Proceed {
