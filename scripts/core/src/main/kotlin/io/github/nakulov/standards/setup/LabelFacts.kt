@@ -5,8 +5,7 @@ import io.github.nakulov.standards.action.Label
 import io.github.nakulov.standards.task.cli.TaskError
 
 private const val AREA = "метки"
-private const val FOREIGN_HINT = "тип задачи только type:*, перенос старой метки — вручную: " +
-    "gh label edit <старая> --name type:…"
+private const val FOREIGN_HINT = "setup их не трогает; тип задачи — только type:*"
 private const val ITEM = "- "
 private const val SEPARATOR = ": "
 private const val QUOTE = "\""

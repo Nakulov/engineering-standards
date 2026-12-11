@@ -97,7 +97,7 @@
   - [x] Приёмка
 - PR 2: подсказки setup ведут только к работающим командам
   - [x] Задача 4: подсказка о файлах setup ведёт к `--with-changes`
-  - [ ] Задача 5: заметка о метках вне стандарта без `gh label edit`
+  - [x] Задача 5: заметка о метках вне стандарта без `gh label edit`
   - [ ] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
@@ -465,18 +465,18 @@
 
 Изменение поведения: меняется только ожидаемая строка.
 
-- [ ] 1. Падающий тест: заметка говорит, что setup свои метки не трогает. `LabelFactsSpecData.kt:12-13`:
+- [x] 1. Падающий тест: заметка говорит, что setup свои метки не трогает. `LabelFactsSpecData.kt:12-13`:
   ```kotlin
   const val LABELS_FOREIGN = "вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `expected:<"вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"> but was:<"вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — вручную: gh label edit <старая> --name type:…">`
-- [ ] 3. Минимальный код. `LabelFacts.kt:8-9`:
+- [x] 2. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — падает: `expected:<"вне стандарта: epic, priority — setup их не трогает; тип задачи — только type:*"> but was:<"вне стандарта: epic, priority — тип задачи только type:*, перенос старой метки — вручную: gh label edit <старая> --name type:…">`
+- [x] 3. Минимальный код. `LabelFacts.kt:8-9`:
   ```kotlin
   private const val FOREIGN_HINT = "setup их не трогает; тип задачи — только type:*"
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе: «Заметка setup о метках вне стандарта без gh label edit»
+- [x] 4. Запустить `./gradlew :core:test --tests '*LabelFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе: «Заметка setup о метках вне стандарта без gh label edit»
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
