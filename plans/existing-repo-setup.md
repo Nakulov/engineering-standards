@@ -91,7 +91,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: `task start` переносит правки рабочей папки в новую ветку
-  - [ ] Задача 1: решение `start` с признаком `isCarryingChanges`
+  - [x] Задача 1: решение `start` с признаком `isCarryingChanges`
   - [ ] Задача 2: опция `--with-changes` в `StartCommand`
   - [ ] Задача 3: `docs/commands/start.md` — опция и отказы
   - [ ] Приёмка
@@ -114,7 +114,7 @@
 
 Новый код: тест использует `isCarryingChanges`, без кода не компилируется.
 
-- [ ] 1. Тест: правки переносятся, чистая папка — как обычно, ветка есть — отказ, с `--worktree` — отказ.
+- [x] 1. Тест: правки переносятся, чистая папка — как обычно, ветка есть — отказ, с `--worktree` — отказ.
   `StartFactsSpecData.kt` — константы после `START_REVIEW_NOTE` (строка 31):
   ```kotlin
   const val START_CARRY_COPY_TEXT = "правки остаются в основной папке — --with-changes без --worktree"
@@ -208,7 +208,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код.
+- [x] 2. Минимальный код.
   `StartRequest.kt:6-14`:
   ```kotlin
   /**
@@ -266,9 +266,9 @@
       return Rules.findUncommittedRefusal(workspace)
   }
   ```
-- [ ] 3. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе: «task start переносит правки в новую ветку по признаку»
+- [x] 3. Запустить `./gradlew :core:test --tests '*StartFactsSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе: «task start переносит правки в новую ветку по признаку»
 
 ### Задача 2: опция `--with-changes` в `StartCommand`
 - Изменить: `scripts/app/src/main/kotlin/io/github/nakulov/standards/task/cli/StartCommand.kt:20-26,44,52-60` — справка, опция, запрос
