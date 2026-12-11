@@ -104,11 +104,11 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: первый выпуск проекта считается от 0.0.0
-  - [ ] Задача 1: `ReleaseVersion.NONE`
-  - [ ] Задача 2: черновик без тега — номера от `0.0.0`
-  - [ ] Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
-  - [ ] Задача 4: `release.md` — первый выпуск
-  - [ ] Приёмка
+  - [x] Задача 1: `ReleaseVersion.NONE`
+  - [x] Задача 2: черновик без тега — номера от `0.0.0`
+  - [x] Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
+  - [x] Задача 4: `release.md` — первый выпуск
+  - [x] Приёмка
 - PR 2: черновик отказывает без release.yml в origin/dev
   - [ ] Задача 5: `GitTags.hasFile`
   - [ ] Задача 6: факт `hasWorkflow` в истории выпуска
@@ -131,7 +131,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseVersionSpec.kt:34-46` — `FIRST` → `makeFirstReleaseVersion()`, случай `OLDEST < NONE`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseVersionSpecData.kt` — `makeFirstReleaseVersion()`
 
-- [ ] 1. Тест: в `ReleaseVersionSpecData.kt` после `makeFirstDevVersion()` добавить
+- [x] 1. Тест: в `ReleaseVersionSpecData.kt` после `makeFirstDevVersion()` добавить
   ```kotlin
   fun makeFirstReleaseVersion(): ReleaseVersion {
       return ReleaseVersion(
@@ -158,7 +158,7 @@
           }
       }
   ```
-- [ ] 2. Минимальный код: в `ReleaseVersion.kt` в `companion object` после `OLDEST`
+- [x] 2. Минимальный код: в `ReleaseVersion.kt` в `companion object` после `OLDEST`
   ```kotlin
           /** Прошлый выпуск, когда выпусков нет: номера первого выпуска считаются от него. */
           val NONE = ReleaseVersion(
@@ -167,15 +167,15 @@
               patch = 0,
           )
   ```
-- [ ] 3. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew :core:test --tests '*ReleaseVersionSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: черновик без тега — номера следующего от `0.0.0`
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseHistory.kt:43-51` — `findVersionNotes` от `NONE`, строки — общей `createNextNotes`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseHistorySpecData.kt:65-74` — `makeFirstDraft`
 
-- [ ] 1. Падающий тест: в `ReleaseHistorySpecData.kt` заменить `makeFirstDraft`
+- [x] 1. Падающий тест: в `ReleaseHistorySpecData.kt` заменить `makeFirstDraft`
   ```kotlin
   fun makeFirstDraft(): Decision.Proceed {
       return Decision.Proceed(
@@ -189,8 +189,8 @@
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает в случае «черновик: выпусков не было»: `expected:<Proceed(actions=[], notes=[выпусков нет, следующий: patch 0.0.1, …])> but was:<Proceed(actions=[], notes=[выпусков нет — первый выпуск: 1.1.0, …])>`
-- [ ] 3. Минимальный код: в `ReleaseHistory.kt` заменить `findVersionNotes` с комментарием над ним
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — падает в случае «черновик: выпусков не было»: `expected:<Proceed(actions=[], notes=[выпусков нет, следующий: patch 0.0.1, …])> but was:<Proceed(actions=[], notes=[выпусков нет — первый выпуск: 1.1.0, …])>`
+- [x] 3. Минимальный код: в `ReleaseHistory.kt` заменить `findVersionNotes` с комментарием над ним
   ```kotlin
   // Тега нет — прошлый выпуск NONE; тег не по формату — null.
   private fun ReleaseHistory.findVersionNotes(): List<String>? {
@@ -206,9 +206,9 @@
       )
   }
   ```
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseHistorySpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: выпуск без тега — номер больше `0.0.0`, `FIRST` удалён
 - Изменить: `scripts/core/src/main/kotlin/io/github/nakulov/standards/task/release/ReleaseFacts.kt:20-63` — KDoc, `findOldVersionRefusal`, `findNoReleaseRefusal` вместо `findFirstVersionRefusal`, общий `createOldVersionRefusal`
@@ -216,7 +216,7 @@
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpec.kt:68-73` — набор «первый выпуск» вместо теста `1.0.0`
 - Изменить: `scripts/core/src/test/kotlin/io/github/nakulov/standards/task/release/ReleaseFactsSpecData.kt` — запросы и ожидания `1.0.0`, `0.0.1`, `0.0.0`
 
-- [ ] 1. Падающий тест: в `ReleaseFactsSpecData.kt` удалить `makeLegacyVersionRequest` и `makeLegacyVersionRefusal`; `makeReleaseTagProceed` заменить и добавить функции
+- [x] 1. Падающий тест: в `ReleaseFactsSpecData.kt` удалить `makeLegacyVersionRequest` и `makeLegacyVersionRefusal`; `makeReleaseTagProceed` заменить и добавить функции
   ```kotlin
   fun makeFirstMajorRequest(): ReleaseRequest {
       return ReleaseRequest(version = "1.0.0", notesPath = RELEASE_NOTES_PATH)
@@ -268,10 +268,10 @@
           }
       }
   ```
-- [ ] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают три случая:
+- [x] 2. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — падают три случая:
   - «первый выпуск: 1.0.0» и «первый выпуск: 0.0.1» — `expected:<Proceed(actions=[PushReleaseTag(tag=v1.0.0, …)])> but was:<Refused(text=первый выпуск — не меньше 1.1.0: …)>`;
   - «первый выпуск: 0.0.0» — `expected:<Refused(text=выпусков нет — возьмите 0.0.1, 0.1.0 или 1.0.0)> but was:<Refused(text=первый выпуск — не меньше 1.1.0: …)>`.
-- [ ] 3. Минимальный код: в `ReleaseFacts.kt` KDoc `decideRelease` и функции от `findOldVersionRefusal` до `findFirstVersionRefusal` включительно заменить
+- [x] 3. Минимальный код: в `ReleaseFacts.kt` KDoc `decideRelease` и функции от `findOldVersionRefusal` до `findFirstVersionRefusal` включительно заменить
   ```kotlin
   /**
    * Решение `task release`: тег выпуска на последний коммит `origin/dev` с заметками. Отказ: номер не `X.Y.Z`, нет файла
@@ -299,38 +299,38 @@
   }
   ```
   В `ReleaseVersion.kt` удалить `FIRST` вместе с его KDoc (строки 27-32).
-- [ ] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL` (случай «прошлый выпуск v1.2.0» с прежним текстом проверяет общий `createOldVersionRefusal`)
-- [ ] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew :core:test --tests '*ReleaseFactsSpec*'` — `BUILD SUCCESSFUL` (случай «прошлый выпуск v1.2.0» с прежним текстом проверяет общий `createOldVersionRefusal`)
+- [x] 5. Запустить `./gradlew :core:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 4: `release.md` — первый выпуск от `0.0.0`
 - Изменить: `docs/commands/release.md:15,37,70,85`
 
 Тест: не применим — текст документа, логики нет; проверки языка тоже не применимы.
-- [ ] 1. Строку 15 заменить:
+- [x] 1. Строку 15 заменить:
   ```markdown
   - выпусков не было — печатает «выпусков нет», номера следующего от `0.0.0` (`следующий: patch 0.0.1, minor 0.1.0, major 1.0.0`) и всю историю `origin/dev`;
   ```
-- [ ] 2. Строку 37 заменить:
+- [x] 2. Строку 37 заменить:
   ```markdown
   - выпуск — тег `vX.Y.Z`, когда изменения готовы для всех проектов; первый выпуск проекта — любой номер старше `0.0.0`. У этого репозитория первый выпуск — `v1.1.0`: старше старых сборок `1.0.<N>`.
   ```
-- [ ] 3. Строку 70 заменить:
+- [x] 3. Строку 70 заменить:
   ```markdown
   5. Выпуск: номер больше прошлого выпуска; выпусков нет — больше `0.0.0`. Иначе отказ.
   ```
-- [ ] 4. Строку таблицы отказов 85 заменить:
+- [x] 4. Строку таблицы отказов 85 заменить:
   ```markdown
   | `выпусков нет — возьмите 0.0.1, 0.1.0 или 1.0.0` | выпусков не было, номер — `0.0.0` | номер по уровню |
   ```
-- [ ] 5. Проверить `grep -n "1.1.0" docs/commands/release.md` — остались только строки 19 (пример черновика), 36 (сборка `dev` этого репозитория) и 37 (первый выпуск этого репозитория)
-- [ ] 6. Коммит
+- [x] 5. Проверить `grep -n "1.1.0" docs/commands/release.md` — остались только строки 19 (пример черновика), 36 (сборка `dev` этого репозитория) и 37 (первый выпуск этого репозитория)
+- [x] 6. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: черновик без тега — от `0.0.0`, `1.0.0` без тега ставит тег, `0.0.0` — отказ
-- [ ] Крайние случаи обработаны: `0.0.0` без тега, `0.0.1` без тега, тег не по формату при выпуске (прежний случай)
-- [ ] Документация: `docs/commands/release.md` — первый выпуск
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: черновик без тега — от `0.0.0`, `1.0.0` без тега ставит тег, `0.0.0` — отказ
+- [x] Крайние случаи обработаны: `0.0.0` без тега, `0.0.1` без тега, тег не по формату при выпуске (прежний случай)
+- [x] Документация: `docs/commands/release.md` — первый выпуск
 
 ## PR 2: черновик отказывает без release.yml в origin/dev
 **Объём:** `GitTags`, `GitFacts`, `ReleaseHistory` и их спеки с данными, данные `ReleaseFactsSpecData`, `ReleaseCommandSpecData`; ≈ 10 файлов

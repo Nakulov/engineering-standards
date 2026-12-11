@@ -66,7 +66,8 @@ fun makeFirstDraft(): Decision.Proceed {
     return Decision.Proceed(
         actions = emptyList(),
         notes = listOf(
-            "выпусков нет — первый выпуск: 1.1.0",
+            "выпусков нет",
+            "следующий: patch 0.0.1, minor 0.1.0, major 1.0.0",
             HISTORY_FEATURE_NOTE,
             HISTORY_FIX_NOTE,
         ),
