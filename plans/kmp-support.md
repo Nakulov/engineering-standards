@@ -99,7 +99,7 @@
 - PR 1: KMP без цели JVM или Android получает понятную ошибку
   - [x] Задача 1: ошибка настройки знает о цели JVM или Android
   - [x] Задача 2: плагин подключается к `kotlin("multiplatform")`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
   - [ ] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
   - [ ] Приёмка
@@ -386,9 +386,9 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `kmp-no-jvm-target` падает с «нет цели JVM или Android»
-- [ ] Крайние случаи обработаны: JVM-фикстуры `clean`, `violation`, `no-bound`, `low-coverage` — без изменений; модуль без Kotlin — `NO_KOTLIN` с обоими id (спека `FindMissingSetupSpec`)
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `kmp-no-jvm-target` падает с «нет цели JVM или Android»
+- [x] Крайние случаи обработаны: JVM-фикстуры `clean`, `violation`, `no-bound`, `low-coverage` — без изменений; модуль без Kotlin — `NO_KOTLIN` с обоими id (спека `FindMissingSetupSpec`)
 
 ## PR 2: тесты плагина собирают KMP-модуль с целью Android
 **Объём:** `libs.versions.toml`, `gradle-plugin/settings.gradle.kts`, `conventions/build.gradle.kts`, `StandardsKotlinPluginSpec.kt`, фикстура `kmp-clean` (4 файла), `README.md`; ≈ 9 файлов
