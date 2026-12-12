@@ -52,7 +52,11 @@ class StandardsKotlinPlugin : Plugin<Project> {
             .hasPlugin(KOTLIN_PLUGIN)
         val coverageMinBound = standards.coverageMinBound
             .orNull
-        val problem = findMissingSetup(hasKotlin, coverageMinBound) ?: return
+        val problem = findMissingSetup(
+            hasKotlin,
+            hasJvmTarget = true,
+            coverageMinBound,
+        ) ?: return
         throw GradleException(problem)
     }
 

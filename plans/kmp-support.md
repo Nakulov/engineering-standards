@@ -97,7 +97,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: KMP без цели JVM или Android получает понятную ошибку
-  - [ ] Задача 1: ошибка настройки знает о цели JVM или Android
+  - [x] Задача 1: ошибка настройки знает о цели JVM или Android
   - [ ] Задача 2: плагин подключается к `kotlin("multiplatform")`
   - [ ] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
@@ -124,7 +124,7 @@
 
 Сигнатура меняется: тест на старом коде не компилируется — шаги нового кода.
 
-- [ ] 1. Тест: четыре случая — нет Kotlin, нет цели, нет порога, всё есть.
+- [x] 1. Тест: четыре случая — нет Kotlin, нет цели, нет порога, всё есть.
   `FindMissingSetupSpecData.kt` — целиком:
   ```kotlin
   package io.github.nakulov.standards.gradle
@@ -184,7 +184,7 @@
       }
   })
   ```
-- [ ] 2. Минимальный код: `FindMissingSetup.kt` — целиком:
+- [x] 2. Минимальный код: `FindMissingSetup.kt` — целиком:
   ```kotlin
   package io.github.nakulov.standards.gradle
 
@@ -216,9 +216,9 @@
               coverageMinBound,
           ) ?: return
   ```
-- [ ] 3. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*FindMissingSetupSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL` (JVM-фикстуры прежние: текст `NO_KOTLIN` в них не проверяется)
-- [ ] 5. Коммит — тест и код вместе
+- [x] 3. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*FindMissingSetupSpec*'` — `BUILD SUCCESSFUL`
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL` (JVM-фикстуры прежние: текст `NO_KOTLIN` в них не проверяется)
+- [x] 5. Коммит — тест и код вместе
 
 ### Задача 2: плагин подключается к `kotlin("multiplatform")`
 - Изменить: `gradle-plugin/conventions/src/main/kotlin/io/github/nakulov/standards/gradle/StandardsKotlinPlugin.kt:15-89` — id обоих Kotlin-плагинов, ветки JVM и KMP, проверка цели, KDoc
