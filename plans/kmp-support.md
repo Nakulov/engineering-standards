@@ -98,7 +98,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: KMP без цели JVM или Android получает понятную ошибку
   - [x] Задача 1: ошибка настройки знает о цели JVM или Android
-  - [ ] Задача 2: плагин подключается к `kotlin("multiplatform")`
+  - [x] Задача 2: плагин подключается к `kotlin("multiplatform")`
   - [ ] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
   - [ ] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
@@ -227,7 +227,7 @@
 - Изменить: `gradle-plugin/conventions/src/test/kotlin/io/github/nakulov/standards/gradle/StandardsKotlinPluginSpec.kt`, `StandardsKotlinPluginSpecData.kt` — случай `kmp-no-jvm-target`
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-no-jvm-target/build.gradle.kts`, `settings.gradle.kts` — KMP только с JS
 
-- [ ] 1. Падающий тест: фикстура и случай спеки.
+- [x] 1. Падающий тест: фикстура и случай спеки.
   `kmp-no-jvm-target/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
@@ -273,8 +273,8 @@
               arg3 = "standards.kotlin:",
           ),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает случай `образец: kmp-no-jvm-target`: `expected:<[> standards.kotlin: нет цели JVM или Android — …]> but was:<[]>` (плагин KMP не видит, ошибка — «требует kotlin(…)», в ней нет метки `standards.kotlin:`)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает случай `образец: kmp-no-jvm-target`: `expected:<[> standards.kotlin: нет цели JVM или Android — …]> but was:<[]>` (плагин KMP не видит, ошибка — «требует kotlin(…)», в ней нет метки `standards.kotlin:`)
+- [x] 3. Минимальный код.
   `conventions/build.gradle.kts` — в `dependencies` после `implementation(libs.kover.gradle.plugin)`:
   ```kotlin
       // Цели KMP — из API Kotlin-плагина проекта: плагин стандарта Kotlin не применяет и не тянет свою версию.
@@ -381,9 +381,9 @@
           project.tasks
               .named(CHECK) { check -> dependOnTypedDetekt(check) }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL` (пять случаев, JVM-фикстуры прежние)
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`; `compileOnly` с `languageVersion` 2.2 не собирается — ⚠️ и запасной подход, с пользователем
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL` (пять случаев, JVM-фикстуры прежние)
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`; `compileOnly` с `languageVersion` 2.2 не собирается — ⚠️ и запасной подход, с пользователем
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
