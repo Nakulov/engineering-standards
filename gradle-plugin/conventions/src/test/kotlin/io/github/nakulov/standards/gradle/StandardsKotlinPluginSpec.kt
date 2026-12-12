@@ -7,7 +7,13 @@ import io.kotest.core.spec.style.BehaviorSpec
 import org.gradle.testkit.runner.TaskOutcome
 
 class StandardsKotlinPluginSpec : BehaviorSpec({
-    shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture = "clean") }
+    withGivens(
+        nameFn = { case -> "образец: ${case.arg1}" },
+        case(arg1 = "clean"),
+        case(arg1 = "kmp-clean"),
+    ) { fixture ->
+        shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture) }
+    }
 
     withGivens(
         nameFn = { case -> "образец: ${case.arg2}" },

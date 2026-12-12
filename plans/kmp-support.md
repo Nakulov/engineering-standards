@@ -101,7 +101,7 @@
   - [x] Задача 2: плагин подключается к `kotlin("multiplatform")`
   - [x] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
-  - [ ] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
+  - [x] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
   - [ ] Приёмка
 - PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
   - [ ] Задача 4: detekt каждой компиляции целей в `check`
@@ -403,7 +403,7 @@
 
 Плагин не меняется: изменение — сборка тестов; тест компилируется на старом коде — шаги изменения поведения.
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `kmp-clean/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
@@ -461,8 +461,8 @@
           shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture) }
       }
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает случай `образец: kmp-clean`: `UnexpectedBuildFailure` с `Plugin [id: 'com.android.kotlin.multiplatform.library'] was not found` (AGP нет на classpath TestKit)
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает случай `образец: kmp-clean`: `UnexpectedBuildFailure` с `Plugin [id: 'com.android.kotlin.multiplatform.library'] was not found` (AGP нет на classpath TestKit)
+- [x] 3. Минимальный код.
   `gradle/libs.versions.toml` — в `[versions]` после `kotlin = "2.4.21"`:
   ```toml
   agp = "9.4.1"
@@ -491,13 +491,13 @@
   Тесты плагина собирают образцы с целью Android: нужен Android SDK с платформой 36 — путь в `ANDROID_HOME`. В CI
   (`ubuntu-latest`) SDK уже установлен.
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`; `OutOfMemoryError: Metaspace` или «SDK location not found» — ⚠️, разобраться до коммита
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`; `OutOfMemoryError: Metaspace` или «SDK location not found» — ⚠️, разобраться до коммита
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
 - [ ] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
 
 ## PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
