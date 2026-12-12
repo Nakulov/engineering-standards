@@ -7,12 +7,10 @@ import io.kotest.core.spec.style.BehaviorSpec
 import org.gradle.testkit.runner.TaskOutcome
 
 class StandardsKotlinPluginSpec : BehaviorSpec({
-    withGivens(
-        nameFn = { case -> "образец: ${case.arg1}" },
-        case(arg1 = "clean"),
-        case(arg1 = "kmp-clean"),
-    ) { fixture ->
-        shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture) }
+    shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture = "clean") }
+
+    shouldReturnTest(makeKmpCleanOutcomes()) {
+        findCheckOutcomes(fixture = "kmp-clean", paths = makeKmpCheckTaskPaths())
     }
 
     withGivens(
@@ -24,6 +22,11 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
             arg1 = makeNoJvmTargetOutput(),
             arg2 = "kmp-no-jvm-target",
             arg3 = "standards.kotlin:",
+        ),
+        case(
+            arg1 = makeKmpViolationFindings(),
+            arg2 = "kmp-violation",
+            arg3 = ".kt:",
         ),
     ) { expected, fixture, mark ->
         shouldReturnTest(expected) { findFailedCheckLines(fixture, mark) }

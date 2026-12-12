@@ -104,7 +104,7 @@
   - [x] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
   - [x] Приёмка
 - PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
-  - [ ] Задача 4: detekt каждой компиляции целей в `check`
+  - [x] Задача 4: detekt каждой компиляции целей в `check`
   - [ ] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
   - [ ] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
@@ -510,7 +510,7 @@
 - Изменить: `StandardsKotlinPluginSpec.kt`, `StandardsKotlinPluginSpecData.kt` — исходы задач `kmp-clean`, случай `kmp-violation`
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-violation/` — `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `src/androidMain/kotlin/sample/Names.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `kmp-violation/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
@@ -612,8 +612,8 @@
               arg3 = ".kt:",
           ),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: `kmp-clean` — `expected:<[SUCCESS, SUCCESS, SUCCESS, null]> but was:<[null, null, SUCCESS, NO_SOURCE]>` (в `check` простой `detekt`, задач целей нет); `образец: kmp-violation` — `UnexpectedBuildSuccess: Unexpected build execution success`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: `kmp-clean` — `expected:<[SUCCESS, SUCCESS, SUCCESS, null]> but was:<[null, null, SUCCESS, NO_SOURCE]>` (в `check` простой `detekt`, задач целей нет); `образец: kmp-violation` — `UnexpectedBuildSuccess: Unexpected build execution success`
+- [x] 3. Минимальный код.
   `MultiplatformTargets.kt` — импорты добавить:
   ```kotlin
   import org.gradle.api.Task
@@ -680,9 +680,9 @@
       }
   ```
   Функций в плагине — 10: `apply`, `checkSetup`, `applyJvmStandards`, `applyMultiplatformStandards`, `applyDetekt`, `applyKover`, `addCoverageRule`, `removePlainDetekt`, `getConfigText`, `findRulesJar`.
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`

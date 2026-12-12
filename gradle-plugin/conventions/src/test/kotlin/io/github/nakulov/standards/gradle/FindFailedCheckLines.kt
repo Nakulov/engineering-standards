@@ -25,6 +25,14 @@ internal fun findCheckOutcome(fixture: String): TaskOutcome? {
     return checkRunner(project).build().task(CHECK_PATH)?.outcome
 }
 
+// Исключение KT-TEST-6: исходы задач — в результате прогона TestKit; тест сравнивает исходы нужных задач списком,
+// null — задачи нет в графе check.
+internal fun findCheckOutcomes(fixture: String, paths: List<String>): List<TaskOutcome?> {
+    val project = File(System.getProperty(FIXTURES), fixture)
+    val result = checkRunner(project).build()
+    return paths.map { path -> result.task(path)?.outcome }
+}
+
 private fun checkRunner(project: File): GradleRunner {
     return GradleRunner.create()
         .withProjectDir(project)
