@@ -17,3 +17,9 @@ fun makeViolationFindings(): List<String> {
         "e: /src/main/kotlin/sample/Names.kt:4:22 KT-FUN-6. Лямбда с неявным it: назовите параметр (`{ item -> … }`). [NoImplicitIt]",
     )
 }
+
+fun makeNoJvmTargetOutput(): List<String> {
+    return listOf(
+        "> standards.kotlin: нет цели JVM или Android — добавьте jvm() или android { } в kotlin { }.",
+    )
+}
