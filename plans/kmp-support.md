@@ -105,7 +105,7 @@
   - [x] Приёмка
 - PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
   - [x] Задача 4: detekt каждой компиляции целей в `check`
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
   - [ ] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
   - [ ] Задача 6: README — подключение к KMP
@@ -701,9 +701,9 @@
 - [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в графе `check` у `kmp-clean` — `detektMainDesktop`, `detektMainAndroid`, `koverVerify`, без простого `detekt`; `kmp-violation` падает находкой `androidMain` на `detektMainAndroid`
-- [ ] Крайние случаи обработаны: JVM-фикстуры прежние — `check` по-прежнему ждёт `detektMain` и `detektTest`, без простого `detekt`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в графе `check` у `kmp-clean` — `detektMainDesktop`, `detektMainAndroid`, `koverVerify`, без простого `detekt`; `kmp-violation` падает находкой `androidMain` на `detektMainAndroid`
+- [x] Крайние случаи обработаны: JVM-фикстуры прежние — `check` по-прежнему ждёт `detektMain` и `detektTest`, без простого `detekt`
 
 ## PR 4: у каждой задачи detekt цели свой бейзлайн
 **Объём:** `MultiplatformTargets.kt`, `FindFailedCheckLines.kt`, `StandardsKotlinPluginSpec.kt` + данные, фикстура `kmp-clean` (3 файла: новые `Names.kt`, бейзлайн, комментарий в `build.gradle.kts`), `README.md`; ≈ 8 файлов
