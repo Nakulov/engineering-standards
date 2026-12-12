@@ -107,9 +107,9 @@
   - [x] Задача 4: detekt каждой компиляции целей в `check`
   - [x] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
-  - [ ] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
-  - [ ] Задача 6: README — подключение к KMP
-  - [ ] Приёмка
+  - [x] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
+  - [x] Задача 6: README — подключение к KMP
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - подключить выпуск плагина в KMP-модуле с целями `jvm` и Android-KMP другого проекта и прогнать `check`.
@@ -715,7 +715,7 @@
 - Изменить: `gradle-plugin/conventions/src/test/fixtures/kmp-clean/build.gradle.kts` — комментарий
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-clean/src/androidMain/kotlin/sample/Names.kt`, `detekt-baseline-mainAndroid.xml` — находка `androidMain` в бейзлайне цели
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `kmp-clean/src/androidMain/kotlin/sample/Names.kt`:
   ```kotlin
   package sample
@@ -780,8 +780,8 @@
           findCreatedBaselines(fixture = "kmp-violation", task = "detektBaselineMainAndroid")
       }
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: исходы `kmp-clean` — `UnexpectedBuildFailure` с находкой `NoImplicitIt` в `detektMainAndroid` (бейзлайн цели не подключён); созданный бейзлайн — `expected:<["detekt-baseline-mainAndroid.xml"]> but was:<["detekt-baseline-main.xml"]>`
-- [ ] 3. Минимальный код в `MultiplatformTargets.kt`.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: исходы `kmp-clean` — `UnexpectedBuildFailure` с находкой `NoImplicitIt` в `detektMainAndroid` (бейзлайн цели не подключён); созданный бейзлайн — `expected:<["detekt-baseline-mainAndroid.xml"]> but was:<["detekt-baseline-main.xml"]>`
+- [x] 3. Минимальный код в `MultiplatformTargets.kt`.
   Импорты добавить:
   ```kotlin
   import dev.detekt.gradle.Detekt
@@ -826,16 +826,16 @@
               .set(file)
       }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: README — подключение к KMP
 - Изменить: `README.md:138-143` — примеры JVM и KMP, бейзлайн на задачу
 
 Тест: не применим — текст документации; проверки языка — не применимы.
 
-- [ ] 1. `README.md:138-143` — блок от «`build.gradle.kts` модуля:» до закрывающей `}` примера заменить на:
+- [x] 1. `README.md:138-143` — блок от «`build.gradle.kts` модуля:» до закрывающей `}` примера заменить на:
   ```markdown
   `build.gradle.kts` модуля на JVM:
 
@@ -867,14 +867,14 @@
   `commonMain` попадает в отчёт и бейзлайн каждой цели. Порог покрытия — общий `koverVerify` по всем целям:
   непокрытый код `androidMain` снижает замер.
   ```
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: находка `androidMain` в `detekt-baseline-mainAndroid.xml` не роняет `check`; `detektBaselineMainAndroid` создаёт `detekt-baseline-mainAndroid.xml`
-- [ ] Крайние случаи обработаны: `detekt-baseline-mainDesktop.xml` нет — `detektMainDesktop` не падает (`kmp-clean`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `README.md` — примеры JVM и KMP, бейзлайн на задачу
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: находка `androidMain` в `detekt-baseline-mainAndroid.xml` не роняет `check`; `detektBaselineMainAndroid` создаёт `detekt-baseline-mainAndroid.xml`
+- [x] Крайние случаи обработаны: `detekt-baseline-mainDesktop.xml` нет — `detektMainDesktop` не падает (`kmp-clean`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `README.md` — примеры JVM и KMP, бейзлайн на задачу
 
 ## Открыто
 - Есть ли Android SDK с платформой `android-36` на `ubuntu-latest` — ассистент — CI блока PR 2; нет — шаг установки в `.github/workflows/check.yml` с пользователем

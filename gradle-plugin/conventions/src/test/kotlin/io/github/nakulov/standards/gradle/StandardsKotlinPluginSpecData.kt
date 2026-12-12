@@ -29,6 +29,7 @@ fun makeNoJvmTargetOutput(): List<String> {
 fun makeKmpCheckTaskPaths(): List<String> {
     return listOf(
         ":detektMainDesktop",
+        ":detektTestDesktop",
         ":detektMainAndroid",
         ":koverVerify",
         ":detekt",
@@ -38,6 +39,7 @@ fun makeKmpCheckTaskPaths(): List<String> {
 fun makeKmpCleanOutcomes(): List<TaskOutcome?> {
     return listOf(
         TaskOutcome.SUCCESS,
+        TaskOutcome.NO_SOURCE,
         TaskOutcome.SUCCESS,
         TaskOutcome.SUCCESS,
         null,
@@ -47,5 +49,47 @@ fun makeKmpCleanOutcomes(): List<TaskOutcome?> {
 fun makeKmpViolationFindings(): List<String> {
     return listOf(
         "e: /src/androidMain/kotlin/sample/Names.kt:4:22 KT-FUN-6. Лямбда с неявным it: назовите параметр (`{ item -> … }`). [NoImplicitIt]",
+    )
+}
+
+fun makeTargetBaselines(): List<String> {
+    return listOf("detekt-baseline-mainAndroid.xml")
+}
+
+fun makeDesktopBaselines(): List<String> {
+    return listOf("detekt-baseline-mainDesktop.xml")
+}
+
+fun makeJvmCheckTaskPaths(): List<String> {
+    return listOf(
+        ":detektMain",
+        ":detektTest",
+        ":koverVerify",
+        ":detekt",
+    )
+}
+
+fun makeJvmCleanOutcomes(): List<TaskOutcome?> {
+    return listOf(
+        TaskOutcome.SUCCESS,
+        TaskOutcome.NO_SOURCE,
+        TaskOutcome.SUCCESS,
+        null,
+    )
+}
+
+fun makeDesktopCheckTaskPaths(): List<String> {
+    return listOf(
+        ":detektMainDesktop",
+        ":koverVerify",
+        ":detekt",
+    )
+}
+
+fun makeDesktopCleanOutcomes(): List<TaskOutcome?> {
+    return listOf(
+        TaskOutcome.SUCCESS,
+        TaskOutcome.SUCCESS,
+        null,
     )
 }

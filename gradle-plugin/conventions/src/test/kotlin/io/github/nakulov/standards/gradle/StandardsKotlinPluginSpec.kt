@@ -6,11 +6,29 @@ import io.github.nakulov.kotestkit.withGivens
 import io.kotest.core.spec.style.BehaviorSpec
 import org.gradle.testkit.runner.TaskOutcome
 
+private const val KMP_VIOLATION = "kmp-violation"
+
 class StandardsKotlinPluginSpec : BehaviorSpec({
     shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture = "clean") }
 
+    shouldReturnTest(makeJvmCleanOutcomes()) {
+        findCheckOutcomes(fixture = "clean", paths = makeJvmCheckTaskPaths())
+    }
+
     shouldReturnTest(makeKmpCleanOutcomes()) {
         findCheckOutcomes(fixture = "kmp-clean", paths = makeKmpCheckTaskPaths())
+    }
+
+    shouldReturnTest(makeDesktopCleanOutcomes()) {
+        findCheckOutcomes(fixture = "kmp-desktop", paths = makeDesktopCheckTaskPaths())
+    }
+
+    shouldReturnTest(makeTargetBaselines()) {
+        findCreatedBaselines(fixture = KMP_VIOLATION, task = "detektBaselineMainAndroid")
+    }
+
+    shouldReturnTest(makeDesktopBaselines()) {
+        findCreatedBaselines(fixture = "kmp-desktop", task = "detektBaselineMainDesktop")
     }
 
     withGivens(
@@ -25,7 +43,7 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
         ),
         case(
             arg1 = makeKmpViolationFindings(),
-            arg2 = "kmp-violation",
+            arg2 = KMP_VIOLATION,
             arg3 = ".kt:",
         ),
     ) { expected, fixture, mark ->
