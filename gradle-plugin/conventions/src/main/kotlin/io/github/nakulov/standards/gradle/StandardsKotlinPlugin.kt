@@ -74,12 +74,15 @@ class StandardsKotlinPlugin : Plugin<Project> {
         applyDetekt(project)
         // NamedArguments и NamedLiteralArgument работают только с анализом типов: check — detektMain и detektTest.
         project.tasks
-            .named(CHECK) { check -> dependOnTypedDetekt(check) }
+            .named(CHECK) { check -> check.dependsOn(DETEKT_MAIN, DETEKT_TEST) }
         applyKover(project, standards)
     }
 
     private fun applyMultiplatformStandards(project: Project, standards: StandardsExtension) {
         applyDetekt(project)
+        val check = project.tasks
+            .named(CHECK)
+        MultiplatformTargets(project).dependCheckOnDetekt(check)
         applyKover(project, standards)
     }
 
@@ -110,6 +113,9 @@ class StandardsKotlinPlugin : Plugin<Project> {
             .map { version -> "$KTLINT_WRAPPER:$version" }
         project.dependencies
             .addProvider(DETEKT_PLUGINS, ktlintWrapper)
+        // Простой detekt — без анализа типов, а в KMP ещё и NO-SOURCE: check его не ждёт.
+        project.tasks
+            .named(CHECK) { check -> removePlainDetekt(check) }
     }
 
     // koverVerify Kover сам ставит в check; HTML-отчёт — после каждого прогона тестов: build/reports/kover/html.
@@ -130,11 +136,10 @@ class StandardsKotlinPlugin : Plugin<Project> {
         rules.rule { rule -> rule.minBound(standards.coverageMinBound) }
     }
 
-    private fun dependOnTypedDetekt(check: Task) {
+    private fun removePlainDetekt(check: Task) {
         val dependencies = check.dependsOn
             .filterNot { dependency -> (dependency as? TaskProvider<*>)?.name == PLAIN_DETEKT }
         check.setDependsOn(dependencies)
-        check.dependsOn(DETEKT_MAIN, DETEKT_TEST)
     }
 
     private fun getConfigText(): String {

@@ -7,6 +7,7 @@ import java.io.File
 private const val FIXTURES = "standards.fixtures"
 private const val CHECK = "check"
 private const val CHECK_PATH = ":check"
+private const val RERUN_TASKS = "--rerun-tasks"
 
 // Исключение KT-TEST-6: вывод Gradle — сотни строк с абсолютным путём образца; тест сравнивает только строки
 // с [mark] без пути. Образцы задач 9 и 10 используют её же: находка detekt, ошибка конфигурации, порог Kover.
@@ -25,9 +26,19 @@ internal fun findCheckOutcome(fixture: String): TaskOutcome? {
     return checkRunner(project).build().task(CHECK_PATH)?.outcome
 }
 
+// Исключение KT-TEST-6: исходы задач — в результате прогона TestKit; тест сравнивает исходы нужных задач списком,
+// null — задачи нет в графе check.
+internal fun findCheckOutcomes(fixture: String, paths: List<String>): List<TaskOutcome?> {
+    val project = File(System.getProperty(FIXTURES), fixture)
+    val result = checkRunner(project).build()
+    return paths.map { path -> result.task(path)?.outcome }
+}
+
+// --rerun-tasks: TestKit собирает образец на месте, build/ остаётся от прошлого прогона — без флага задачи
+// образца UP_TO_DATE и исходы SUCCESS в тестах не сходятся.
 private fun checkRunner(project: File): GradleRunner {
     return GradleRunner.create()
         .withProjectDir(project)
         .withPluginClasspath()
-        .withArguments(CHECK)
+        .withArguments(CHECK, RERUN_TASKS)
 }

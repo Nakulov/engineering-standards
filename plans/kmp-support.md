@@ -102,10 +102,10 @@
   - [x] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
   - [x] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
-  - [ ] Задача 4: detekt каждой компиляции целей в `check`
-  - [ ] Приёмка
+  - [x] Задача 4: detekt каждой компиляции целей в `check`
+  - [x] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
   - [ ] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
   - [ ] Задача 6: README — подключение к KMP
@@ -498,7 +498,7 @@
 ### Приёмка
 - [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
 - [x] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
-- [ ] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
+- [x] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
 
 ## PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
 **Объём:** `StandardsKotlinPlugin.kt`, `MultiplatformTargets.kt`, `StandardsKotlinPluginSpec.kt` + данные, `FindFailedCheckLines.kt`, фикстура `kmp-violation` (4 файла); ≈ 9 файлов
@@ -510,7 +510,7 @@
 - Изменить: `StandardsKotlinPluginSpec.kt`, `StandardsKotlinPluginSpecData.kt` — исходы задач `kmp-clean`, случай `kmp-violation`
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-violation/` — `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `src/androidMain/kotlin/sample/Names.kt`
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `kmp-violation/settings.gradle.kts`:
   ```kotlin
   dependencyResolutionManagement {
@@ -612,8 +612,8 @@
               arg3 = ".kt:",
           ),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: `kmp-clean` — `expected:<[SUCCESS, SUCCESS, SUCCESS, null]> but was:<[null, null, SUCCESS, NO_SOURCE]>` (в `check` простой `detekt`, задач целей нет); `образец: kmp-violation` — `UnexpectedBuildSuccess: Unexpected build execution success`
-- [ ] 3. Минимальный код.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: `kmp-clean` — `expected:<[SUCCESS, SUCCESS, SUCCESS, null]> but was:<[null, null, SUCCESS, NO_SOURCE]>` (в `check` простой `detekt`, задач целей нет); `образец: kmp-violation` — `UnexpectedBuildSuccess: Unexpected build execution success`
+- [x] 3. Минимальный код.
   `MultiplatformTargets.kt` — импорты добавить:
   ```kotlin
   import org.gradle.api.Task
@@ -680,14 +680,30 @@
       }
   ```
   Функций в плагине — 10: `apply`, `checkSetup`, `applyJvmStandards`, `applyMultiplatformStandards`, `applyDetekt`, `applyKover`, `addCoverageRule`, `removePlainDetekt`, `getConfigText`, `findRulesJar`.
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
+- [x] 7. `FindFailedCheckLines.kt` — `checkRunner` перезапускает задачи образца:
+  ```kotlin
+  private const val RERUN_TASKS = "--rerun-tasks"
+  ```
+  ```kotlin
+  // --rerun-tasks: TestKit собирает образец на месте, build/ остаётся от прошлого прогона — без флага задачи
+  // образца UP_TO_DATE и исходы SUCCESS в тестах не сходятся.
+  private fun checkRunner(project: File): GradleRunner {
+      return GradleRunner.create()
+          .withProjectDir(project)
+          .withPluginClasspath()
+          .withArguments(CHECK, RERUN_TASKS)
+  }
+  ```
+- [x] 8. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --rerun` дважды подряд — оба раза `BUILD SUCCESSFUL`
+- [x] 9. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: в графе `check` у `kmp-clean` — `detektMainDesktop`, `detektMainAndroid`, `koverVerify`, без простого `detekt`; `kmp-violation` падает находкой `androidMain` на `detektMainAndroid`
-- [ ] Крайние случаи обработаны: JVM-фикстуры прежние — `check` по-прежнему ждёт `detektMain` и `detektTest`, без простого `detekt`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: в графе `check` у `kmp-clean` — `detektMainDesktop`, `detektMainAndroid`, `koverVerify`, без простого `detekt`; `kmp-violation` падает находкой `androidMain` на `detektMainAndroid`
+- [x] Крайние случаи обработаны: JVM-фикстуры прежние — `check` по-прежнему ждёт `detektMain` и `detektTest`, без простого `detekt`
 
 ## PR 4: у каждой задачи detekt цели свой бейзлайн
 **Объём:** `MultiplatformTargets.kt`, `FindFailedCheckLines.kt`, `StandardsKotlinPluginSpec.kt` + данные, фикстура `kmp-clean` (3 файла: новые `Names.kt`, бейзлайн, комментарий в `build.gradle.kts`), `README.md`; ≈ 8 файлов
