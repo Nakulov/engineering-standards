@@ -17,7 +17,7 @@ kotlin {
     }
 }
 
-// Плагин Kotlin для проекта-образца TestKit: на одном classpath с плагином, иначе detekt не видит классы Kotlin.
+// Плагины Kotlin и AGP для проектов-образцов TestKit: на одном classpath с плагином, иначе detekt не видит их классы.
 val testPluginClasspath: Configuration by configurations.creating
 
 dependencies {
@@ -29,6 +29,7 @@ dependencies {
 
     testImplementation(libs.kotestkit)
     testPluginClasspath(libs.kotlin.gradle.plugin)
+    testPluginClasspath(libs.android.gradle.plugin)
 }
 
 gradlePlugin {

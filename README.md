@@ -158,6 +158,9 @@ Packages требует токен и для публичных пакетов. 
 
 В этом репозитории плагин собирается из исходников: `includeBuild("gradle-plugin")` в `settings.gradle.kts`.
 
+Тесты плагина собирают образцы с целью Android: нужен Android SDK с платформой 36 — путь в `ANDROID_HOME`. В CI
+(`ubuntu-latest`) SDK уже установлен.
+
 Как работать дальше — [docs/workflow.md](docs/workflow.md).
 
 ## Изменение стандартов

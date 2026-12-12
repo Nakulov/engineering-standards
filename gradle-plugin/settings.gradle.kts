@@ -15,6 +15,8 @@ dependencyResolutionManagement {
         }
     }
     repositories {
+        // AGP для KMP-фикстур TestKit — только в Google Maven.
+        google()
         gradlePluginPortal()
         mavenCentral()
 
