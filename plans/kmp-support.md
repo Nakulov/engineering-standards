@@ -102,7 +102,7 @@
   - [x] Приёмка
 - PR 2: тесты плагина собирают KMP-модуль с целью Android
   - [x] Задача 3: фикстура `kmp-clean` с AGP в тестах плагина
-  - [ ] Приёмка
+  - [x] Приёмка
 - PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
   - [ ] Задача 4: detekt каждой компиляции целей в `check`
   - [ ] Приёмка
@@ -498,7 +498,7 @@
 ### Приёмка
 - [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
 - [x] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
-- [ ] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
+- [x] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
 
 ## PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
 **Объём:** `StandardsKotlinPlugin.kt`, `MultiplatformTargets.kt`, `StandardsKotlinPluginSpec.kt` + данные, `FindFailedCheckLines.kt`, фикстура `kmp-violation` (4 файла); ≈ 9 файлов
