@@ -683,6 +683,22 @@
 - [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
 - [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
 - [x] 6. Коммит — тест и код вместе
+- [x] 7. `FindFailedCheckLines.kt` — `checkRunner` перезапускает задачи образца:
+  ```kotlin
+  private const val RERUN_TASKS = "--rerun-tasks"
+  ```
+  ```kotlin
+  // --rerun-tasks: TestKit собирает образец на месте, build/ остаётся от прошлого прогона — без флага задачи
+  // образца UP_TO_DATE и исходы SUCCESS в тестах не сходятся.
+  private fun checkRunner(project: File): GradleRunner {
+      return GradleRunner.create()
+          .withProjectDir(project)
+          .withPluginClasspath()
+          .withArguments(CHECK, RERUN_TASKS)
+  }
+  ```
+- [x] 8. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --rerun` дважды подряд — оба раза `BUILD SUCCESSFUL`
+- [x] 9. Коммит
 
 ### Приёмка
 - [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
