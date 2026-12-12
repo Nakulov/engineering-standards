@@ -49,3 +49,7 @@ fun makeKmpViolationFindings(): List<String> {
         "e: /src/androidMain/kotlin/sample/Names.kt:4:22 KT-FUN-6. Лямбда с неявным it: назовите параметр (`{ item -> … }`). [NoImplicitIt]",
     )
 }
+
+fun makeTargetBaselines(): List<String> {
+    return listOf("detekt-baseline-mainAndroid.xml")
+}

@@ -4,7 +4,8 @@ plugins {
     id("standards.kotlin")
 }
 
-// Чистый KMP-модуль с целями JVM и Android: check проходит.
+// KMP-модуль с целями JVM и Android: check проходит; находку androidMain держит бейзлайн своей задачи —
+// detekt-baseline-mainAndroid.xml.
 kotlin {
     jvm("desktop")
     android {

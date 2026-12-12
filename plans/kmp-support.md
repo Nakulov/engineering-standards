@@ -107,7 +107,7 @@
   - [x] Задача 4: detekt каждой компиляции целей в `check`
   - [x] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
-  - [ ] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
+  - [x] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
   - [ ] Задача 6: README — подключение к KMP
   - [ ] Приёмка
 
@@ -715,7 +715,7 @@
 - Изменить: `gradle-plugin/conventions/src/test/fixtures/kmp-clean/build.gradle.kts` — комментарий
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-clean/src/androidMain/kotlin/sample/Names.kt`, `detekt-baseline-mainAndroid.xml` — находка `androidMain` в бейзлайне цели
 
-- [ ] 1. Падающий тест.
+- [x] 1. Падающий тест.
   `kmp-clean/src/androidMain/kotlin/sample/Names.kt`:
   ```kotlin
   package sample
@@ -780,8 +780,8 @@
           findCreatedBaselines(fixture = "kmp-violation", task = "detektBaselineMainAndroid")
       }
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: исходы `kmp-clean` — `UnexpectedBuildFailure` с находкой `NoImplicitIt` в `detektMainAndroid` (бейзлайн цели не подключён); созданный бейзлайн — `expected:<["detekt-baseline-mainAndroid.xml"]> but was:<["detekt-baseline-main.xml"]>`
-- [ ] 3. Минимальный код в `MultiplatformTargets.kt`.
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают два теста: исходы `kmp-clean` — `UnexpectedBuildFailure` с находкой `NoImplicitIt` в `detektMainAndroid` (бейзлайн цели не подключён); созданный бейзлайн — `expected:<["detekt-baseline-mainAndroid.xml"]> but was:<["detekt-baseline-main.xml"]>`
+- [x] 3. Минимальный код в `MultiplatformTargets.kt`.
   Импорты добавить:
   ```kotlin
   import dev.detekt.gradle.Detekt
@@ -826,9 +826,9 @@
               .set(file)
       }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 6: README — подключение к KMP
 - Изменить: `README.md:138-143` — примеры JVM и KMP, бейзлайн на задачу

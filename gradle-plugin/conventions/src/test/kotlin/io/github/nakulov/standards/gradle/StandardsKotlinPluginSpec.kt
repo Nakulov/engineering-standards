@@ -13,6 +13,10 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
         findCheckOutcomes(fixture = "kmp-clean", paths = makeKmpCheckTaskPaths())
     }
 
+    shouldReturnTest(makeTargetBaselines()) {
+        findCreatedBaselines(fixture = "kmp-violation", task = "detektBaselineMainAndroid")
+    }
+
     withGivens(
         nameFn = { case -> "образец: ${case.arg2}" },
         case(arg1 = makeViolationFindings(), arg2 = "violation", arg3 = ".kt:"),
