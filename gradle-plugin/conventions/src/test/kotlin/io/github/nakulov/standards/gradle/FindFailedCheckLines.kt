@@ -37,16 +37,24 @@ internal fun findCheckOutcomes(fixture: String, paths: List<String>): List<TaskO
 }
 
 // Исключение KT-TEST-6: задача пишет бейзлайн в папку проекта — образец копируется во временную папку, чтобы
-// не менять исходники теста; тест сравнивает имена созданных файлов бейзлайна.
+// не менять исходники теста; бейзлайны образца в копии удаляются, и тест сравнивает имена созданных задачей файлов.
 internal fun findCreatedBaselines(fixture: String, task: String): List<String> {
     val project = createTempDirectory(prefix = fixture).toFile()
     File(System.getProperty(FIXTURES), fixture).copyRecursively(target = project)
-    createRunner(project, task).build()
-    return project.listFiles()
+    project.listFiles()
         .orEmpty()
-        .map { file -> file.name }
-        .filter { name -> name.startsWith(BASELINE_PREFIX) }
-        .sorted()
+        .filter { file -> file.name.startsWith(BASELINE_PREFIX) }
+        .forEach { file -> file.delete() }
+    try {
+        createRunner(project, task).build()
+        return project.listFiles()
+            .orEmpty()
+            .map { file -> file.name }
+            .filter { name -> name.startsWith(BASELINE_PREFIX) }
+            .sorted()
+    } finally {
+        project.deleteRecursively()
+    }
 }
 
 // --rerun-tasks: TestKit собирает образец на месте, build/ остаётся от прошлого прогона — без флага задачи

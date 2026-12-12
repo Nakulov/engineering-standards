@@ -25,7 +25,7 @@ private const val BASELINE = "detekt-baseline.xml"
 private const val KOVER_PLUGIN = "org.jetbrains.kotlinx.kover"
 private const val KOVER_HTML_REPORT = "koverHtmlReport"
 private const val CHECK = "check"
-private const val PLAIN_DETEKT = "detekt"
+internal const val PLAIN_DETEKT = "detekt"
 private const val DETEKT_MAIN = "detektMain"
 private const val DETEKT_TEST = "detektTest"
 

@@ -12,7 +12,6 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
 import org.jetbrains.kotlin.gradle.plugin.KotlinTargetsContainer
 import java.io.File
 
-private const val DETEKT_TASK = "detekt"
 private const val DETEKT_BASELINE_TASK = "detektBaseline"
 private const val TARGET_BASELINE = "detekt-baseline-%s.xml"
 
@@ -33,7 +32,11 @@ internal class MultiplatformTargets(
     fun dependCheckOnDetekt(check: TaskProvider<Task>) {
         findJvmTargets().configureEach { target ->
             target.compilations
-                .configureEach { compilation -> addDetekt(check, compilation) }
+                .configureEach { compilation ->
+                    val variant = findVariant(compilation)
+                    dependCheck(check, variant)
+                    setBaseline(variant)
+                }
         }
     }
 
@@ -45,23 +48,29 @@ internal class MultiplatformTargets(
     }
 
     // Имя задачи — как у detekt (SharedTasks.kt): компиляция + цель.
-    private fun addDetekt(check: TaskProvider<Task>, compilation: KotlinCompilation<*>) {
-        val target = compilation.target
+    private fun findVariant(compilation: KotlinCompilation<*>): String {
+        val targetName = compilation.target
             .name
             .replaceFirstChar { char -> char.uppercase() }
-        val variant = compilation.name + target
-        val suffix = variant.replaceFirstChar { char -> char.uppercase() }
-        check.configure { task -> task.dependsOn(DETEKT_TASK + suffix) }
-        setBaseline(variant, suffix)
+        return compilation.name + targetName
+    }
+
+    private fun dependCheck(check: TaskProvider<Task>, variant: String) {
+        check.configure { task -> task.dependsOn(PLAIN_DETEKT + makeSuffix(variant)) }
+    }
+
+    private fun makeSuffix(variant: String): String {
+        return variant.replaceFirstChar { char -> char.uppercase() }
     }
 
     // Бейзлайн — свой на задачу: по умолчанию detekt берёт detekt-baseline-<компиляция>.xml без цели,
     // и цели перезаписывают один файл.
-    private fun setBaseline(variant: String, suffix: String) {
+    private fun setBaseline(variant: String) {
+        val suffix = makeSuffix(variant)
         val baseline = project.file(TARGET_BASELINE.format(variant))
         project.tasks
             .withType(Detekt::class.java)
-            .named { name -> name == DETEKT_TASK + suffix }
+            .named { name -> name == PLAIN_DETEKT + suffix }
             .configureEach { detekt -> setExistingBaseline(detekt, baseline) }
         project.tasks
             .withType(DetektCreateBaselineTask::class.java)
