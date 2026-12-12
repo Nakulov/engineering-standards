@@ -108,8 +108,8 @@
   - [x] Приёмка
 - PR 4: у каждой задачи detekt цели свой бейзлайн
   - [x] Задача 5: бейзлайн `detekt-baseline-<компиляция><Цель>.xml`
-  - [ ] Задача 6: README — подключение к KMP
-  - [ ] Приёмка
+  - [x] Задача 6: README — подключение к KMP
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - подключить выпуск плагина в KMP-модуле с целями `jvm` и Android-KMP другого проекта и прогнать `check`.
@@ -835,7 +835,7 @@
 
 Тест: не применим — текст документации; проверки языка — не применимы.
 
-- [ ] 1. `README.md:138-143` — блок от «`build.gradle.kts` модуля:» до закрывающей `}` примера заменить на:
+- [x] 1. `README.md:138-143` — блок от «`build.gradle.kts` модуля:» до закрывающей `}` примера заменить на:
   ```markdown
   `build.gradle.kts` модуля на JVM:
 
@@ -867,14 +867,14 @@
   `commonMain` попадает в отчёт и бейзлайн каждой цели. Порог покрытия — общий `koverVerify` по всем целям:
   непокрытый код `androidMain` снижает замер.
   ```
-- [ ] 2. Коммит
+- [x] 2. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: находка `androidMain` в `detekt-baseline-mainAndroid.xml` не роняет `check`; `detektBaselineMainAndroid` создаёт `detekt-baseline-mainAndroid.xml`
-- [ ] Крайние случаи обработаны: `detekt-baseline-mainDesktop.xml` нет — `detektMainDesktop` не падает (`kmp-clean`)
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
-- [ ] Документация: `README.md` — примеры JVM и KMP, бейзлайн на задачу
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: находка `androidMain` в `detekt-baseline-mainAndroid.xml` не роняет `check`; `detektBaselineMainAndroid` создаёт `detekt-baseline-mainAndroid.xml`
+- [x] Крайние случаи обработаны: `detekt-baseline-mainDesktop.xml` нет — `detektMainDesktop` не падает (`kmp-clean`)
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Документация: `README.md` — примеры JVM и KMP, бейзлайн на задачу
 
 ## Открыто
 - Есть ли Android SDK с платформой `android-36` на `ubuntu-latest` — ассистент — CI блока PR 2; нет — шаг установки в `.github/workflows/check.yml` с пользователем
