@@ -135,12 +135,35 @@ Packages. CI публикует её при слиянии в `dev`, если и
         }
     }
 
-`build.gradle.kts` модуля:
+`build.gradle.kts` модуля на JVM:
 
     plugins {
         id("org.jetbrains.kotlin.jvm") version "<версия Kotlin>"
         id("standards.kotlin") version "<версия выпуска>"
     }
+
+Модуль Kotlin Multiplatform — с целью JVM или Android, без неё ошибка конфигурации:
+
+    plugins {
+        id("org.jetbrains.kotlin.multiplatform") version "<версия Kotlin>"
+        id("com.android.kotlin.multiplatform.library") version "<версия AGP>"
+        id("standards.kotlin") version "<версия выпуска>"
+    }
+
+    kotlin {
+        jvm("desktop")
+        android {
+            namespace = "<пакет>"
+            compileSdk = <версия SDK>
+        }
+    }
+
+В KMP detekt с анализом типов работает на каждой компиляции целей JVM и Android: `check` зависит от
+`detektMainDesktop`, `detektTestDesktop`, `detektMainAndroid`, с host-тестами Android — ещё `detektHostTestAndroid`.
+Бейзлайн — свой у каждой задачи: `detekt-baseline-mainDesktop.xml`, `-testDesktop.xml`, `-mainAndroid.xml`,
+`-hostTestAndroid.xml`; в общем `detekt-baseline-main.xml` цели перезаписывали бы находки друг друга. Нарушение в
+`commonMain` попадает в отчёт и бейзлайн каждой цели. Порог покрытия — общий `koverVerify` по всем целям:
+непокрытый код `androidMain` снижает замер.
 
 Gradle проекта запускается на JDK 21+: плагин собран под JVM 21. Код может собираться под более раннюю версию —
 `kotlin { jvmToolchain(17) }`. В CI проекта — обе версии, Gradle запускается на последней из списка:
@@ -157,6 +180,9 @@ Packages требует токен и для публичных пакетов. 
 токеном `read:packages`.
 
 В этом репозитории плагин собирается из исходников: `includeBuild("gradle-plugin")` в `settings.gradle.kts`.
+
+Тесты плагина собирают образцы с целью Android: нужен Android SDK с платформой 36 — путь в `ANDROID_HOME`. В CI
+(`ubuntu-latest`) SDK уже установлен.
 
 Как работать дальше — [docs/workflow.md](docs/workflow.md).
 

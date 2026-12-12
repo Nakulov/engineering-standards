@@ -14,7 +14,8 @@ import java.net.JarURLConnection
 
 private const val PLUGIN_ID = "standards.kotlin"
 private const val EXTENSION = "standards"
-private const val KOTLIN_PLUGIN = "org.jetbrains.kotlin.jvm"
+private const val KOTLIN_JVM = "org.jetbrains.kotlin.jvm"
+private const val KOTLIN_MULTIPLATFORM = "org.jetbrains.kotlin.multiplatform"
 private const val DETEKT_PLUGIN = "dev.detekt"
 private const val DETEKT_PLUGINS = "detektPlugins"
 private const val KTLINT_WRAPPER = "dev.detekt:detekt-rules-ktlint-wrapper"
@@ -24,36 +25,65 @@ private const val BASELINE = "detekt-baseline.xml"
 private const val KOVER_PLUGIN = "org.jetbrains.kotlinx.kover"
 private const val KOVER_HTML_REPORT = "koverHtmlReport"
 private const val CHECK = "check"
-private const val PLAIN_DETEKT = "detekt"
+internal const val PLAIN_DETEKT = "detekt"
 private const val DETEKT_MAIN = "detektMain"
 private const val DETEKT_TEST = "detektTest"
+
+private val KOTLIN_PLUGINS = listOf(KOTLIN_JVM, KOTLIN_MULTIPLATFORM)
 
 /**
  * Плагин соглашений Kotlin `standards.kotlin`: detekt с конфигом стандарта, своими правилами и ktlint,
  * и Kover с порогом проекта `standards { coverageMinBound }`.
  * Kotlin не применяет — версия, toolchain и `languageVersion` остаются в проекте.
- * Без `kotlin("jvm")` или без порога `standards { coverageMinBound }` — ошибка конфигурации.
+ * Подключается к `kotlin("jvm")` или `kotlin("multiplatform")`; в KMP нужна цель JVM или Android.
+ * Без Kotlin, без такой цели или без порога `standards { coverageMinBound }` — ошибка конфигурации.
  */
 class StandardsKotlinPlugin : Plugin<Project> {
 
     override fun apply(project: Project) {
         val standards = project.extensions
             .create(EXTENSION, StandardsExtension::class.java)
-        project.pluginManager
-            .withPlugin(KOTLIN_PLUGIN) { _ ->
-                applyDetekt(project)
-                applyKover(project, standards)
-            }
+        // Проверка настройки — раньше afterEvaluate detekt и Kover: без цели JVM их настройка может упасть первой.
         project.afterEvaluate { evaluated -> checkSetup(evaluated, standards) }
+        project.pluginManager
+            .withPlugin(KOTLIN_JVM) { _ -> applyJvmStandards(project, standards) }
+        project.pluginManager
+            .withPlugin(KOTLIN_MULTIPLATFORM) { _ -> applyMultiplatformStandards(project, standards) }
     }
 
     private fun checkSetup(project: Project, standards: StandardsExtension) {
-        val hasKotlin = project.pluginManager
-            .hasPlugin(KOTLIN_PLUGIN)
+        val hasKotlin = KOTLIN_PLUGINS.any { id ->
+            project.pluginManager
+                .hasPlugin(id)
+        }
+        val isMultiplatform = project.pluginManager
+            .hasPlugin(KOTLIN_MULTIPLATFORM)
+        // kotlin("jvm") — сам цель JVM; API Kotlin-плагина читается только в KMP.
+        val hasJvmTarget = !isMultiplatform || MultiplatformTargets(project).hasJvmTarget()
         val coverageMinBound = standards.coverageMinBound
             .orNull
-        val problem = findMissingSetup(hasKotlin, coverageMinBound) ?: return
+        val problem = findMissingSetup(
+            hasKotlin,
+            hasJvmTarget,
+            coverageMinBound,
+        ) ?: return
         throw GradleException(problem)
+    }
+
+    private fun applyJvmStandards(project: Project, standards: StandardsExtension) {
+        applyDetekt(project)
+        // NamedArguments и NamedLiteralArgument работают только с анализом типов: check — detektMain и detektTest.
+        project.tasks
+            .named(CHECK) { check -> check.dependsOn(DETEKT_MAIN, DETEKT_TEST) }
+        applyKover(project, standards)
+    }
+
+    private fun applyMultiplatformStandards(project: Project, standards: StandardsExtension) {
+        applyDetekt(project)
+        val check = project.tasks
+            .named(CHECK)
+        MultiplatformTargets(project).dependCheckOnDetekt(check)
+        applyKover(project, standards)
     }
 
     private fun applyDetekt(project: Project) {
@@ -83,9 +113,9 @@ class StandardsKotlinPlugin : Plugin<Project> {
             .map { version -> "$KTLINT_WRAPPER:$version" }
         project.dependencies
             .addProvider(DETEKT_PLUGINS, ktlintWrapper)
-        // NamedArguments и NamedLiteralArgument работают только с анализом типов: check — detektMain и detektTest.
+        // Простой detekt — без анализа типов, а в KMP ещё и NO-SOURCE: check его не ждёт.
         project.tasks
-            .named(CHECK) { check -> dependOnTypedDetekt(check) }
+            .named(CHECK) { check -> removePlainDetekt(check) }
     }
 
     // koverVerify Kover сам ставит в check; HTML-отчёт — после каждого прогона тестов: build/reports/kover/html.
@@ -106,11 +136,10 @@ class StandardsKotlinPlugin : Plugin<Project> {
         rules.rule { rule -> rule.minBound(standards.coverageMinBound) }
     }
 
-    private fun dependOnTypedDetekt(check: Task) {
+    private fun removePlainDetekt(check: Task) {
         val dependencies = check.dependsOn
             .filterNot { dependency -> (dependency as? TaskProvider<*>)?.name == PLAIN_DETEKT }
         check.setDependsOn(dependencies)
-        check.dependsOn(DETEKT_MAIN, DETEKT_TEST)
     }
 
     private fun getConfigText(): String {
