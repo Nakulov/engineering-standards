@@ -496,8 +496,8 @@
 - [x] 6. Коммит — тест и код вместе
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `kmp-clean` с целями `jvm("desktop")` и Android-KMP проходит `check`
 - [ ] Крайние случаи обработаны: CI PR (`ubuntu-latest`) прошёл с Android-фикстурой — нет SDK или платформы `android-36` — ⚠️, шаг установки SDK в `.github/workflows/check.yml` с пользователем
 
 ## PR 3: `check` зависит от detekt с анализом типов каждой цели JVM и Android
