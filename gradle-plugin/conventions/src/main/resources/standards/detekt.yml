@@ -8,6 +8,9 @@ complexity:
     allowedLines: 250
   LongMethod: # KT-FUN-7
     allowedLines: 40
+  LongParameterList: # KT-FUN-10: data-классы не считаются — ignoreDataClasses по умолчанию
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 8
   NamedArguments: # KT-FUN-5
     active: true
   NestedBlockDepth: # KT-FUN-7
