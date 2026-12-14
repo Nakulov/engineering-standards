@@ -218,3 +218,37 @@ reportFinding(entity, message = hint) // по hint не понять, что э�
 reportArgument(argument = argument)
 gitHub.read(args = args)
 ```
+
+### KT-FUN-10. Функция и конструктор — не больше 8 параметров
+Почему: осознанное ограничение ради чистоты и читаемости — длинный список параметров обычно означает несколько ответственностей; 8 оставляет место оправданным функциям и конструкторам, которым зависимости приходят параметрами. Data-класс не считается: его параметры — поля данных (DTO), а не зависимости.
+Проверка: detekt `LongParameterList`
+
+Параметров больше — делите функцию по ответственностям или соберите связанные параметры в data-класс.
+
+```kotlin
+// Запрещено — 9 параметров
+fun createOrder(
+    name: String,
+    email: String,
+    phone: String,
+    city: String,
+    street: String,
+    house: String,
+    items: List<Item>,
+    comment: String,
+    promoCode: String,
+): Order {
+    // …
+}
+
+// Разрешено — связанные параметры собраны в data-классы
+fun createOrder(
+    customer: Customer,
+    address: Address,
+    items: List<Item>,
+    comment: String,
+    promoCode: String,
+): Order {
+    // …
+}
+```

@@ -293,3 +293,19 @@ createAccount(name, email, password)
 
 val names = listOf("first", "second", "third")
 ```
+
+### KT-FMT-12. Строка — не больше 120 символов
+Почему: строка читается целиком, без горизонтальной прокрутки, и в диффе помещается рядом со старой версией; порог — `max_line_length` в `.editorconfig`, его же видят IDE и форматтер.
+Проверка: detekt `MaxLineLength`, `MaximumLineLength` (ktlint)
+Строки `package` и `import` и raw-строки не проверяются. Длинная строка переносится по KT-FMT-2, KT-FMT-10, KT-FMT-11: цепочка вызовов, параметры, аргументы — с новой строки.
+
+```kotlin
+// Запрещено — 123 символа
+val request = accountRequestFactory.createAccountRequestForExistingUser(currentlyAuthenticatedUser, newlyGeneratedPassword)
+
+// Разрешено
+val request = accountRequestFactory.createAccountRequestForExistingUser(
+    currentlyAuthenticatedUser,
+    newlyGeneratedPassword,
+)
+```

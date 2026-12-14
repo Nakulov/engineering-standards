@@ -131,10 +131,10 @@ detekt и банк (PR 1):
 ## Состав работ
 **Шаги реализации:**
 - PR 1: Пороги detekt записаны в банк правилами с причиной
-  - [ ] Задача 1: Параметры функции и конструктора — не больше 8
-  - [ ] Задача 2: Функций в классе и файле — не больше 20
-  - [ ] Задача 3: Строка — не больше 120 символов
-  - [ ] Приёмка
+  - [x] Задача 1: Параметры функции и конструктора — не больше 8
+  - [x] Задача 2: Функций в классе и файле — не больше 20
+  - [x] Задача 3: Строка — не больше 120 символов
+  - [x] Приёмка
 - PR 2: План считает объём по новому лимиту и пишет перерасход бюджета
   - [ ] Задача 4: Лимит блока PR — 20 файлов, в маркерном блоке
   - [ ] Задача 5: Строка «Сверх бюджета» в журнале груминга
@@ -161,13 +161,13 @@ detekt и банк (PR 1):
 
 Тест не применим: в конфиге и тексте банка нет логики. Проверка формата — `./gradlew check`: detekt проверяет ключи конфига (`config.validation: true`), а модули `scripts/` собираются с этим конфигом.
 
-- [ ] 1. В `detekt.yml` после блока `LongMethod` (строка 10) вставить:
+- [x] 1. В `detekt.yml` после блока `LongMethod` (строка 10) вставить:
   ```yaml
     LongParameterList: # KT-FUN-10: data-классы не считаются — ignoreDataClasses по умолчанию
       allowedFunctionParameters: 8
       allowedConstructorParameters: 8
   ```
-- [ ] 2. В конец `docs/code-style/kotlin/functions.md`, после блока кода KT-FUN-9, через пустую строку дописать:
+- [x] 2. В конец `docs/code-style/kotlin/functions.md`, после блока кода KT-FUN-9, через пустую строку дописать:
   ````markdown
   ### KT-FUN-10. Функция и конструктор — не больше 8 параметров
   Почему: осознанное ограничение ради чистоты и читаемости — длинный список параметров обычно означает несколько ответственностей; 8 оставляет место оправданным функциям и конструкторам, которым зависимости приходят параметрами. Data-класс не считается: его параметры — поля данных (DTO), а не зависимости.
@@ -203,8 +203,8 @@ detekt и банк (PR 1):
   }
   ```
   ````
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; падение — ошибка валидации конфига detekt с путём ключа `complexity>LongParameterList>…` (опечатка в ключе)
-- [ ] 4. Коммит — `detekt.yml` и `functions.md` вместе
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; падение — ошибка валидации конфига detekt с путём ключа `complexity>LongParameterList>…` (опечатка в ключе)
+- [x] 4. Коммит — `detekt.yml` и `functions.md` вместе
 
 ### Задача 2: Функций в классе и файле — не больше 20
 - Изменить: `gradle-plugin/conventions/src/main/resources/standards/detekt.yml:15-16` — пороги `TooManyFunctions`
@@ -212,7 +212,7 @@ detekt и банк (PR 1):
 
 Тест не применим — как в задаче 1; проверка формата — `./gradlew check`.
 
-- [ ] 1. В `detekt.yml` заменить блок `TooManyFunctions`:
+- [x] 1. В `detekt.yml` заменить блок `TooManyFunctions`:
   было:
   ```yaml
     TooManyFunctions: # исключение '**/test/**' оставлено: KT-TEST-4 — в файле данных make… на каждый контекст
@@ -227,7 +227,7 @@ detekt и банк (PR 1):
       allowedFunctionsPerInterface: 20
       allowedFunctionsPerObject: 20
   ```
-- [ ] 2. В конец `docs/code-style/kotlin/classes.md` через пустую строку дописать:
+- [x] 2. В конец `docs/code-style/kotlin/classes.md` через пустую строку дописать:
   ````markdown
   ### KT-CLASS-13. Класс, объект, интерфейс и файл — не больше 20 функций
   Почему: осознанное ограничение ради чистоты и читаемости — функций больше обычно у класса с несколькими ответственностями; 20 не дробит классы с мелкими функциями, а длину класса держит KT-CLASS-10. Файл ограничен тоже: функции верхнего уровня под KT-CLASS-10 не попадают.
@@ -276,15 +276,15 @@ detekt и банк (PR 1):
   }
   ```
   ````
-- [ ] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; падение — ошибка валидации конфига detekt с путём ключа `complexity>TooManyFunctions>…`
-- [ ] 4. Коммит — `detekt.yml` и `classes.md` вместе
+- [x] 3. Запустить `./gradlew check` — `BUILD SUCCESSFUL`; падение — ошибка валидации конфига detekt с путём ключа `complexity>TooManyFunctions>…`
+- [x] 4. Коммит — `detekt.yml` и `classes.md` вместе
 
 ### Задача 3: Строка — не больше 120 символов
 - Изменить: `docs/code-style/kotlin/formatting.md` — в конец файла правило KT-FMT-12
 
 Тест не применим: только текст банка, конфиг не меняется — правило описывает уже действующие `max_line_length` в `.editorconfig` и detekt `MaxLineLength` (120 по умолчанию).
 
-- [ ] 1. В конец `docs/code-style/kotlin/formatting.md`, после блока кода KT-FMT-11, через пустую строку дописать:
+- [x] 1. В конец `docs/code-style/kotlin/formatting.md`, после блока кода KT-FMT-11, через пустую строку дописать:
   ````markdown
   ### KT-FMT-12. Строка — не больше 120 символов
   Почему: строка читается целиком, без горизонтальной прокрутки, и в диффе помещается рядом со старой версией; порог — `max_line_length` в `.editorconfig`, его же видят IDE и форматтер.
@@ -302,12 +302,12 @@ detekt и банк (PR 1):
   )
   ```
   ````
-- [ ] 2. Коммит — `formatting.md`
+- [x] 2. Коммит — `formatting.md`
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Что даёт этот PR — проверено: `grep -n "KT-FUN-10\|KT-CLASS-13" gradle-plugin/conventions/src/main/resources/standards/detekt.yml` — две строки; в банке — три новых правила с «Почему» и «Проверкой»
-- [ ] Крайние случаи обработаны: data-классы не считаются (`ignoreDataClasses` по умолчанию — записано в правиле и комментарии); тесты в `TooManyFunctions` по-прежнему исключены
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Что даёт этот PR — проверено: `grep -n "KT-FUN-10\|KT-CLASS-13" gradle-plugin/conventions/src/main/resources/standards/detekt.yml` — две строки; в банке — три новых правила с «Почему» и «Проверкой»
+- [x] Крайние случаи обработаны: data-классы не считаются (`ignoreDataClasses` по умолчанию — записано в правиле и комментарии); тесты в `TooManyFunctions` по-прежнему исключены
 
 ## PR 2: План считает объём по новому лимиту и пишет перерасход бюджета
 **Объём:** `skills/decompose/SKILL.md`, `agents/plan-reviewer.md`, `skills/groom/SKILL.md`; ≈ 3 файла

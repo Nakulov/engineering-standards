@@ -301,3 +301,50 @@ val user = json.decodeFromString(serializer<UserDto>(), text)
 private val ITEM_PAGES = ListSerializer(GraphqlResponse.serializer(IssueItemsDto.serializer()))
 val user = json.decodeFromString(UserDto.serializer(), text)
 ```
+
+### KT-CLASS-13. Класс, объект, интерфейс и файл — не больше 20 функций
+Почему: осознанное ограничение ради чистоты и читаемости — функций больше обычно у класса с несколькими ответственностями; 20 не дробит классы с мелкими функциями, а длину класса держит KT-CLASS-10. Файл ограничен тоже: функции верхнего уровня под KT-CLASS-10 не попадают.
+Проверка: detekt `TooManyFunctions`; тесты не проверяются — в файле данных спеки функция `make…` на каждый контекст (KT-TEST-4)
+
+Функций больше — делите по ответственностям, как в KT-CLASS-10, а не по счёту. Enum не входит: его порог — по умолчанию detekt, 11 функций.
+
+```kotlin
+// Запрещено — 21 функция: чтение, запись и отчёт в одном классе
+class Orders(
+    private val storage: Storage,
+) {
+
+    fun find(id: String): Order { /* … */ }
+    fun findAll(): List<Order> { /* … */ }
+    // … ещё 8 функций чтения
+    fun save(order: Order) { /* … */ }
+    // … ещё 8 функций записи
+    fun report(): Report { /* … */ }
+    fun reportCsv(): String { /* … */ }
+}
+
+// Разрешено — по классу на ответственность
+class OrderReader(
+    private val storage: Storage,
+) {
+
+    fun find(id: String): Order { /* … */ }
+    // …
+}
+
+class OrderWriter(
+    private val storage: Storage,
+) {
+
+    fun save(order: Order) { /* … */ }
+    // …
+}
+
+class OrderReport(
+    private val reader: OrderReader,
+) {
+
+    fun report(): Report { /* … */ }
+    // …
+}
+```
