@@ -8,12 +8,19 @@ complexity:
     allowedLines: 250
   LongMethod: # KT-FUN-7
     allowedLines: 40
+  LongParameterList: # KT-FUN-10: data-классы не считаются — ignoreDataClasses по умолчанию
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 8
   NamedArguments: # KT-FUN-5
     active: true
   NestedBlockDepth: # KT-FUN-7
     allowedDepth: 2
-  TooManyFunctions: # исключение '**/test/**' оставлено: KT-TEST-4 — в файле данных make… на каждый контекст
+  TooManyFunctions: # KT-CLASS-13; исключение '**/test/**' оставлено: KT-TEST-4 — в файле данных make… на каждый контекст
     active: true
+    allowedFunctionsPerClass: 20
+    allowedFunctionsPerFile: 20
+    allowedFunctionsPerInterface: 20
+    allowedFunctionsPerObject: 20
 
 empty-blocks:
   EmptyFunctionBlock: # KT-DOC-6: пустой override и реализация по умолчанию в интерфейсе разрешены
