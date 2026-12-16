@@ -93,7 +93,7 @@
   - [x] Задача 2: Ревью стандартов учитывает правила проекта
   - [x] Задача 3: Команды проекта попадают в план
   - [x] Задача 4: Груминг и документы называют путь правил проекта
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - ручная проверка на ветке задачи до слияния — раздел «После завершения»
@@ -250,14 +250,14 @@
 - [x] 5. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `grep -q 'docs/project/README.md' rules/bank.md` — код выхода 0
-- [ ] Запустить `grep -q 'docs/project/README.md' skills/groom/SKILL.md` — код выхода 0
-- [ ] Запустить `grep -q 'docs/project/README.md' skills/decompose/SKILL.md` — код выхода 0
-- [ ] Что даёт этот PR — проверено: правило, его копии и оба скилла ведут в `docs/project/README.md`
-- [ ] Крайние случаи описаны в `rules/bank.md`: нет файла, нет строки, битая ссылка, команда не запускается, рабочая копия
-- [ ] Критерии цели из «Обзора» — по пунктам; что проверяется только вживую — в «После завершения»
-- [ ] Не изменены: `agents/implementation-reviewer.md`, `agents/test-reviewer.md`, `hooks/session-start`, строки BANK-N
+- [x] Запустить `./gradlew :repo-checks:check` — `BUILD SUCCESSFUL`
+- [x] Запустить `grep -q 'docs/project/README.md' rules/bank.md` — код выхода 0
+- [x] Запустить `grep -q 'docs/project/README.md' skills/groom/SKILL.md` — код выхода 0
+- [x] Запустить `grep -q 'docs/project/README.md' skills/decompose/SKILL.md` — код выхода 0
+- [x] Что даёт этот PR — проверено: правило, его копии и оба скилла ведут в `docs/project/README.md`
+- [x] Крайние случаи описаны в `rules/bank.md`: нет файла, нет строки, битая ссылка, команда не запускается, рабочая копия
+- [x] Критерии цели из «Обзора» — по пунктам; что проверяется только вживую — в «После завершения»
+- [x] Не изменены: `agents/implementation-reviewer.md`, `agents/test-reviewer.md`, `hooks/session-start`, строки BANK-N
 
 ## Открыто
 - Нет
