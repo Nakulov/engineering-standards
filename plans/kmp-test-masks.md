@@ -90,7 +90,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правила стандарта для тестов действуют в source set'ах KMP
-  - [ ] Задача 1: Маска тестов в `detekt.yml`
+  - [x] Задача 1: Маска тестов в `detekt.yml`
   - [ ] Задача 2: Секции тестов в `.editorconfig`
   - [ ] Приёмка
 
@@ -111,7 +111,7 @@
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-tests-clean/` — 5 файлов образца без находок
 - Создать: `gradle-plugin/conventions/src/test/fixtures/kmp-tests-violation/` — 6 файлов образца с находками
 
-- [ ] 1. Падающий тест: спека и данные KMP без находок, заглушка в `desktopTest`, пакет `test` в основном коде
+- [x] 1. Падающий тест: спека и данные KMP без находок, заглушка в `desktopTest`, пакет `test` в основном коде
 
   `gradle-plugin/conventions/src/test/fixtures/kmp-tests-clean/settings.gradle.kts`:
   ```kotlin
@@ -425,11 +425,11 @@
       )
   }
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает: `14 tests completed, 3 failed`. Причины (полный текст — в `gradle-plugin/conventions/build/test-results/test/*.xml`):
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падает: `14 tests completed, 3 failed`. Причины (полный текст — в `gradle-plugin/conventions/build/test-results/test/*.xml`):
   - `kmp-tests-clean`: `UnexpectedBuildFailure`, находки `CalendarSpec.kt:3:22 Super type should start on a newline [ClassSignature]` и `CalendarSpecData.kt:1:1 … [TooManyFunctions]`;
   - `detektTestDesktop`: ожидалась находка `[StubsInMockBlock]`, получена `NamesSpec.kt:3:19 Super type should start on a newline [ClassSignature]`;
   - `detektMainDesktop`: `UnexpectedBuildSuccess` — пакет `test` основного кода исключён из `ClassSignature`.
-- [ ] 3. Минимальный код: одна маска тестов в `detekt.yml`
+- [x] 3. Минимальный код: одна маска тестов в `detekt.yml`
 
   Строки 3–4, было:
   ```yaml
@@ -457,9 +457,9 @@
   ```yaml
       includes: *testFiles
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Секции тестов в `.editorconfig`
 - Изменить: `.editorconfig:32-34` — секции тестов этого репозитория

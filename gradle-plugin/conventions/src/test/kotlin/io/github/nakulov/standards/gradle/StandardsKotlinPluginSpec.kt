@@ -6,6 +6,7 @@ import io.github.nakulov.kotestkit.withGivens
 import io.kotest.core.spec.style.BehaviorSpec
 import org.gradle.testkit.runner.TaskOutcome
 
+private const val DETEKT_TEST_DESKTOP = "detektTestDesktop"
 private const val KMP_VIOLATION = "kmp-violation"
 
 class StandardsKotlinPluginSpec : BehaviorSpec({
@@ -29,6 +30,18 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
 
     shouldReturnTest(makeDesktopBaselines()) {
         findCreatedBaselines(fixture = "kmp-desktop", task = "detektBaselineMainDesktop")
+    }
+
+    shouldReturnTest(TaskOutcome.SUCCESS) {
+        findCopyTaskOutcome(fixture = "kmp-tests-clean", DETEKT_TEST_DESKTOP)
+    }
+
+    withGivens(
+        nameFn = { case -> "образец с тестами KMP: ${case.arg2}" },
+        case(arg1 = makeKmpTestFindings(), arg2 = DETEKT_TEST_DESKTOP),
+        case(arg1 = makeTestPackageFindings(), arg2 = "detektMainDesktop"),
+    ) { expected, task ->
+        shouldReturnTest(expected) { findCopyFindings(fixture = "kmp-tests-violation", task) }
     }
 
     withGivens(
