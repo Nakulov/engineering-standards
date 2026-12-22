@@ -1,8 +1,9 @@
 package io.github.nakulov.standards.gradle
 
 private const val PLUGIN_ID = "standards.kotlin"
-private const val NO_KOTLIN = "$PLUGIN_ID требует kotlin(\"jvm\") или kotlin(\"multiplatform\"): " +
-    "примените его в plugins рядом со $PLUGIN_ID."
+private const val NO_KOTLIN = "$PLUGIN_ID требует Kotlin: примените в plugins " +
+    "kotlin(\"jvm\"), kotlin(\"multiplatform\") или com.android.application / com.android.library " +
+    "на AGP 9 без android.builtInKotlin=false."
 
 // Только на целях JVM и Android detekt анализирует с типами и Kover считает покрытие: без них check молча пуст.
 private const val NO_JVM_TARGET = "$PLUGIN_ID: нет цели JVM или Android — добавьте jvm() или android { } в kotlin { }."

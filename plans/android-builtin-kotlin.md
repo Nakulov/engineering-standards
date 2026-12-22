@@ -85,7 +85,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Android-модуль со встроенным Kotlin проверяется стандартом
   - [x] Задача 1: Android-модуль подключает стандарт
-  - [ ] Задача 2: Отключённый встроенный Kotlin — понятная ошибка
+  - [x] Задача 2: Отключённый встроенный Kotlin — понятная ошибка
   - [ ] Задача 3: README показывает подключение Android-модуля
   - [ ] Приёмка
 
@@ -393,7 +393,7 @@
 - Изменить: `gradle-plugin/conventions/src/test/kotlin/io/github/nakulov/standards/gradle/StandardsKotlinPluginSpecData.kt` — ожидаемый вывод
 - Создать: `gradle-plugin/conventions/src/test/fixtures/android-no-kotlin/` — библиотека с отключённым Kotlin
 
-- [ ] 1. Падающий тест: Android-модуль с `android.builtInKotlin=false`
+- [x] 1. Падающий тест: Android-модуль с `android.builtInKotlin=false`
 
   `gradle-plugin/conventions/src/test/fixtures/android-no-kotlin/build.gradle.kts`:
   ```kotlin
@@ -448,8 +448,8 @@
               arg3 = "standards.kotlin требует",
           ),
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --tests '*FindMissingSetupSpec*'` — падают два случая: `android-no-kotlin` — вместо ошибки плагина пустой список (сборка образца падает на «Task with name 'detektTest' not found»); `FindMissingSetupSpec` — прежний текст ошибки
-- [ ] 3. Минимальный код: Kotlin есть, только если есть расширение `kotlin`
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --tests '*FindMissingSetupSpec*'` — падают два случая: `android-no-kotlin` — вместо ошибки плагина пустой список (сборка образца падает на «Task with name 'detektTest' not found»); `FindMissingSetupSpec` — прежний текст ошибки
+- [x] 3. Минимальный код: Kotlin есть, только если есть расширение `kotlin`
 
   `StandardsKotlinPlugin.kt` — константа под `ANDROID_LIBRARY`:
   ```kotlin
@@ -474,9 +474,9 @@
       "kotlin(\"jvm\"), kotlin(\"multiplatform\") или com.android.application / com.android.library " +
       "на AGP 9 без android.builtInKotlin=false."
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --tests '*FindMissingSetupSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*' --tests '*FindMissingSetupSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 3: README показывает подключение Android-модуля
 - Изменить: `README.md:186` — раздел про Android после абзацев о KMP; `README.md:204` — образцы с Android

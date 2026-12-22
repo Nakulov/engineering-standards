@@ -99,6 +99,11 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
             arg2 = ANDROID_VIOLATION,
             arg3 = KT_LINE_MARK,
         ),
+        case(
+            arg1 = makeNoKotlinOutput(),
+            arg2 = "android-no-kotlin",
+            arg3 = "standards.kotlin требует",
+        ),
     ) { expected, fixture, mark ->
         shouldReturnTest(expected) { findFailedCheckLines(fixture, mark) }
     }

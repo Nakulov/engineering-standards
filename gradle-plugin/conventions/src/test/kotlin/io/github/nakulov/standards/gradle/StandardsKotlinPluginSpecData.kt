@@ -145,3 +145,7 @@ fun makeAndroidViolationFindings(): List<String> {
 fun makeReleaseBaselines(): List<String> {
     return listOf("detekt-baseline-release.xml")
 }
+
+fun makeNoKotlinOutput(): List<String> {
+    return listOf("> $NO_KOTLIN_ERROR")
+}

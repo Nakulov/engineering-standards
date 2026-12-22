@@ -30,6 +30,7 @@ private const val DETEKT_MAIN = "detektMain"
 private const val DETEKT_TEST = "detektTest"
 private const val ANDROID_APPLICATION = "com.android.application"
 private const val ANDROID_LIBRARY = "com.android.library"
+private const val KOTLIN_EXTENSION = "kotlin"
 
 private val SUPPORTED_PLUGINS = listOf(
     KOTLIN_JVM,
@@ -65,10 +66,14 @@ class StandardsKotlinPlugin : Plugin<Project> {
     }
 
     private fun checkSetup(project: Project, standards: StandardsExtension) {
-        val hasKotlin = SUPPORTED_PLUGINS.any { id ->
+        val hasSupportedPlugin = SUPPORTED_PLUGINS.any { id ->
             project.pluginManager
                 .hasPlugin(id)
         }
+        // android.builtInKotlin=false: плагин Android есть, Kotlin нет — нет и расширения kotlin.
+        val hasKotlinExtension = project.extensions
+            .findByName(KOTLIN_EXTENSION) != null
+        val hasKotlin = hasSupportedPlugin && hasKotlinExtension
         val isMultiplatform = project.pluginManager
             .hasPlugin(KOTLIN_MULTIPLATFORM)
         // kotlin("jvm") — сам цель JVM; API Kotlin-плагина читается только в KMP.
