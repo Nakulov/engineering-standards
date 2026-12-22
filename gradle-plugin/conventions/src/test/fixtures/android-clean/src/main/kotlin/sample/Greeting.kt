@@ -1,5 +1,5 @@
 package sample
 
-internal fun greeting(name: String): String {
+internal fun makeGreeting(name: String): String {
     return "Привет, $name"
 }

@@ -39,6 +39,11 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
             arg2 = "android-clean",
             arg3 = makeAndroidCheckTaskPaths(),
         ),
+        case(
+            arg1 = makeKmpAndroidLibraryOutcomes(),
+            arg2 = "kmp-android-library",
+            arg3 = makeKmpAndroidLibraryTaskPaths(),
+        ),
     ) { expected, fixture, paths ->
         shouldReturnTest(expected) { findCheckOutcomes(fixture, paths) }
     }
@@ -102,6 +107,11 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
         case(
             arg1 = makeNoKotlinOutput(),
             arg2 = "android-no-kotlin",
+            arg3 = "standards.kotlin требует",
+        ),
+        case(
+            arg1 = makeNoKotlinOutput(),
+            arg2 = "android-dynamic-feature",
             arg3 = "standards.kotlin требует",
         ),
     ) { expected, fixture, mark ->

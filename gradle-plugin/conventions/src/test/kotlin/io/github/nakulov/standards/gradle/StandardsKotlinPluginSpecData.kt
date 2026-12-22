@@ -3,6 +3,7 @@ package io.github.nakulov.standards.gradle
 import org.gradle.testkit.runner.TaskOutcome
 
 private const val CLOCK_FINDING = "e: /src/commonMain/kotlin/sample/test/Clock.kt"
+private const val DETEKT_MAIN_PATH = ":detektMain"
 private const val DETEKT_MAIN_DESKTOP_PATH = ":detektMainDesktop"
 private const val DETEKT_TEST_PATH = ":detektTest"
 private const val KOVER_VERIFY_PATH = ":koverVerify"
@@ -82,7 +83,7 @@ fun makeDesktopBaselines(): List<String> {
 
 fun makeJvmCheckTaskPaths(): List<String> {
     return listOf(
-        ":detektMain",
+        DETEKT_MAIN_PATH,
         DETEKT_TEST_PATH,
         KOVER_VERIFY_PATH,
         PLAIN_DETEKT_PATH,
@@ -148,4 +149,26 @@ fun makeReleaseBaselines(): List<String> {
 
 fun makeNoKotlinOutput(): List<String> {
     return listOf("> $NO_KOTLIN_ERROR")
+}
+
+fun makeKmpAndroidLibraryTaskPaths(): List<String> {
+    return listOf(
+        DETEKT_MAIN_PATH,
+        DETEKT_TEST_PATH,
+        ":detektDebugAndroid",
+        ":detektReleaseAndroid",
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
+    )
+}
+
+fun makeKmpAndroidLibraryOutcomes(): List<TaskOutcome?> {
+    return listOf(
+        null,
+        null,
+        TaskOutcome.SUCCESS,
+        TaskOutcome.SUCCESS,
+        TaskOutcome.SUCCESS,
+        null,
+    )
 }

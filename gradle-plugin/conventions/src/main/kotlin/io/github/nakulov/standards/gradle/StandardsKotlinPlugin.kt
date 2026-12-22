@@ -11,6 +11,7 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.testing.Test
 import java.io.File
 import java.net.JarURLConnection
+import java.util.concurrent.Callable
 
 private const val PLUGIN_ID = "standards.kotlin"
 private const val EXTENSION = "standards"
@@ -48,6 +49,8 @@ private val SUPPORTED_PLUGINS = listOf(
  * Без Kotlin, без такой цели или без порога `standards { coverageMinBound }` — ошибка конфигурации.
  */
 class StandardsKotlinPlugin : Plugin<Project> {
+
+    private var isAnalysisApplied = false
 
     override fun apply(project: Project) {
         val standards = project.extensions
@@ -89,18 +92,31 @@ class StandardsKotlinPlugin : Plugin<Project> {
     }
 
     private fun applyJvmStandards(project: Project, standards: StandardsExtension) {
-        applyDetekt(project)
+        applyAnalysis(project, standards)
+        // В KMP-модуле с плагином Android сводных задач нет, а multiplatform может стоять в plugins после него:
+        // список задач читается, когда строится граф.
+        val detektTasks = Callable {
+            val isMultiplatform = project.pluginManager
+                .hasPlugin(KOTLIN_MULTIPLATFORM)
+            if (isMultiplatform) emptyList() else listOf(DETEKT_MAIN, DETEKT_TEST)
+        }
         // NamedArguments и NamedLiteralArgument работают только с анализом типов: check — detektMain и detektTest.
         project.tasks
-            .named(CHECK) { check -> check.dependsOn(DETEKT_MAIN, DETEKT_TEST) }
-        applyKover(project, standards)
+            .named(CHECK) { check -> check.dependsOn(detektTasks) }
     }
 
     private fun applyMultiplatformStandards(project: Project, standards: StandardsExtension) {
-        applyDetekt(project)
+        applyAnalysis(project, standards)
         val check = project.tasks
             .named(CHECK)
         MultiplatformTargets(project).dependCheckOnDetekt(check)
+    }
+
+    // В KMP-модуле с плагином Android срабатывают обе ветки, а detekt и порог Kover настраиваются один раз.
+    private fun applyAnalysis(project: Project, standards: StandardsExtension) {
+        if (isAnalysisApplied) return
+        isAnalysisApplied = true
+        applyDetekt(project)
         applyKover(project, standards)
     }
 
