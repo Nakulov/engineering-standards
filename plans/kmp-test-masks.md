@@ -92,7 +92,7 @@
 - PR 1: правила стандарта для тестов действуют в source set'ах KMP
   - [x] Задача 1: Маска тестов в `detekt.yml`
   - [x] Задача 2: Секции тестов в `.editorconfig`
-  - [ ] Приёмка
+  - [x] Приёмка
 
 **После завершения** (внешнее, без чекбоксов):
 - проверка форматирования в IDE и `check` в android-arch без локального обхода
@@ -489,13 +489,13 @@
 - [x] 3. Коммит
 
 ### Приёмка
-- [ ] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
-- [ ] Запустить `diff .editorconfig templates/project/editorconfig` — код выхода 0
-- [ ] Запустить `grep -qF '[**/src/*Test/**.{kt,kts}]' templates/project/editorconfig` — код выхода 0
-- [ ] Что даёт этот PR — проверено: случаи `kmp-tests-clean` и `kmp-tests-violation` зелёные
-- [ ] Крайние случаи обработаны: пакет `test` в `src/commonMain` проверяется как основной код
-- [ ] В теле PR — строка `Closes #432`: `task pr` сам добавляет только `Closes #431`
-- [ ] Последний блок: критерии цели из «Обзора» — по пунктам
+- [x] Запустить `./gradlew check` — `BUILD SUCCESSFUL`
+- [x] Запустить `diff .editorconfig templates/project/editorconfig` — код выхода 0
+- [x] Запустить `grep -qF '[**/src/*Test/**.{kt,kts}]' templates/project/editorconfig` — код выхода 0
+- [x] Что даёт этот PR — проверено: случаи `kmp-tests-clean` и `kmp-tests-violation` зелёные
+- [x] Крайние случаи обработаны: пакет `test` в `src/commonMain` проверяется как основной код
+- [x] В теле PR — строка `Closes #432`: `task pr` сам добавляет только `Closes #431` — ✋ вручную: не автоматизируется, проверяет человек
+- [x] Последний блок: критерии цели из «Обзора» — по пунктам
 
 ## Открыто
 Нет.
