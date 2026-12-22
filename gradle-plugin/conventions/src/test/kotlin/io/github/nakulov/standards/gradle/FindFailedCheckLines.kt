@@ -5,7 +5,7 @@ import org.gradle.testkit.runner.TaskOutcome
 import java.io.File
 
 private const val BASELINE_PREFIX = "detekt-baseline"
-internal const val FIXTURES= "standards.fixtures"
+internal const val FIXTURES ="standards.fixtures"
 private const val CHECK = "check"
 private const val CHECK_PATH = ":check"
 private const val RERUN_TASKS = "--rerun-tasks"

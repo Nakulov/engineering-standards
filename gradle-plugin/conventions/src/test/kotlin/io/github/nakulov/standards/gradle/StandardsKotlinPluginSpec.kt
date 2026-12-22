@@ -1,5 +1,6 @@
 package io.github.nakulov.standards.gradle
 
+import io.github.nakulov.kotestkit.TestOptions
 import io.github.nakulov.kotestkit.case
 import io.github.nakulov.kotestkit.shouldReturnTest
 import io.github.nakulov.kotestkit.withGivens
@@ -32,7 +33,10 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
         findCreatedBaselines(fixture = "kmp-desktop", task = "detektBaselineMainDesktop")
     }
 
-    shouldReturnTest(TaskOutcome.SUCCESS) {
+    shouldReturnTest(
+        TaskOutcome.SUCCESS,
+        options = TestOptions(name = "образец с тестами KMP без находок: $DETEKT_TEST_DESKTOP"),
+    ) {
         findCopyTaskOutcome(fixture = "kmp-tests-clean", DETEKT_TEST_DESKTOP)
     }
 
