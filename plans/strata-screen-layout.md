@@ -78,7 +78,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило раскладки экрана на Strata доступно всем приложениям через банк знаний
-  - [ ] Задача 1: раздел Strata со строкой в оглавлении
+  - [x] Задача 1: раздел Strata со строкой в оглавлении
   - [ ] Задача 2: исключения для экрана на Strata в `COM-PKG-1` и `COM-PKG-4`
   - [ ] Задача 3: правило о пакете KMP-модуля в кодстайле Kotlin
   - [ ] Задача 4: «Границы» в README
@@ -97,7 +97,7 @@
 
 Тест новый не нужен: раздел без строки ловит готовый `BankIndexSpec`.
 
-- [ ] 1. Создать `docs/architecture/strata/README.md`:
+- [x] 1. Создать `docs/architecture/strata/README.md`:
 
 ````markdown
 # Архитектура экрана на Strata
@@ -122,7 +122,7 @@
 Замечание ревью ссылается на ID: «нарушено STRATA-SCREEN-3».
 ````
 
-- [ ] 2. Создать `docs/architecture/strata/screen-layout.md`:
+- [x] 2. Создать `docs/architecture/strata/screen-layout.md`:
 
 ````markdown
 # Раскладка экрана на Strata — STRATA-SCREEN
@@ -252,8 +252,8 @@ Screen → viewmodel → feature → router → view → view/model
 - Экран никуда не переходит — фича всё равно есть, Router — `NoNavigationRouter`.
 ````
 
-- [ ] 3. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --rerun` — падает на проверке `BankIndexSpec`: `раздел без строки: architecture/strata`
-- [ ] 4. Изменить `docs/README.md`.
+- [x] 3. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --rerun` — падает на проверке `BankIndexSpec`: `раздел без строки: architecture/strata`
+- [x] 4. Изменить `docs/README.md`.
 
 Строка BANK-4, было:
 ```markdown
@@ -268,8 +268,8 @@ Screen → viewmodel → feature → router → view → view/model
 | BANK-11 | создаёшь или переносишь файл экрана на Strata (сам экран, его фича, `api`-модуль) — в плане или в файлах | BANK-10 и ещё [architecture/strata/README.md](architecture/strata/README.md), затем файлы из его таблицы |
 ```
 
-- [ ] 5. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --rerun` — `BUILD SUCCESSFUL`. Запустить `ls docs/architecture/strata/../../code-style/common/packages.md docs/architecture/strata/../../code-style/kotlin/README.md` — оба пути выведены: относительные ссылки раздела верны
-- [ ] 6. Коммит — «Раздел банка: раскладка экрана на Strata», все три файла вместе. Проверки языка не применимы: только Markdown
+- [x] 5. Запустить `./gradlew :repo-checks:test --tests '*BankIndexSpec*' --rerun` — `BUILD SUCCESSFUL`. Запустить `ls docs/architecture/strata/../../code-style/common/packages.md docs/architecture/strata/../../code-style/kotlin/README.md` — оба пути выведены: относительные ссылки раздела верны
+- [x] 6. Коммит — «Раздел банка: раскладка экрана на Strata», все три файла вместе. Проверки языка не применимы: только Markdown
 
 ### Задача 2: исключения для экрана на Strata в `COM-PKG-1` и `COM-PKG-4`
 - Изменить: `docs/code-style/common/packages.md:7`, `:73` — строки исключений
