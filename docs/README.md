@@ -8,7 +8,7 @@
 |----|---------|-------|
 | BANK-1 | пишешь или правишь код Kotlin (`*.kt`, `*.kts`) — в плане или в файлах | [code-style/kotlin/README.md](code-style/kotlin/README.md), затем файлы из его таблицы |
 | BANK-2 | пишешь или правишь тест Kotlin (`src/test/`, в KMP-модуле — `src/*Test/`, например `src/desktopTest/`) | BANK-1 и ещё [testing/kotlin/README.md](testing/kotlin/README.md) |
-| BANK-3 | переносишь в файлы готовый код из плана | ничего: код плана уже по стандарту. BANK-1, BANK-2, BANK-6, BANK-7, BANK-10 — только когда пишешь код не из плана: чинишь упавший тест или сборку |
+| BANK-3 | переносишь в файлы готовый код из плана | ничего: код плана уже по стандарту. BANK-1, BANK-2, BANK-6, BANK-7, BANK-10, BANK-11 — только когда пишешь код не из плана: чинишь упавший тест или сборку |
 | BANK-4 | проверяешь дифф | BANK-1, BANK-2, BANK-6, BANK-7, BANK-8 — по видам изменённых файлов; BANK-10 — если в диффе есть новые или перенесённые файлы кода; BANK-11 — если в диффе есть файлы экрана на Strata |
 | BANK-5 | запускаешь `task <команда>` | файл команды — из таблицы [commands/README.md](commands/README.md) |
 | BANK-6 | пишешь или правишь код Python (`*.py`) — в плане или в файлах | [code-style/python/README.md](code-style/python/README.md), затем файлы из его таблицы |
@@ -16,7 +16,7 @@
 | BANK-8 | пишешь или правишь JSON, формат которого задаёт проект (`*.json`, `*.schema.json`), — в плане или в файлах | [code-style/json/README.md](code-style/json/README.md), затем файлы из его таблицы |
 | BANK-9 | пишешь или правишь код в `scripts/` — в плане или в файлах | [../scripts/ARCHITECTURE.md](../scripts/ARCHITECTURE.md), затем BANK-1 / BANK-2 |
 | BANK-10 | создаёшь или переносишь файл кода на любом языке — в плане или в файлах | [code-style/common/README.md](code-style/common/README.md), затем файлы из его таблицы |
-| BANK-11 | создаёшь или переносишь файл экрана на Strata (сам экран, его фича, `api`-модуль) — в плане или в файлах | BANK-10 и ещё [architecture/strata/README.md](architecture/strata/README.md), затем файлы из его таблицы |
+| BANK-11 | создаёшь, переносишь или правишь файл экрана на Strata (сам экран, его фича, `api`-модуль) — в плане или в файлах | [architecture/strata/README.md](architecture/strata/README.md), затем файлы из его таблицы; файл новый или перенесён — ещё BANK-10 |
 
 Строки для твоей работы нет — банка для неё нет: работай по образцам существующего кода, правил не придумывай.
 
