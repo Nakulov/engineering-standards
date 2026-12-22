@@ -3,6 +3,11 @@ package io.github.nakulov.standards.gradle
 import org.gradle.testkit.runner.TaskOutcome
 
 private const val CLOCK_FINDING = "e: /src/commonMain/kotlin/sample/test/Clock.kt"
+private const val DETEKT_MAIN_PATH = ":detektMain"
+private const val DETEKT_MAIN_DESKTOP_PATH = ":detektMainDesktop"
+private const val DETEKT_TEST_PATH = ":detektTest"
+private const val KOVER_VERIFY_PATH = ":koverVerify"
+private const val PLAIN_DETEKT_PATH = ":detekt"
 
 fun makeLowCoverageOutput(): List<String> {
     return listOf(
@@ -30,11 +35,11 @@ fun makeNoJvmTargetOutput(): List<String> {
 
 fun makeKmpCheckTaskPaths(): List<String> {
     return listOf(
-        ":detektMainDesktop",
+        DETEKT_MAIN_DESKTOP_PATH,
         ":detektTestDesktop",
         ":detektMainAndroid",
-        ":koverVerify",
-        ":detekt",
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
     )
 }
 
@@ -78,10 +83,10 @@ fun makeDesktopBaselines(): List<String> {
 
 fun makeJvmCheckTaskPaths(): List<String> {
     return listOf(
-        ":detektMain",
-        ":detektTest",
-        ":koverVerify",
-        ":detekt",
+        DETEKT_MAIN_PATH,
+        DETEKT_TEST_PATH,
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
     )
 }
 
@@ -96,14 +101,72 @@ fun makeJvmCleanOutcomes(): List<TaskOutcome?> {
 
 fun makeDesktopCheckTaskPaths(): List<String> {
     return listOf(
-        ":detektMainDesktop",
-        ":koverVerify",
-        ":detekt",
+        DETEKT_MAIN_DESKTOP_PATH,
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
     )
 }
 
 fun makeDesktopCleanOutcomes(): List<TaskOutcome?> {
     return listOf(
+        TaskOutcome.SUCCESS,
+        TaskOutcome.SUCCESS,
+        null,
+    )
+}
+
+fun makeAndroidCheckTaskPaths(): List<String> {
+    return listOf(
+        ":detektDebug",
+        ":detektRelease",
+        DETEKT_TEST_PATH,
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
+    )
+}
+
+// detektTest — сводная задача вариантов: тестов в образце нет, поэтому UP_TO_DATE.
+fun makeAndroidCleanOutcomes(): List<TaskOutcome?> {
+    return listOf(
+        TaskOutcome.SUCCESS,
+        TaskOutcome.SUCCESS,
+        TaskOutcome.UP_TO_DATE,
+        TaskOutcome.SUCCESS,
+        null,
+    )
+}
+
+fun makeAndroidViolationFindings(): List<String> {
+    return listOf(
+        "e: /src/release/kotlin/sample/Names.kt:4:22 KT-FUN-6. Лямбда с неявным it: " +
+            "назовите параметр (`{ item -> … }`). [NoImplicitIt]",
+    )
+}
+
+fun makeReleaseBaselines(): List<String> {
+    return listOf("detekt-baseline-release.xml")
+}
+
+fun makeNoKotlinOutput(): List<String> {
+    return listOf("> $NO_KOTLIN_ERROR")
+}
+
+fun makeKmpAndroidLibraryTaskPaths(): List<String> {
+    return listOf(
+        DETEKT_MAIN_PATH,
+        DETEKT_TEST_PATH,
+        ":detektDebugAndroid",
+        ":detektReleaseAndroid",
+        KOVER_VERIFY_PATH,
+        PLAIN_DETEKT_PATH,
+    )
+}
+
+fun makeKmpAndroidLibraryOutcomes(): List<TaskOutcome?> {
+    return listOf(
+        null,
+        null,
+        TaskOutcome.SUCCESS,
         TaskOutcome.SUCCESS,
         TaskOutcome.SUCCESS,
         null,

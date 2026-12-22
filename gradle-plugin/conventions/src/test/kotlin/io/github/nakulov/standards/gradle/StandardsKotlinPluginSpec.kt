@@ -9,28 +9,64 @@ import org.gradle.testkit.runner.TaskOutcome
 
 private const val DETEKT_TEST_DESKTOP = "detektTestDesktop"
 private const val KMP_VIOLATION = "kmp-violation"
+private const val CLEAN = "clean"
+private const val KMP_DESKTOP = "kmp-desktop"
+private const val ANDROID_VIOLATION = "android-violation"
+private const val KT_LINE_MARK = ".kt:"
 
 class StandardsKotlinPluginSpec : BehaviorSpec({
-    shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(fixture = "clean") }
+    shouldReturnTest(TaskOutcome.SUCCESS) { findCheckOutcome(CLEAN) }
 
-    shouldReturnTest(makeJvmCleanOutcomes()) {
-        findCheckOutcomes(fixture = "clean", paths = makeJvmCheckTaskPaths())
+    withGivens(
+        nameFn = { case -> "состав check: ${case.arg2}" },
+        case(
+            arg1 = makeJvmCleanOutcomes(),
+            arg2 = CLEAN,
+            arg3 = makeJvmCheckTaskPaths(),
+        ),
+        case(
+            arg1 = makeKmpCleanOutcomes(),
+            arg2 = "kmp-clean",
+            arg3 = makeKmpCheckTaskPaths(),
+        ),
+        case(
+            arg1 = makeDesktopCleanOutcomes(),
+            arg2 = KMP_DESKTOP,
+            arg3 = makeDesktopCheckTaskPaths(),
+        ),
+        case(
+            arg1 = makeAndroidCleanOutcomes(),
+            arg2 = "android-clean",
+            arg3 = makeAndroidCheckTaskPaths(),
+        ),
+        case(
+            arg1 = makeKmpAndroidLibraryOutcomes(),
+            arg2 = "kmp-android-library",
+            arg3 = makeKmpAndroidLibraryTaskPaths(),
+        ),
+    ) { expected, fixture, paths ->
+        shouldReturnTest(expected) { findCheckOutcomes(fixture, paths) }
     }
 
-    shouldReturnTest(makeKmpCleanOutcomes()) {
-        findCheckOutcomes(fixture = "kmp-clean", paths = makeKmpCheckTaskPaths())
-    }
-
-    shouldReturnTest(makeDesktopCleanOutcomes()) {
-        findCheckOutcomes(fixture = "kmp-desktop", paths = makeDesktopCheckTaskPaths())
-    }
-
-    shouldReturnTest(makeTargetBaselines()) {
-        findCreatedBaselines(fixture = KMP_VIOLATION, task = "detektBaselineMainAndroid")
-    }
-
-    shouldReturnTest(makeDesktopBaselines()) {
-        findCreatedBaselines(fixture = "kmp-desktop", task = "detektBaselineMainDesktop")
+    withGivens(
+        nameFn = { case -> "бейзлайн: ${case.arg3}" },
+        case(
+            arg1 = makeTargetBaselines(),
+            arg2 = KMP_VIOLATION,
+            arg3 = "detektBaselineMainAndroid",
+        ),
+        case(
+            arg1 = makeDesktopBaselines(),
+            arg2 = KMP_DESKTOP,
+            arg3 = "detektBaselineMainDesktop",
+        ),
+        case(
+            arg1 = makeReleaseBaselines(),
+            arg2 = ANDROID_VIOLATION,
+            arg3 = "detektBaselineRelease",
+        ),
+    ) { expected, fixture, task ->
+        shouldReturnTest(expected) { findCreatedBaselines(fixture, task) }
     }
 
     shouldReturnTest(
@@ -50,7 +86,7 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
 
     withGivens(
         nameFn = { case -> "образец: ${case.arg2}" },
-        case(arg1 = makeViolationFindings(), arg2 = "violation", arg3 = ".kt:"),
+        case(arg1 = makeViolationFindings(), arg2 = "violation", arg3 = KT_LINE_MARK),
         case(arg1 = makeNoBoundOutput(), arg2 = "no-bound", arg3 = "standards.kotlin:"),
         case(arg1 = makeLowCoverageOutput(), arg2 = "low-coverage", arg3 = "Rule violated"),
         case(
@@ -61,7 +97,22 @@ class StandardsKotlinPluginSpec : BehaviorSpec({
         case(
             arg1 = makeKmpViolationFindings(),
             arg2 = KMP_VIOLATION,
-            arg3 = ".kt:",
+            arg3 = KT_LINE_MARK,
+        ),
+        case(
+            arg1 = makeAndroidViolationFindings(),
+            arg2 = ANDROID_VIOLATION,
+            arg3 = KT_LINE_MARK,
+        ),
+        case(
+            arg1 = makeNoKotlinOutput(),
+            arg2 = "android-no-kotlin",
+            arg3 = "standards.kotlin требует",
+        ),
+        case(
+            arg1 = makeNoKotlinOutput(),
+            arg2 = "android-dynamic-feature",
+            arg3 = "standards.kotlin требует",
         ),
     ) { expected, fixture, mark ->
         shouldReturnTest(expected) { findFailedCheckLines(fixture, mark) }

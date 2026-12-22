@@ -185,6 +185,18 @@ Packages. CI публикует её при слиянии в `dev`, если и
 `commonMain` попадает в отчёт и бейзлайн каждой цели. Порог покрытия — общий `koverVerify` по всем целям:
 непокрытый код `androidMain` снижает замер.
 
+Модуль Android на AGP 9 — `com.android.application` или `com.android.library` со встроенным Kotlin, без плагина Kotlin:
+
+    plugins {
+        id("com.android.library") version "<версия AGP>"
+        id("standards.kotlin") version "<версия выпуска>"
+    }
+
+`check` зависит от `detektMain` и `detektTest` — в них все варианты сборки: `detektDebug`, `detektRelease` и их тесты.
+Бейзлайн — свой у каждого варианта: `detekt-baseline-debug.xml`, `detekt-baseline-release.xml`; нарушение в `src/main`
+попадает в оба. Порог покрытия — общий `koverVerify` по всем вариантам. С `android.builtInKotlin=false` — ошибка
+конфигурации; `kotlin("android")` на AGP 8 не проверялся.
+
 Gradle проекта запускается на JDK 21+: плагин собран под JVM 21. Код может собираться под более раннюю версию —
 `kotlin { jvmToolchain(17) }`. В CI проекта — обе версии, Gradle запускается на последней из списка:
 
@@ -201,8 +213,8 @@ Packages требует токен и для публичных пакетов. 
 
 В этом репозитории плагин собирается из исходников: `includeBuild("gradle-plugin")` в `settings.gradle.kts`.
 
-Тесты плагина собирают образцы с целью Android: нужен Android SDK с платформой 36 — путь в `ANDROID_HOME`. В CI
-(`ubuntu-latest`) SDK уже установлен.
+Тесты плагина собирают образцы Android и KMP с целью Android: нужен Android SDK с платформой 36 — путь в
+`ANDROID_HOME`. В CI (`ubuntu-latest`) SDK уже установлен.
 
 Как работать дальше — [docs/workflow.md](docs/workflow.md).
 
