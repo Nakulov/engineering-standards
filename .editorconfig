@@ -30,5 +30,9 @@ ktlint_standard_no-empty-first-line-in-class-body = disabled
 ktlint_class_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = 1
 
 # Спека — `class … : BehaviorSpec({` одной строкой: class-signature переносит супертип при многострочном аргументе.
-[**/test/**.{kt,kts}]
+# Пути — как в detekt стандарта: src/test и source set'ы KMP (src/commonTest, src/desktopTest).
+[**/src/test/**.{kt,kts}]
+ktlint_standard_class-signature = disabled
+
+[**/src/*Test/**.{kt,kts}]
 ktlint_standard_class-signature = disabled
