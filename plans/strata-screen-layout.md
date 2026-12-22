@@ -79,7 +79,7 @@
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: правило раскладки экрана на Strata доступно всем приложениям через банк знаний
   - [x] Задача 1: раздел Strata со строкой в оглавлении
-  - [ ] Задача 2: исключения для экрана на Strata в `COM-PKG-1` и `COM-PKG-4`
+  - [x] Задача 2: исключения для экрана на Strata в `COM-PKG-1` и `COM-PKG-4`
   - [ ] Задача 3: правило о пакете KMP-модуля в кодстайле Kotlin
   - [ ] Задача 4: «Границы» в README
   - [ ] Приёмка
@@ -276,7 +276,7 @@ Screen → viewmodel → feature → router → view → view/model
 
 Тест: не применим — текст правила, автоматической проверки ссылок в этом файле нет.
 
-- [ ] 1. Изменить `COM-PKG-1`: новый пункт в конце списка, после «Плоский пакет со смешанными зонами — не образец…»:
+- [x] 1. Изменить `COM-PKG-1`: новый пункт в конце списка, после «Плоский пакет со смешанными зонами — не образец…»:
 ```markdown
 - Исключение — экран на Strata: папка экрана и пакеты раскладки заводятся и для одного экрана или файла ([STRATA-SCREEN-2](../../architecture/strata/screen-layout.md)).
 ```
@@ -290,8 +290,8 @@ Screen → viewmodel → feature → router → view → view/model
 
 Исключение — экран на Strata: `model/` в трёх местах — `feature/<имя>/model/`, `view/model/`, `api/model/` ([STRATA-SCREEN-6](../../architecture/strata/screen-layout.md)).
 ```
-- [ ] 2. Запустить `ls docs/code-style/common/../../architecture/strata/screen-layout.md` — путь выведен: ссылка верна
-- [ ] 3. Коммит — «COM-PKG-1 и COM-PKG-4: исключения для экрана на Strata»
+- [x] 2. Запустить `ls docs/code-style/common/../../architecture/strata/screen-layout.md` — путь выведен: ссылка верна
+- [x] 3. Коммит — «COM-PKG-1 и COM-PKG-4: исключения для экрана на Strata»
 
 ### Задача 3: правило о пакете KMP-модуля в кодстайле Kotlin
 - Изменить: `docs/code-style/kotlin/naming.md` — `KT-NAME-12` в конце файла
