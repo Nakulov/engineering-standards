@@ -388,7 +388,7 @@ then {
 ### KT-KIT-10. Соответствие DTO формату сервера — `shouldDecodeTest` и `shouldEncodeTest` внутри `withJson`
 Почему: расхождение DTO с форматом сервера ловится до запуска приложения: образец ответа → ожидаемый DTO и обратно.
 Проверка: ревью
-- Образцы — ресурсы `.json` в `src/test/resources`, путь задаётся от этого корня.
+- Образцы — ресурсы `.json` в `src/test/resources`, в KMP-модуле — в `resources` source set'а спеки, например `src/desktopTest/resources`; путь задаётся от этого корня.
 - `shouldDecodeTest` разбирает образец и сравнивает с DTO через `shouldBe`: при несовпадении Kotest называет поле.
 - `shouldEncodeTest` кодирует DTO и сравнивает с образцом через `shouldEqualJson`: порядок ключей и пробелы не важны, отчёт называет путь поля.
 - Имя теста — путь образца и тип, например `dto/user/full.json -> UserDto`. Своё имя и `TestConfig` задаются через `options`, как у `shouldReturnTest`.
