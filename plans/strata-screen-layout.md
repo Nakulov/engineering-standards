@@ -80,7 +80,7 @@
 - PR 1: правило раскладки экрана на Strata доступно всем приложениям через банк знаний
   - [x] Задача 1: раздел Strata со строкой в оглавлении
   - [x] Задача 2: исключения для экрана на Strata в `COM-PKG-1` и `COM-PKG-4`
-  - [ ] Задача 3: правило о пакете KMP-модуля в кодстайле Kotlin
+  - [x] Задача 3: правило о пакете KMP-модуля в кодстайле Kotlin
   - [ ] Задача 4: «Границы» в README
   - [ ] Приёмка
 
@@ -298,7 +298,7 @@ Screen → viewmodel → feature → router → view → view/model
 
 Тест: не применим — текст правила, проверка — ревью.
 
-- [ ] 1. Дописать в конец `docs/code-style/kotlin/naming.md`, через пустую строку после `KT-NAME-11`:
+- [x] 1. Дописать в конец `docs/code-style/kotlin/naming.md`, через пустую строку после `KT-NAME-11`:
 
 ````markdown
 ### KT-NAME-12. В KMP-модуле пакет один во всех source set'ах
@@ -319,8 +319,8 @@ src/androidMain/kotlin/com/example/notes/android/NoteSharer.kt
 ```
 ````
 
-- [ ] 2. Запустить `grep -c '^### KT-NAME-' docs/code-style/kotlin/naming.md` — `12`: ID не пропущен и не повторён
-- [ ] 3. Коммит — «KT-NAME-12: в KMP-модуле пакет один во всех source set'ах»
+- [x] 2. Запустить `grep -c '^### KT-NAME-' docs/code-style/kotlin/naming.md` — `12`: ID не пропущен и не повторён
+- [x] 3. Коммит — «KT-NAME-12: в KMP-модуле пакет один во всех source set'ах»
 
 ### Задача 4: «Границы» в README
 - Изменить: `README.md:29` — правила наших библиотек входят в банк

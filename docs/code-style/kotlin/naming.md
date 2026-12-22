@@ -278,3 +278,20 @@ class AccountScreen(
     private val validate: (String) -> Boolean,
 )
 ```
+
+### KT-NAME-12. В KMP-модуле пакет один во всех source set'ах
+Почему: место файла не зависит от платформы — код и его платформенная часть находятся по одному пакету.
+Проверка: ревью
+- Общий код лежит в `commonMain`, платформенный — в source set своей платформы (`androidMain`, `desktopMain`), в том же пакете.
+- Спека — в пакете своего кода (KT-TEST-1): для `commonMain` и `desktopMain` — в тестах JVM-цели (`desktopTest` при `jvm("desktop")`), для `androidMain` — в `androidHostTest`.
+
+```text
+// Разрешено — везде пакет com.example.notes
+src/commonMain/kotlin/com/example/notes/NoteFormatter.kt
+src/androidMain/kotlin/com/example/notes/NoteSharer.kt
+src/desktopTest/kotlin/com/example/notes/NoteFormatterSpec.kt
+src/androidHostTest/kotlin/com/example/notes/NoteSharerSpec.kt
+
+// Запрещено — платформа в имени пакета
+src/androidMain/kotlin/com/example/notes/android/NoteSharer.kt
+```
