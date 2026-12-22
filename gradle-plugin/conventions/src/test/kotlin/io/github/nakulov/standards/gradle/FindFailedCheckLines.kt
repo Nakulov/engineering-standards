@@ -3,10 +3,9 @@ package io.github.nakulov.standards.gradle
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
 import java.io.File
-import kotlin.io.path.createTempDirectory
 
 private const val BASELINE_PREFIX = "detekt-baseline"
-private const val FIXTURES = "standards.fixtures"
+internal const val FIXTURES ="standards.fixtures"
 private const val CHECK = "check"
 private const val CHECK_PATH = ":check"
 private const val RERUN_TASKS = "--rerun-tasks"
@@ -39,8 +38,7 @@ internal fun findCheckOutcomes(fixture: String, paths: List<String>): List<TaskO
 // Исключение KT-TEST-6: задача пишет бейзлайн в папку проекта — образец копируется во временную папку, чтобы
 // не менять исходники теста; бейзлайны образца в копии удаляются, и тест сравнивает имена созданных задачей файлов.
 internal fun findCreatedBaselines(fixture: String, task: String): List<String> {
-    val project = createTempDirectory(prefix = fixture).toFile()
-    File(System.getProperty(FIXTURES), fixture).copyRecursively(target = project)
+    val project = copyFixture(fixture)
     project.listFiles()
         .orEmpty()
         .filter { file -> file.name.startsWith(BASELINE_PREFIX) }
@@ -59,7 +57,7 @@ internal fun findCreatedBaselines(fixture: String, task: String): List<String> {
 
 // --rerun-tasks: TestKit собирает образец на месте, build/ остаётся от прошлого прогона — без флага задачи
 // образца UP_TO_DATE и исходы SUCCESS в тестах не сходятся.
-private fun createRunner(project: File, task: String): GradleRunner {
+internal fun createRunner(project: File, task: String): GradleRunner {
     return GradleRunner.create()
         .withProjectDir(project)
         .withPluginClasspath()

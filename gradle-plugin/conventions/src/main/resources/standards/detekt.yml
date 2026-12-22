@@ -1,7 +1,8 @@
 # Конфиг detekt стандарта — поверх конфига по умолчанию (buildUponDefaultConfig). Каждое отклонение — с ID правила
 # стандарта (docs/code-style/kotlin, docs/testing/kotlin). Проект сужает правила своим файлом поверх (detekt.config.from).
-# Тесты проверяются наравне с кодом: у активных правил сняты исключения '**/test/**' конфига по умолчанию;
-# исключения не по тестам ('**/*.kts') оставлены.
+# Тесты проверяются наравне с кодом: у активных правил сняты исключения тестов из конфига по умолчанию;
+# исключения не по тестам ('**/*.kts') оставлены. Где тесты отличаются, маска одна — якорь testFiles: src/test и
+# source set'ы KMP (src/commonTest, src/desktopTest). Привязка к src: пакет test в основном коде — не тесты.
 
 complexity:
   LargeClass: # KT-CLASS-10
@@ -15,8 +16,9 @@ complexity:
     active: true
   NestedBlockDepth: # KT-FUN-7
     allowedDepth: 2
-  TooManyFunctions: # KT-CLASS-13; исключение '**/test/**' оставлено: KT-TEST-4 — в файле данных make… на каждый контекст
+  TooManyFunctions: # KT-CLASS-13; тесты исключены: KT-TEST-4 — в файле данных make… на каждый контекст
     active: true
+    excludes: &testFiles ['**/src/test/**', '**/src/*Test/**']
     allowedFunctionsPerClass: 20
     allowedFunctionsPerFile: 20
     allowedFunctionsPerInterface: 20
@@ -76,7 +78,7 @@ style:
 ktlint:
   ClassSignature: # KT-FMT-1: каждый параметр конструктора с новой строки, даже один; спеки — `class … : BehaviorSpec({` одной строкой
     forceMultilineWhenParameterCountGreaterOrEqualThan: '1'
-    excludes: ['**/test/**']
+    excludes: *testFiles
   CommentWrapping: # KT-FUN-4: комментарий /* имя = */ перед литералом у аргумента Java-метода
     active: false
   FunctionExpressionBody: # KT-FMT-6: тело-выражение разрешено, но не обязательно
@@ -99,10 +101,10 @@ standards:
     active: true
   BehaviorSpecOnly: # KT-KIT-1, только тесты
     active: true
-    includes: ['**/test/**']
+    includes: *testFiles
   SpecDataContent: # KT-TEST-2, KT-TEST-3, KT-TEST-5, только тесты
     active: true
-    includes: ['**/test/**']
+    includes: *testFiles
   StubsInMockBlock: # KT-KIT-13, только тесты
     active: true
-    includes: ['**/test/**']
+    includes: *testFiles
