@@ -28,14 +28,22 @@ private const val CHECK = "check"
 internal const val PLAIN_DETEKT = "detekt"
 private const val DETEKT_MAIN = "detektMain"
 private const val DETEKT_TEST = "detektTest"
+private const val ANDROID_APPLICATION = "com.android.application"
+private const val ANDROID_LIBRARY = "com.android.library"
 
-private val KOTLIN_PLUGINS = listOf(KOTLIN_JVM, KOTLIN_MULTIPLATFORM)
+private val SUPPORTED_PLUGINS = listOf(
+    KOTLIN_JVM,
+    KOTLIN_MULTIPLATFORM,
+    ANDROID_APPLICATION,
+    ANDROID_LIBRARY,
+)
 
 /**
  * Плагин соглашений Kotlin `standards.kotlin`: detekt с конфигом стандарта, своими правилами и ktlint,
  * и Kover с порогом проекта `standards { coverageMinBound }`.
  * Kotlin не применяет — версия, toolchain и `languageVersion` остаются в проекте.
- * Подключается к `kotlin("jvm")` или `kotlin("multiplatform")`; в KMP нужна цель JVM или Android.
+ * Подключается к `kotlin("jvm")`, `kotlin("multiplatform")` или к `com.android.application` и `com.android.library`
+ * со встроенным Kotlin AGP 9; в KMP нужна цель JVM или Android.
  * Без Kotlin, без такой цели или без порога `standards { coverageMinBound }` — ошибка конфигурации.
  */
 class StandardsKotlinPlugin : Plugin<Project> {
@@ -47,12 +55,17 @@ class StandardsKotlinPlugin : Plugin<Project> {
         project.afterEvaluate { evaluated -> checkSetup(evaluated, standards) }
         project.pluginManager
             .withPlugin(KOTLIN_JVM) { _ -> applyJvmStandards(project, standards) }
+        // Встроенный Kotlin AGP 9 даёт те же detektMain и detektTest, что kotlin("jvm"): в них — все варианты сборки.
+        project.pluginManager
+            .withPlugin(ANDROID_APPLICATION) { _ -> applyJvmStandards(project, standards) }
+        project.pluginManager
+            .withPlugin(ANDROID_LIBRARY) { _ -> applyJvmStandards(project, standards) }
         project.pluginManager
             .withPlugin(KOTLIN_MULTIPLATFORM) { _ -> applyMultiplatformStandards(project, standards) }
     }
 
     private fun checkSetup(project: Project, standards: StandardsExtension) {
-        val hasKotlin = KOTLIN_PLUGINS.any { id ->
+        val hasKotlin = SUPPORTED_PLUGINS.any { id ->
             project.pluginManager
                 .hasPlugin(id)
         }

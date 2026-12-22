@@ -84,7 +84,7 @@
 ## Состав работ
 **Шаги реализации** (в этой кодовой базе):
 - PR 1: Android-модуль со встроенным Kotlin проверяется стандартом
-  - [ ] Задача 1: Android-модуль подключает стандарт
+  - [x] Задача 1: Android-модуль подключает стандарт
   - [ ] Задача 2: Отключённый встроенный Kotlin — понятная ошибка
   - [ ] Задача 3: README показывает подключение Android-модуля
   - [ ] Приёмка
@@ -104,7 +104,7 @@
 - Создать: `gradle-plugin/conventions/src/test/fixtures/android-clean/` — приложение без нарушений
 - Создать: `gradle-plugin/conventions/src/test/fixtures/android-violation/` — библиотека с нарушением в `release`
 
-- [ ] 1. Падающий тест: состав `check`, находка в `release`, бейзлайн варианта
+- [x] 1. Падающий тест: состав `check`, находка в `release`, бейзлайн варианта
 
   `gradle-plugin/conventions/src/test/fixtures/android-clean/build.gradle.kts`:
   ```kotlin
@@ -341,8 +341,8 @@
       return listOf("detekt-baseline-release.xml")
   }
   ```
-- [ ] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают три случая Android: у `android-clean` и бейзлайна сборка образца падает с «standards.kotlin требует kotlin("jvm") или kotlin("multiplatform")», у `android-violation` вместо находки — пустой список
-- [ ] 3. Минимальный код: плагин реагирует на два id Android
+- [x] 2. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — падают три случая Android: у `android-clean` и бейзлайна сборка образца падает с «standards.kotlin требует kotlin("jvm") или kotlin("multiplatform")», у `android-violation` вместо находки — пустой список
+- [x] 3. Минимальный код: плагин реагирует на два id Android
 
   `StandardsKotlinPlugin.kt:32` — вместо `KOTLIN_PLUGINS`:
   ```kotlin
@@ -381,9 +381,9 @@
                   .hasPlugin(id)
           }
   ```
-- [ ] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
-- [ ] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
-- [ ] 6. Коммит — тест и код вместе
+- [x] 4. Запустить `./gradlew -p gradle-plugin :conventions:test --tests '*StandardsKotlinPluginSpec*'` — `BUILD SUCCESSFUL`
+- [x] 5. Запустить `./gradlew -p gradle-plugin :conventions:check` — `BUILD SUCCESSFUL`
+- [x] 6. Коммит — тест и код вместе
 
 ### Задача 2: Отключённый встроенный Kotlin — понятная ошибка
 - Изменить: `gradle-plugin/conventions/src/main/kotlin/io/github/nakulov/standards/gradle/StandardsKotlinPlugin.kt` — проверка расширения `kotlin` в `checkSetup`
