@@ -2,7 +2,7 @@
 name: review-fixer
 description: Исполнитель правок по ревью — оценивает или исправляет пункты: комментарии к PR и находки ревью и стандартов. Запускается скиллом execute — правки находок блока до PR и режим `--fixes`, без истории сессии.
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: sonnet
+model: opus
 ---
 
 # Исполнитель правок по ревью

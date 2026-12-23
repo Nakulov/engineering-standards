@@ -2,7 +2,7 @@
 name: plan-executor
 description: Исполнитель одной задачи плана — выполняет все шаги одной секции плана и останавливается. Запускается скиллом execute на каждую задачу, без истории сессии.
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: sonnet
+model: opus
 ---
 
 # Исполнитель задачи плана
