@@ -56,3 +56,26 @@ sealed interface ProductsAction : Action {
 ```
 - `Wish` — действие приходит снаружи: от View или другого владельца. `Internal` — фича отправляет его себе сама, из процессора.
 - Маркер можно получить через родителя: `sealed interface ProductsWish : ProductsAction, Wish`. У самих `interface`, `sealed` и `abstract` его может не быть.
+
+### STRATA-FEATURE-3. Навигация — из `PreProcessor`, остальные реакции — из `PostProcessor`
+Почему: Effect может и менять состояние, и вести на другой экран. Из `PostProcessor` новость уходит после записи состояния, и уходящий экран может успеть перерисоваться — видно мелькание.
+Проверка: ревью
+
+```kotlin
+// Запрещено
+postProcessor = { _, effect ->
+    when (effect) {
+        is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
+    }
+}
+
+// Разрешено
+preProcessor = { _, effect ->
+    when (effect) {
+        is ProductEffect.Closed -> listOf(Reaction.Out(news = ProductNavigation.Closed))
+    }
+}
+```
+- `PreProcessor` — навигация (открыть, закрыть, вернуться) и реакции, которым нужно прежнее состояние.
+- `PostProcessor` — события View (Snackbar), новости другим фичам, следующее действие (`Reaction.Next`) и реакции, которым нужно новое состояние.
+- Навигации нужно новое состояние — остаётся `PostProcessor`.

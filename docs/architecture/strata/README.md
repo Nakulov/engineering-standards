@@ -12,7 +12,7 @@
 | Префикс ID | Файл | О чём |
 |------------|------|-------|
 | `STRATA-SCREEN` | [screen-layout.md](screen-layout.md) | раскладка файлов экрана: модули, папка экрана, пакеты, зависимости между ними |
-| `STRATA-FEATURE` | [feature.md](feature.md) | код фичи: наследник `Feature`, маркеры действий |
+| `STRATA-FEATURE` | [feature.md](feature.md) | код фичи: наследник `Feature`, маркеры действий, выбор процессора |
 
 ## Формат правила
 
